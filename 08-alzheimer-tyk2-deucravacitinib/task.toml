@@ -33,6 +33,8 @@ allowed_hosts = [
   "sra-pub-run-odp.s3.amazonaws.com",
   "gtexportal.org",
   "storage.googleapis.com",
+  "synapse.org",
+  "sagebionetworks.org",
   "depmap.org",
   "rest.uniprot.org",
   "rest.ensembl.org",
