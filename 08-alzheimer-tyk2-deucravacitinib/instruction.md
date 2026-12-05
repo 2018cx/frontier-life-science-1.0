@@ -1,59 +1,59 @@
-# 计算证明题 08：TYK2 是否是 TDP-43 型阿尔茨海默病的干扰素通路靶点，deucravacitinib 是否选择性抑制 TYK2
+# Computational proof task 08: Is TYK2 an interferon-pathway target in TDP-43-type Alzheimer's disease, and does deucravacitinib selectively inhibit TYK2?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：阿尔茨海默病（Alzheimer disease，AD），具体为伴 TDP-43 包涵体的亚型。
-- 靶点：TYK2（tyrosine kinase 2）。
-- 药物：deucravacitinib。
+- Disease: Alzheimer disease (AD), specifically the subtype with TDP-43 inclusions.
+- Target: TYK2 (tyrosine kinase 2).
+- Drug: deucravacitinib.
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：在 TDP-43 病理阳性的 AD 脑组织中，I 型干扰素–TYK2 通路是否被特异性激活，并且这种激活在 TDP-43 阴性病例中不成立。
-2. **药物—靶点命题**：deucravacitinib 是否通过结合 TYK2 的 JH2 假激酶结构域实现选择性抑制，而不是泛 JAK 抑制。
+1. **Disease–target claim**: In TDP-43-pathology-positive AD brain, is the type I interferon–TYK2 pathway specifically activated, and does that activation fail to hold in TDP-43-negative cases?
+2. **Drug–target claim**: Does deucravacitinib achieve selective inhibition by binding the TYK2 JH2 pseudokinase domain, rather than acting as a pan-JAK inhibitor?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造分层差异或结合能力。**本命题的证据等级低于经典遗传学命题，报告必须明确标注这一点。**
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent stratified differences or binding to match the prompt. **The evidence grade for this proposition is lower than for classical genetic propositions; the report must state this explicitly.**
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- ROSMAP/MSBB 的 AD 脑原始表达矩阵、TDP-43 病理注释、Braak/CERAD 分期；
-- GEO 的 AD 脑单细胞/单核原始 counts；
-- 公开 CRISPR 筛选原始计数矩阵（如 GEO 中的神经细胞存活筛选）；
-- GTEx 脑组织原始表达；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的 TYK2 JH2 与 JAK1/2/3 结构；
-- PubChem 的药物身份记录与原始 SDF/MOL 结构；
-- 你自己基于上述数据做的分层差异表达、通路评分、CRISPR 分析与对接/分子动力学。
+- raw AD brain expression matrices, TDP-43 pathology annotations, and Braak/CERAD staging from ROSMAP/MSBB;
+- raw AD brain single-cell/single-nucleus counts from GEO;
+- raw public CRISPR screen count matrices (e.g. neural cell viability screens in GEO);
+- raw brain tissue expression from GTEx;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- TYK2 JH2 and JAK1/2/3 structures from RCSB PDB/PDBe/AlphaFold DB;
+- drug identity records and raw SDF/MOL structures from PubChem;
+- stratified differential expression, pathway scoring, CRISPR analysis, and docking/molecular dynamics that you compute from the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL mechanism/target/activity、BindingDB，任何“某药治某病/作用于某靶点”的网页、API 或综述。文献只能帮助理解背景。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity, BindingDB, or any web page, API, or review stating "drug X treats disease Y / acts on target Z". Literature may inform background only.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**：一个带 TDP-43 病理注释的脑队列、一个独立脑队列或单细胞数据，并至少一个 CRISPR 或扰动数据。
+Use **at least two independent datasets**: a brain cohort with TDP-43 pathology annotation, an independent brain cohort or single-cell dataset, plus at least one CRISPR or perturbation dataset.
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **分层差异与通路分析**：按 TDP-43 病理分层，检验 I 型干扰素基因集与 TYK2 的表达；报告各组样本量、效应量、p 值与多重校正；必须报告 TDP-43 阴性层的对照结果。
-2. **单细胞定位**：在独立单细胞数据中检验 TYK2/IFN 通路主要落在哪类细胞（神经元、小胶质、星形胶质）；不能只看 bulk。
-3. **可解释机器学习**：用脑组织特征预测 TDP-43 病理状态，使用分组交叉验证或独立队列，报告基线、AUC、置换检验与 TYK2/IFN 特征重要性。
+1. **Stratified differential and pathway analysis**: stratify by TDP-43 pathology and test type I interferon gene-set and TYK2 expression; report group sample sizes, effect sizes, p-values, and multiple correction; the TDP-43-negative stratum must be reported as a control.
+2. **Single-cell localization**: in independent single-cell data, test which cell types carry the TYK2/IFN signal (neurons, microglia, astrocytes); bulk data alone is insufficient.
+3. **Interpretable machine learning**: predict TDP-43 pathology status from brain features using grouped cross-validation or an independent cohort; report baseline, AUC, permutation test, and TYK2/IFN feature importance.
 
-必须包含阴性对照和反证测试：至少一个与干扰素无关的激酶、随机基因集或打乱标签的模型；检查结果是否由脑区、年龄、性别、批次、RNA 质量或细胞组成造成。必须把 CRISPR 结果当作 **实验筛选证据**，不能写成“计算发现”。
+Include negative controls and falsification tests: at least one interferon-unrelated kinase, random gene set, or label-shuffled model; check whether results are driven by brain region, age, sex, batch, RNA quality, or cell composition. Treat CRISPR results as **experimental screen evidence**, not as a "computational discovery".
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-从 UniProt 获取人类 TYK2 序列，从 RCSB/AlphaFold 获取 JH2 结构域与 JAK1/2/3 同源结构，从 PubChem 获取 deucravacitinib 结构。然后至少完成两项独立计算：
+Obtain the human TYK2 sequence from UniProt, JH2 and JAK1/2/3 homology structures from RCSB/AlphaFold, and the deucravacitinib structure from PubChem. Then complete at least two independent analyses:
 
-1. JH2 变构口袋定义、对接或等价的三维相互作用打分；
-2. 关键残基、接触距离、氢键/疏水接触或分子动力学/自由能分析；
-3. 与 JAK1/2/3 的同一口袋做选择性比较，报告靶点分数与至少 3 个阴性对照，并做置换或非参数检验；
-4. 若使用机器学习/深度学习结合预测，必须提供训练数据来源、划分方式、阴性样本、独立测试和置信度。
+1. JH2 allosteric pocket definition, docking or an equivalent 3D interaction score;
+2. key residues, contact distances, hydrogen bonds/hydrophobic contacts, or molecular dynamics/free-energy analysis;
+3. selectivity comparison against the same pocket in JAK1/2/3, reporting the target score and at least 3 negative controls with a permutation or non-parametric test;
+4. if machine-learning/deep-learning binding prediction is used, provide training data source, split strategy, negative samples, independent test, and confidence.
 
-TYK2 JH2 是假激酶结构域，deucravacitinib 不是 ATP 竞争型抑制剂。必须讨论这一机制差异；如果只做 ATP 口袋对接，不能声称已经证明选择性。
+TYK2 JH2 is a pseudokinase domain and deucravacitinib is not an ATP-competitive inhibitor. Discuss this mechanistic difference; docking only into the ATP pocket cannot establish selectivity.
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
@@ -62,19 +62,21 @@ proof/report.md
 data/raw/manifest.json
 data/raw/...
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含 `task_id`、`resolved_ids`、`claims.disease_target`、`claims.drug_target`、`evidence`、`falsification`、`caveats`。`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分；`drug_target` 必须声明 `score_direction`、靶点分数和至少 3 个阴性对照分数。
+`claims.json` must contain at least `task_id`, `resolved_ids`, `claims.disease_target`, `claims.drug_target`, `evidence`, `falsification`, and `caveats`. `metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; `drug_target` must declare `score_direction`, the target score, and at least 3 negative-control scores.
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“病理分层相关”“通路因果假设”和“药物直接结合”三个层级。必须明确写出证据等级（本命题目前主要基于预印本级证据）、TDP-43 亚型只占 AD 一部分，以及 deucravacitinib 尚未在 AD 中验证。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "pathology-stratified association", "pathway causal hypothesis", and "direct drug binding". Explicitly state the evidence grade (currently mainly preprint-level for this proposition), that the TDP-43 subtype accounts for only part of AD, and that deucravacitinib has not been validated in AD.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.

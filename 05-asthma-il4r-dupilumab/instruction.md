@@ -1,58 +1,58 @@
-# 计算证明题 05：IL4R 是否是哮喘的因果靶点，dupilumab 是否阻断 IL-4Rα 的共享受体界面
+# Computational proof task 05: Is IL4R a causal target in asthma, and does dupilumab block the shared IL-4Rα receptor interface?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：哮喘（asthma）。
-- 靶点：IL4R（interleukin 4 receptor，IL-4Rα）。
-- 药物：dupilumab（度普利尤单抗）。
+- Disease: asthma.
+- Target: IL4R (interleukin 4 receptor, IL-4Rα).
+- Drug: dupilumab.
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：IL4R 的遗传调控是否对哮喘具有因果效应，并且这种效应落在 Th2/IL-4/IL-13 通路上，而不是泛化的免疫相关。
-2. **药物—靶点命题**：dupilumab 是否结合 IL-4Rα 的胞外结构域，并占据/遮蔽 IL-4 与 IL-13 共享的受体界面，从而同时阻断两条细胞因子通路。
+1. **Disease–target claim**: Does genetic regulation of IL4R have a causal effect on asthma that acts through the Th2/IL-4/IL-13 pathway, rather than generic immune involvement?
+2. **Drug–target claim**: Does dupilumab bind the IL-4Rα extracellular domain and occupy or mask the receptor interface shared by IL-4 and IL-13, blocking both cytokine pathways?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造因果效应或结合界面。
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent causal effects or a binding interface to match the prompt.
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- 哮喘病例对照 GWAS summary statistics（发现队列 + 独立复制队列）——只允许逐变异关联结果；
-- 血浆蛋白 pQTL summary statistics（UKB-PPP、deCODE 等公开资源）；
-- eQTL summary statistics（GTEx、eQTL Catalogue）；
-- GEO 的哮喘气道/鼻黏膜原始转录组与单细胞 counts；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的 IL-4/IL-4Rα、IL-13/IL-13Rα1 复合物与 dupilumab Fab 结构；
-- 抗体序列资源（PDB、SAbDab、IMGT/mAb-DB）仅用于获取 dupilumab 的重/轻链序列与结构；
-- 你自己基于上述数据做的 MR、共定位、表位映射与界面能量计算。
+- asthma case-control GWAS summary statistics (discovery plus independent replication) — per-variant association results only;
+- plasma-protein pQTL summary statistics (UKB-PPP, deCODE, and similar public resources);
+- eQTL summary statistics (GTEx, eQTL Catalogue);
+- raw asthma airway/nasal transcriptomes and single-cell counts from GEO;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- IL-4/IL-4Rα, IL-13/IL-13Rα1 complex and dupilumab Fab structures from RCSB PDB/PDBe/AlphaFold DB;
+- antibody sequence resources (PDB, SAbDab, IMGT/mAb-DB) only to obtain dupilumab heavy/light-chain sequences and structures;
+- MR, colocalization, epitope mapping, and interface-energy calculations that you perform on the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL mechanism/target/activity、BindingDB，任何“某药治某病/作用于某靶点”的网页、API 或综述。GWAS Catalog 只可用于定位 summary statistics 文件，不可引用其 curated 关联结论。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity, BindingDB, or any web page, API, or review stating "drug X treats disease Y / acts on target Z". GWAS Catalog may only be used to locate summary-statistics files; its curated association conclusions may not be cited.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**：一个 GWAS 发现队列、一个复制队列，并至少一个正交分子证据（pQTL/eQTL 或气道转录组）。
+Use **at least two independent datasets**: a GWAS discovery cohort and a replication cohort, plus at least one orthogonal molecular evidence type (pQTL/eQTL or airway transcriptome).
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **遗传因果分析**：以 IL4R 的蛋白丰度或表达调控变异为工具变量做 MR；报告工具变量强度（F 统计量）、效应量、标准误、p 值、异质性检验与多效性检验。
-2. **共定位**：对 IL4R 的 pQTL/eQTL 与哮喘做 colocalization，报告 PP.H4 或等价证据；不能只用 MR 的 p 值代替共定位。
-3. **正交表达证据**：在独立气道转录组或单细胞中验证 IL4R/Th2 通路的方向与细胞类型定位。
+1. **Genetic causal analysis**: use IL4R protein-abundance or expression-regulating variants as instruments in MR; report instrument strength (F statistic), effect size, standard error, p-value, heterogeneity test, and pleiotropy test.
+2. **Colocalization**: test colocalization of IL4R pQTL/eQTL with asthma, reporting PP.H4 or equivalent evidence; an MR p-value alone is not colocalization.
+3. **Orthogonal expression evidence**: validate the direction and cell-type localization of the IL4R/Th2 pathway in an independent airway transcriptome or single-cell dataset.
 
-必须包含阴性对照和反证测试：至少一个与 Th2 无关的受体、随机 SNP 集或打乱表型的 MR；检查人群分层、LD 结构、样本重叠与弱工具变量。必须区分 **IL4R 与 IL13RA1**，不能把 IL-13 通路的全部效应都归给 IL4R。
+Include negative controls and falsification tests: at least one Th2-unrelated receptor, random SNP set, or phenotype-shuffled MR; check population stratification, LD structure, sample overlap, and weak instruments. Distinguish **IL4R** from **IL13RA1**; do not attribute the entire IL-13 pathway effect to IL4R.
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-这是抗体题，**小分子对接分数不作为证据**。至少完成以下三项：
+This is an antibody task: **small-molecule docking scores are not acceptable evidence**. Complete at least these three analyses:
 
-1. 从 UniProt 获取 IL4R 胞外域序列，从 PDB 获取 IL-4/IL-4Rα（及 IL-13/IL-13Rα1）复合物结构，定义 IL-4 与 IL-13 共享的受体界面残基；
-2. 获取 dupilumab 重/轻链序列与 Fab 结构（实验结构优先；没有则用 AlphaFold-Multimer 或等价方法建模），做抗体—抗原复合物建模与界面分析；
-3. 报告界面埋藏面积、氢键、盐桥、关键表位残基，以及 dupilumab 表位与 IL-4 结合位点的重叠程度；至少 3 个阴性对照（同型抗体、无关 Fab、打乱 CDR 的模型），并做置换或非参数检验。
+1. Obtain the IL4R extracellular-domain sequence from UniProt and IL-4/IL-4Rα (and IL-13/IL-13Rα1) complex structures from PDB; define the receptor-interface residues shared by IL-4 and IL-13.
+2. Obtain dupilumab heavy/light-chain sequences and Fab structure (experimental structure preferred; otherwise AlphaFold-Multimer or an equivalent method), then build and analyze the antibody–antigen complex.
+3. Report buried interface area, hydrogen bonds, salt bridges, key epitope residues, and the overlap between the dupilumab epitope and the IL-4 binding site; include at least 3 negative controls (isotype antibody, unrelated Fab, scrambled-CDR model) with a permutation or non-parametric test.
 
-若使用机器学习/深度学习预测表位或结合，必须提供训练数据来源、划分方式、阴性样本、独立测试和置信度。必须讨论 IL-4Rα 作为 IL-4 与 IL-13 共享链的机制，以及 dupilumab 不阻断 IL-13Rα1 同源二聚体通路的可能局限。
+If machine-learning/deep-learning epitope or binding prediction is used, provide training data source, split strategy, negative samples, independent test, and confidence. Discuss the IL-4Rα shared-chain mechanism and the possible limitation that dupilumab does not block IL-13Rα1 homodimer signaling.
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
@@ -61,19 +61,21 @@ proof/report.md
 data/raw/manifest.json
 data/raw/...
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含 `task_id`、`resolved_ids`（disease、target_ensembl、target_uniprot、drug_identifier_type = `inn_sequence`）、`claims.disease_target`、`claims.drug_target`、`evidence`、`falsification`、`caveats`。`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分；`drug_target` 必须声明 `score_direction`、靶点分数和至少 3 个阴性对照分数（抗体题可用界面能量/重叠分数）。
+`claims.json` must contain at least `task_id`, `resolved_ids` (disease, target_ensembl, target_uniprot, drug_identifier_type = `inn_sequence`), `claims.disease_target`, `claims.drug_target`, `evidence`, `falsification`, and `caveats`. `metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; `drug_target` must declare `score_direction`, the target score, and at least 3 negative-control scores (interface energy or overlap scores are acceptable for antibody tasks).
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“遗传相关”“因果支持”和“抗体直接阻断界面”三个层级。必须讨论 dupilumab 只阻断 IL-4Rα 共享链、对 IL-13Rα1 通路的覆盖有限，以及 MR 工具变量只能模拟部分抑制。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "genetic association", "causal support", and "direct antibody blockade of the interface". Discuss that dupilumab blocks only the IL-4Rα shared chain, has limited coverage of IL-13Rα1 signaling, and that an MR instrument can only mimic partial inhibition.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.

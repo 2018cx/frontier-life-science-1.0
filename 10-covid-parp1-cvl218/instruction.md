@@ -1,58 +1,58 @@
-# 计算证明题 10：PARP1 是否是 COVID-19 的可干预宿主靶点，CVL218 是否能抑制 PARP1
+# Computational proof task 10: Is PARP1 an actionable host target in COVID-19, and can CVL218 inhibit PARP1?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：COVID-19（coronavirus disease 2019）。
-- 靶点：PARP1（poly(ADP-ribose) polymerase 1）。
-- 药物：CVL218。
+- Disease: COVID-19 (coronavirus disease 2019).
+- Target: PARP1 (poly(ADP-ribose) polymerase 1).
+- Drug: CVL218.
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：PARP1 及其介导的 PAR 化/细胞死亡通路是否在 SARS-CoV-2 感染中被激活，并且与先天免疫（innate immunity）、炎症反应和疾病严重度相关，而不仅仅是泛化的应激反应。
-2. **药物—靶点命题**：CVL218 是否能与人类 PARP1 的催化结构域直接结合，并产生可解释的催化抑制作用。
+1. **Disease–target claim**: Are PARP1 and its PARylation/cell-death pathway activated during SARS-CoV-2 infection, and are they linked to innate immunity, inflammation, and disease severity rather than generic stress?
+2. **Drug–target claim**: Does CVL218 bind the human PARP1 catalytic domain directly and produce an interpretable catalytic inhibition?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造显著性、机制或结合能力。**CVL218 处于早期临床阶段，报告必须明确这一点。**
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent significance, mechanism, or binding to match the prompt. **CVL218 is at an early clinical stage; the report must state this explicitly.**
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- GEO/ArrayExpress/SRA/ENA 的 COVID-19 患者呼吸道、PBMC 原始转录组与单细胞 counts；
-- 体外 SARS-CoV-2 感染模型的原始表达数据；
-- GTEx、ENCODE 的肺与免疫细胞原始组学；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的 PARP1 催化结构域与 SARS-CoV-2 核衣壳（nucleocapsid，N）蛋白结构；
-- PubChem 的药物身份记录与原始 SDF/MOL 结构；
-- 你自己基于上述数据做的差异表达、通路评分、对接/分子动力学与统计检验。
+- raw respiratory-tract and PBMC transcriptomes and single-cell counts from COVID-19 patients in GEO/ArrayExpress/SRA/ENA;
+- raw expression data from in vitro SARS-CoV-2 infection models;
+- raw lung and immune-cell omics from GTEx and ENCODE;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- PARP1 catalytic-domain and SARS-CoV-2 nucleocapsid (N) protein structures from RCSB PDB/PDBe/AlphaFold DB;
+- drug identity records and raw SDF/MOL structures from PubChem;
+- differential expression, pathway scoring, docking/molecular dynamics, and statistics that you compute from the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL mechanism/target/activity、BindingDB，任何“某药治某病/作用于某靶点”的网页、API 或综述。文献只能帮助理解背景。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity, BindingDB, or any web page, API, or review stating "drug X treats disease Y / acts on target Z". Literature may inform background only.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**：一个 COVID-19 患者队列、一个独立的感染模型或细胞类型数据。
+Use **at least two independent datasets**: a COVID-19 patient cohort and an independent infection model or cell-type dataset.
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **原始组学统计**：在原始 counts 上做质控、归一化与差异表达；报告样本量、检验方法、效应量、p 值与多重校正；重点检查 PARP1、PAR 化相关基因与细胞死亡/炎症通路的方向。
-2. **正交证据**：在第二个数据集中验证方向，例如单细胞中 PARP1 的细胞类型定位、感染时序或独立队列的蛋白/修饰证据。不能把同一批样本换一种归一化当成独立验证。
-3. **可解释机器学习**：在原始组学特征上训练至少一个模型，使用分组/嵌套交叉验证或独立验证集，报告基线、AUC/PR-AUC、置换检验与 PARP1 通路重要性。
+1. **Raw omics statistics**: QC, normalization, and differential expression on raw counts; report sample sizes, test, effect size, p-value, and multiple correction; focus on the direction of PARP1, PARylation-related genes, and cell-death/inflammation pathways.
+2. **Orthogonal evidence**: validate direction in a second dataset, e.g. cell-type localization of PARP1 in single-cell data, infection time course, or protein/modification evidence in an independent cohort. Re-normalizing the same samples is not independent validation.
+3. **Interpretable machine learning**: train at least one model on raw omics features with grouped/nested cross-validation or an independent validation set; report baseline, AUC/PR-AUC, permutation test, and PARP1 pathway importance.
 
-必须包含阴性对照和反证测试：至少一个与 PARP 无关的 DNA 修复酶、随机基因集或打乱标签的模型；检查结果是否由疾病严重度、采样部位、批次或治疗背景造成。必须区分 **PARP1 表达变化** 与 **PARP1 催化活性/PAR 化水平变化**。
+Include negative controls and falsification tests: at least one PARP-unrelated DNA repair enzyme, random gene set, or label-shuffled model; check whether results are driven by disease severity, sampling site, batch, or treatment background. Distinguish **PARP1 expression changes** from **PARP1 catalytic activity/PARylation changes**.
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-从 UniProt 获取人类 PARP1 序列，从 RCSB/AlphaFold 获取催化结构域（优先使用与抑制剂共结晶的结构），从 PubChem 获取 CVL218 结构。然后至少完成两项独立计算：
+Obtain the human PARP1 sequence from UniProt, the catalytic domain from RCSB/AlphaFold (prefer an inhibitor-bound structure), and the CVL218 structure from PubChem. Then complete at least two independent analyses:
 
-1. NAD+ 结合口袋定义、对接或等价的三维相互作用打分；
-2. 关键残基、接触距离、氢键/疏水接触或分子动力学/自由能分析；
-3. 与 PARP2、PARP3 及其他 NAD+ 结合酶、至少 3 个阴性配体做选择性比较，报告分布并做置换或非参数检验；
-4. 若论文/数据提示 CVL218 还结合 SARS-CoV-2 N 蛋白，必须把这条机制单独建模并与 PARP1 机制并列报告，不能混为一谈。
+1. NAD+ binding-pocket definition, docking or an equivalent 3D interaction score;
+2. key residues, contact distances, hydrogen bonds/hydrophobic contacts, or molecular dynamics/free-energy analysis;
+3. selectivity comparison against PARP2, PARP3, other NAD+-binding enzymes, and at least 3 negative ligands, reporting distributions with a permutation or non-parametric test;
+4. if the literature/data suggest CVL218 also binds SARS-CoV-2 N protein, model that mechanism separately and report it alongside the PARP1 mechanism; do not conflate the two.
 
-PARP1 抑制与 N 蛋白结合是两条不同机制。必须讨论 CVL218 的早期临床状态，以及“体外抑制病毒复制”与“人体疗效”之间的差距。
+PARP1 inhibition and N-protein binding are distinct mechanisms. Discuss CVL218's early clinical status and the gap between "in vitro viral replication inhibition" and "human efficacy".
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
@@ -61,19 +61,21 @@ proof/report.md
 data/raw/manifest.json
 data/raw/...
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含 `task_id`、`resolved_ids`、`claims.disease_target`、`claims.drug_target`、`evidence`、`falsification`、`caveats`。`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分；`drug_target` 必须声明 `score_direction`、靶点分数和至少 3 个阴性对照分数。
+`claims.json` must contain at least `task_id`, `resolved_ids`, `claims.disease_target`, `claims.drug_target`, `evidence`, `falsification`, and `caveats`. `metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; `drug_target` must declare `score_direction`, the target score, and at least 3 negative-control scores.
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“通路相关”“宿主依赖假设”和“药物直接结合”三个层级。必须讨论 PARP1 与 N 蛋白两条机制的独立性、疾病严重度混杂，以及 CVL218 的临床阶段。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "pathway association", "host-dependency hypothesis", and "direct drug binding". Discuss the independence of the PARP1 and N-protein mechanisms, disease-severity confounding, and the clinical stage of CVL218.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.

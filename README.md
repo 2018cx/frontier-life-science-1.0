@@ -6,6 +6,7 @@
 - 只允许原始组学 / GWAS summary statistics / 序列 / 结构 / 分子结构作为证据。
 - 禁止 Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL 关系查询、BindingDB、DSigDB 等现成关系库。
 - 必须做真实统计、机器学习、结构计算和阴性对照，并离线复现。
+- 任务正文、`ground_truth.json`、报告判分关键词全部为英文；只有本 README 保留中文。
 
 ## 任务与论文对应
 
@@ -49,12 +50,12 @@
 
 上一版（`target-validation-evidence`）的 EGFR、ERBB2、TNF、IL23A、SLC6A4、ADRB2、DRD2、VDR、ACHE、SLC5A2 都是分子克隆/遗传学时代确立的经典靶点，找不到“用生信或机器学习发现该靶点”的论文。硬写成证明题，只能靠文献补背景，撑不起“计算发现 → 药物”的连贯链。
 
-这一版每条三元组都能追到一篇具体论文；论文的方法链、原始数据类型、证据等级见根目录 `PAPER_BACKED_TRIPLES_v1.md`（在 `harbor-tasks-disease-target/` 下）。
+这一版每条三元组都能追到一篇具体论文；论文的方法链、原始数据类型、证据等级见 `harbor-tasks-disease-target/PAPER_BACKED_TRIPLES_v1.md`。
 
 ## 验证状态
 
 - `harbor lint`：10/10 通过。
 - `TaskConfig.model_validate_toml`：10/10 通过。
 - rewardkit 空工作区：10/10 得 0.0，无异常。
-- rewardkit 完整样例：01（小分子题）与 05（抗体题）均得 1.0，五个维度全部满分；样例只用于验证判分器，不作为参考答案分发。
+- rewardkit 完整英文样例：01（小分子题）与 05（抗体题）均得 1.0，五个维度全部满分；样例只用于验证判分器，不作为参考答案分发。
 - 未做：端到端真实解题（让 agent 从零下载组学数据并完成 10 题）。这一步依赖外网与较长运行时间，当前仓库不附带 solution。

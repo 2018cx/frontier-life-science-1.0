@@ -2,7 +2,6 @@
   "task_id": "07-osteoarthritis-ctss-riluzole",
   "disease": {
     "name": "osteoarthritis",
-    "name_zh": "骨关节炎",
     "id": "MONDO:0005178"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "riluzole",
-    "name_zh": "利鲁唑",
     "pubchem_cid": 5070
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["chondrocyte", "软骨细胞"],
-    ["cathepsin", "组织蛋白酶"],
-    ["single-cell", "单细胞"],
-    ["extracellular matrix", "细胞外基质"],
-    ["Mendelian", "孟德尔"],
-    ["negative control", "阴性对照"]
+    ["chondrocyte"],
+    ["cathepsin"],
+    ["single-cell"],
+    ["extracellular matrix"],
+    ["Mendelian"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "public human osteoarthritis cartilage or synovium single-cell dataset",

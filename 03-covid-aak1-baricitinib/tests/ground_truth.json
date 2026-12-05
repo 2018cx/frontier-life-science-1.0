@@ -2,7 +2,6 @@
   "task_id": "03-covid-aak1-baricitinib",
   "disease": {
     "name": "COVID-19",
-    "name_zh": "新型冠状病毒感染",
     "id": "MONDO:0100096"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "baricitinib",
-    "name_zh": "巴瑞替尼",
     "pubchem_cid": 44205240
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["endocytosis", "内吞"],
-    ["NAK", "nak 家族"],
-    ["JAK", "jak1"],
-    ["kinase", "激酶"],
-    ["AP2", "adaptin", "衔接蛋白"],
-    ["negative control", "阴性对照"]
+    ["endocytosis"],
+    ["NAK"],
+    ["JAK"],
+    ["kinase"],
+    ["AP2", "adaptin"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "COVID-19 patient respiratory or PBMC transcriptome with severity metadata",

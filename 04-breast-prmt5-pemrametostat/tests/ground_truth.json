@@ -2,7 +2,6 @@
   "task_id": "04-breast-prmt5-pemrametostat",
   "disease": {
     "name": "breast cancer",
-    "name_zh": "乳腺癌",
     "id": "MONDO:0007254"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "pemrametostat",
-    "name_zh": "吡美莫司他",
     "pubchem_cid": 90241742
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["RB1", "RB 缺失", "rb-deficient"],
-    ["CDK4/6", "cdk4"],
-    ["splicing", "剪接"],
-    ["dependency", "依赖"],
-    ["methyltransferase", "甲基转移酶"],
-    ["negative control", "阴性对照"]
+    ["RB1"],
+    ["CDK4/6"],
+    ["splicing"],
+    ["dependency"],
+    ["methyltransferase"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "DepMap or CCLE CRISPR dependency data for breast cancer lines",

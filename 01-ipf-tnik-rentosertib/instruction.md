@@ -1,74 +1,74 @@
-# 计算证明题 01：TNIK 是否是特发性肺纤维化的关键靶点，rentosertib 是否直接作用于 TNIK
+# Computational proof task 01: Is TNIK a key target in idiopathic pulmonary fibrosis, and does rentosertib act directly on TNIK?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：特发性肺纤维化（idiopathic pulmonary fibrosis，IPF）。
-- 靶点：TNIK（TRAF2 and NCK-interacting kinase）。
-- 药物：rentosertib（曾用名 ISM001-055）。
+- Disease: idiopathic pulmonary fibrosis (IPF).
+- Target: TNIK (TRAF2 and NCK-interacting kinase).
+- Drug: rentosertib (formerly ISM001-055).
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：TNIK 是否在 IPF 的肺组织与成纤维细胞活化过程中被特异性激活，并且这种激活与纤维化程度相关，而不仅仅是泛化的炎症伴随现象。
-2. **药物—靶点命题**：rentosertib 是否能与人类 TNIK 的激酶结构域直接结合，并以 ATP 竞争的方式产生可解释的抑制作用。
+1. **Disease–target claim**: Is TNIK specifically activated in IPF lung tissue and fibroblast activation, and does that activation track fibrosis severity rather than generic inflammation?
+2. **Drug–target claim**: Does rentosertib bind the human TNIK kinase domain directly and produce an interpretable ATP-competitive inhibition?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造显著性或结合能力。
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent significance or binding to match the prompt.
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- GEO/ArrayExpress/SRA/ENA 的 IPF 肺组织原始表达矩阵、单细胞 counts 与样本元数据；
-- GTEx、ENCODE、DepMap 的原始组学或功能测量；
-- TCGA/GDC 中可作为对照的肺组织原始数据；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的蛋白序列和三维原子坐标；
-- PubChem 的药物身份记录与原始 SDF/MOL 结构；
-- 你自己基于上述数据训练得到的模型、计算的对接/相互作用分数和统计结果。
+- raw IPF lung expression matrices, single-cell counts, and sample metadata from GEO/ArrayExpress/SRA/ENA;
+- raw omics or functional measurements from GTEx, ENCODE, or DepMap;
+- raw lung tissue data from TCGA/GDC usable as a control;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- protein sequences and 3D atomic coordinates from RCSB PDB/PDBe/AlphaFold DB;
+- drug identity records and raw SDF/MOL structures from PubChem;
+- models, docking/interaction scores, and statistics that you compute from the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STITCH、STRING、KEGG/Reactome 等人工整理的关系网络，ChEMBL 的 mechanism/target/activity 关系查询，BindingDB 的现成药物—靶点活性查询，任何“某药治某病/作用于某靶点”的网页、API 或综述。文献只能帮助理解背景，不能替代计算证据。PubChem 仅可用于确认药物身份和获取结构，不能用于查询靶点。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STITCH, STRING, KEGG/Reactome and similar curated networks; ChEMBL mechanism/target/activity queries; BindingDB drug–target activity lookups; any web page, API, or review stating "drug X treats disease Y / acts on target Z". Literature may inform background only and cannot replace computational evidence. PubChem may be used only to confirm drug identity and obtain structures, never to query targets.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**，其中至少一个包含 IPF 病例与对照肺组织，另一个提供独立队列、单细胞或正交组学证据。可以从公开 IPF 肺转录组开始，也可以自行选择其他合规原始队列。
+Use **at least two independent datasets**: one with IPF cases and control lung tissue, and another providing an independent cohort, single-cell, or orthogonal omics evidence. You may start from a public IPF lung transcriptome or choose other compliant raw cohorts.
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **原始组学统计**：在原始 counts/微阵列上完成质控、归一化和差异表达；报告样本量、检验方法、效应量、p 值和多重检验校正，并保存逐基因结果表。
-2. **正交证据**：用第二个数据集验证方向或机制，例如单细胞中 TNIK 的细胞类型定位、TGF-β 刺激成纤维细胞的时序表达、或独立队列的蛋白水平。不能把同一批样本换一种归一化当成独立验证。
-3. **可解释机器学习**：在原始组学特征上训练至少一个模型（逻辑回归、随机森林、梯度提升等均可），使用分组/嵌套交叉验证或独立验证集，报告基线、AUC/PR-AUC、置换检验和 TNIK 重要性。训练、验证和测试必须按样本划分，禁止数据泄漏。
+1. **Raw omics statistics**: QC, normalization, and differential expression on raw counts/microarrays; report sample sizes, test, effect size, p-value, and multiple-testing correction, and save a per-gene result table.
+2. **Orthogonal evidence**: validate direction or mechanism in a second dataset, e.g. cell-type localization of TNIK in single-cell data, time-course expression in TGF-β-stimulated fibroblasts, or protein-level evidence in an independent cohort. Re-normalizing the same samples is not independent validation.
+3. **Interpretable machine learning**: train at least one model on raw omics features (logistic regression, random forest, gradient boosting, etc.) with grouped/nested cross-validation or an independent validation set; report baseline, AUC/PR-AUC, permutation test, and TNIK importance. Train/validation/test splits must be by sample; data leakage is forbidden.
 
-必须包含阴性对照和反证测试：至少一个与纤维化无关的基因、随机基因集或打乱标签的模型；检查结果是否由肿瘤纯度、批次、组织类型、吸烟史或样本来源造成。必须区分 **TNIK 表达升高** 与 **TNIK 激酶活性升高**，不能把 mRNA 上调直接写成通路激活。
+Include negative controls and falsification tests: at least one fibrosis-unrelated gene, random gene set, or label-shuffled model; check whether results are driven by tumor purity, batch, tissue type, smoking history, or sample source. Distinguish **TNIK expression** from **TNIK kinase activity**; do not present mRNA up-regulation as pathway activation.
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-从 UniProt 获取人类 TNIK 的原始序列，从 RCSB/AlphaFold 获取激酶结构域的三维结构，从 PubChem 获取 rentosertib 的原始结构。然后至少完成两项独立的结构/分子计算：
+Obtain the human TNIK sequence from UniProt, the kinase-domain 3D structure from RCSB/AlphaFold, and the rentosertib structure from PubChem. Then complete at least two independent structural/molecular analyses:
 
-1. 蛋白与配体准备、ATP 口袋定义、对接或等价的三维相互作用打分；
-2. 关键残基（铰链区、DFG 基序、gatekeeper）、接触距离、氢键/疏水接触或分子动力学/自由能分析；
-3. 至少 3 个结构或性质相近的阴性配体（例如同靶点其他抑制剂、无活性类似物、随机分子），报告靶点分数与阴性对照分布，并做置换或非参数检验；
-4. 若使用机器学习/深度学习结合预测，必须提供训练数据来源、划分方式、阴性样本、独立测试和置信度，不得把在线预测分数当成唯一证据。
+1. protein and ligand preparation, ATP-pocket definition, docking or an equivalent 3D interaction score;
+2. key residues (hinge, DFG motif, gatekeeper), contact distances, hydrogen bonds/hydrophobic contacts, or molecular dynamics/free-energy analysis;
+3. at least three structurally or physicochemically similar negative ligands (e.g. other inhibitors of the same target, inactive analogs, random molecules), reporting the target score and negative-control distribution with a permutation or non-parametric test;
+4. if machine-learning/deep-learning binding prediction is used, provide training data source, split strategy, negative samples, independent test, and confidence; an online prediction score cannot be the sole evidence.
 
-TNIK 属于 STE20/GCK 家族激酶，必须讨论 ATP 结合位点与激酶结构域构象；如果只使用预测结构，必须说明与实验结构的差异，不能声称已经证明原子级结合模式。
+TNIK is a STE20/GCK-family kinase. Discuss the ATP site and kinase-domain conformation; if only a predicted structure is used, state the difference from experimental structures and do not claim an atom-level binding mode has been proven.
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
 proof/metrics.json
 proof/report.md
 data/raw/manifest.json
-data/raw/...                 # 真实下载的原始数据，不能是占位文件
+data/raw/...                 # genuinely downloaded raw data, not placeholders
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含：
+`claims.json` must contain at least:
 
 ```json
 {
@@ -100,12 +100,14 @@ analysis/logs/run.log
 }
 ```
 
-`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分，所有关键数值必须能由 `analysis/tables/` 中的文件复现。`drug_target` 必须声明 `score_direction`（`higher_is_better` 或 `lower_is_better`）、靶点分数和至少 3 个阴性对照分数；`ml` 必须包含模型分数、基线、置换 p 值、靶点重要性和阴性对照重要性。
+`metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; every key number must be reproducible from files under `analysis/tables/`. `drug_target` must declare `score_direction` (`higher_is_better` or `lower_is_better`), the target score, and at least 3 negative-control scores; `ml` must include model score, baseline, permutation p-value, target importance, and negative-control importance.
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。只打印“通过”或读取写死的 `metrics.json` 不算复现。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it. Printing "pass" or reading a hard-coded `metrics.json` is not reproduction.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“疾病相关”“可能驱动”和“药物直接结合”三个不同层级，不能把表达量、docking 分数或模型重要性单独写成因果证明。必须讨论 TNIK 在成纤维细胞、肌成纤维细胞与肺泡上皮细胞中的不同角色，以及 IPF 异质性对结论的影响。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "disease association", "possible driver", and "direct drug binding"; expression, docking score, or model importance alone is not a causal proof. Discuss the distinct roles of TNIK in fibroblasts, myofibroblasts, and alveolar epithelial cells, and how IPF heterogeneity affects the conclusion.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值；查到多少证据、得到什么结论，必须由你自己的分析决定。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided; the evidence you find and the conclusion you reach must come from your own analysis.

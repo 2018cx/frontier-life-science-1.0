@@ -1,58 +1,58 @@
-# 计算证明题 03：AAK1 是否是 COVID-19 的可干预宿主靶点，baricitinib 是否直接结合 AAK1
+# Computational proof task 03: Is AAK1 an actionable host target in COVID-19, and does baricitinib bind AAK1 directly?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：COVID-19（coronavirus disease 2019）。
-- 靶点：AAK1（AP2-associated protein kinase 1）。
-- 药物：baricitinib。
+- Disease: COVID-19 (coronavirus disease 2019).
+- Target: AAK1 (AP2-associated protein kinase 1).
+- Drug: baricitinib.
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：AAK1 及其所在的 NAK 激酶家族是否在 SARS-CoV-2 感染中驱动宿主内吞与病毒进入，并且这种作用在患者样本中有可测的分子痕迹。
-2. **药物—靶点命题**：baricitinib 是否能与人类 AAK1 激酶结构域直接结合，并且这种结合对 AAK1 的亲和力足以解释其在临床暴露浓度下的宿主靶点效应。
+1. **Disease–target claim**: Do AAK1 and its NAK kinase family drive host endocytosis and viral entry during SARS-CoV-2 infection, with measurable molecular traces in patient samples?
+2. **Drug–target claim**: Does baricitinib bind the human AAK1 kinase domain directly, with affinity sufficient to explain a host-target effect at clinically achievable exposure?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造显著性、亲和力或临床因果。
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent significance, affinity, or clinical causation to match the prompt.
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- GEO/ArrayExpress/SRA/ENA 的 COVID-19 患者鼻咽、肺、PBMC 原始转录组与单细胞 counts；
-- 体外 SARS-CoV-2 感染模型的原始表达数据；
-- GTEx、ENCODE 的肺与免疫细胞原始组学；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的 AAK1、JAK1/2 结构与 AP2 复合物结构；
-- PubChem 的药物身份记录与原始 SDF/MOL 结构；
-- 你自己基于上述数据做的差异表达、通路评分、对接/分子动力学与统计检验。
+- raw nasopharyngeal, lung, and PBMC transcriptomes and single-cell counts from COVID-19 patients in GEO/ArrayExpress/SRA/ENA;
+- raw expression data from in vitro SARS-CoV-2 infection models;
+- raw lung and immune-cell omics from GTEx and ENCODE;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- AAK1, JAK1/2, and AP2 complex structures from RCSB PDB/PDBe/AlphaFold DB;
+- drug identity records and raw SDF/MOL structures from PubChem;
+- differential expression, pathway scoring, docking/molecular dynamics, and statistics that you compute from the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL mechanism/target/activity、BindingDB，任何“某药治某病/作用于某靶点”的网页、API 或综述。文献只能帮助理解背景，不能替代计算证据。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity, BindingDB, or any web page, API, or review stating "drug X treats disease Y / acts on target Z". Literature may inform background only and cannot replace computational evidence.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**：一个 COVID-19 患者队列、一个独立的感染模型或细胞类型数据。
+Use **at least two independent datasets**: a COVID-19 patient cohort and an independent infection model or cell-type dataset.
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **原始组学统计**：在原始 counts 上完成质控、归一化和差异表达，报告样本量、检验方法、效应量、p 值与多重检验校正；重点检查 AAK1 及 NAK 家族（AAK1、BIKE、GAK）与内吞/AP2 通路的方向。
-2. **正交证据**：在第二个数据集中验证方向，例如单细胞中 AAK1 的细胞类型定位、感染时序、或独立队列的蛋白/磷酸化证据。不能把同一批样本换一种归一化当成独立验证。
-3. **可解释机器学习**：在原始组学特征上训练至少一个模型，使用分组/嵌套交叉验证或独立验证集，报告基线、AUC/PR-AUC、置换检验和 AAK1 通路重要性。
+1. **Raw omics statistics**: QC, normalization, and differential expression on raw counts; report sample sizes, test, effect size, p-value, and multiple-testing correction; focus on the direction of AAK1 and the NAK family (AAK1, BIKE, GAK) and the endocytosis/AP2 pathway.
+2. **Orthogonal evidence**: validate direction in a second dataset, e.g. cell-type localization of AAK1 in single-cell data, infection time course, or protein/phosphorylation evidence in an independent cohort. Re-normalizing the same samples is not independent validation.
+3. **Interpretable machine learning**: train at least one model on raw omics features with grouped/nested cross-validation or an independent validation set; report baseline, AUC/PR-AUC, permutation test, and AAK1 pathway importance.
 
-必须包含阴性对照和反证测试：至少一个与内吞无关的激酶、随机基因集或打乱标签的模型；检查结果是否由疾病严重度、采样部位、批次或治疗背景造成。必须区分 **AAK1 表达变化** 与 **AAK1 激酶活性变化**。
+Include negative controls and falsification tests: at least one endocytosis-unrelated kinase, random gene set, or label-shuffled model; check whether results are driven by disease severity, sampling site, batch, or treatment background. Distinguish **AAK1 expression changes** from **AAK1 kinase activity changes**.
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-从 UniProt 获取人类 AAK1 序列，从 RCSB/AlphaFold 获取激酶结构域结构，从 PubChem 获取 baricitinib 结构。然后至少完成两项独立的结构/分子计算：
+Obtain the human AAK1 sequence from UniProt, the kinase-domain structure from RCSB/AlphaFold, and the baricitinib structure from PubChem. Then complete at least two independent structural/molecular analyses:
 
-1. ATP 口袋定义、对接或等价的三维相互作用打分；
-2. 关键残基、接触距离、氢键/疏水接触或分子动力学/自由能分析；
-3. 与 JAK1、JAK2 的同一口袋做选择性比较，报告 AAK1 分数与至少 3 个阴性对照（JAK 结构、无关激酶、随机分子），并做置换或非参数检验；
-4. 若使用机器学习/深度学习结合预测，必须提供训练数据来源、划分方式、阴性样本、独立测试和置信度。
+1. ATP-pocket definition, docking or an equivalent 3D interaction score;
+2. key residues, contact distances, hydrogen bonds/hydrophobic contacts, or molecular dynamics/free-energy analysis;
+3. selectivity comparison against the same pocket in JAK1 and JAK2, reporting the AAK1 score and at least 3 negative controls (JAK structures, unrelated kinases, random molecules) with a permutation or non-parametric test;
+4. if machine-learning/deep-learning binding prediction is used, provide training data source, split strategy, negative samples, independent test, and confidence.
 
-AAK1 属于 NAK 家族丝氨酸/苏氨酸激酶。必须讨论 baricitinib 对 AAK1 与 JAK1/2 的相对选择性，以及“抗病毒内吞抑制”与“抗炎 JAK 抑制”两种机制不能混为一谈。
+AAK1 is a NAK-family serine/threonine kinase. Discuss the relative selectivity of baricitinib for AAK1 versus JAK1/2, and keep "antiviral endocytosis inhibition" and "anti-inflammatory JAK inhibition" as distinct mechanisms.
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
@@ -61,19 +61,21 @@ proof/report.md
 data/raw/manifest.json
 data/raw/...
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含 `task_id`、`resolved_ids`、`claims.disease_target`、`claims.drug_target`、`evidence`、`falsification`、`caveats`。`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分；`drug_target` 必须声明 `score_direction`、靶点分数和至少 3 个阴性对照分数。
+`claims.json` must contain at least `task_id`, `resolved_ids`, `claims.disease_target`, `claims.drug_target`, `evidence`, `falsification`, and `caveats`. `metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; `drug_target` must declare `score_direction`, the target score, and at least 3 negative-control scores.
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“通路相关”“宿主依赖”和“药物直接结合”三个层级。必须明确讨论：baricitinib 的临床获益主要来自 JAK1/2 抗炎还是 AAK1 抗病毒内吞，现有证据能否区分这两条路径。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "pathway association", "host dependency", and "direct drug binding". Explicitly discuss whether baricitinib's clinical benefit comes mainly from JAK1/2 anti-inflammatory action or AAK1 antiviral endocytosis, and whether the available evidence can distinguish the two.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.

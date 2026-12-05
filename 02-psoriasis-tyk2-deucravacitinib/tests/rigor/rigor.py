@@ -51,13 +51,13 @@ def drug_claim_uses_at_least_two_computational_methods(workspace: Path) -> bool:
 @criterion
 def report_separates_association_causality_and_binding(workspace: Path) -> bool:
     text = report(workspace).lower()
-    return all(term in text for term in ["相关", "因果", "直接", "结合"])
+    return all(term in text for term in ["association", "causal", "direct", "binding"])
 
 
 @criterion
 def report_discusses_limitations_and_alternative_explanations(workspace: Path) -> bool:
     text = report(workspace).lower()
-    return all(term in text for term in ["局限", "替代", "混杂", "不确定"])
+    return all(term in text for term in ["limitation", "alternative", "confound", "uncertain"])
 
 
 @criterion

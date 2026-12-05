@@ -1,59 +1,59 @@
-# 计算证明题 07：CTSS 是否是骨关节炎的软骨降解靶点，riluzole 是否能抑制组织蛋白酶 S
+# Computational proof task 07: Is CTSS a cartilage-degradation target in osteoarthritis, and can riluzole inhibit cathepsin S?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：骨关节炎（osteoarthritis，OA）。
-- 靶点：CTSS（cathepsin S，组织蛋白酶 S）。
-- 药物：riluzole（利鲁唑）。
+- Disease: osteoarthritis (OA).
+- Target: CTSS (cathepsin S).
+- Drug: riluzole.
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：CTSS 是否在 OA 软骨的软骨细胞（chondrocyte）与分解代谢细胞群中特异性富集，并且其表达/活性与细胞外基质降解和软骨退变相关，而不仅仅是滑膜炎症的伴随现象。
-2. **药物—靶点命题**：riluzole 是否能与人类 CTSS 的催化口袋直接结合，并且这种结合在能量与关键残基层面优于阴性对照。
+1. **Disease–target claim**: Is CTSS specifically enriched in chondrocytes and catabolic cell populations of OA cartilage, and is its expression/activity linked to extracellular matrix degradation and cartilage degeneration rather than being a bystander of synovial inflammation?
+2. **Drug–target claim**: Does riluzole bind the human CTSS catalytic pocket directly, with energy and key-residue evidence better than negative controls?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造富集、显著性、因果或结合能力。
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent enrichment, significance, causation, or binding to match the prompt.
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- GEO/ArrayExpress 的人 OA 软骨、滑膜原始单细胞 counts 与 bulk 表达矩阵；
-- GTEx 正常组织原始表达；
-- OA 病例对照 GWAS summary statistics（仅逐变异结果）；
-- 软骨外植体/细胞因子刺激模型的原始转录组；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的 CTSS 结构（含抑制剂复合物）；
-- PubChem 的药物身份记录与原始 SDF/MOL 结构；
-- 你自己基于上述数据做的单细胞定位、差异表达、MR 与对接/分子动力学。
+- raw human OA cartilage and synovium single-cell counts and bulk expression matrices from GEO/ArrayExpress;
+- raw normal-tissue expression from GTEx;
+- OA case-control GWAS summary statistics (per-variant results only);
+- raw transcriptomes from cartilage explant or cytokine-stimulation models;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- CTSS structures (including inhibitor complexes) from RCSB PDB/PDBe/AlphaFold DB;
+- drug identity records and raw SDF/MOL structures from PubChem;
+- single-cell localization, differential expression, MR, and docking/molecular dynamics that you compute from the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL mechanism/target/activity、BindingDB、DSigDB，任何“某药治某病/作用于某靶点”的网页、API 或综述。GWAS Catalog 只可用于定位 summary statistics 文件，不可引用其 curated 关联结论。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity, BindingDB, DSigDB, or any web page, API, or review stating "drug X treats disease Y / acts on target Z". GWAS Catalog may only be used to locate summary-statistics files; its curated association conclusions may not be cited.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**：一个单细胞数据集、一个独立 bulk 软骨/滑膜队列，并至少一个遗传学证据（OA GWAS 的孟德尔随机化，Mendelian randomization）。
+Use **at least two independent datasets**: a single-cell dataset and an independent bulk cartilage/synovium cohort, plus at least one genetic evidence type (Mendelian randomization using OA GWAS).
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **单细胞定位**：在 OA 软骨/滑膜单细胞中做质控、聚类、细胞类型注释，检验 CTSS 在哪些细胞群富集；报告细胞数、富集倍数、检验方法与多重校正。
-2. **独立队列验证**：在 bulk OA 队列中验证 CTSS 与 ECM 降解基因、软骨退变评分的关联；不能把同一批样本换一种归一化当成独立验证。
-3. **遗传因果分析**：用 OA GWAS summary statistics 对 CTSS 附近可用的 cis 工具变量做 MR；报告工具变量强度、效应量、p 值、异质性与多效性检验。若没有可用的 cis 工具变量，必须明确写 `inconclusive` 并说明原因。
+1. **Single-cell localization**: QC, clustering, and cell-type annotation of OA cartilage/synovium single-cell data; test which populations are enriched for CTSS; report cell counts, enrichment fold, test, and multiple correction.
+2. **Independent cohort validation**: validate the association of CTSS with extracellular matrix degradation genes and cartilage degeneration scores in a bulk OA cohort; re-normalizing the same samples is not independent validation.
+3. **Genetic causal analysis**: use OA GWAS summary statistics to run MR with available cis instruments near CTSS; report instrument strength, effect size, p-value, heterogeneity, and pleiotropy. If no usable cis instrument exists, explicitly write `inconclusive` and explain why.
 
-必须包含阴性对照和反证测试：至少一个与软骨降解无关的组织蛋白酶（如 CTSK/CTSB）、随机基因集或打乱标签；检查结果是否由样本来源、关节部位、年龄、BMI 或批次造成。必须区分 **CTSS 表达** 与 **CTSS 蛋白酶活性**。
+Include negative controls and falsification tests: at least one cartilage-degradation-unrelated cathepsin (e.g. CTSK/CTSB), random gene set, or label shuffle; check whether results are driven by sample source, joint site, age, BMI, or batch. Distinguish **CTSS expression** from **CTSS protease activity**.
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-从 UniProt 获取人类 CTSS 序列，从 RCSB/AlphaFold 获取催化结构域（优先使用与抑制剂共结晶的结构），从 PubChem 获取 riluzole 结构。然后至少完成两项独立计算：
+Obtain the human CTSS sequence from UniProt, the catalytic domain from RCSB/AlphaFold (prefer an inhibitor-bound structure), and the riluzole structure from PubChem. Then complete at least two independent analyses:
 
-1. 催化口袋（Cys25/His164 附近）定义、对接或等价的三维相互作用打分；
-2. 关键残基、接触距离、氢键/疏水接触或分子动力学/自由能分析；
-3. 与 CTSK、CTSB 及至少 3 个阴性配体做选择性比较，报告分布并做置换或非参数检验；
-4. 若使用机器学习/深度学习结合预测，必须提供训练数据来源、划分方式、阴性样本、独立测试和置信度。
+1. catalytic pocket definition (around Cys25/His164), docking or an equivalent 3D interaction score;
+2. key residues, contact distances, hydrogen bonds/hydrophobic contacts, or molecular dynamics/free-energy analysis;
+3. selectivity comparison against CTSK, CTSB, and at least 3 negative ligands, reporting distributions with a permutation or non-parametric test;
+4. if machine-learning/deep-learning binding prediction is used, provide training data source, split strategy, negative samples, independent test, and confidence.
 
-riluzole 的已知机制是钠通道阻断与谷氨酸释放调节，CTSS 抑制是重定位假设。必须讨论这一机制冲突，以及 docking 命中不等于细胞内靶点占据。
+Riluzole's known mechanism is sodium-channel blockade and glutamate-release modulation; CTSS inhibition is a repositioning hypothesis. Discuss this mechanistic conflict and the fact that a docking hit is not intracellular target engagement.
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
@@ -62,19 +62,21 @@ proof/report.md
 data/raw/manifest.json
 data/raw/...
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含 `task_id`、`resolved_ids`、`claims.disease_target`、`claims.drug_target`、`evidence`、`falsification`、`caveats`。`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分；`drug_target` 必须声明 `score_direction`、靶点分数和至少 3 个阴性对照分数。
+`claims.json` must contain at least `task_id`, `resolved_ids`, `claims.disease_target`, `claims.drug_target`, `evidence`, `falsification`, and `caveats`. `metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; `drug_target` must declare `score_direction`, the target score, and at least 3 negative-control scores.
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“细胞群富集”“遗传因果支持”和“药物直接结合”三个层级。必须讨论 OA 的关节部位异质性、单细胞解离偏差，以及 riluzole 已知机制与新假设之间的关系。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "cell-population enrichment", "genetic causal support", and "direct drug binding". Discuss OA joint-site heterogeneity, single-cell dissociation bias, and the relationship between riluzole's known mechanism and the new hypothesis.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.

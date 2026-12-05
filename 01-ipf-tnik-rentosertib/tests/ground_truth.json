@@ -2,7 +2,6 @@
   "task_id": "01-ipf-tnik-rentosertib",
   "disease": {
     "name": "idiopathic pulmonary fibrosis",
-    "name_zh": "特发性肺纤维化",
     "id": "MONDO:0800504"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "rentosertib",
-    "name_zh": "伦托塞替布",
     "pubchem_cid": 164938183
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["fibroblast", "成纤维细胞"],
-    ["myofibroblast", "肌成纤维细胞"],
-    ["TGF", "tgf-β", "tgfβ"],
-    ["kinase", "激酶"],
-    ["ATP", "atp 结合"],
-    ["negative control", "阴性对照"]
+    ["fibroblast"],
+    ["myofibroblast"],
+    ["TGF"],
+    ["kinase"],
+    ["ATP"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "public IPF lung transcriptome with case/control labels",

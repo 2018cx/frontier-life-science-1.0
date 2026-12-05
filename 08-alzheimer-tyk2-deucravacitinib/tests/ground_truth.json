@@ -1,8 +1,7 @@
 {
   "task_id": "08-alzheimer-tyk2-deucravacitinib",
   "disease": {
-    "name": "Alzheimer disease",
-    "name_zh": "阿尔茨海默病",
+    "name": "Alzheimer disease, TDP-43 subtype",
     "id": "MONDO:0004975"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "deucravacitinib",
-    "name_zh": "氘可来昔替尼",
     "pubchem_cid": 134821691
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["interferon", "干扰素"],
-    ["TDP-43", "tdp43"],
-    ["pseudokinase", "假激酶"],
-    ["CRISPR", "crispr"],
-    ["microglia", "小胶质"],
-    ["negative control", "阴性对照"]
+    ["interferon"],
+    ["TDP-43"],
+    ["pseudokinase"],
+    ["CRISPR"],
+    ["microglia"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "AD brain transcriptome stratified by TDP-43 pathology or cryptic exon burden",

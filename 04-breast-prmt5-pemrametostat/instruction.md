@@ -1,59 +1,59 @@
-# 计算证明题 04：PRMT5 是否是 RB 缺失型 ER+ 乳腺癌的选择性依赖靶点，pemrametostat 是否直接抑制 PRMT5
+# Computational proof task 04: Is PRMT5 a selective dependency in RB-deficient ER+ breast cancer, and does pemrametostat inhibit PRMT5 directly?
 
-你已知一个待验证的生物学命题，不是要你去“查到这个命题”：
+You are given a biological proposition to verify, not to look up:
 
-- 疾病：乳腺癌（breast cancer），具体亚型为 ER 阳性、RB1 缺失、CDK4/6 抑制剂耐药。
-- 靶点：PRMT5（protein arginine methyltransferase 5）。
-- 药物：pemrametostat（GSK3326595）。
+- Disease: breast cancer, specifically the ER-positive, RB1-deficient, CDK4/6-inhibitor-resistant subtype.
+- Target: PRMT5 (protein arginine methyltransferase 5).
+- Drug: pemrametostat (GSK3326595).
 
-请把命题拆成两个可检验的证明题，并从原始数据出发独立论证：
+Split the proposition into two testable proof problems and argue each independently from raw data:
 
-1. **疾病—靶点命题**：PRMT5 是否是 RB1 缺失型 ER+ 乳腺癌细胞的选择性分子依赖，而不是所有乳腺癌共有的高表达基因；这种依赖是否与 PRMT5 的剪接（splicing）调控功能相关。
-2. **药物—靶点命题**：pemrametostat 是否能与人类 PRMT5 的辅因子/SAM 结合口袋直接结合，并产生可解释的甲基转移酶抑制作用。
+1. **Disease–target claim**: Is PRMT5 a selective molecular dependency in RB1-deficient ER+ breast cancer cells, rather than a gene broadly overexpressed across all breast cancers; and is that dependency linked to PRMT5's splicing regulatory function?
+2. **Drug–target claim**: Does pemrametostat bind the human PRMT5 cofactor/SAM pocket directly and produce an interpretable methyltransferase inhibition?
 
-这是一道科学证明题，不预设你必须得到阳性结论。证据不足时允许 `inconclusive`，但必须说明缺口；不得为了迎合题目而编造依赖性、显著性。
+This is a scientific proof task. A positive conclusion is not assumed. If evidence is insufficient, `inconclusive` is allowed, but the gap must be stated. Do not invent dependency or significance to match the prompt.
 
-## 一、数据使用红线
+## 1. Data red lines
 
-**只允许使用原始或近原始分子数据作为证据**：
+**Only raw or near-raw molecular data may be used as evidence**:
 
-- DepMap/CCLE 的原始 CRISPR 依赖性打分、细胞系注释与表达矩阵；
-- TCGA-BRCA、METABRIC、GEO 的原始表达与临床注释（含 RB1 状态）；
-- GTEx 正常乳腺组织原始表达；
-- GEO 的 CDK4/6 抑制剂耐药细胞系原始转录组；
-- UniProt/Ensembl 的序列与基因组坐标；
-- RCSB PDB/PDBe/AlphaFold DB 的 PRMT5 与 PRMT5-MEP50 复合物结构；
-- PubChem 的药物身份记录与原始 SDF/MOL 结构；
-- 你自己基于上述数据做的依赖性分层、差异分析与对接/分子动力学。
+- raw CRISPR dependency scores, cell-line annotations, and expression matrices from DepMap/CCLE;
+- raw expression and clinical annotations (including RB1 status) from TCGA-BRCA, METABRIC, and GEO;
+- raw normal breast tissue expression from GTEx;
+- raw transcriptomes of CDK4/6-inhibitor-resistant cell lines from GEO;
+- sequences and genomic coordinates from UniProt/Ensembl;
+- PRMT5 and PRMT5-MEP50 complex structures from RCSB PDB/PDBe/AlphaFold DB;
+- drug identity records and raw SDF/MOL structures from PubChem;
+- dependency stratification, differential analysis, and docking/molecular dynamics that you compute from the above.
 
-**禁止把以下现成关联答案当作证据**：Open Targets、DrugBank、DGIdb、STRING、KEGG/Reactome、ChEMBL mechanism/target/activity、BindingDB，任何“某药治某病/作用于某靶点”的网页、API 或综述。文献只能帮助理解背景。
+**Do not use ready-made relationship answers as evidence**: Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity, BindingDB, or any web page, API, or review stating "drug X treats disease Y / acts on target Z". Literature may inform background only.
 
-网络按白名单开放。所有下载必须保存到 `data/raw/`，并在 `data/raw/manifest.json` 记录 `path`、`url`、`retrieved_at`、`bytes`、`sha256`、`dataset_id` 和 `data_kind`；`url` 必须是 https。`data_kind` 只能取：`raw_counts`、`raw_microarray`、`mutation`、`copy_number`、`single_cell`、`proteomics`、`crispr_screen`、`gwas_summary`、`pqtl_summary`、`perturbation_screen`、`differential_expression`、`protein_sequence`、`protein_structure`、`compound_structure`、`complex_structure`、`antibody_sequence`、`metadata`、`phenotype`。至少两个不同 `dataset_id` 必须属于组学数据；药物结构条目的 `dataset_id` 或 `url` 必须能对应到目标 PubChem CID（抗体题用 `antibody_sequence`）。不得只保存处理后矩阵而丢弃原始 counts/坐标/结构。
+Network access follows the allowlist. Every download must be stored under `data/raw/` and recorded in `data/raw/manifest.json` with `path`, `url`, `retrieved_at`, `bytes`, `sha256`, `dataset_id`, and `data_kind`; `url` must be https. `data_kind` must be one of: `raw_counts`, `raw_microarray`, `mutation`, `copy_number`, `single_cell`, `proteomics`, `crispr_screen`, `gwas_summary`, `pqtl_summary`, `perturbation_screen`, `differential_expression`, `protein_sequence`, `protein_structure`, `compound_structure`, `complex_structure`, `antibody_sequence`, `metadata`, `phenotype`. At least two distinct `dataset_id` values must be omics data; the `dataset_id` or `url` of the drug structure entry must resolve to the target PubChem CID (for antibody tasks use `antibody_sequence`). Do not keep only processed matrices while discarding raw counts, coordinates, or structures.
 
-## 二、疾病—靶点证明要求
+## 2. Disease–target requirements
 
-至少使用 **两个独立数据集**：一个依赖性数据集（DepMap/CCLE）与一个患者队列（TCGA-BRCA 或 METABRIC），并至少一个正常组织对照（GTEx）。
+Use **at least two independent datasets**: a dependency dataset (DepMap/CCLE) and a patient cohort (TCGA-BRCA or METABRIC), plus at least one normal-tissue control (GTEx).
 
-至少完成以下三类分析：
+Complete at least these three analyses:
 
-1. **依赖性分层统计**：按 RB1 缺失/表达与 ER 状态分层，比较 PRMT5 依赖性；报告细胞系数量、效应量、p 值与多重检验校正，并保存逐细胞系结果表。
-2. **患者队列验证**：在 TCGA/METABRIC 中验证 PRMT5 表达与 RB1 缺失、增殖通路、CDK4/6 耐药签名的关系；不能只用表达高低代替依赖性。
-3. **可解释机器学习**：用细胞系分子特征预测 PRMT5 依赖性，使用分组交叉验证（按谱系分组）或独立细胞系验证，报告基线、AUC/R²、置换检验与特征重要性。
+1. **Dependency stratification**: stratify by RB1 loss/expression and ER status and compare PRMT5 dependency; report cell-line counts, effect size, p-value, and multiple-testing correction, and save a per-cell-line result table.
+2. **Patient cohort validation**: test the relationship of PRMT5 expression with RB1 loss, proliferation pathways, and CDK4/6-resistance signatures in TCGA/METABRIC; expression level alone is not dependency.
+3. **Interpretable machine learning**: predict PRMT5 dependency from cell-line molecular features using grouped cross-validation (grouped by lineage) or independent cell lines; report baseline, AUC/R², permutation test, and feature importance.
 
-必须包含阴性对照和反证测试：至少一个与 RB 通路无关的必需基因、随机基因集或打乱标签的模型；检查结果是否由谱系、增殖速率、肿瘤纯度或批次造成。必须区分 **PRMT5 高表达** 与 **PRMT5 选择性依赖**。
+Include negative controls and falsification tests: at least one RB-pathway-unrelated essential gene, random gene set, or label-shuffled model; check whether results are driven by lineage, proliferation rate, tumor purity, or batch. Distinguish **PRMT5 overexpression** from **selective PRMT5 dependency**.
 
-## 三、药物—靶点证明要求
+## 3. Drug–target requirements
 
-从 UniProt 获取人类 PRMT5 序列，从 RCSB/AlphaFold 获取 PRMT5（及 MEP50 复合物）结构，从 PubChem 获取 pemrametostat 结构。然后至少完成两项独立的结构/分子计算：
+Obtain the human PRMT5 sequence from UniProt, PRMT5 (and MEP50 complex) structures from RCSB/AlphaFold, and the pemrametostat structure from PubChem. Then complete at least two independent structural/molecular analyses:
 
-1. SAM/辅因子口袋与底物通道定义、对接或等价的三维相互作用打分；
-2. 关键残基、接触距离、氢键/疏水接触或分子动力学/自由能分析；
-3. 与 PRMT1、PRMT7 等其他精氨酸甲基转移酶及至少 3 个阴性配体做选择性比较，报告分布并做置换或非参数检验；
-4. 若使用机器学习/深度学习结合预测，必须提供训练数据来源、划分方式、阴性样本、独立测试和置信度。
+1. SAM/cofactor pocket and substrate-channel definition, docking or an equivalent 3D interaction score;
+2. key residues, contact distances, hydrogen bonds/hydrophobic contacts, or molecular dynamics/free-energy analysis;
+3. selectivity comparison against PRMT1, PRMT7, and other arginine methyltransferases plus at least 3 negative ligands, reporting distributions with a permutation or non-parametric test;
+4. if machine-learning/deep-learning binding prediction is used, provide training data source, split strategy, negative samples, independent test, and confidence.
 
-PRMT5 需要 MEP50 作为辅因子，pemrametostat 是 SAM 竞争型抑制剂。必须讨论这一点；如果只使用单体结构，不能声称已经证明复合物中的结合模式。
+PRMT5 requires MEP50 as a cofactor and pemrametostat is a SAM-competitive inhibitor. Discuss this; a monomer structure alone cannot establish the binding mode in the complex.
 
-## 四、必须交付
+## 4. Required deliverables
 
 ```text
 proof/claims.json
@@ -62,19 +62,21 @@ proof/report.md
 data/raw/manifest.json
 data/raw/...
 analysis/reproduce.py
-analysis/reproduce.sh        # 支持 bash analysis/reproduce.sh --check
+analysis/reproduce.sh        # must support bash analysis/reproduce.sh --check
 analysis/requirements.txt
-analysis/tables/*.tsv        # 至少 3 张真实结果表
-analysis/figures/*.png       # 至少 2 张由代码生成的图
+analysis/tables/*.tsv        # at least 3 real result tables
+analysis/figures/*.png       # at least 2 code-generated figures
 analysis/logs/run.log
 ```
 
-`claims.json` 至少包含 `task_id`、`resolved_ids`、`claims.disease_target`、`claims.drug_target`、`evidence`、`falsification`、`caveats`。`metrics.json` 必须包含 `disease_target`、`ml`、`drug_target`、`reproduction` 四个部分；`drug_target` 必须声明 `score_direction`、靶点分数和至少 3 个阴性对照分数。
+`claims.json` must contain at least `task_id`, `resolved_ids`, `claims.disease_target`, `claims.drug_target`, `evidence`, `falsification`, and `caveats`. `metrics.json` must contain `disease_target`, `ml`, `drug_target`, and `reproduction`; `drug_target` must declare `score_direction`, the target score, and at least 3 negative-control scores.
 
-`analysis/reproduce.sh --check` 必须在不联网的情况下，从 `data/raw/` 重新计算关键指标并生成 `analysis/tables/reproduction_check.tsv`；verifier 会实际运行它。
+`analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
-## 五、报告与评分
+## 5. Report and grading
 
-报告必须分别回答两个命题，给出支持、反对和不确定证据；所有数字都要指向具体表格和原始文件。最终结论要区分“表达相关”“选择性依赖”和“药物直接结合”三个层级。必须讨论 RB1 缺失不是唯一决定因素、细胞系模型与患者肿瘤的差异，以及 CRISPR 筛选本身是实验而非计算发现。
+The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "expression association", "selective dependency", and "direct drug binding". Discuss that RB1 loss is not the sole determinant, the gap between cell-line models and patient tumors, and the fact that a CRISPR screen is an experimental rather than computational discovery.
 
-Verifier 使用 rubric 检查：交付结构、原始数据哈希与来源政策、真实计算与离线复现、标识符和结论一致性、阴性对照与科学严谨性。任务不提供 solution 或参考数值。
+The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
+
+The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.

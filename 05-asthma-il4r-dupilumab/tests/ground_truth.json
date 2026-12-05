@@ -2,7 +2,6 @@
   "task_id": "05-asthma-il4r-dupilumab",
   "disease": {
     "name": "asthma",
-    "name_zh": "哮喘",
     "id": "MONDO:0004979"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "dupilumab",
-    "name_zh": "度普利尤单抗",
     "pubchem_cid": null
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["epitope", "表位"],
-    ["IL-13", "il13"],
-    ["Th2", "th2"],
-    ["colocalization", "colocalisation", "共定位"],
-    ["antibody", "抗体"],
-    ["negative control", "阴性对照"]
+    ["epitope"],
+    ["IL-13"],
+    ["Th2"],
+    ["colocalization", "colocalisation"],
+    ["antibody"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "asthma case-control GWAS summary statistics and an independent replication cohort",

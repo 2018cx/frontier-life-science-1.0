@@ -53,7 +53,7 @@ def analysis_has_tables_and_figures(workspace: Path) -> bool:
 @criterion
 def report_has_required_sections(workspace: Path) -> bool:
     text = report(workspace).lower()
-    sections = ["疾病", "靶点", "药物", "方法", "结果", "对照", "局限", "结论"]
+    sections = ["disease", "target", "drug", "method", "result", "control", "limitation", "conclusion"]
     return all(term in text for term in sections)
 
 

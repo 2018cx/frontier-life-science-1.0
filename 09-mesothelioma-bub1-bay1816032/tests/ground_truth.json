@@ -2,7 +2,6 @@
   "task_id": "09-mesothelioma-bub1-bay1816032",
   "disease": {
     "name": "malignant pleural mesothelioma",
-    "name_zh": "恶性胸膜间皮瘤",
     "id": "MONDO:0005065"
   },
   "target": {
@@ -12,18 +11,17 @@
   },
   "drug": {
     "name": "BAY-1816032",
-    "name_zh": "BAY-1816032",
     "pubchem_cid": 118958833
   },
   "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
   "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
   "required_concepts": [
-    ["spindle", "纺锤体"],
-    ["checkpoint", "检查点"],
-    ["CRISPR", "crispr"],
-    ["mesothelial", "间皮"],
-    ["aneuploidy", "非整倍体"],
-    ["negative control", "阴性对照"]
+    ["spindle"],
+    ["checkpoint"],
+    ["CRISPR"],
+    ["mesothelial"],
+    ["aneuploidy"],
+    ["negative control"]
   ],
   "raw_data_hints": [
     "DepMap or CCLE CRISPR dependency data for mesothelioma and mesothelial lines",
