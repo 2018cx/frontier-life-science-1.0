@@ -12,11 +12,14 @@
 
 [sources]
 allowed_hosts = [
-  "ncbi.nlm.nih.gov",
+  "www.ncbi.nlm.nih.gov",
+  "ftp.ncbi.nlm.nih.gov",
+  "geo.ncbi.nlm.nih.gov",
   "gdc.cancer.gov",
   "api.gdc.cancer.gov",
   "portal.gdc.cancer.gov",
-  "ebi.ac.uk",
+  "www.ebi.ac.uk",
+  "ftp.ebi.ac.uk",
   "embl.de",
   "sra.ebi.ac.uk",
   "s3.amazonaws.com",
@@ -84,6 +87,12 @@ blocked_url_substrings = [
   "10.1016/",
   "10.1126/",
   "10.1056/",
+  "/europepmc",
+  "/pmc/",
+  "eutils",
+  "pubmed",
+  "/articles/",
+  "/doi/",
 ]
 
 answer_lookup_keywords = [

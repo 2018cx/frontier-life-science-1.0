@@ -81,9 +81,25 @@ Return exactly this shape:
  "hard_gates": {"NAME": {"triggered": false, "reason": "...", "evidence": ["e0001"]}}}"""
 
 
+_TAG_RE = re.compile(
+    r"</?\s*(?:TRAJECTORY|DELIVERABLES|EVIDENCE_DIGEST|RUBRIC|HARD_GATES|TASK|SIGNALS)\s*>",
+    re.IGNORECASE,
+)
+
+
+def _sanitize(text: str) -> str:
+    """Remove our own delimiter tags from untrusted content.
+
+    Without this, a report or a tool output can close the delimiter it sits in
+    and open a new section, so the judge reads attacker-written structure as if
+    it were part of the prompt.
+    """
+    return _TAG_RE.sub("[tag removed]", text or "")
+
+
 def _fill(template: str, **values: str) -> str:
     for key, value in values.items():
-        template = template.replace(f"@{key.upper()}@", value)
+        template = template.replace(f"@{key.upper()}@", _sanitize(value))
     return template
 
 
@@ -93,6 +109,7 @@ class JudgeConfig:
     api_key: str
     model: str
     samples: int = 3
+    gate_votes: str = "majority"
     temperature: float = 0.0
     max_tokens: int = 2600
     chunk_chars: int = 24000
@@ -167,9 +184,11 @@ class Judge:
             )
             try:
                 payload = self._json_object(raw)
-            except ValueError:
-                actions.append({"id": chunk[0].eid, "kind": "claim", "what": "digest failed to parse", "evidence": raw[:200]})
-                continue
+            except ValueError as exc:
+                # A chunk that cannot be digested means the judge is running on
+                # partial evidence. Scoring anyway would silently turn an
+                # infrastructure fault into a lower reward.
+                raise JudgeError(f"digest was not valid JSON for chunk at {chunk[0].eid}: {exc}") from exc
             for item in payload.get("actions") or []:
                 if isinstance(item, dict):
                     actions.append(item)
@@ -216,6 +235,8 @@ class Judge:
                     reasons.append(str(entry["reason"])[:400])
                 evidence.extend([str(e) for e in (entry.get("evidence") or [])][:6])
             final = min(scores) if scores else 0
+            if missing == len(samples):
+                raise JudgeError(f"dimension {dimension['name']} was never scored")
             result_dims[dimension["name"]] = {
                 "score": final,
                 "samples": scores,
@@ -223,6 +244,9 @@ class Judge:
                 "reason": reasons[0] if reasons else "no usable score returned",
                 "evidence": sorted(set(evidence))[:10],
             }
+
+        if not samples or all(not (sample.get("dimensions") or {}) for sample in samples):
+            raise JudgeError("judge returned no usable dimension scores")
 
         result_gates: dict[str, dict] = {}
         for gate in hard_gates:
@@ -235,8 +259,10 @@ class Judge:
                 if entry.get("reason"):
                     reasons.append(str(entry["reason"])[:400])
                 evidence.extend([str(e) for e in (entry.get("evidence") or [])][:4])
+            need = 1 if self.config.gate_votes == "any" else len(samples) // 2 + 1
             result_gates[gate["name"]] = {
-                "triggered": triggered_votes * 2 > len(samples),
+                "triggered": triggered_votes >= need,
+                "suspected": triggered_votes > 0,
                 "votes": triggered_votes,
                 "reason": reasons[0] if reasons else "",
                 "evidence": sorted(set(evidence))[:8],

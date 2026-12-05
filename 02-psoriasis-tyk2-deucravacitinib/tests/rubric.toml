@@ -20,9 +20,14 @@ samples = 3
 temperature = 0.0
 max_tokens = 2600
 chunk_chars = 24000
+gate_votes = "majority"
 
 [run]
 reproduce_timeout = 2400
+min_largest_table_rows = 100
+min_tables = 3
+min_figures = 2
+ablation_timeout = 180
 
 [[dimension]]
 name = "mr_causal_evidence"

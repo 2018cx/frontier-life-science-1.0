@@ -86,6 +86,12 @@ blocked_url_substrings = [
   "10.1016/",
   "10.1126/",
   "10.1056/",
+  "/europepmc",
+  "/pmc/",
+  "eutils",
+  "pubmed",
+  "/articles/",
+  "/doi/",
 ]
 
 answer_lookup_keywords = [

@@ -6,7 +6,6 @@ artifacts = [
   "/app/proof",
   "/app/analysis",
   "/app/data/raw/manifest.json",
-  "/logs/agent/trajectory.json",
 ]
 
 [metadata]
@@ -59,6 +58,14 @@ allowed_hosts = [
 timeout_sec = 5400.0
 environment_mode = "separate"
 
+# Judge credentials come from the host at run time and are resolved by Harbor;
+# they are never written into the repo or the image. Without a key the verifier
+# refuses to grade instead of silently scoring every submission zero.
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://co.air-outer.com/v1}"
+JUDGE_MODEL = "${JUDGE_MODEL:-step-5}"
+
 [verifier.environment]
 # Exactly one host: the judge endpoint. Everything else, including any code the
 # agent wrote, has no egress while it is being graded.
@@ -69,3 +76,11 @@ memory_mb = 4096
 storage_mb = 10240
 gpus = 0
 docker_image = "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+
+# Harbor protects /logs/agent from artifact collection, so the trajectory is
+# snapshotted into the submission tree after the agent phase ends. Collection
+# happens in the container after the agent stops, which is the sanctioned way to
+# hand runtime state to a separate verifier.
+[[verifier.collect]]
+command = "mkdir -p /app/proof && cp -f /logs/agent/trajectory.json /app/proof/trajectory.json"
+timeout_sec = 30

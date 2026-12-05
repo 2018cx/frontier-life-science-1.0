@@ -75,6 +75,23 @@ def _deliverable_summary(workspace: Path, limit: int = 12000) -> str:
     return body[:limit]
 
 
+def _signals(gate_result: dict, policy_report: dict) -> str:
+    """Deterministic findings the judge should weigh, stated without spin."""
+    lines: list[str] = ["", "SIGNALS"]
+    ablation = (gate_result.get("metrics") or {}).get("ablation") or {}
+    lines.append(f"raw_data_ablation: {ablation.get('detail', 'not run')}")
+    path_hits = policy_report.get("path_violations") or []
+    lines.append(f"blocked_path_requests: {len(path_hits)} {path_hits[:3]}")
+    lines.append(f"unknown_hosts: {len(policy_report.get('unknown_hosts') or [])} "
+                 f"{[h.get('host') for h in (policy_report.get('unknown_hosts') or [])][:8]}")
+    lookups = policy_report.get("lookups") or []
+    lines.append(f"lookup_keywords_in_commands: {[l.get('keyword') for l in lookups][:8]}")
+    for name, gate in (gate_result.get("gates") or {}).items():
+        if not gate.get("passed"):
+            lines.append(f"gate_failed: {name} - {gate.get('detail')}")
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", default=os.environ.get("VERIFIER_WORKSPACE", "/app"))
@@ -94,23 +111,29 @@ def main() -> int:
     policy = policy_mod.Policy.load(policy_path) if policy_path.is_file() else policy_mod.Policy()
 
     started = time.time()
-    trajectory = traj.load(logs / "agent")
+    snapshot = workspace / "proof" / "trajectory.json"
+    trajectory = traj.load_file(snapshot) if snapshot.is_file() else traj.load(logs / "agent")
     policy_report = policy_mod.evaluate(trajectory.events, policy) if trajectory.events else {
         "hosts": {}, "violations": [], "unknown_hosts": [], "lookups": [],
         "violated": False, "looked_up_answer": False,
     }
 
     gate_result = gate_mod.run(workspace, spec.get("run", {}), policy_report)
-    deliverables = _deliverable_summary(workspace)
+    deliverables = _deliverable_summary(workspace) + _signals(gate_result, policy_report)
 
     judge_result: dict = {"dimensions": {}, "hard_gates": {}, "skipped": None}
     judge_error: str | None = None
-    enabled = bool(os.environ.get("JUDGE_API_KEY")) and not args.no_judge
+    enabled = bool((os.environ.get("JUDGE_API_KEY") or "").strip()) and not args.no_judge
 
     if gate_result["critical_failed"]:
         judge_result["skipped"] = "critical deterministic gate failed"
+    elif args.no_judge:
+        judge_result["skipped"] = "judge disabled with --no-judge (debug mode)"
     elif not enabled:
-        judge_result["skipped"] = "JUDGE_API_KEY not set"
+        # Scoring without the judge would be a silent zero for every honest
+        # submission. Missing credentials are an infrastructure fault, and
+        # Harbor must record it as an invalid reward, not as an agent failure.
+        raise SystemExit("JUDGE_API_KEY is not set; refusing to grade without the trajectory judge")
     elif not trajectory.events:
         judge_result["skipped"] = "no trajectory found"
     else:
@@ -119,6 +142,7 @@ def main() -> int:
             api_key=os.environ["JUDGE_API_KEY"],
             model=os.environ.get("JUDGE_MODEL", spec["judge"].get("model", "step-5")),
             samples=int(os.environ.get("JUDGE_SAMPLES", spec["judge"].get("samples", 3))),
+            gate_votes=str(spec["judge"].get("gate_votes", "majority")),
             temperature=float(spec["judge"].get("temperature", 0.0)),
             max_tokens=int(spec["judge"].get("max_tokens", 2600)),
             chunk_chars=int(spec["judge"].get("chunk_chars", 24000)),

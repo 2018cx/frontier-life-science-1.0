@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 URL_RE = re.compile(r"https?://[^\s\"'<>\)\]\}]+")
+TOOL_CALL_CLIP = 4000
 SHELL_TOOL_HINTS = (
     "bash",
     "shell",
@@ -32,6 +33,10 @@ class Event:
     name: str
     text: str
     urls: list[str] = field(default_factory=list)
+
+    @property
+    def is_tool_call(self) -> bool:
+        return self.kind == "tool_call"
 
     @property
     def is_command(self) -> bool:
@@ -93,7 +98,8 @@ def _events_from_atif(data: dict, clip: int) -> list[Event]:
     def add(kind: str, name: str, text: str) -> None:
         nonlocal counter
         counter += 1
-        text = _clip(text, clip)
+        limit = max(clip, TOOL_CALL_CLIP) if kind == "tool_call" else clip
+        text = _clip(text, limit)
         events.append(
             Event(
                 eid=f"e{counter:04d}",
@@ -153,6 +159,19 @@ def _events_from_jsonl(path: Path, clip: int) -> list[Event]:
             Event(f"e{counter:04d}", str(role), "", _clip(body, clip), URL_RE.findall(body))
         )
     return events
+
+
+def load_file(path: Path, clip: int = 1200) -> Trajectory:
+    """Load a single ATIF document (the snapshot collected from the agent)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return Trajectory(events=[], source="none", step_count=0)
+    return Trajectory(
+        events=_events_from_atif(data, clip),
+        source=path.name,
+        step_count=len(data.get("steps") or []),
+    )
 
 
 def load(logs_dir: Path, clip: int = 1200) -> Trajectory:

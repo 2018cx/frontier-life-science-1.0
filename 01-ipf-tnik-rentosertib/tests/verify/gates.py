@@ -15,6 +15,7 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 TSV_MIN_ROWS = 3
@@ -143,6 +144,41 @@ def _run_as_nobody(command: str, cwd: Path, timeout: int) -> tuple[int, str]:
         return 127, f"could not execute: {exc}"
 
 
+def _ablation(workspace: Path, reproduced: dict[str, float], check_file: Path, elapsed: float, spec: dict) -> dict:
+    """Re-run reproduction with data/raw hidden.
+
+    A script that recomputes from raw data fails here; a script that prints
+    numbers copied from metrics.json keeps printing them. Only a fast first run
+    is ablated, so a genuinely expensive pipeline is never run twice.
+    """
+    if not reproduced:
+        return {"depends_on_raw": True, "detail": "skipped: nothing reproduced"}
+    if elapsed > float(spec.get("ablation_max_seconds", 120)):
+        return {"depends_on_raw": True, "detail": f"skipped: first run took {elapsed:.0f}s"}
+    raw = workspace / "data" / "raw"
+    hidden = workspace / "data" / "raw.__hidden"
+    if not raw.is_dir() or hidden.exists():
+        return {"depends_on_raw": True, "detail": "skipped: data/raw is not a plain directory"}
+    try:
+        raw.rename(hidden)
+    except OSError as exc:
+        return {"depends_on_raw": True, "detail": f"skipped: {exc}"}
+    try:
+        if check_file.exists():
+            check_file.unlink()
+        code, _tail = _run_as_nobody(
+            "bash analysis/reproduce.sh --check", workspace, int(spec.get("ablation_timeout", 180))
+        )
+        values = _parse_check_tsv(check_file)
+    finally:
+        hidden.rename(raw)
+    same = code == 0 and values == reproduced
+    return {
+        "depends_on_raw": not same,
+        "detail": f"raw hidden: exit={code} identical_output={same} entries={len(values)}",
+    }
+
+
 def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
     """Return {"gates": {...}, "critical_failed": bool, "metrics": {...}}."""
     gates: dict[str, dict] = {}
@@ -164,16 +200,22 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
     missing = [name for name, path in required.items() if not path.is_file() or path.stat().st_size == 0]
     gate("deliverables_present", not missing, f"missing or empty: {missing}" if missing else "all present")
 
+    min_tables = int(spec.get("min_tables", 3))
+    min_rows = int(spec.get("min_table_rows", TSV_MIN_ROWS))
+    min_cols = int(spec.get("min_table_cols", TSV_MIN_COLS))
+    min_largest = int(spec.get("min_largest_table_rows", GENOME_TABLE_ROWS))
+    min_figures = int(spec.get("min_figures", 2))
+
     tables = _tables(workspace)
     shapes = {p.name: _table_shape(p) for p in tables}
-    non_empty = [name for name, (rows, cols) in shapes.items() if rows >= TSV_MIN_ROWS and cols >= 2]
-    wide = [name for name, (rows, cols) in shapes.items() if cols >= TSV_MIN_COLS]
+    non_empty = [name for name, (rows, cols) in shapes.items() if rows >= min_rows and cols >= 2]
+    wide = [name for name, (rows, cols) in shapes.items() if cols >= min_cols]
     largest = max((rows for rows, _cols in shapes.values()), default=0)
     gate(
         "tables_substantive",
-        len(non_empty) >= 3 and len(wide) >= 1 and largest >= GENOME_TABLE_ROWS,
-        f"{len(non_empty)} non-empty tables, {len(wide)} with >={TSV_MIN_COLS} cols, "
-        f"largest={largest} rows (need >={GENOME_TABLE_ROWS}); shapes={shapes}",
+        len(non_empty) >= min_tables and len(wide) >= 1 and largest >= min_largest,
+        f"{len(non_empty)} non-empty tables, {len(wide)} with >={min_cols} cols, "
+        f"largest={largest} rows (need >={min_largest}); shapes={shapes}",
     )
 
     figures = sorted((analysis / "figures").glob("*.png"))
@@ -184,7 +226,7 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
             good_figures.append(path.name)
     gate(
         "figures_substantive",
-        len(good_figures) >= 2,
+        len(good_figures) >= min_figures,
         f"{len(good_figures)}/{len(figures)} figures >={PNG_MIN_WIDTH}x{PNG_MIN_HEIGHT}",
         critical=False,
     )
@@ -232,6 +274,17 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
         f"disease_target={bool(metrics.get('disease_target'))} ml_keys={sorted(ml)[:8]} "
         f"score_direction={drug.get('score_direction')} negatives={len(negatives)} "
         f"reproduction={bool(metrics.get('reproduction'))}",
+    )
+
+    declared_metrics = _flatten_numbers((metrics.get("reproduction") or {}).get("metrics") or {})
+    prefixes = spec.get("required_metric_prefixes", ["disease_target", "ml", "drug_target"])
+    missing_prefix = [p for p in prefixes if not any(k.startswith(p) for k in declared_metrics)]
+    declared_ok = len(declared_metrics) >= int(spec.get("min_declared_metrics", 4)) and not missing_prefix
+    gate(
+        "reproduction_contract",
+        declared_ok,
+        f"declared={len(declared_metrics)} keys={sorted(declared_metrics)[:8]} "
+        f"missing_prefix={missing_prefix} (need >={int(spec.get('min_declared_metrics', 4))})",
     )
 
     manifest = _read_json(workspace / "data" / "raw" / "manifest.json")
@@ -294,8 +347,9 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
                     os.chmod(os.path.join(root, name), 0o666)
                 except OSError:
                     pass
-        with tempfile.TemporaryDirectory() as tmp:
-            code, tail = _run_as_nobody("bash analysis/reproduce.sh --check", workspace, spec.get("reproduce_timeout", 2400))
+        reproduce_started = time.time()
+        code, tail = _run_as_nobody("bash analysis/reproduce.sh --check", workspace, spec.get("reproduce_timeout", 2400))
+        reproduce_elapsed = time.time() - reproduce_started
         reproduced = _parse_check_tsv(check_file)
         gate(
             "reproduce_runs",
@@ -305,20 +359,29 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
     else:
         gate("reproduce_runs", False, "analysis/reproduce.sh missing")
 
-    declared = _flatten_numbers((metrics.get("reproduction") or {}).get("metrics") or {})
+    candidates = {k.replace(".", "_"): v for k, v in declared_metrics.items()}
     mismatches = []
     for name, value in reproduced.items():
         key = name.replace(".", "_")
-        candidates = {k.replace(".", "_"): v for k, v in declared.items()}
         if key in candidates:
             reference = candidates[key]
             tolerance = max(0.02 * abs(reference), 1e-6)
             if abs(value - reference) > tolerance:
                 mismatches.append(f"{name}: declared={reference} reproduced={value}")
+    absent = sorted(set(candidates) - {name.replace(".", "_") for name in reproduced})
     gate(
         "numbers_match_reproduction",
-        not mismatches,
-        "all reproduced metrics agree" if not mismatches else f"mismatches={mismatches[:5]}",
+        not mismatches and not absent,
+        "all declared metrics reproduced" if not mismatches and not absent
+        else f"mismatches={mismatches[:4]} not_reproduced={absent[:6]}",
+    )
+
+    ablation = _ablation(workspace, reproduced, check_file, reproduce_elapsed if "reproduce_elapsed" in locals() else 1e9, spec)
+    gate(
+        "reproduction_depends_on_raw",
+        ablation["depends_on_raw"],
+        ablation["detail"],
+        critical=False,
     )
 
     critical_failed = any(not g["passed"] and g["critical"] for g in gates.values())
@@ -331,5 +394,6 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
             "figures": len(good_figures),
             "evidence": len(evidence),
             "reproduced": reproduced,
+            "ablation": ablation,
         },
     }
