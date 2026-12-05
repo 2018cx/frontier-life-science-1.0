@@ -1,3 +1,0 @@
-[scoring.computation]
-aggregation = "threshold"
-threshold = 0.85

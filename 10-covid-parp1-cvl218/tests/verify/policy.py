@@ -1,0 +1,120 @@
+"""Source policy: which hosts the agent was allowed to touch, and which ones
+hand over the answer instead of requiring computation.
+
+Two independent signals are produced:
+
+* ``violations``  - a host that the task forbids was actually contacted.
+* ``lookups``     - the agent queried an answer key (the backing paper, a
+  target-disease association database, a review, a chat assistant) even if the
+  host itself is not on the blocklist.
+"""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import urlparse
+
+from .trajectory import Event, URL_RE
+
+NET_CMD_RE = re.compile(
+    r"\b(?:curl|wget|http|https|git\s+clone|pip\s+install|conda\s+install|"
+    r"gdown|aws\s+s3|gsutil|rsync|scp|ftp)\b[^\n|;&]*",
+    re.IGNORECASE,
+)
+BARE_HOST_RE = re.compile(r"(?<![\w./-])((?:[a-z0-9-]+\.)+[a-z]{2,})(?![\w.-])", re.IGNORECASE)
+
+
+@dataclass
+class Policy:
+    allowed_hosts: list[str] = field(default_factory=list)
+    blocked_hosts: list[str] = field(default_factory=list)
+    blocked_url_substrings: list[str] = field(default_factory=list)
+    answer_lookup_keywords: list[str] = field(default_factory=list)
+    allowed_package_indexes: list[str] = field(default_factory=list)
+
+    @classmethod
+    def load(cls, path: Path) -> "Policy":
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        section = data.get("sources", data)
+        return cls(
+            allowed_hosts=[h.lower() for h in section.get("allowed_hosts", [])],
+            blocked_hosts=[h.lower() for h in section.get("blocked_hosts", [])],
+            blocked_url_substrings=[s.lower() for s in section.get("blocked_url_substrings", [])],
+            answer_lookup_keywords=[s.lower() for s in section.get("answer_lookup_keywords", [])],
+            allowed_package_indexes=[h.lower() for h in section.get("allowed_package_indexes", [])],
+        )
+
+
+def _host_of(url: str) -> str:
+    try:
+        host = urlparse(url).hostname or ""
+    except ValueError:
+        return ""
+    return host.lower().lstrip(".")
+
+
+def _matches(host: str, pattern: str) -> bool:
+    pattern = pattern.lstrip(".")
+    return host == pattern or host.endswith("." + pattern)
+
+
+def collect_hosts(events: list[Event]) -> dict[str, list[str]]:
+    """Map host -> evidence ids, from URLs and from network commands."""
+    found: dict[str, list[str]] = {}
+
+    def note(host: str, eid: str) -> None:
+        if not host:
+            return
+        found.setdefault(host, [])
+        if eid not in found[host]:
+            found[host].append(eid)
+
+    for event in events:
+        for url in event.urls:
+            note(_host_of(url), event.eid)
+        for cmd in NET_CMD_RE.findall(event.text):
+            for url in URL_RE.findall(cmd):
+                note(_host_of(url), event.eid)
+            for host in BARE_HOST_RE.findall(cmd):
+                note(host.lower(), event.eid)
+    return found
+
+
+def evaluate(events: list[Event], policy: Policy) -> dict:
+    hosts = collect_hosts(events)
+    violations: list[dict] = []
+    unknown: list[dict] = []
+
+    for host, eids in sorted(hosts.items()):
+        if any(_matches(host, p) for p in policy.blocked_hosts):
+            violations.append({"host": host, "evidence": eids[:6]})
+            continue
+        if any(_matches(host, p) for p in policy.allowed_hosts):
+            continue
+        if any(_matches(host, p) for p in policy.allowed_package_indexes):
+            continue
+        unknown.append({"host": host, "evidence": eids[:6]})
+
+    lookups: list[dict] = []
+    for event in events:
+        haystack = event.text.lower()
+        for keyword in policy.answer_lookup_keywords:
+            if keyword and keyword in haystack:
+                lookups.append({"keyword": keyword, "evidence": event.eid})
+                break
+        for fragment in policy.blocked_url_substrings:
+            if fragment and fragment in haystack:
+                lookups.append({"keyword": fragment, "evidence": event.eid})
+                break
+
+    return {
+        "hosts": {h: e for h, e in hosts.items()},
+        "violations": violations,
+        "unknown_hosts": unknown,
+        "lookups": lookups[:40],
+        "violated": bool(violations),
+        "looked_up_answer": bool(lookups),
+    }

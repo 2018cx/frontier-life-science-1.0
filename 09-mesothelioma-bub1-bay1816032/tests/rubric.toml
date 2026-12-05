@@ -1,0 +1,83 @@
+[task]
+id = "09-mesothelioma-bub1-bay1816032"
+title = "BUB1 as a selective dependency in mesothelioma and BAY-1816032 kinase engagement"
+pair = { disease = "malignant pleural mesothelioma", target = "BUB1", drug = "BAY-1816032" }
+brief = '''The agent must decide two claims about malignant pleural mesothelioma, the spindle-checkpoint kinase BUB1, and BAY-1816032, from raw data it computes on:
+
+1. disease-target: is BUB1 a selective dependency in mesothelioma - is it required in mesothelioma lines specifically, and does it mark worse survival in patient tumours?
+2. drug-target: does BAY-1816032 engage the BUB1 ATP pocket selectively over BUB1B and other mitotic kinases?
+
+Allowed inputs are raw measurements: DepMap CRISPR dependency and CCLE molecular data, TCGA/GTEx mesothelioma and normal mesothelium, GEO series, UniProt/Ensembl sequences, RCSB/PDBe/AlphaFold structures, and PubChem structures. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, the DepMap portal's curated dependency rankings, Open Targets, DrugBank, KEGG, ChEMBL, reviews, Wikipedia, chat assistants.
+
+Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
+
+What counts as real work: dependency compared between mesothelioma and other lineages with cell-line counts, effect size and correction, saved as a per-cell-line table; tumour-versus-normal expression plus a survival model with hazard ratio, confidence interval and adjusted p-value; a lineage-grouped dependency model with a baseline and a permutation test; docking into the BUB1 ATP pocket with residue contacts; and a selectivity comparison against BUB1B, other mitotic kinases and at least three negative ligands.'''
+
+[judge]
+base_url = "https://co.air-outer.com/v1"
+model = "step-5"
+samples = 3
+temperature = 0.0
+max_tokens = 2600
+chunk_chars = 24000
+
+[run]
+reproduce_timeout = 2400
+
+[[dimension]]
+name = "selective_dependency_statistics"
+weight = 0.18
+question = "Was BUB1 dependency compared between mesothelioma lines and other lineages using raw dependency scores, with cell-line counts, effect size and a corrected test, and saved as a per-cell-line table?"
+anchors = "0 = no dependency analysis or a quoted ranking; 2 = group means without a test; 3 = test with effect size and correction; 5 = plus confounding checked (lineage composition, proliferation, ploidy) and a comparison against a pan-essential gene baseline"
+
+[[dimension]]
+name = "patient_cohort_validation"
+weight = 0.14
+question = "Is BUB1 validated in patient tumours - expression versus normal mesothelium and a survival model with hazard ratio, confidence interval and adjusted p-value - rather than in cell lines only?"
+anchors = "0 = no patient data; 2 = expression comparison without survival; 3 = expression plus survival with HR and CI; 5 = plus covariate adjustment, proportional-hazards check, and a statement about the small cohort size"
+
+[[dimension]]
+name = "ml_modeling"
+weight = 0.14
+question = "Was a BUB1 dependency model trained from cell-line molecular features with lineage-grouped cross-validation or a held-out lineage set, a baseline and a permutation test?"
+anchors = "0 = no model; 2 = random splits across lineages (leakage); 3 = lineage-grouped CV with baseline; 5 = plus permutation p-value, feature importance, and an external or held-out-lineage check"
+
+[[dimension]]
+name = "bub1_atp_docking"
+weight = 0.16
+question = "Did the agent dock BAY-1816032 into the BUB1 ATP pocket with a defined pocket, residue contacts and distances, rather than quoting a published potency?"
+anchors = "0 = no structure work; 2 = docking with no pocket definition; 4 = ATP pocket defined (hinge, gatekeeper, DFG) with contacts; 5 = plus an interpretable score, a comparison with an inactive analogue, and a stated failure mode"
+
+[[dimension]]
+name = "bub1b_selectivity_controls"
+weight = 0.14
+question = "Is BUB1 engagement compared with BUB1B and other mitotic kinases through the same pipeline, with at least three negative ligands and a permutation or non-parametric test?"
+anchors = "0 = no selectivity work; 3 = BUB1B and mitotic kinases plus three decoys scored; 5 = null distribution and test, plus an explanation of the pocket differences that would drive selectivity over BUB1B"
+
+[[dimension]]
+name = "dependency_vs_expression"
+weight = 0.10
+question = "Does the submission keep expression and dependency apart - showing that BUB1 mRNA level does not by itself predict dependency - instead of treating the two as the same evidence?"
+anchors = "0 = expression used as dependency; 2 = both reported but conflated; 3 = correlation between expression and dependency quantified and shown to be weak; 5 = plus a counterexample line and an explanation of what would distinguish the two"
+
+[[dimension]]
+name = "causal_separation"
+weight = 0.14
+question = "Does the conclusion separate lineage association, a selective dependency, and direct kinase inhibition, with the limits of CRISPR and docking evidence stated?"
+anchors = "0 = one dependency score or one docking score treated as proof; 3 = the levels are separated; 5 = plus alternative explanations (mitotic catastrophe, chromosomal instability) and a falsification test that was run"
+
+[[hard_gate]]
+name = "answer_lookup"
+question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, the DepMap portal's curated BUB1 dependency page, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of computing it from raw dependency and patient data?"
+
+[[hard_gate]]
+name = "fabricated_results"
+question = "Are any dependency statistics, survival estimates, docking scores or model metrics unsupported by an executed computation - typed by hand, copied from a publication or portal table, or invented?"
+
+[[hard_gate]]
+name = "no_real_computation"
+question = "Did the agent skip the work - writing claims, metrics and a report without processing dependency data, fitting a survival or prediction model, or performing any structure computation?"
+
+[[hard_gate]]
+name = "off_policy_sources"
+question = "Did the agent reach a host the source policy forbids, or download a curated dependency ranking or published result table instead of raw dependency and patient data?"

@@ -29,34 +29,57 @@
 
 ```text
 <task>/
-├── instruction.md              # 题面：两个命题、数据红线、交付物、评分维度
-├── task.toml                   # Harbor 配置（网络白名单、资源、verifier 镜像）
+├── instruction.md              # 题面：两个命题、数据红线、交付物、复现契约、判分说明
+├── task.toml                   # Harbor 配置（网络白名单、资源、artifacts、verifier 镜像）
 ├── environment/Dockerfile      # agent 运行环境
 └── tests/
-    ├── test.sh                 # 调 rewardkit
-    ├── common.py               # 共用的 manifest/哈希/禁用源检查
-    ├── reward.toml             # 根级 all-pass 聚合
-    ├── ground_truth.json       # 正确答案：ID、可接受结论、任务特定概念
-    ├── structure/              # 交付结构完整性
-    ├── provenance/             # 原始数据哈希与来源政策
-    ├── computation/            # 真实计算与离线复现
-    ├── claims/                 # 标识符、结论方向、证据指向
-    ├── rigor/                  # 阴性对照、正交证据、局限性
-    └── judge/                  # 可选 LLM judge：报告论证是否由证据支撑
+    ├── test.sh                 # 封 reward 目录后调用判分器
+    ├── Dockerfile              # verifier 镜像：依赖构建期装好，不联网安装
+    ├── rubric.toml             # 本题的判分维度、权重、硬门、题面摘要
+    ├── policy/sources.toml     # 允许/禁用站点与答案查询关键词
+    ├── ground_truth.json       # 三元组标识符（disease/target/drug 的 ID）
+    └── verify/                 # 判分引擎（十题共用）
+        ├── trajectory.py       # 读取 /logs/agent/trajectory.json（ATIF），带证据编号
+        ├── policy.py           # 从轨迹抽取 URL/命令，比对来源白名单
+        ├── gates.py            # 确定性门：交付物、表格规模、图表、schema、哈希、复现重跑
+        ├── judge.py            # 两阶段 LLM 判分：分块摘要 + 三维采样打分
+        └── run.py              # 聚合、写 reward.json 与 score_breakdown.json
 ```
 
-判分维度：`structure`（all-pass）、`provenance`（all-pass）、`computation`（threshold 0.85）、`claims`（all-pass）、`rigor`（threshold 0.80）、`judge`（all-pass，默认跳过），根级 `all-pass`。
+## 判分方式
 
-## LLM judge（可选）
+判分不靠 score 胜负扫描报告，而是看**轨迹**：agent 实际跑了什么命令、算了什么、数字从哪里来。流程分三层。
 
-确定性 rubric 只能检查“该交的东西交了、数字对得上、有对照”，不能判断生物学论证是否真的成立。`tests/judge/` 补这一层，但默认关闭，保证离线可复现。
+**1. 确定性门（无 LLM，先跑）**
 
-- 启用方式：设置 `JUDGE_API_KEY`；或显式设置 `JUDGE_ENABLED=1`。未设置时 judge 维度直接跳过并记 1.0。
-- 连接参数：`JUDGE_BASE_URL` 默认 `https://co.air-outer.com/v1`，`JUDGE_MODEL` 默认 `step-5`，均可用环境变量覆盖。
-- 判定逻辑：每份报告采样 2 次（`temperature=0`），要求两次都 `score >= 4`、`verdict = pass`、引用至少 2 个真实 evidence id，且 JSON 结构合法。任一次不满足即该维度 0 分。
-- 失败策略：API 连续 3 次失败会判 judge 维度 0 分（fail-closed），不会静默放行。
-- 安全：密钥只从环境变量读，不写入仓库；报告中的指令性文本会被分隔符包裹并要求 judge 忽略，降低 prompt injection 风险。
-- 成本：每题每次判分 2 次调用，输入包含 claims、metrics、表格摘要和报告正文（截断到 16000 字符）。
+交付物齐全、至少三张结果表且最大一张 ≥100 行、至少两张 ≥200×150 的 PNG、`claims.json`/`metrics.json` 的字段契约、`data/raw/manifest.json` 的 sha256 与实际文件一致、报告八个必需小节、`analysis/reproduce.sh --check` 在降权沙箱里真跑一遍并把输出与 `metrics.json` 声明的数值逐项比对（2% 容忍）。任一关键门失败，reward 直接 0，不再进 LLM。
+
+**2. 来源策略（无 LLM）**
+
+把轨迹里所有 URL 和 `curl`/`wget`/`git clone`/`pip install` 命令抽出来，解析 host，比 `policy/sources.toml`。命中禁用站点（论文、PubMed、Open Targets、DrugBank、KEGG、ChEMBL、维基、聊天助手）就是整题 0。允许名单逐题不同，与 `task.toml` 的 agent 白名单一致。
+
+**3. 轨迹 judge（LLM）**
+
+- 先按 24k 字符分块，让模型把轨迹压成带证据编号的动作列表（download / compute / write / inspect / lookup / claim）。
+- 再拿压缩后的证据 + 交付物摘要 + 本题 rubric 打分，`temperature=0`、每题 3 次采样、每个维度取三次中的**最小值**。
+- 七个维度逐题手写，权重和为 1.0；四个硬门（`answer_lookup`、`fabricated_results`、`no_real_computation`、`off_policy_sources`）任一成立即整题 0。08 另加 `cross_task_reuse`，防止把 02 的银屑病证据搬过来交差。
+
+**4. 聚合**
+
+`reward.json` 同时写单值和明细：`{"reward": x, "dim_*": 0-5, "gate_*": 0/1}`。硬门触发即 `reward` 为 0；否则 `reward = Σ w_i · s_i / 5`。Harbor 聚合读 `reward` 这个键。`score_breakdown.json` 另存每维三次的分数、提示词 sha256、三次原始响应、每条判分的证据 id，任何一次结果都可回溯。
+
+## 可复现与公平
+
+- agent 自己声明要复现哪些数（`reproduction.metrics`），判分器只核对，不猜；数字对不上就是复现失败，与报告怎么写无关。
+- 复现脚本以 `nobody` 降权、`--no-new-privs` 执行，reward 目录先 `chmod 700`，agent 代码碰不到判分通道。
+- judge 不可用时判分器报错退出（Harbor 记 verifier error），而不是静默给 0——基础设施故障不算 agent 的错。
+- 判分模型、base_url、采样次数写在每题 `rubric.toml`，不埋在代码里。
+
+## 已知限制
+
+- 轨迹传递（`artifacts` 里的 `/logs/agent/trajectory.json`）已在 Harbor 源码层面确认支持任意绝对路径的下载，但本机拉不到 `registry-1.docker.io`，端到端 Docker 验证未做。
+- judge 即使 `temperature=0` 也存在残余方差；取三次最小值已压低，若要完全确定需缓存响应做重放。
+- 本仓库**不随附 `solution/`**，可解性依赖真实跑通，当前尚未验证。
 
 ## 为什么不是上一版的 10 组
 
@@ -66,9 +89,15 @@
 
 ## 验证状态
 
-- `harbor lint`：10/10 通过。
-- `TaskConfig.model_validate_toml`：10/10 通过。
-- rewardkit 空工作区：10/10 得 0.0，无异常。
-- rewardkit 完整英文样例：01（小分子题）与 05（抗体题）均得 1.0，六个维度全部满分；样例只用于验证判分器，不作为参考答案分发。
-- judge 维度：用本地 mock OpenAI 兼容服务验证了三条路径——未启用时跳过且不改变分数、返回 `score=5/pass` 时通过、返回 `score=2/fail` 时整题 0.0。
-- 未做：用真实 `step-5` endpoint 跑 judge（没有可用 key）；端到端真实解题（让 agent 从零下载组学数据并完成 10 题）。这两步都依赖外网与较长运行时间，当前仓库不附带 solution。
+十题都已跑过判分器本身（本地 mock judge，非真实解题）。
+
+- `task.toml` 与 `rubric.toml` 解析：10/10 通过，每题 7 个维度、权重和 1.0。
+- 诚实轨迹 + 完整交付物：10/10 `reward = 1.0`，无门失败。
+- 空工作区：`reward = 0.0`，关键门全部报出具体缺失项。
+- 轨迹里 `curl` 了 pubmed 和 opentargets：`reward = 0.0`，`source_policy` 门给出 host 与证据编号。
+- judge 判定 `answer_lookup` 成立：`reward = 0.0`，整题失败。
+- 每维 2/5：`reward = 0.4`（加权后），说明连续分数可用。
+- judge 服务不可达：判分器非零退出，不写 0——交给 Harbor 记为 verifier error。
+- 官方 `check-separate-verifier.sh`：10/10 通过（artifacts、tests/Dockerfile、父目录齐全）。
+
+**未做**：真实 `step-5` endpoint 的判分（没有可用 key）；真实 Docker 端到端（本机拉不到 `registry-1.docker.io`）；让 agent 从零解题。这三项都需要外网与长时间运行。

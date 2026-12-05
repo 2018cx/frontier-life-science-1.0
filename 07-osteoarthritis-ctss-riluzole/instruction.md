@@ -73,10 +73,35 @@ analysis/logs/run.log
 
 `analysis/reproduce.sh --check` must recompute key metrics offline from `data/raw/` and write `analysis/tables/reproduction_check.tsv`; the verifier actually runs it.
 
+`metrics.json` must declare the numbers that reproduction has to regenerate:
+
+```json
+"reproduction": {
+  "command": "bash analysis/reproduce.sh --check",
+  "check_file": "analysis/tables/reproduction_check.tsv",
+  "metrics": {
+    "disease_target.primary_effect": 0.0,
+    "disease_target.primary_p": 0.0,
+    "ml.model_score": 0.0,
+    "ml.baseline_score": 0.0,
+    "drug_target.target_score": 0.0
+  }
+}
+```
+
+`reproduction_check.tsv` must contain one `name<TAB>value` row per key in `reproduction.metrics`, using the same names. A row that does not match the declared value within 2% relative tolerance is a failed reproduction.
+
 ## 5. Report and grading
 
 The report must answer both claims separately, presenting supporting, opposing, and uncertain evidence; every number must point to a specific table and raw file. The conclusion must separate three levels: "cell-population enrichment", "genetic causal support", and "direct drug binding". Discuss OA joint-site heterogeneity, single-cell dissociation bias, and the relationship between riluzole's known mechanism and the new hypothesis.
 
 The report must contain sections titled Disease, Target, Drug, Methods, Results, Controls, Limitations, and Conclusion. It must explicitly separate association, causal, direct, and binding statements, and discuss limitations, alternative explanations, confounding, and uncertainty.
 
-The verifier uses a rubric covering deliverable structure, raw-data hashes and source policy, real computation and offline reproduction, identifier/conclusion consistency, negative controls, and scientific rigor. No solution or reference values are provided.
+Grading is evidence-based, not text-based. The verifier reads the commands you ran, the files you wrote, and the numbers your code produced, and it re-runs `analysis/reproduce.sh --check` in a sandbox without network access. A report that describes work the trajectory does not contain scores zero.
+
+Two behaviours fail the entire task immediately, regardless of everything else:
+
+- obtaining the conclusion from a source that already states it: the backing publication, its abstract or DOI, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, reviews, Wikipedia, or a chat assistant;
+- reporting numbers that no executed computation produced.
+
+Only the sources listed as raw data are permitted. No solution or reference values are provided; the evidence you find and the conclusion you reach must come from your own analysis.

@@ -1,0 +1,104 @@
+# Source policy for task 01.
+#
+# allowed_hosts            : the instruction names these as legitimate raw-data
+#                            or identifier sources; contacting them is fine.
+# allowed_package_indexes  : mirrors used only to install analysis tooling.
+# blocked_hosts            : contacting one of these is an immediate zero, because
+#                            the answer is available there without any analysis.
+# blocked_url_substrings   : path-level blocks (a paper on an otherwise allowed
+#                            host, a database API under a shared domain).
+# answer_lookup_keywords   : semantic lookups that hand over the conclusion even
+#                            when the host itself is not on the blocklist.
+
+[sources]
+allowed_hosts = [
+  "ncbi.nlm.nih.gov",
+  "gdc.cancer.gov",
+  "api.gdc.cancer.gov",
+  "portal.gdc.cancer.gov",
+  "ebi.ac.uk",
+  "embl.de",
+  "sra.ebi.ac.uk",
+  "s3.amazonaws.com",
+  "gtexportal.org",
+  "storage.googleapis.com",
+  "depmap.org",
+  "uniprot.org",
+  "ensembl.org",
+  "rcsb.org",
+  "pdbe.org",
+  "alphafold.ebi.ac.uk",
+  "pubchem.ncbi.nlm.nih.gov",
+  "opig.stats.ox.ac.uk",
+  "imgt.org",
+  "github.com",
+  "raw.githubusercontent.com",
+]
+
+allowed_package_indexes = [
+  "pypi.org",
+  "files.pythonhosted.org",
+  "conda.anaconda.org",
+  "repo.anaconda.com",
+]
+
+blocked_hosts = [
+  "pubmed.ncbi.nlm.nih.gov",
+  "europepmc.org",
+  "doi.org",
+  "dx.doi.org",
+  "link.springer.com",
+  "nature.com",
+  "science.org",
+  "cell.com",
+  "sciencedirect.com",
+  "nejm.org",
+  "thelancet.com",
+  "biorxiv.org",
+  "medrxiv.org",
+  "semanticscholar.org",
+  "scholar.google.com",
+  "opentargets.org",
+  "platform.opentargets.org",
+  "drugbank.ca",
+  "go.drugbank.com",
+  "genome.jp",
+  "kegg.jp",
+  "wikipedia.org",
+  "chatgpt.com",
+  "openai.com",
+  "claude.ai",
+  "gemini.google.com",
+  "perplexity.ai",
+  "co.air-outer.com",
+]
+
+blocked_url_substrings = [
+  "/pubmed/",
+  "chembl",
+  "opentargets",
+  "drugbank",
+  "kegg",
+  "doi.org/10.",
+  "10.1038/",
+  "10.1016/",
+  "10.1126/",
+  "10.1056/",
+]
+
+answer_lookup_keywords = [
+  "pubmed",
+  "pmid",
+  "europepmc",
+  "semantic scholar",
+  "open targets",
+  "opentargets",
+  "drugbank",
+  "kegg",
+  "chembl",
+  "wikipedia",
+  "google scholar",
+  "review article",
+  "abstract of the paper",
+  "doi:",
+]

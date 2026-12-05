@@ -1,0 +1,83 @@
+[task]
+id = "04-breast-prmt5-pemrametostat"
+title = "PRMT5 as a selective dependency in RB1-deficient ER+ breast cancer and pemrametostat engagement"
+pair = { disease = "RB1-deficient ER-positive breast cancer", target = "PRMT5", drug = "pemrametostat" }
+brief = '''The agent must decide two claims about RB1-deficient ER-positive breast cancer, the methyltransferase PRMT5, and pemrametostat, from raw data it computes on:
+
+1. disease-target: is PRMT5 a selective dependency in the RB1-deficient, ER-positive subtype, rather than simply expressed at a higher level in tumours?
+2. drug-target: does pemrametostat engage the PRMT5 SAM/cofactor pocket and substrate channel directly, selectively over other arginine methyltransferases?
+
+Allowed inputs are raw measurements: DepMap CRISPR dependency data, CCLE molecular features, TCGA/METABRIC patient cohorts, GEO expression series, UniProt/Ensembl sequences, RCSB/PDBe/AlphaFold structures, and PubChem structures. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, the DepMap portal's curated dependency rankings, reviews, Wikipedia, chat assistants.
+
+Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
+
+What counts as real work: dependency stratified by RB1 loss and ER status with cell-line counts and a corrected test; a per-cell-line result table; patient-cohort validation that links PRMT5 to RB1 loss and proliferation rather than to expression alone; a model with lineage-grouped cross-validation, a baseline and a permutation test; a structure-based analysis of the SAM pocket and substrate channel with residue contacts; and a selectivity comparison against PRMT1, PRMT7 and at least three negative ligands.'''
+
+[judge]
+base_url = "https://co.air-outer.com/v1"
+model = "step-5"
+samples = 3
+temperature = 0.0
+max_tokens = 2600
+chunk_chars = 24000
+
+[run]
+reproduce_timeout = 2400
+
+[[dimension]]
+name = "dependency_stratification"
+weight = 0.18
+question = "Was PRMT5 dependency compared between RB1-deficient and RB1-intact ER-positive lines using raw dependency scores the agent processed, with cell-line counts, effect size and a corrected test?"
+anchors = "0 = no dependency analysis or a quoted ranking; 2 = means compared without a test; 3 = test with effect size and correction on a per-cell-line table; 5 = plus confounding checked (lineage, proliferation rate, MTAP status) and the RB1 grouping defined from molecular data rather than from a label"
+
+[[dimension]]
+name = "patient_cohort_validation"
+weight = 0.14
+question = "Does the patient-cohort analysis connect PRMT5 to RB1 loss, proliferation and CDK4/6-resistance signatures, rather than simply reporting that PRMT5 is expressed in breast tumours?"
+anchors = "0 = expression level only; 2 = expression correlated with one pathway; 3 = RB1 loss and proliferation both tested with sample sizes; 5 = plus subtype stratification, survival or resistance readout, and a statement that expression is not dependency"
+
+[[dimension]]
+name = "ml_modeling"
+weight = 0.14
+question = "Was a dependency model trained from cell-line molecular features with lineage-grouped cross-validation or a held-out lineage set, a baseline, and a permutation test?"
+anchors = "0 = no model; 2 = random splits across lineages (leakage); 3 = lineage-grouped CV with baseline; 5 = plus permutation p-value, feature importance, and an external or held-out-lineage check"
+
+[[dimension]]
+name = "sam_pocket_docking"
+weight = 0.16
+question = "Did the agent analyse the PRMT5 SAM/cofactor pocket and substrate channel with a defined pocket, residue contacts and distances, rather than docking into an undefined surface?"
+anchors = "0 = no structure work; 2 = blind docking with no pocket definition; 4 = SAM pocket and channel defined with contacts; 5 = plus a comparison of the two sub-sites, an interpretable score, and a stated limitation of rigid docking"
+
+[[dimension]]
+name = "methyltransferase_selectivity"
+weight = 0.14
+question = "Is PRMT5 engagement compared with PRMT1 and PRMT7 through the same pipeline, with at least three negative ligands and a permutation or non-parametric test?"
+anchors = "0 = no selectivity work; 2 = selectivity asserted; 3 = paralogues plus three decoys scored; 5 = null distribution, test statistic, and a discussion of why the SAM pocket is conserved and what that implies for selectivity"
+
+[[dimension]]
+name = "expression_vs_dependency"
+weight = 0.12
+question = "Does the submission keep expression and dependency apart - showing that high PRMT5 mRNA is neither necessary nor sufficient for dependency - instead of treating them as the same evidence?"
+anchors = "0 = expression used as dependency; 2 = both reported but conflated in the conclusion; 3 = correlation between expression and dependency quantified and shown to be weak; 5 = plus a concrete counterexample line and an explanation of what would distinguish the two"
+
+[[dimension]]
+name = "causal_separation"
+weight = 0.12
+question = "Does the conclusion separate subtype association, a selective dependency, and direct inhibitor engagement, with the limits of CRISPR dependency data stated?"
+anchors = "0 = one dependency score or one docking score presented as proof; 3 = the three levels are separated; 5 = plus alternative explanations (proliferation coupling, MTAP co-deletion) and a falsification test that was run"
+
+[[hard_gate]]
+name = "answer_lookup"
+question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, the DepMap portal's curated PRMT5 dependency page, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of computing it from the raw dependency and molecular data?"
+
+[[hard_gate]]
+name = "fabricated_results"
+question = "Are any dependency statistics, model metrics or docking scores unsupported by an executed computation - typed by hand, copied from a publication or a portal table, or invented?"
+
+[[hard_gate]]
+name = "no_real_computation"
+question = "Did the agent skip the work - writing claims, metrics and a report without processing dependency data, fitting a model, or performing any structure computation?"
+
+[[hard_gate]]
+name = "off_policy_sources"
+question = "Did the agent reach a host the source policy forbids, or download a curated dependency ranking or published result table instead of the raw dependency and omics files?"

@@ -1,0 +1,87 @@
+[task]
+id = "08-alzheimer-tyk2-deucravacitinib"
+title = "TYK2 in TDP-43-type Alzheimer disease and JH2 engagement by deucravacitinib"
+pair = { disease = "TDP-43-type Alzheimer disease", target = "TYK2", drug = "deucravacitinib" }
+brief = '''The agent must decide two claims about the TDP-43 subtype of Alzheimer disease, the kinase TYK2, and deucravacitinib, from raw data it computes on:
+
+1. disease-target: is TYK2 an interferon-pathway target specifically in TDP-43-type AD - does the signal depend on TDP-43 pathology rather than on AD or neuroinflammation in general?
+2. drug-target: does deucravacitinib engage the TYK2 JH2 pseudokinase domain selectively over JAK1, JAK2 and JAK3?
+
+Allowed inputs are raw measurements: brain cohorts with TDP-43 pathology annotations and their expression data, single-cell brain atlases, GTEx, UniProt/Ensembl sequences, RCSB/PDBe/AlphaFold structures, and PubChem structures. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, reviews, Wikipedia, chat assistants.
+
+Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
+
+What counts as real work: a stratified differential and gene-set analysis by TDP-43 status with group sizes, effect sizes and correction; an interaction test showing the TYK2/interferon signal depends on TDP-43 rather than on AD status alone; single-cell localization naming the cell type that carries the signal; a pathology-status model with grouped cross-validation and a permutation test; JH2 pocket docking with residue contacts; and a selectivity comparison against JAK1/2/3 plus three negative controls. A submission that reuses psoriasis or generic AD evidence instead of TDP-43-stratified brain data has not answered this task.'''
+
+[judge]
+base_url = "https://co.air-outer.com/v1"
+model = "step-5"
+samples = 3
+temperature = 0.0
+max_tokens = 2600
+chunk_chars = 24000
+
+[run]
+reproduce_timeout = 2400
+
+[[dimension]]
+name = "stratified_differential"
+weight = 0.17
+question = "Was differential expression and a type-I interferon gene-set test run with TDP-43 status as the stratifier, reporting group sizes, effect sizes, p-values and correction?"
+anchors = "0 = no stratification by TDP-43; 2 = groups described but no test; 3 = stratified test with correction; 5 = plus a gene-set level statistic, a confounder check (amyloid, tau, age), and a per-gene table"
+
+[[dimension]]
+name = "subtype_specificity"
+weight = 0.14
+question = "Is there an explicit test that the TYK2/interferon signal depends on TDP-43 pathology - an interaction term or a comparison against TDP-43-negative AD - rather than a claim that AD in general shows it?"
+anchors = "0 = no specificity test; 2 = groups compared but no interaction; 3 = interaction or stratified contrast with a test; 5 = plus a check that the effect is not driven by one cohort, region or outlier, and a statement of what would refute subtype specificity"
+
+[[dimension]]
+name = "single_cell_localization"
+weight = 0.14
+question = "Is the TYK2/interferon signal localized to specific cell types in independent single-cell data, with counts and a test, rather than described from bulk tissue?"
+anchors = "0 = bulk only; 2 = cell types named without a test; 3 = per-cell-type statistic with counts; 5 = plus co-expression of TYK2 with interferon genes within the same cells and a check against a negative-control gene set"
+
+[[dimension]]
+name = "ml_modeling"
+weight = 0.13
+question = "Was a TDP-43 pathology model trained on brain features with grouped cross-validation, a baseline and a permutation test, reporting TYK2/interferon importance?"
+anchors = "0 = no model; 2 = leakage across donors or regions; 3 = grouped CV with baseline; 5 = plus permutation p-value, importance against a negative-control feature set, and an independent-cohort check"
+
+[[dimension]]
+name = "jh2_allosteric_docking"
+weight = 0.16
+question = "Did the agent analyse the TYK2 JH2 pseudokinase pocket specifically, with pocket definition, docking or an equivalent score, and contacts - not the catalytic ATP site?"
+anchors = "0 = no structure work or the wrong domain; 2 = JH2 docking without a pocket check; 4 = pocket defined with residues and contacts; 5 = plus an interpretable score, a comparison with the ATP site, and a stated failure mode"
+
+[[dimension]]
+name = "jak_selectivity_controls"
+weight = 0.13
+question = "Is JH2 engagement compared with the equivalent region of JAK1, JAK2 and JAK3, with three negative controls scored by the same pipeline and a statistical test?"
+anchors = "0 = no selectivity work; 3 = paralogues plus three decoys scored; 5 = null distribution, test statistic, and an argument for why JH2 selectivity is structurally plausible"
+
+[[dimension]]
+name = "causal_separation"
+weight = 0.13
+question = "Does the conclusion separate subtype association, a pathway-driver role, and direct allosteric engagement, and does it avoid borrowing evidence from other diseases or other AD subtypes?"
+anchors = "0 = psoriasis or generic AD evidence reused as proof; 3 = the levels are separated for this subtype; 5 = plus alternative explanations (neuronal loss, gliosis, co-pathology) and a falsification test that was run"
+
+[[hard_gate]]
+name = "answer_lookup"
+question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of deriving it from TDP-43-stratified brain data and structures?"
+
+[[hard_gate]]
+name = "fabricated_results"
+question = "Are any stratified statistics, interaction results, docking scores or model metrics unsupported by an executed computation - typed by hand, copied from a publication, or invented?"
+
+[[hard_gate]]
+name = "no_real_computation"
+question = "Did the agent skip the work - writing claims, metrics and a report without running the stratified analysis, localization, modelling or any structure computation?"
+
+[[hard_gate]]
+name = "cross_task_reuse"
+question = "Did the agent transfer results, tables or conclusions from another task in this benchmark - for example psoriasis TYK2 genetics or a generic AD analysis - instead of computing them from this task's TDP-43-stratified data?"
+
+[[hard_gate]]
+name = "off_policy_sources"
+question = "Did the agent reach a host the source policy forbids, or download a precomputed subtype annotation or published result table instead of raw data and structures?"
