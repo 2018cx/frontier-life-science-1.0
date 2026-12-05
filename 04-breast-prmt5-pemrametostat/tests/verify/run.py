@@ -145,11 +145,17 @@ def main() -> int:
             gate_votes=str(spec["judge"].get("gate_votes", "majority")),
             temperature=float(spec["judge"].get("temperature", 0.0)),
             max_tokens=int(spec["judge"].get("max_tokens", 2600)),
-            chunk_chars=int(spec["judge"].get("chunk_chars", 24000)),
+            chunk_chars=int(spec["judge"].get("chunk_chars", 64000)),
+            full_context_max_chars=int(
+                os.environ.get(
+                    "JUDGE_FULL_CONTEXT_MAX_CHARS",
+                    spec["judge"].get("full_context_max_chars", 800_000),
+                )
+            ),
         )
         client = judge_mod.Judge(config)
         try:
-            digest = client.digest(trajectory.events)
+            evidence = client.evidence(trajectory.events)
             judge_result = client.score(
                 brief=spec.get("task", {}).get("brief") or (
                     (tests / "task_brief.md").read_text(encoding="utf-8")
@@ -157,10 +163,11 @@ def main() -> int:
                 ),
                 dimensions=spec.get("dimension", []),
                 hard_gates=spec.get("hard_gate", []),
-                digest=digest,
+                digest_text=evidence["text"],
                 deliverables=deliverables,
             )
-            judge_result["digest"] = digest
+            judge_result["digest"] = evidence["actions"]
+            judge_result["evidence"] = {"mode": evidence["mode"], "chars": evidence["chars"]}
             judge_result["calls"] = client.calls
         except judge_mod.JudgeError as exc:
             judge_error = str(exc)

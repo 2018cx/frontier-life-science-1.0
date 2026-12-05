@@ -70,7 +70,8 @@
 
 **3. 轨迹 judge（LLM）**
 
-- 按 24k 字符分块，把轨迹压成带证据编号的动作列表（download / compute / write / inspect / lookup / claim），单条工具调用最多保留 4000 字符。
+- 轨迹不超过 80 万字符（约 20 万 token）时**整条原样进 prompt**，保留每一步的命令、输出和 `eNNNN` 证据编号，不做摘要；超过才按 64k 字符分块压缩成动作列表（download / compute / write / inspect / lookup / claim）。单条工具调用最多保留 4000 字符。
+- 阈值可按题或按环境变量 `JUDGE_FULL_CONTEXT_MAX_CHARS` 调整；step-5 有 1M 窗口，调到 200 万字符也能放下，代价是每次 trial 三份采样都要重新付费。
 - 再拿压缩证据 + 交付物摘要 + 本题 rubric + `SIGNALS` 打分，`temperature=0`、3 次采样、每维取最小值。
 - 七个维度逐题手写，权重和 1.0；四个硬门（`answer_lookup`、`fabricated_results`、`no_real_computation`、`off_policy_sources`）按多数票（2/3）触发，08 另加 `cross_task_reuse`。
 - 注入防护：报告、表格、工具输出里的 `<DELIVERABLES>` 一类分隔符会被替换掉，避免伪造段落结构。
@@ -103,6 +104,7 @@ export JUDGE_MODEL=step-5                            # 可选
 
 - 轨迹在 agent 容器里可写。`collect` 在 agent 停止后执行，能挡住运行中的改写，但挡不住 agent 事先挂一个后台进程盯着改。要彻底解决，需要 Harbor 把宿主侧轨迹直接挂进 verifier；当前版本不支持。
 - judge 即使 `temperature=0` 也有残余方差，三次取最小只是压低；重打分（`harbor job regrade`）不会逐位复现同一个 reward。
+- 满上下文模式很贵：一条 80 万字符的轨迹约 20 万 token，三次采样就是 60 万输入 token/题。训练侧建议用环境变量把它压到 20 万字符，评测侧再放开。
 - 没有 `solution/`，也没有跑过 oracle / nop / 变异探针。可解性与区分度都还没有实证。
 - 真实 Docker 端到端未跑（本机拉不到 `registry-1.docker.io`），`collect` 与 artifact 传递只做了代码层核对。
 - 未拿到你提过的“158 个禁用站点”清单，当前是 29 条通用禁用主机 + 路径片段。

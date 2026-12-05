@@ -9,7 +9,8 @@ model = "step-5"
 samples = 3
 temperature = 0.0
 max_tokens = 2600
-chunk_chars = 24000
+chunk_chars = 64000
+full_context_max_chars = 800000
 gate_votes = "majority"
 
 [run]
