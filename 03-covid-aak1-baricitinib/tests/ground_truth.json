@@ -1,0 +1,35 @@
+{
+  "task_id": "03-covid-aak1-baricitinib",
+  "disease": {
+    "name": "COVID-19",
+    "name_zh": "新型冠状病毒感染",
+    "id": "MONDO:0100096"
+  },
+  "target": {
+    "symbol": "AAK1",
+    "ensembl": "ENSG00000115977",
+    "uniprot": "Q2M2I8"
+  },
+  "drug": {
+    "name": "baricitinib",
+    "name_zh": "巴瑞替尼",
+    "pubchem_cid": 44205240
+  },
+  "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
+  "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
+  "required_concepts": [
+    ["endocytosis", "内吞"],
+    ["NAK", "nak 家族"],
+    ["JAK", "jak1"],
+    ["kinase", "激酶"],
+    ["AP2", "adaptin", "衔接蛋白"],
+    ["negative control", "阴性对照"]
+  ],
+  "raw_data_hints": [
+    "COVID-19 patient respiratory or PBMC transcriptome with severity metadata",
+    "an independent infection model or single-cell dataset",
+    "human AAK1 and JAK1/2 structures",
+    "PubChem baricitinib SDF"
+  ],
+  "grading_notes": "AAK1 antiviral entry and JAK1/2 anti-cytokine effects are different mechanisms. The verifier checks that the report separates them and does not claim clinical causality from docking."
+}

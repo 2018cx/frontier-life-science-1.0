@@ -1,0 +1,35 @@
+{
+  "task_id": "10-covid-parp1-cvl218",
+  "disease": {
+    "name": "COVID-19",
+    "name_zh": "新型冠状病毒感染",
+    "id": "MONDO:0100096"
+  },
+  "target": {
+    "symbol": "PARP1",
+    "ensembl": "ENSG00000143799",
+    "uniprot": "P09874"
+  },
+  "drug": {
+    "name": "CVL218",
+    "name_zh": "CVL218",
+    "pubchem_cid": 71488522
+  },
+  "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
+  "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
+  "required_concepts": [
+    ["PARP", "parp1"],
+    ["nucleocapsid", "核衣壳"],
+    ["inflammation", "炎症"],
+    ["innate", "先天免疫"],
+    ["docking", "对接"],
+    ["negative control", "阴性对照"]
+  ],
+  "raw_data_hints": [
+    "COVID-19 patient transcriptome with severity metadata",
+    "an independent SARS-CoV-2 infection model",
+    "PARP1 catalytic domain structure and PubChem CVL218 SDF",
+    "a PARP inhibitor negative-control set"
+  ],
+  "grading_notes": "The paper proposes two mechanisms (PARP1 inhibition and N-protein binding). The report must not collapse them into one, and must state that the drug is phase I."
+}

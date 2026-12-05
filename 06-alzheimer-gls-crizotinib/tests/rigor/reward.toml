@@ -1,0 +1,3 @@
+[scoring.rigor]
+aggregation = "threshold"
+threshold = 0.80

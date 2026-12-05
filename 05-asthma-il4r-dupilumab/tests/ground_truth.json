@@ -1,0 +1,35 @@
+{
+  "task_id": "05-asthma-il4r-dupilumab",
+  "disease": {
+    "name": "asthma",
+    "name_zh": "哮喘",
+    "id": "MONDO:0004979"
+  },
+  "target": {
+    "symbol": "IL4R",
+    "ensembl": "ENSG00000077238",
+    "uniprot": "P24394"
+  },
+  "drug": {
+    "name": "dupilumab",
+    "name_zh": "度普利尤单抗",
+    "pubchem_cid": null
+  },
+  "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
+  "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
+  "required_concepts": [
+    ["epitope", "表位"],
+    ["IL-13", "il13"],
+    ["Th2", "th2"],
+    ["colocalization", "colocalisation", "共定位"],
+    ["antibody", "抗体"],
+    ["negative control", "阴性对照"]
+  ],
+  "raw_data_hints": [
+    "asthma case-control GWAS summary statistics and an independent replication cohort",
+    "plasma pQTL summary statistics for IL4R",
+    "IL-4/IL-4R-alpha complex structure or predicted IL4R extracellular domain",
+    "dupilumab heavy/light chain sequence and epitope information"
+  ],
+  "grading_notes": "This is an antibody task: a small-molecule docking score is not acceptable evidence. The verifier accepts interface/epitope analysis and requires the IL-4R-alpha shared-chain mechanism to be discussed."
+}

@@ -1,0 +1,55 @@
+version = "1.0"
+
+[metadata]
+author_name = "rsi-bio"
+author_email = "rsi@example.com"
+difficulty = "hard"
+category = "computational-biology"
+tags = ["harbor", "bioinformatics", "machine-learning", "structural-biology", "proof", "rubric", "raw-data", "covid19", "host-kinase"]
+expert_time_estimate_min = 360
+
+[agent]
+timeout_sec = 7200.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 6144
+storage_mb = 20480
+gpus = 0
+network_mode = "allowlist"
+allowed_hosts = [
+  "www.ncbi.nlm.nih.gov",
+  "ftp.ncbi.nlm.nih.gov",
+  "geo.ncbi.nlm.nih.gov",
+  "api.gdc.cancer.gov",
+  "portal.gdc.cancer.gov",
+  "gdc.cancer.gov",
+  "www.ebi.ac.uk",
+  "ftp.ebi.ac.uk",
+  "ena.embl.de",
+  "ftp.sra.ebi.ac.uk",
+  "sra-pub-run-odp.s3.amazonaws.com",
+  "gtexportal.org",
+  "storage.googleapis.com",
+  "depmap.org",
+  "rest.uniprot.org",
+  "rest.ensembl.org",
+  "ftp.ensembl.org",
+  "files.rcsb.org",
+  "data.rcsb.org",
+  "search.rcsb.org",
+  "alphafold.ebi.ac.uk",
+  "pubchem.ncbi.nlm.nih.gov",
+  "pypi.org",
+  "files.pythonhosted.org"
+]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "public"
+docker_image = "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"

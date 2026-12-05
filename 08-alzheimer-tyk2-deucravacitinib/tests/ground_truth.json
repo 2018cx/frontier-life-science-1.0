@@ -1,0 +1,35 @@
+{
+  "task_id": "08-alzheimer-tyk2-deucravacitinib",
+  "disease": {
+    "name": "Alzheimer disease",
+    "name_zh": "阿尔茨海默病",
+    "id": "MONDO:0004975"
+  },
+  "target": {
+    "symbol": "TYK2",
+    "ensembl": "ENSG00000105397",
+    "uniprot": "P29597"
+  },
+  "drug": {
+    "name": "deucravacitinib",
+    "name_zh": "氘可来昔替尼",
+    "pubchem_cid": 134821691
+  },
+  "accepted_disease_verdicts": ["supported", "supported_with_caveat"],
+  "accepted_drug_verdicts": ["supported", "supported_with_caveat"],
+  "required_concepts": [
+    ["interferon", "干扰素"],
+    ["TDP-43", "tdp43"],
+    ["pseudokinase", "假激酶"],
+    ["CRISPR", "crispr"],
+    ["microglia", "小胶质"],
+    ["negative control", "阴性对照"]
+  ],
+  "raw_data_hints": [
+    "AD brain transcriptome stratified by TDP-43 pathology or cryptic exon burden",
+    "an independent AD brain single-nucleus dataset",
+    "TYK2 JH2 structure and PubChem deucravacitinib SDF",
+    "a type-I interferon pathway gene set"
+  ],
+  "grading_notes": "This claim is supported by a preprint-level chain. The report must state the evidence tier and must not generalize from TDP-43-associated AD to all AD."
+}
