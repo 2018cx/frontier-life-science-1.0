@@ -41,10 +41,22 @@
     ├── provenance/             # 原始数据哈希与来源政策
     ├── computation/            # 真实计算与离线复现
     ├── claims/                 # 标识符、结论方向、证据指向
-    └── rigor/                  # 阴性对照、正交证据、局限性
+    ├── rigor/                  # 阴性对照、正交证据、局限性
+    └── judge/                  # 可选 LLM judge：报告论证是否由证据支撑
 ```
 
-判分维度：`structure`（all-pass）、`provenance`（all-pass）、`computation`（threshold 0.85）、`claims`（all-pass）、`rigor`（threshold 0.80），根级 `all-pass`。
+判分维度：`structure`（all-pass）、`provenance`（all-pass）、`computation`（threshold 0.85）、`claims`（all-pass）、`rigor`（threshold 0.80）、`judge`（all-pass，默认跳过），根级 `all-pass`。
+
+## LLM judge（可选）
+
+确定性 rubric 只能检查“该交的东西交了、数字对得上、有对照”，不能判断生物学论证是否真的成立。`tests/judge/` 补这一层，但默认关闭，保证离线可复现。
+
+- 启用方式：设置 `JUDGE_API_KEY`；或显式设置 `JUDGE_ENABLED=1`。未设置时 judge 维度直接跳过并记 1.0。
+- 连接参数：`JUDGE_BASE_URL` 默认 `https://co.air-outer.com/v1`，`JUDGE_MODEL` 默认 `step-5`，均可用环境变量覆盖。
+- 判定逻辑：每份报告采样 2 次（`temperature=0`），要求两次都 `score >= 4`、`verdict = pass`、引用至少 2 个真实 evidence id，且 JSON 结构合法。任一次不满足即该维度 0 分。
+- 失败策略：API 连续 3 次失败会判 judge 维度 0 分（fail-closed），不会静默放行。
+- 安全：密钥只从环境变量读，不写入仓库；报告中的指令性文本会被分隔符包裹并要求 judge 忽略，降低 prompt injection 风险。
+- 成本：每题每次判分 2 次调用，输入包含 claims、metrics、表格摘要和报告正文（截断到 16000 字符）。
 
 ## 为什么不是上一版的 10 组
 
@@ -57,5 +69,6 @@
 - `harbor lint`：10/10 通过。
 - `TaskConfig.model_validate_toml`：10/10 通过。
 - rewardkit 空工作区：10/10 得 0.0，无异常。
-- rewardkit 完整英文样例：01（小分子题）与 05（抗体题）均得 1.0，五个维度全部满分；样例只用于验证判分器，不作为参考答案分发。
-- 未做：端到端真实解题（让 agent 从零下载组学数据并完成 10 题）。这一步依赖外网与较长运行时间，当前仓库不附带 solution。
+- rewardkit 完整英文样例：01（小分子题）与 05（抗体题）均得 1.0，六个维度全部满分；样例只用于验证判分器，不作为参考答案分发。
+- judge 维度：用本地 mock OpenAI 兼容服务验证了三条路径——未启用时跳过且不改变分数、返回 `score=5/pass` 时通过、返回 `score=2/fail` 时整题 0.0。
+- 未做：用真实 `step-5` endpoint 跑 judge（没有可用 key）；端到端真实解题（让 agent 从零下载组学数据并完成 10 题）。这两步都依赖外网与较长运行时间，当前仓库不附带 solution。
