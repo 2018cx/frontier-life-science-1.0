@@ -93,6 +93,29 @@ export JUDGE_MODEL=step-5                            # 可选
 
 `task.toml` 里 `[verifier.env]` 用 `${JUDGE_API_KEY}` 模板让 Harbor 在启动 verifier 时解析，凭据不落仓库、不进镜像。没有 key 时判分器拒绝打分并报错，而不是把所有人判 0。Harbor 的 job 日志会按敏感变量名擦除这个值。
 
+## 跑一条 codex 基线
+
+十题一次性跑完的配置在 `bench/codex-step5.job.yaml`：agent 用 codex，模型走 `co.air-outer.com` 的 `step-5`，判分也用同一个 key。
+
+```bash
+cp .env.example .env      # 填 OPENAI_API_KEY 与 JUDGE_API_KEY
+./bench/run.sh            # 十题、每题一次、串行
+python3 bench/plot_scores.py   # 取最新 job，出 PNG + CSV
+```
+
+`.env` 不要提交（已在 `.gitignore`）。`run.sh` 会把文件传给 Harbor，`task.toml` 里 `${JUDGE_API_KEY}` 在 verifier 启动时才解析。
+
+冒烟只跑一题、把 agent 预算压到 12 分钟，用来确认 codex 与 `step-5` 的 Responses API 能对上：
+
+```bash
+ENV_FILE=.env harbor run -p 01-ipf-tnik-rentosertib -a codex -m step-5 \
+  --base-url https://co.air-outer.com/v1 --agent-timeout-multiplier 0.1 -y
+```
+
+两台容器的资源是 6 GB（agent）+ 4 GB（verifier），8 GB 的 Docker VM 只能串行；不过 `n_concurrent_trials` 可以按机器改。单题上限 2 小时，十题最坏 20 小时，夜里跑。
+
+镜像里预装了 codex 0.174.0（node 20 + npm），`tests/Dockerfile` 用固定 digest 的 `python:3.12-slim`；两层都用 `https://deb.debian.org`，因为本机的代理会拦掉 80 端口的 apt。
+
 ## 可复现与公平
 
 - agent 自己声明要复现哪些数，判分器只核对；数字对不上就是复现失败。
@@ -106,7 +129,7 @@ export JUDGE_MODEL=step-5                            # 可选
 - judge 即使 `temperature=0` 也有残余方差，三次取最小只是压低；重打分（`harbor job regrade`）不会逐位复现同一个 reward。
 - 满上下文模式很贵：一条 80 万字符的轨迹约 20 万 token，三次采样就是 60 万输入 token/题。训练侧建议用环境变量把它压到 20 万字符，评测侧再放开。
 - 没有 `solution/`，也没有跑过 oracle / nop / 变异探针。可解性与区分度都还没有实证。
-- 真实 Docker 端到端未跑（本机拉不到 `registry-1.docker.io`），`collect` 与 artifact 传递只做了代码层核对。
+- 真实 Docker 端到端只跑到 nop：镜像构建、`collect` 把轨迹快照进 `/app/proof`、artifact 上传、verifier 容器内判分、`reward.json` 落盘都已验证；带 codex 的完整 trial 还没跑。
 - 未拿到你提过的“158 个禁用站点”清单，当前是 29 条通用禁用主机 + 路径片段。
 
 ## 为什么不是上一版的 10 组
@@ -131,4 +154,4 @@ export JUDGE_MODEL=step-5                            # 可选
 - 无 key：非零退出，不写 reward；judge 不可达：非零退出，不写 reward。
 - 官方 `check-separate-verifier.sh`、`check-task-structure.sh`：10/10 通过。
 
-**未做**：真实 `step-5` 判分、真实 Docker 端到端、oracle/nop/变异探针、真实 agent 解题。
+**未做**：真实 `step-5` 判分、真实 agent 解题、oracle/变异探针。Docker 侧已用 nop + 容器内 mock judge 打通到 reward。

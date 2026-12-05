@@ -1,0 +1,31 @@
+schema_version: 1
+
+# One job = ten tasks, one agent, one judge. Run from the repository root:
+#   harbor run -c bench/codex-step5.job.yaml --env-file .env
+job_name: frontier-codex-step5
+jobs_dir: jobs
+n_attempts: 1
+# The task containers ask for 6 GB and the verifier for 4 GB; on an 8 GB
+# Docker VM only one trial fits at a time.
+n_concurrent_trials: 1
+
+agents:
+  - name: codex
+    model_name: step-5
+    base_url: https://co.air-outer.com/v1
+    kwargs:
+      # The hosted web-search tool would bypass the container allowlist and let
+      # the agent read PubMed/Europe PMC without downloading anything.
+      disable_web_search: true
+
+tasks:
+  - path: 01-ipf-tnik-rentosertib
+  - path: 02-psoriasis-tyk2-deucravacitinib
+  - path: 03-covid-aak1-baricitinib
+  - path: 04-breast-prmt5-pemrametostat
+  - path: 05-asthma-il4r-dupilumab
+  - path: 06-alzheimer-gls-crizotinib
+  - path: 07-osteoarthritis-ctss-riluzole
+  - path: 08-alzheimer-tyk2-deucravacitinib
+  - path: 09-mesothelioma-bub1-bay1816032
+  - path: 10-covid-parp1-cvl218
