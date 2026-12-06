@@ -2,12 +2,16 @@ schema_version: 1
 
 # One job = ten tasks, one agent, one judge. Run from the repository root:
 #   harbor run -c bench/codex-step5.job.yaml --env-file .env
-job_name: frontier-codex-step5
+job_name: frontier-codex-step5-v4
 jobs_dir: jobs
 n_attempts: 1
 # The task containers ask for 6 GB and the verifier for 4 GB; on an 8 GB
 # Docker VM only one trial fits at a time.
 n_concurrent_trials: 1
+
+environment:
+  extra_docker_compose:
+    - bench/egress-chain.yaml
 
 agents:
   - name: codex
@@ -17,6 +21,17 @@ agents:
       # The hosted web-search tool would bypass the container allowlist and let
       # the agent read PubMed/Europe PMC without downloading anything.
       disable_web_search: true
+      config:
+        model_provider: step5_http
+        model_context_window: 1000000
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          step5_http:
+            name: Step5 HTTP
+            base_url: https://co.air-outer.com/v1
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
 
 tasks:
   - path: 01-ipf-tnik-rentosertib

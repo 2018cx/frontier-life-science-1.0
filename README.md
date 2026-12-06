@@ -116,6 +116,16 @@ ENV_FILE=.env harbor run -p 01-ipf-tnik-rentosertib -a codex -m step-5 \
 
 镜像里预装了 codex 0.174.0（node 20 + npm），`tests/Dockerfile` 用固定 digest 的 `python:3.12-slim`；两层都用 `https://deb.debian.org`，因为本机的代理会拦掉 80 端口的 apt。
 
+### 本机网络：Clash + Harbor egress sidecar
+
+Harbor 的 egress sidecar 用 gost 做透明代理，默认带 `so_mark: 114514` 绕过宿主 Clash 直连，所以 NCBI 这类站点在容器里会 TLS reset。本机跑通的做法是把 sidecar 的出网接到宿主 Clash：
+
+1. Clash Verge 开「全局代理」，并允许局域网（`allow-lan: true`、`bind-address: "*"`），监听 `0.0.0.0:7897`。
+2. `bench/egress-entrypoint.sh` 是 sidecar 原入口的副本，只在 gost 启动命令上加了 `-F "$GOST_FORWARD"`。
+3. `bench/egress-chain.yaml` 把这个脚本挂进 sidecar，并设 `GOST_FORWARD=http://host.docker.internal:7897`；`bench/codex-step5.job.yaml` 的 `environment.extra_docker_compose` 引用它。
+
+这样容器内所有出网（包括 codex 访问 `co.air-outer.com`）都经 gost → 宿主 Clash，allowlist 仍然由 sidecar 的 nftables 执行。验证：`docker exec <task>-main-1 curl -sS -o /dev/null -w '%{http_code}' https://ftp.ncbi.nlm.nih.gov/geo/` 应为 200。
+
 ## 可复现与公平
 
 - agent 自己声明要复现哪些数，判分器只核对；数字对不上就是复现失败。
