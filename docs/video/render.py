@@ -994,7 +994,7 @@ def scene_results(t: float, dur: float) -> Image.Image:
         text(
             d,
             (cx0 - 18, top + 10 * rowh + 28),
-            "4 near misses  ·  the second link",
+            "4 near misses  ·  3 second-link  ·  1 no report",
             font(F_MONO, 11),
             ORANGE,
             "ls",
