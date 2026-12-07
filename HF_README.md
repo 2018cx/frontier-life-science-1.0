@@ -25,12 +25,16 @@ tags:
 **Can a frontier harness prove disease–target–drug relationships — without reading the answer?**
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
-[![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B)](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper%20PDF-dataset%20file-B31B1B)](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf)
 [![Slides](https://img.shields.io/badge/Slides-EN%20%2F%20%E4%B8%AD%E6%96%87-2A9D8F)](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/slides/README.md)
 
-**Paper:** [HF-hosted PDF](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) ·
+**Paper PDF (dataset file):** [docs/paper.pdf](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) ·
 [Markdown source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.md) ·
 [GitHub mirror](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/paper.pdf)
+
+> This PDF is stored in the dataset repository. It is **not** a Hugging Face Paper page
+> (`huggingface.co/papers/...`); HF Papers are indexed from arXiv IDs. There is no arXiv ID
+> for this release yet.
 
 This is the Hugging Face mirror of the **10-task Harbor benchmark** for agentic evidence construction
 in biomedicine. The canonical, runnable source is the GitHub repository:
@@ -230,10 +234,11 @@ It covers:
 
 ## Paper and citation
 
-The paper is hosted directly on the Hub:
+The paper PDF is stored in this dataset repository:
 [`docs/paper.pdf`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf)
-([Markdown source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.md));
-the engineering appendix is
+([Markdown source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.md)).
+This is a dataset file, not a Hugging Face Paper page; the release does not have an arXiv ID yet.
+The engineering appendix is
 [`docs/technical-report.pdf`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/technical-report.pdf).
 Bilingual talk slides are on GitHub:
 [English](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/slides/frontier-life-science-1.0-en.pdf) ·
