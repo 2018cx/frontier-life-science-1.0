@@ -8,5 +8,6 @@ checkframes/
 audio/score.wav
 audio/voice.wav
 audio/final_mix.wav
+audio/final_mix_*.wav
 audio/final_mix_mastered.wav
 audio/vo/**/*.aiff

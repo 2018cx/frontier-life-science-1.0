@@ -5,13 +5,15 @@ A code-rendered promotional film for **Frontier Life Science Bench 1.0 Seed**.
 - **Runtime:** 82 s
 - **Canvas:** 1920 × 1080, 30 fps
 - **Language:** English on-screen / Chinese narration
+- **Voice:** 2× (the 1× original is kept as `*_1x_*.mp4`)
 - **Visual language:** paper, ink, teal, orange; no stock footage, no generated video model
 - **Data source:** `../reward-v2-results.json`
 
 ## Watch
 
-- `frontier-life-science-1.0-seed_1080p.mp4` — 1080p web encode (≈9 MB)
-- `frontier-life-science-1.0-seed_720p.mp4` — 720p web encode (≈3 MB)
+- `frontier-life-science-1.0-seed_1080p.mp4` — 1080p web encode, **2× narration** (≈10 MB)
+- `frontier-life-science-1.0-seed_720p.mp4` — 720p web encode, **2× narration** (≈3 MB)
+- `frontier-life-science-1.0-seed_1x_1080p.mp4` / `_1x_720p.mp4` — original 1× narration
 - `poster.png` — 1920 × 1080 end-card poster
 - `index.html` — standalone film page, published at `/video/`
 
@@ -28,8 +30,12 @@ cd docs/video
 # 1. Optional: regenerate the 18 narration lines (macOS `say`, Reed voice)
 #    The committed WAVs are already trimmed, compressed and loudness-normalised.
 
-# 2. Synthesize the score and mix narration
+# 2. Synthesize the score and mix narration (1×)
 python3 make_audio.py
+
+# 2b. 2× narration: time-stretch the 1× WAVs, keep the 82 s picture
+#     (already committed under audio/vo/reed_2x/)
+VO_DIR="$PWD/audio/vo/reed_2x" MIX_NAME=final_mix_2x python3 make_audio.py
 
 # 3. Render four chunks
 python3 render.py --start 0  --end 21 --out chunk_00.mp4 --crf 18
@@ -42,6 +48,8 @@ printf "file 'chunk_00.mp4'\nfile 'chunk_01.mp4'\nfile 'chunk_02.mp4'\nfile 'chu
 ffmpeg -f concat -safe 0 -i concat.txt -c copy -fflags +genpts silent.mp4
 ffmpeg -i silent.mp4 -i audio/final_mix_mastered.wav \
   -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart master.mp4
+
+# For the 2× cut, use audio/final_mix_2x_mastered.wav instead.
 
 # 5. Web encodes
 ffmpeg -i master.mp4 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p \

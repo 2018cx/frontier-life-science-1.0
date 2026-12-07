@@ -18,7 +18,8 @@ SR = 48000
 DUR = 82.0
 N = int(SR * DUR)
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VO_DIR = os.path.join(ROOT, "audio", "vo", "reed")
+VO_DIR = os.environ.get("VO_DIR", os.path.join(ROOT, "audio", "vo", "reed"))
+MIX_NAME = os.environ.get("MIX_NAME", "final_mix")
 OUT_DIR = os.path.join(ROOT, "audio")
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -270,16 +271,17 @@ def main() -> None:
     fade_out = int(1.4 * SR)
     mix[-fade_out:] *= (np.linspace(1.0, 0.0, fade_out, dtype=np.float32) ** 1.25)[:, None]
 
-    write_wav(os.path.join(OUT_DIR, "final_mix.wav"), mix)
-    write_wav(os.path.join(OUT_DIR, "score.wav"), music)
-    write_wav(os.path.join(OUT_DIR, "voice.wav"), voice)
+    write_wav(os.path.join(OUT_DIR, f"{MIX_NAME}.wav"), mix)
+    if MIX_NAME == "final_mix":
+        write_wav(os.path.join(OUT_DIR, "score.wav"), music)
+        write_wav(os.path.join(OUT_DIR, "voice.wav"), voice)
 
     # Master with ffmpeg loudnorm for consistent playback.
-    mastered = os.path.join(OUT_DIR, "final_mix_mastered.wav")
+    mastered = os.path.join(OUT_DIR, f"{MIX_NAME}_mastered.wav")
     subprocess.run(
         [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-i", os.path.join(OUT_DIR, "final_mix.wav"),
+            "-i", os.path.join(OUT_DIR, f"{MIX_NAME}.wav"),
             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-ar", str(SR), "-ac", "2", mastered,
         ],
