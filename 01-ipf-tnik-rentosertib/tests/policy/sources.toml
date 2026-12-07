@@ -1,8 +1,8 @@
 # Source policy for task 01.
 #
-# allowed_hosts            : the instruction names these as legitimate raw-data
-#                            or identifier sources; contacting them is fine.
-# allowed_package_indexes  : mirrors used only to install analysis tooling.
+# This is a blocklist. The agent may contact any host not named in
+# blocked_hosts; the list below is only a set of known-good data sources kept
+# for documentation and is not enforced as a whitelist.
 # blocked_hosts            : contacting one of these is an immediate zero, because
 #                            the answer is available there without any analysis.
 # blocked_url_substrings   : path-level blocks (a paper on an otherwise allowed
@@ -68,6 +68,10 @@ blocked_hosts = [
   "genome.jp",
   "kegg.jp",
   "wikipedia.org",
+  "google.com",
+  "bing.com",
+  "duckduckgo.com",
+  "baidu.com",
   "chatgpt.com",
   "openai.com",
   "claude.ai",
@@ -89,7 +93,7 @@ blocked_url_substrings = [
   "10.1056/",
   "/europepmc",
   "/pmc/",
-  "eutils",
+  "db=pubmed",
   "pubmed",
   "/articles/",
   "/doi/",

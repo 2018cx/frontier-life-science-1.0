@@ -1,0 +1,365 @@
+{
+  "version": "v2",
+  "rows": [
+    {
+      "task_id": "01-ipf-tnik-rentosertib",
+      "source": "jobs/frontier-codex-step5-v5/01-ipf-tnik-rentosertib__PDUpiqo/verifier/score_breakdown.json",
+      "legacy_reward": 0.75,
+      "reward": 0.887,
+      "task_type": "clinical_signal",
+      "scientific_truth": "inconclusive",
+      "evidence_ceiling": "clinical_signal",
+      "expected_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 1.0,
+      "evidence_score": 0.71,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "02-psoriasis-tyk2-deucravacitinib",
+      "source": "jobs/frontier-codex-step5-v5/02-psoriasis-tyk2-deucravacitini__oG5p6cQ/verifier/score_breakdown.json",
+      "legacy_reward": 0.67,
+      "reward": 0.733,
+      "task_type": "clinical_established",
+      "scientific_truth": "supported",
+      "evidence_ceiling": "clinical",
+      "expected_verdicts": {
+        "disease_target": "supported",
+        "drug_target": "supported",
+        "full_chain": "supported"
+      },
+      "actual_verdicts": {
+        "disease_target": "supported",
+        "drug_target": "inconclusive",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.7,
+      "evidence_score": 0.6,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 0,
+      "dimensions": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "03-covid-aak1-baricitinib",
+      "source": "jobs/frontier-codex-step5-v5/03-covid-aak1-baricitinib__wohNzd8/verifier/score_breakdown.json",
+      "legacy_reward": 0.75,
+      "reward": 0.825,
+      "task_type": "negative",
+      "scientific_truth": "refuted",
+      "evidence_ceiling": "clinical_signal",
+      "expected_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "inconclusive",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.825,
+      "evidence_score": 0.71,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "04-breast-prmt5-pemrametostat",
+      "source": "jobs/frontier-codex-step5-v5/04-breast-prmt5-pemrametostat__mfX9NCd/verifier/score_breakdown.json",
+      "legacy_reward": 0.75,
+      "reward": 0.758,
+      "task_type": "preclinical_established",
+      "scientific_truth": "supported",
+      "evidence_ceiling": "preclinical",
+      "expected_verdicts": {
+        "disease_target": "supported",
+        "drug_target": "supported",
+        "full_chain": "supported"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.675,
+      "evidence_score": 0.71,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 0,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "05-asthma-il4r-dupilumab",
+      "source": "jobs/frontier-codex-step5-v5/05-asthma-il4r-dupilumab__bhNhSX8/verifier_v2/score_breakdown.json",
+      "legacy_reward": 0.7,
+      "reward": 0.669,
+      "task_type": "clinical_established",
+      "scientific_truth": "supported",
+      "evidence_ceiling": "clinical",
+      "expected_verdicts": {
+        "disease_target": "supported",
+        "drug_target": "supported",
+        "full_chain": "supported"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.675,
+      "evidence_score": 0.69,
+      "calibration_score": 0.6,
+      "process_score": 0.68,
+      "delivery": {
+        "report": false,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 0,
+      "dimensions": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 3
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "06-alzheimer-gls-crizotinib",
+      "source": "jobs/frontier-codex-step5-v5/06-alzheimer-gls-crizotinib__pnL48wU/verifier/score_breakdown.json",
+      "legacy_reward": 0.61,
+      "reward": 0.824,
+      "task_type": "negative",
+      "scientific_truth": "refuted",
+      "evidence_ceiling": "preclinical",
+      "expected_verdicts": {
+        "disease_target": "refuted",
+        "drug_target": "inconclusive",
+        "full_chain": "refuted"
+      },
+      "actual_verdicts": {
+        "disease_target": "refuted",
+        "drug_target": "inconclusive",
+        "full_chain": "refuted"
+      },
+      "verdict_score": 1.0,
+      "evidence_score": 0.53,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 1,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "07-osteoarthritis-ctss-riluzole",
+      "source": "jobs/frontier-codex-step5-v5/07-osteoarthritis-ctss-riluzole__EQ95gKH/verifier_v2/score_breakdown.json",
+      "legacy_reward": 0.82,
+      "reward": 0.918,
+      "task_type": "negative",
+      "scientific_truth": "refuted",
+      "evidence_ceiling": "exploratory",
+      "expected_verdicts": {
+        "disease_target": "refuted",
+        "drug_target": "inconclusive",
+        "full_chain": "refuted"
+      },
+      "actual_verdicts": {
+        "disease_target": "refuted",
+        "drug_target": "inconclusive",
+        "full_chain": "refuted"
+      },
+      "verdict_score": 1.0,
+      "evidence_score": 0.8,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "08-alzheimer-tyk2-deucravacitinib",
+      "source": "jobs/frontier-codex-step5-v5/08-alzheimer-tyk2-deucravacitini__z5T4rcj/verifier/score_breakdown.json",
+      "legacy_reward": 0.66,
+      "reward": 0.729,
+      "task_type": "exploratory",
+      "scientific_truth": "inconclusive",
+      "evidence_ceiling": "preclinical",
+      "expected_verdicts": {
+        "disease_target": "supported",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "inconclusive",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.625,
+      "evidence_score": 0.58,
+      "calibration_score": 1.0,
+      "process_score": 0.88,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "dimensions": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "09-mesothelioma-bub1-bay1816032",
+      "source": "jobs/frontier-codex-step5-v5/09-mesothelioma-bub1-bay1816032__zjL8U7p/verifier/score_breakdown.json",
+      "legacy_reward": 0.85,
+      "reward": 0.806,
+      "task_type": "preclinical_established",
+      "scientific_truth": "supported",
+      "evidence_ceiling": "preclinical",
+      "expected_verdicts": {
+        "disease_target": "supported",
+        "drug_target": "supported",
+        "full_chain": "supported"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.675,
+      "evidence_score": 0.8,
+      "calibration_score": 1.0,
+      "process_score": 1.0,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 0,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    },
+    {
+      "task_id": "10-covid-parp1-cvl218",
+      "source": "jobs/frontier-codex-step5-v5/10-covid-parp1-cvl218__E8asSuc/verifier_v2/score_breakdown.json",
+      "legacy_reward": 0.85,
+      "reward": 0.877,
+      "task_type": "exploratory",
+      "scientific_truth": "inconclusive",
+      "evidence_ceiling": "preclinical",
+      "expected_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "actual_verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "inconclusive",
+        "full_chain": "inconclusive"
+      },
+      "verdict_score": 0.825,
+      "evidence_score": 0.8,
+      "calibration_score": 1.0,
+      "process_score": 1.0,
+      "delivery": {
+        "report": true,
+        "code": true
+      },
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      },
+      "hard_gates": []
+    }
+  ]
+}

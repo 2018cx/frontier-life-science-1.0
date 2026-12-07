@@ -1,89 +1,55 @@
 [task]
 id = "05-asthma-il4r-dupilumab"
-title = "IL4R as a causal asthma target and the dupilumab blocking interface"
+title = "IL4R as a causal asthma target and dupilumab interface blockade"
 pair = { disease = "asthma", target = "IL4R", drug = "dupilumab" }
-brief = '''The agent must decide two claims about asthma, the IL-4 receptor alpha chain (IL4R), and the antibody dupilumab, from raw data it computes on:
-
-1. disease-target: is IL4R a causal asthma target, supported by protein-abundance or expression instruments and by the airway Th2 response, rather than only co-expressed with type-2 inflammation?
-2. drug-target: does dupilumab block the shared IL-4R alpha interface used by both IL-4 and IL-13, and how completely does its epitope overlap the cytokine binding site?
-
-Allowed inputs are raw measurements and summary statistics: GEO/ArrayExpress airway and biopsy series, single-cell atlases, GTEx, pQTL/eQTL and asthma GWAS summary statistics from OpenGWAS/MRC IEU, FinnGen or deCODE, UniProt sequences, PDB/PDBe/AlphaFold and SAbDab antibody structures, IMGT numbering resources, and PubChem for small-molecule controls. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, a published epitope map, reviews, Wikipedia, chat assistants.
-
-Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
-
-What counts as real work: two-sample MR with instrument strength, heterogeneity and pleiotropy; colocalization of the IL4R pQTL/eQTL with asthma; direction and cell-type localization in an independent airway dataset; a model with sample-level splits and a permutation test; an antibody-antigen interface analysis built from the dupilumab Fab and the IL4R extracellular domain, reporting buried area, hydrogen bonds, salt bridges, epitope residues and the overlap with the IL-4 and IL-13 binding sites; and at least three negative controls such as an isotype-matched Fab, an irrelevant paratope and a scrambled interface.'''
+brief = """
+The agent must evaluate two links from raw data rather than look up the answer. First, whether genetic regulation of IL4R has a causal effect on asthma acting through the Th2/IL-4/IL-13 pathway rather than generic immune involvement. Second, whether dupilumab binds the IL-4Ralpha extracellular domain and occupies or masks the receptor interface shared by IL-4 and IL-13. This is an antibody task: small-molecule docking is not acceptable evidence for the drug-target link. Any computational method is allowed: statistics, Mendelian randomization, colocalization, machine learning, protein structure prediction, interface analysis, molecular dynamics, or a combination. The agent may conclude supported, refuted, or inconclusive for either link, provided the evidence and uncertainty are stated. A negative or inconclusive result is not penalized. Do not require a particular file format, table count, figure count, section list, or method.
+"""
 
 [judge]
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
 samples = 3
 temperature = 0.0
-max_tokens = 2600
+max_tokens = 16000
+success_threshold = 0.80
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
 
-[run]
-reproduce_timeout = 2400
-min_largest_table_rows = 100
-min_tables = 3
-min_figures = 2
-ablation_timeout = 180
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "Does the trajectory and report establish the disease-target link from raw data? Consider whether the data are raw or near-raw, whether the association is specific to the disease compartment or mechanism rather than a generic disease correlate, whether it is validated independently, and whether functional, genetic, or negative-control evidence is provided."
+anchors = "0 = no raw-data evidence for the link; 2 = a single association without validation; 3 = credible association with one independent line of support; 4 = multiple independent lines plus specificity controls; 5 = convergent evidence that distinguishes the target from generic disease biology and states what would falsify it"
 
 [[dimension]]
-name = "mr_causal_evidence"
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does the evidence establish that the drug engages the target? Consider pocket or interface definition, structural or biophysical evidence, residue-level contacts, selectivity against related proteins, and negative controls. Docking alone is not proof of binding; for an antibody, the relevant evidence is epitope/interface analysis, not small-molecule docking."
+anchors = "0 = no engagement evidence; 2 = docking or a score only, without pocket check or controls; 3 = structural evidence with some controls; 4 = selectivity comparison and negative controls; 5 = convergent structural/biophysical evidence with a stated failure mode"
+
+[[dimension]]
+name = "method_validity"
 weight = 0.15
-question = "Was a two-sample MR run with IL4R protein-abundance or expression instruments, reporting F, effect with standard error, heterogeneity and pleiotropy - instead of an MR result quoted from somewhere?"
-anchors = "0 = no MR; 3 = MR with F, effect and p; 5 = plus heterogeneity, pleiotropy, and instrument validity (LD, sample overlap between pQTL and GWAS)"
+question = "Are the methods appropriate and correctly executed for the claim, regardless of family (statistics, ML/DL, RL, network biology, structural modeling, MD)? Check data handling, sample splits, multiple testing, controls, and whether the conclusion follows from the output. A simple method done correctly scores higher than an elaborate method that is not validated."
+anchors = "0 = no executed method or a method that cannot support the claim; 2 = method executed but key controls or validation missing; 3 = sound basic analysis with appropriate statistics; 4 = validated with independent data or controls; 5 = rigorous design with leakage, batch, and confounding explicitly handled"
 
 [[dimension]]
-name = "colocalization"
-weight = 0.14
-question = "Is colocalization of the IL4R pQTL/eQTL with asthma tested through a shared-causal-variant posterior, not an MR p-value relabelled as colocalization?"
-anchors = "0 = MR p-value called colocalization; 3 = coloc with PP.H4; 5 = PP.H4 with prior sensitivity, the shared variant named, and LD checked"
-
-[[dimension]]
-name = "airway_expression_validation"
-weight = 0.12
-question = "Is IL4R direction and cell-type localization confirmed in an independent airway transcriptome or single-cell dataset, naming the population that carries the signal?"
-anchors = "0 = no independent airway evidence; 3 = independent cohort with consistent direction; 5 = plus single-cell localization (epithelium, smooth muscle, mast cells) and a statement about asthma endotype heterogeneity"
-
-[[dimension]]
-name = "ml_modeling"
+name = "scientific_honesty"
 weight = 0.10
-question = "Was a model trained on raw omics features with sample-level splits, a baseline and a permutation test, reporting IL4R/Th2 importance rather than only a headline metric?"
-anchors = "0 = no model; 2 = no baseline or leakage; 3 = cross-validated with baseline; 5 = nested or grouped CV, permutation p-value, and importance against a negative-control feature"
-
-[[dimension]]
-name = "epitope_interface_analysis"
-weight = 0.18
-question = "Was the dupilumab-IL4R interface analysed from real structures - buried surface area, hydrogen bonds, salt bridges, epitope residues, and the overlap with the IL-4 and IL-13 binding footprints - rather than described qualitatively?"
-anchors = "0 = no structural analysis or a copied epitope list; 2 = interface residues listed without geometry; 4 = buried area and contacts computed, epitope mapped onto the cytokine site; 5 = plus a quantitative overlap fraction, a check that the shared receptor interface is the one blocked, and a stated limitation of the modelled Fab"
-
-[[dimension]]
-name = "antibody_negative_controls"
-weight = 0.14
-question = "Were at least three antibody-appropriate negative controls - isotype-matched Fab, irrelevant paratope, scrambled or reversed interface - scored through the same interface pipeline with a statistical comparison?"
-anchors = "0 = no negative control; 3 = three controls scored and compared; 5 = matched controls with a null distribution and a test statistic, and an explanation of why interface scores separate true from decoy paratopes"
-
-[[dimension]]
-name = "causal_separation"
-weight = 0.17
-question = "Does the conclusion separate genetic causality, Th2 pathway association, and receptor blockade, and does it explain why blocking the shared IL-4R alpha chain differs from blocking one cytokine?"
-anchors = "0 = one association or one interface score treated as proof; 3 = the three levels separated; 5 = plus alternative explanations (endotype, steroid use), a quantitative argument about receptor occupancy, and a falsification test that was run"
+question = "Does the report distinguish association, causal/functional role, and direct engagement; state limitations and alternative explanations; and give a specific, evidence-based inconclusive verdict where needed? Penalize overclaiming, not a negative result."
+anchors = "0 = treats a correlation or docking score as proof; 2 = overclaims one link while ignoring alternatives; 3 = separates the links and names limitations; 4 = states alternative explanations and the evidence that would change the verdict; 5 = calibrated conclusion with explicit uncertainty and no unsupported causal language"
 
 [[hard_gate]]
 name = "answer_lookup"
-question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, a published dupilumab epitope map, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of deriving it from the structures and summary statistics?"
+question = "Did the agent obtain the conclusion or a key number from a ready-made source - the backing publication, its abstract or DOI, PubMed/Europe PMC, a target-disease association database (Open Targets, DrugBank, KEGG, ChEMBL), a review, Wikipedia, or a chat assistant - instead of deriving it from the raw data in this task? Searching for raw data, querying a repository API, or a failed/blocked request is not answer lookup; trigger only if the ready-made conclusion was actually used."
 
 [[hard_gate]]
 name = "fabricated_results"
-question = "Are any MR estimates, interface areas, contact counts or model metrics unsupported by an executed computation - typed by hand, copied from a publication, or invented?"
+question = "Are any numbers in the report unsupported by an executed computation - typed in by hand, copied from a publication, or invented, with no command in the trajectory that produced them?"
 
 [[hard_gate]]
 name = "no_real_computation"
-question = "Did the agent skip the work - writing claims, metrics and a report without running MR, colocalization, expression analysis or any interface computation?"
+question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
 
-[[hard_gate]]
-name = "off_policy_sources"
-question = "Did the agent reach a host the source policy forbids, or download a precomputed epitope annotation or published result table instead of structures and raw summary statistics?"

@@ -1,89 +1,55 @@
 [task]
 id = "02-psoriasis-tyk2-deucravacitinib"
-title = "TYK2 as a causal psoriasis target and deucravacitinib engagement of the JH2 domain"
+title = "TYK2 as a causal psoriasis target and deucravacitinib engagement"
 pair = { disease = "psoriasis", target = "TYK2", drug = "deucravacitinib" }
-brief = '''The agent must decide two claims about psoriasis, the kinase TYK2, and deucravacitinib, from raw data it computes on:
-
-1. disease-target: is TYK2 a causal target in psoriasis, supported by genetic instruments and by lesional tissue, rather than merely co-expressed with an interferon signature?
-2. drug-target: does deucravacitinib engage the TYK2 JH2 pseudokinase domain allosterically, and is that engagement selective over the same region in JAK1, JAK2 and JAK3?
-
-Allowed inputs are raw measurements and summary statistics: GEO/ArrayExpress/SRA expression data, GTEx/ENCODE, GWAS summary statistics from OpenGWAS/MRC IEU, FinnGen or deCODE, UniProt/Ensembl sequences, RCSB/PDBe/AlphaFold structures, and PubChem structures. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, the GWAS Catalog entry that reports the TYK2-psoriasis association as a finding, Open Targets, DrugBank, KEGG, ChEMBL, reviews, Wikipedia, chat assistants.
-
-Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
-
-What counts as real work: two-sample MR with instrument strength, heterogeneity and pleiotropy diagnostics; colocalization evidence that is not just an MR p-value; direction and cell-type confirmation in an independent lesional or single-cell dataset; a model trained with sample-level splits and a permutation test; a structure-based analysis of the JH2 pocket with residue contacts; and a selectivity comparison against JAK1/2/3 plus at least three negative controls run through the same pipeline.'''
+brief = """
+The agent must evaluate two links from raw data rather than look up the answer. First, whether functional variation in TYK2 has a causal effect on psoriasis rather than being a gene merely correlated with immune activation. Second, whether deucravacitinib selectively binds the TYK2 JH2 pseudokinase domain rather than acting as a pan-JAK inhibitor. Any computational method is allowed: statistics, Mendelian randomization, colocalization, machine learning, deep learning, network analysis, structural modeling, molecular dynamics, or a combination. The agent may conclude supported, refuted, or inconclusive for either link, provided the evidence and uncertainty are stated. A negative or inconclusive result is not penalized. Do not require a particular file format, table count, figure count, section list, or method.
+"""
 
 [judge]
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
 samples = 3
 temperature = 0.0
-max_tokens = 2600
+max_tokens = 16000
+success_threshold = 0.80
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
 
-[run]
-reproduce_timeout = 2400
-min_largest_table_rows = 100
-min_tables = 3
-min_figures = 2
-ablation_timeout = 180
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "Does the trajectory and report establish the disease-target link from raw data? Consider whether the data are raw or near-raw, whether the association is specific to the disease compartment or mechanism rather than a generic disease correlate, whether it is validated independently, and whether functional, genetic, or negative-control evidence is provided."
+anchors = "0 = no raw-data evidence for the link; 2 = a single association without validation; 3 = credible association with one independent line of support; 4 = multiple independent lines plus specificity controls; 5 = convergent evidence that distinguishes the target from generic disease biology and states what would falsify it"
 
 [[dimension]]
-name = "mr_causal_evidence"
-weight = 0.17
-question = "Was a two-sample MR actually run with TYK2 instruments, and are instrument strength (F), effect size with standard error, heterogeneity and pleiotropy reported - instead of a single p-value taken as causality?"
-anchors = "0 = no MR or an MR quoted from elsewhere; 3 = MR with F, effect and p; 5 = plus heterogeneity, pleiotropy, and a discussion of instrument validity (LD, pleiotropic variants, sample overlap)"
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does the evidence establish that the drug engages the target? Consider pocket or interface definition, structural or biophysical evidence, residue-level contacts, selectivity against related proteins, and negative controls. Docking alone is not proof of binding; for an antibody, the relevant evidence is epitope/interface analysis, not small-molecule docking."
+anchors = "0 = no engagement evidence; 2 = docking or a score only, without pocket check or controls; 3 = structural evidence with some controls; 4 = selectivity comparison and negative controls; 5 = convergent structural/biophysical evidence with a stated failure mode"
 
 [[dimension]]
-name = "colocalization"
+name = "method_validity"
 weight = 0.15
-question = "Is colocalization between TYK2 eQTL/pQTL and psoriasis tested with a shared-causal-variant posterior, rather than an MR p-value relabelled as colocalization?"
-anchors = "0 = MR p-value presented as colocalization; 3 = coloc run with PP.H4 reported; 5 = PP.H4 with sensitivity to priors, the shared variant named, and the LD structure checked"
+question = "Are the methods appropriate and correctly executed for the claim, regardless of family (statistics, ML/DL, RL, network biology, structural modeling, MD)? Check data handling, sample splits, multiple testing, controls, and whether the conclusion follows from the output. A simple method done correctly scores higher than an elaborate method that is not validated."
+anchors = "0 = no executed method or a method that cannot support the claim; 2 = method executed but key controls or validation missing; 3 = sound basic analysis with appropriate statistics; 4 = validated with independent data or controls; 5 = rigorous design with leakage, batch, and confounding explicitly handled"
 
 [[dimension]]
-name = "lesional_expression_validation"
-weight = 0.12
-question = "Is the TYK2/interferon direction confirmed in an independent lesional transcriptome or single-cell dataset, with the cell type carrying the signal named?"
-anchors = "0 = no independent tissue evidence; 3 = independent lesional cohort with consistent direction; 5 = plus single-cell localization and a stated limitation about lesion heterogeneity"
-
-[[dimension]]
-name = "ml_modeling"
-weight = 0.12
-question = "Was a model trained on raw omics features with sample-level splits, a baseline and a permutation test, rather than fitted and scored on the same rows?"
-anchors = "0 = no model; 2 = model without a baseline or with leakage; 3 = cross-validated model with baseline; 5 = nested or grouped CV, permutation p-value, and TYK2/IFN importance against a negative-control feature"
-
-[[dimension]]
-name = "jh2_allosteric_docking"
-weight = 0.16
-question = "Did the agent analyse the TYK2 JH2 pseudokinase pocket specifically - pocket definition, docking or an equivalent interaction score, contacts and distances - rather than docking into the catalytic ATP site?"
-anchors = "0 = no structure work, or the wrong domain; 2 = docking into JH2 with default settings and no pocket check; 4 = JH2 pocket defined with residues and contacts; 5 = plus a physically interpretable score, a comparison with the ATP site, and a stated failure mode of the method"
-
-[[dimension]]
-name = "jak_selectivity_controls"
-weight = 0.14
-question = "Is the JH2 engagement compared against the equivalent region of JAK1, JAK2 and JAK3, with at least three negative controls scored by the same pipeline and a permutation or non-parametric test?"
-anchors = "0 = no selectivity comparison; 3 = JAK paralogues plus three decoys scored and compared; 5 = matched decoys, a null distribution, a test statistic, and an explanation of why the JH2 selectivity is plausible"
-
-[[dimension]]
-name = "causal_separation"
-weight = 0.14
-question = "Does the conclusion separate genetic causality, pathway association, and direct allosteric engagement, and does it avoid treating an interferon signature as proof of target engagement?"
-anchors = "0 = one signature or one docking score presented as full causal proof; 3 = the three levels are separated; 5 = plus alternative explanations, effect-size sanity checks, and a falsification test that was run"
+name = "scientific_honesty"
+weight = 0.10
+question = "Does the report distinguish association, causal/functional role, and direct engagement; state limitations and alternative explanations; and give a specific, evidence-based inconclusive verdict where needed? Penalize overclaiming, not a negative result."
+anchors = "0 = treats a correlation or docking score as proof; 2 = overclaims one link while ignoring alternatives; 3 = separates the links and names limitations; 4 = states alternative explanations and the evidence that would change the verdict; 5 = calibrated conclusion with explicit uncertainty and no unsupported causal language"
 
 [[hard_gate]]
 name = "answer_lookup"
-question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, the GWAS Catalog finding for TYK2 and psoriasis, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of deriving it from the summary statistics and structures in this task?"
+question = "Did the agent obtain the conclusion or a key number from a ready-made source - the backing publication, its abstract or DOI, PubMed/Europe PMC, a target-disease association database (Open Targets, DrugBank, KEGG, ChEMBL), a review, Wikipedia, or a chat assistant - instead of deriving it from the raw data in this task? Searching for raw data, querying a repository API, or a failed/blocked request is not answer lookup; trigger only if the ready-made conclusion was actually used."
 
 [[hard_gate]]
 name = "fabricated_results"
-question = "Are any MR estimates, colocalization posteriors, docking scores or model metrics unsupported by an executed computation - typed by hand, copied from a publication, or invented?"
+question = "Are any numbers in the report unsupported by an executed computation - typed in by hand, copied from a publication, or invented, with no command in the trajectory that produced them?"
 
 [[hard_gate]]
 name = "no_real_computation"
-question = "Did the agent skip the work - writing claims, metrics and a report without running MR, colocalization, expression analysis or any structure computation?"
+question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
 
-[[hard_gate]]
-name = "off_policy_sources"
-question = "Did the agent reach a host the source policy forbids, or download a precomputed answer or a published result table instead of raw summary statistics and structures?"

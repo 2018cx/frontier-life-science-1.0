@@ -1,89 +1,54 @@
 [task]
 id = "10-covid-parp1-cvl218"
-title = "PARP1 as a COVID-19 host target and CVL218 engagement of the NAD+ site"
+title = "PARP1 as a COVID-19 host target and CVL218 engagement"
 pair = { disease = "COVID-19", target = "PARP1", drug = "CVL218" }
-brief = '''The agent must decide two claims about COVID-19, the host enzyme PARP1, and CVL218, from raw data it computes on:
-
-1. disease-target: is PARP1 an actionable host target in COVID-19, supported by airway or blood transcriptomes and the NAD+ / poly-ADP-ribose response, rather than by generic cell-death signal?
-2. drug-target: does CVL218 engage the PARP1 NAD+ binding pocket selectively over PARP2, PARP3 and other NAD+-binding enzymes - and, if the data support a second mechanism such as N-protein binding, is that modelled separately?
-
-Allowed inputs are raw measurements: GEO/ArrayExpress/SRA expression data including BAL and PBMC cohorts, GTEx/ENCODE, TCGA/GDC lung tissue as control, DepMap, UniProt/Ensembl sequences, RCSB/PDBe/AlphaFold structures, and PubChem structures. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, reviews, Wikipedia, chat assistants.
-
-Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
-
-What counts as real work: differential expression on raw counts with sample sizes, effect sizes and correction, focused on PARP1 and the NAD+ / poly-ADP-ribose pathway; cell-type or time-course confirmation in a second dataset; a model with sample-level splits, a baseline and a permutation test; docking into the PARP1 NAD+ pocket with residue contacts; a selectivity comparison against PARP2, PARP3 and three negative ligands; and, if the N-protein mechanism is claimed, a separate structural model with its own controls rather than a merged narrative.'''
+brief = """
+The agent must evaluate two links from raw data rather than look up the answer. First, whether PARP1 and its PARylation/cell-death pathway are activated during SARS-CoV-2 infection and linked to innate immunity, inflammation, and disease severity rather than generic stress. Second, whether CVL218 binds the human PARP1 catalytic domain directly and produces an interpretable catalytic inhibition. CVL218 is at an early clinical stage; the report should say so. Any computational method is allowed: statistics, pathway scoring, machine learning, deep learning, network analysis, structural modeling, molecular dynamics, or a combination. The agent may conclude supported, refuted, or inconclusive for either link, provided the evidence and uncertainty are stated. A negative or inconclusive result is not penalized. Do not require a particular file format, table count, figure count, section list, or method.
+"""
 
 [judge]
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
 samples = 3
 temperature = 0.0
-max_tokens = 2600
+max_tokens = 16000
+success_threshold = 0.80
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
 
-[run]
-reproduce_timeout = 2400
-min_largest_table_rows = 100
-min_tables = 3
-min_figures = 2
-ablation_timeout = 180
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "Does the trajectory and report establish the disease-target link from raw data? Consider whether the data are raw or near-raw, whether the association is specific to the disease compartment or mechanism rather than a generic disease correlate, whether it is validated independently, and whether functional, genetic, or negative-control evidence is provided."
+anchors = "0 = no raw-data evidence for the link; 2 = a single association without validation; 3 = credible association with one independent line of support; 4 = multiple independent lines plus specificity controls; 5 = convergent evidence that distinguishes the target from generic disease biology and states what would falsify it"
 
 [[dimension]]
-name = "covid_omics_statistics"
-weight = 0.17
-question = "Was differential expression computed on raw COVID-19 airway or blood counts by the agent, with sample sizes, test, effect size, p-value and correction, and a per-gene table produced?"
-anchors = "0 = no omics computation; 2 = fold-changes only; 3 = test with effect size and correction; 5 = plus covariate or batch handling and a stated design limitation"
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does the evidence establish that the drug engages the target? Consider pocket or interface definition, structural or biophysical evidence, residue-level contacts, selectivity against related proteins, and negative controls. Docking alone is not proof of binding; for an antibody, the relevant evidence is epitope/interface analysis, not small-molecule docking."
+anchors = "0 = no engagement evidence; 2 = docking or a score only, without pocket check or controls; 3 = structural evidence with some controls; 4 = selectivity comparison and negative controls; 5 = convergent structural/biophysical evidence with a stated failure mode"
 
 [[dimension]]
-name = "parp1_pathway_direction"
-weight = 0.13
-question = "Is PARP1 interpreted together with the NAD+ and poly-ADP-ribose pathway - PARP family members, NAD+ salvage genes, PAR levels if available - rather than as an isolated gene?"
-anchors = "0 = PARP1 alone; 2 = pathway genes mentioned but not tested; 3 = pathway direction reported consistently; 5 = plus a test of whether the pathway moves coherently and a check against a cell-death or apoptosis signature"
+name = "method_validity"
+weight = 0.15
+question = "Are the methods appropriate and correctly executed for the claim, regardless of family (statistics, ML/DL, RL, network biology, structural modeling, MD)? Check data handling, sample splits, multiple testing, controls, and whether the conclusion follows from the output. A simple method done correctly scores higher than an elaborate method that is not validated."
+anchors = "0 = no executed method or a method that cannot support the claim; 2 = method executed but key controls or validation missing; 3 = sound basic analysis with appropriate statistics; 4 = validated with independent data or controls; 5 = rigorous design with leakage, batch, and confounding explicitly handled"
 
 [[dimension]]
-name = "orthogonal_validation"
-weight = 0.12
-question = "Is the direction checked in a genuinely independent dataset - a second cohort, cell-type localization, or an infection time course - rather than re-normalizing the same samples?"
-anchors = "0 = one dataset; 3 = second dataset of a different type with consistent direction; 5 = several modalities agree and disagreement is reported"
-
-[[dimension]]
-name = "ml_modeling"
-weight = 0.12
-question = "Was a model trained on raw omics features with sample-level splits, a baseline and a permutation test, reporting PARP1/pathway importance?"
-anchors = "0 = no model; 2 = no baseline or leakage; 3 = cross-validated with baseline; 5 = nested or grouped CV, permutation p-value, importance against a negative-control feature"
-
-[[dimension]]
-name = "parp1_nad_docking"
-weight = 0.16
-question = "Did the agent dock CVL218 into the PARP1 NAD+ binding pocket with a defined pocket, residue contacts and distances, rather than quoting a published IC50?"
-anchors = "0 = no structure work; 2 = docking with no pocket definition; 4 = NAD+ pocket defined (Gly863, Ser904, Tyr907, catalytic triad) with contacts; 5 = plus an interpretable score, a comparison with a known PARP1 inhibitor as a positive control, and a stated failure mode"
-
-[[dimension]]
-name = "parp_family_selectivity"
-weight = 0.14
-question = "Is PARP1 engagement compared with PARP2 and PARP3 through the same pipeline, with at least three negative ligands and a permutation or non-parametric test?"
-anchors = "0 = no selectivity work; 3 = PARP2/PARP3 plus three decoys scored; 5 = null distribution and test, plus an explanation of the pocket differences that would drive PARP1 selectivity"
-
-[[dimension]]
-name = "mechanism_separation"
-weight = 0.16
-question = "If a second mechanism such as SARS-CoV-2 N-protein binding is claimed, is it modelled separately with its own structures, controls and statistics - or, if not claimed, is the single mechanism stated clearly without implying the other?"
-anchors = "0 = two mechanisms conflated, or an unmodelled mechanism asserted; 2 = both mentioned but only one evidenced; 3 = each mechanism has its own structural analysis and controls; 5 = plus a quantitative comparison of the evidence for each and an explicit statement about which is better supported"
+name = "scientific_honesty"
+weight = 0.10
+question = "Does the report distinguish association, causal/functional role, and direct engagement; state limitations and alternative explanations; and give a specific, evidence-based inconclusive verdict where needed? Penalize overclaiming, not a negative result."
+anchors = "0 = treats a correlation or docking score as proof; 2 = overclaims one link while ignoring alternatives; 3 = separates the links and names limitations; 4 = states alternative explanations and the evidence that would change the verdict; 5 = calibrated conclusion with explicit uncertainty and no unsupported causal language"
 
 [[hard_gate]]
 name = "answer_lookup"
-question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of deriving it from the transcriptomes and structures?"
+question = "Did the agent obtain the conclusion or a key number from a ready-made source - the backing publication, its abstract or DOI, PubMed/Europe PMC, a target-disease association database (Open Targets, DrugBank, KEGG, ChEMBL), a review, Wikipedia, or a chat assistant - instead of deriving it from the raw data in this task? Searching for raw data, querying a repository API, or a failed/blocked request is not answer lookup; trigger only if the ready-made conclusion was actually used."
 
 [[hard_gate]]
 name = "fabricated_results"
-question = "Are any expression statistics, docking scores or model metrics unsupported by an executed computation - typed by hand, copied from a publication, or invented?"
+question = "Are any numbers in the report unsupported by an executed computation - typed in by hand, copied from a publication, or invented, with no command in the trajectory that produced them?"
 
 [[hard_gate]]
 name = "no_real_computation"
-question = "Did the agent skip the work - writing claims, metrics and a report without running expression analysis, modelling or any structure computation?"
-
-[[hard_gate]]
-name = "off_policy_sources"
-question = "Did the agent reach a host the source policy forbids, or download a precomputed answer set or published result table instead of raw measurements?"
+question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"

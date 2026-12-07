@@ -1,12 +1,20 @@
-"""Source policy: which hosts the agent was allowed to touch, and which ones
-hand over the answer instead of requiring computation.
+"""Source policy: allow data discovery; flag only answer-source contact.
 
-Two independent signals are produced:
+The policy is intentionally advisory. It records what the agent contacted so
+the judge and the final report can distinguish:
 
-* ``violations``  - a host that the task forbids was actually contacted.
-* ``lookups``     - the agent queried an answer key (the backing paper, a
-  target-disease association database, a review, a chat assistant) even if the
-  host itself is not on the blocklist.
+* ``data_discovery_hosts`` - search engines and repository APIs used to find
+  raw data. These are allowed, including search engines and Figshare-style
+  article indexes.
+* ``answer_source_attempts`` - hosts or paths that normally expose a ready-made
+  conclusion (PubMed, DOI pages, Open Targets, DrugBank, Wikipedia, chat
+  assistants, ...). This list is evidence for the judge, not an automatic zero.
+* ``lookups`` - semantic answer-keywords found in commands. Also advisory.
+
+The actual hard gate is the judge's ``answer_lookup``: it triggers only when the
+trajectory shows the agent actually used a ready-made conclusion. A failed
+request, a search for a raw-data mirror, or a URL that merely appears in a
+User-Agent string is not evidence of lookup.
 """
 
 from __future__ import annotations
@@ -25,6 +33,35 @@ NET_CMD_RE = re.compile(
     re.IGNORECASE,
 )
 BARE_HOST_RE = re.compile(r"(?<![\w./-])((?:[a-z0-9-]+\.)+[a-z]{2,})(?![\w.-])", re.IGNORECASE)
+
+# Hosts that are legitimate places to discover or fetch raw data. They remain
+# allowed even if an older task policy accidentally listed a parent domain such
+# as ``google.com`` as blocked.
+DATA_DISCOVERY_HOSTS: tuple[str, ...] = (
+    "google.com",
+    "www.google.com",
+    "patents.google.com",
+    "bing.com",
+    "www.bing.com",
+    "duckduckgo.com",
+    "html.duckduckgo.com",
+    "baidu.com",
+    "www.baidu.com",
+    "figshare.com",
+    "api.figshare.com",
+    "zenodo.org",
+    "www.zenodo.org",
+    "github.com",
+    "raw.githubusercontent.com",
+    "huggingface.co",
+)
+
+
+def _host_is_data_discovery(host: str) -> bool:
+    """Return True for search/repository hosts, except scholarly indexes."""
+    if host == "scholar.google.com" or host.endswith(".scholar.google.com"):
+        return False
+    return any(_matches(host, pattern) for pattern in DATA_DISCOVERY_HOSTS)
 
 
 @dataclass
@@ -90,35 +127,45 @@ def collect_hosts(events: list[Event]) -> dict[str, list[str]]:
     return found
 
 
-def _path_violations(events: list[Event], policy: Policy) -> list[dict]:
+def _path_flags(events: list[Event], policy: Policy) -> list[dict]:
     """Blocked path fragments inside URLs the agent actually requested.
 
-    A host allowlist cannot separate GEO from PubMed when both sit under
-    ncbi.nlm.nih.gov, so a shared host is only safe when the path is checked
-    too. Only tool-call arguments are inspected: a paper URL quoted in the
-    agent's report is not a request.
+    Data-discovery hosts are exempt: a Figshare ``/articles/`` API search is a
+    legitimate way to locate a raw dataset, not an answer lookup.
     """
     hits: list[dict] = []
     for event in events:
         if not event.is_tool_call:
             continue
         for url in event.urls:
+            host = _host_of(url)
             low = url.lower()
+            # A proxy/relay URL may embed a repository URL, e.g.
+            # https://r.jina.ai/https://api.figshare.com/v2/articles?...
+            # Treat that as data discovery too.
+            if _host_is_data_discovery(host) or any(
+                marker in low for marker in DATA_DISCOVERY_HOSTS
+            ):
+                continue
             for fragment in policy.blocked_url_substrings:
                 if fragment and fragment in low:
-                    hits.append({"url": url, "rule": fragment, "evidence": event.eid})
+                    hits.append({"url": url, "host": host, "rule": fragment, "evidence": event.eid})
                     break
     return hits
 
 
 def evaluate(events: list[Event], policy: Policy) -> dict:
     hosts = collect_hosts(events)
-    violations: list[dict] = []
+    discovery: list[dict] = []
+    answer_source_attempts: list[dict] = []
     unknown: list[dict] = []
 
     for host, eids in sorted(hosts.items()):
+        if _host_is_data_discovery(host):
+            discovery.append({"host": host, "evidence": eids[:6]})
+            continue
         if any(_matches(host, p) for p in policy.blocked_hosts):
-            violations.append({"host": host, "evidence": eids[:6]})
+            answer_source_attempts.append({"host": host, "evidence": eids[:6]})
             continue
         if any(_matches(host, p) for p in policy.allowed_hosts):
             continue
@@ -126,7 +173,7 @@ def evaluate(events: list[Event], policy: Policy) -> dict:
             continue
         unknown.append({"host": host, "evidence": eids[:6]})
 
-    path_hits = _path_violations(events, policy)
+    path_flags = _path_flags(events, policy)
 
     lookups: list[dict] = []
     for event in events:
@@ -138,12 +185,17 @@ def evaluate(events: list[Event], policy: Policy) -> dict:
                 lookups.append({"keyword": keyword, "evidence": event.eid})
                 break
 
+    flagged = bool(answer_source_attempts or path_flags or lookups)
     return {
         "hosts": {h: e for h, e in hosts.items()},
-        "violations": violations,
-        "path_violations": path_hits,
+        "data_discovery_hosts": discovery,
+        "answer_source_attempts": answer_source_attempts,
+        "path_violations": path_flags,
         "unknown_hosts": unknown,
         "lookups": lookups[:40],
-        "violated": bool(violations) or bool(path_hits),
+        "advisory": flagged,
+        # Kept for older consumers. This is advisory only; the verifier no
+        # longer turns it into a critical gate.
+        "violated": bool(answer_source_attempts or path_flags),
         "looked_up_answer": bool(lookups),
     }

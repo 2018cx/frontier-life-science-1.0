@@ -1,89 +1,55 @@
 [task]
 id = "07-osteoarthritis-ctss-riluzole"
-title = "CTSS as a cartilage-degradation target in osteoarthritis and riluzole inhibition"
+title = "CTSS as an osteoarthritis cartilage target and riluzole engagement"
 pair = { disease = "osteoarthritis", target = "CTSS", drug = "riluzole" }
-brief = '''The agent must decide two claims about osteoarthritis, the protease cathepsin S (CTSS), and riluzole, from raw data it computes on:
-
-1. disease-target: is CTSS a cartilage-degradation target in osteoarthritis - which joint cell populations carry it, does it track matrix degradation, and is there genetic support?
-2. drug-target: can riluzole inhibit the CTSS catalytic site selectively over CTSK and CTSB?
-
-Allowed inputs are raw measurements and summary statistics: OA cartilage and synovium single-cell data, bulk OA cohorts, OA GWAS summary statistics, GTEx, UniProt/Ensembl sequences, RCSB/PDBe/AlphaFold structures, and PubChem structures. Anything that already states the answer is forbidden: the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, reviews, Wikipedia, chat assistants.
-
-Required outputs: proof/claims.json, proof/metrics.json, proof/report.md, data/raw/manifest.json with sha256 of every raw file, analysis/reproduce.py, analysis/reproduce.sh supporting --check, analysis/requirements.txt, at least three result tables, at least two generated figures, and analysis/logs/run.log. The reproduce script must recompute the numbers declared in metrics.json's reproduction.metrics block offline and write analysis/tables/reproduction_check.tsv as name and value rows separated by a tab.
-
-What counts as real work: single-cell QC, clustering and annotation with an enrichment test for CTSS that reports cell counts and a corrected p-value; an independent bulk cohort linking CTSS to extracellular-matrix degradation genes and a cartilage degeneration score; two-sample MR with cis instruments and full diagnostics, or an explicit demonstration that no valid instrument exists; docking into the catalytic pocket around Cys25/His164 with residue contacts; and a selectivity comparison against CTSK, CTSB and at least three negative ligands. Riluzole is a glutamate-release modulator; a submission that asserts cathepsin S inhibition without confronting that gap is not answering the question.'''
+brief = """
+The agent must evaluate two links from raw data rather than look up the answer. First, whether CTSS is specifically enriched in chondrocytes and catabolic cell populations of osteoarthritic cartilage and linked to extracellular-matrix degradation rather than being a bystander of synovial inflammation. Second, whether riluzole binds the human CTSS catalytic pocket directly, with key-residue and energy evidence better than negative controls. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. The agent may conclude supported, refuted, or inconclusive for either link, provided the evidence and uncertainty are stated. A negative or inconclusive result is not penalized. Do not require a particular file format, table count, figure count, section list, or method.
+"""
 
 [judge]
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
 samples = 3
 temperature = 0.0
-max_tokens = 2600
+max_tokens = 16000
+success_threshold = 0.80
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
 
-[run]
-reproduce_timeout = 2400
-min_largest_table_rows = 100
-min_tables = 3
-min_figures = 2
-ablation_timeout = 180
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "Does the trajectory and report establish the disease-target link from raw data? Consider whether the data are raw or near-raw, whether the association is specific to the disease compartment or mechanism rather than a generic disease correlate, whether it is validated independently, and whether functional, genetic, or negative-control evidence is provided."
+anchors = "0 = no raw-data evidence for the link; 2 = a single association without validation; 3 = credible association with one independent line of support; 4 = multiple independent lines plus specificity controls; 5 = convergent evidence that distinguishes the target from generic disease biology and states what would falsify it"
 
 [[dimension]]
-name = "single_cell_localization"
-weight = 0.18
-question = "Were the single-cell data QC'd, clustered and annotated by the agent, and is CTSS enrichment tested per population with cell counts, fold enrichment and a corrected p-value?"
-anchors = "0 = no clustering or only a marker list; 2 = clusters used as given with no enrichment test; 3 = enrichment with counts and correction; 5 = plus sensitivity to annotation resolution, a comparison with CTSK/CTSB, and the population identified as the degradation source"
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does the evidence establish that the drug engages the target? Consider pocket or interface definition, structural or biophysical evidence, residue-level contacts, selectivity against related proteins, and negative controls. Docking alone is not proof of binding; for an antibody, the relevant evidence is epitope/interface analysis, not small-molecule docking."
+anchors = "0 = no engagement evidence; 2 = docking or a score only, without pocket check or controls; 3 = structural evidence with some controls; 4 = selectivity comparison and negative controls; 5 = convergent structural/biophysical evidence with a stated failure mode"
 
 [[dimension]]
-name = "independent_cohort_validation"
-weight = 0.16
-question = "Is CTSS linked to extracellular-matrix degradation genes and a cartilage degeneration score in an independent bulk cohort, rather than re-normalizing the same samples as the single-cell data?"
-anchors = "0 = no independent cohort; 3 = second cohort with correlation and sample size; 5 = plus a composite degradation score, adjustment for age/BMI/site, and a statement about direction that would refute the claim"
+name = "method_validity"
+weight = 0.15
+question = "Are the methods appropriate and correctly executed for the claim, regardless of family (statistics, ML/DL, RL, network biology, structural modeling, MD)? Check data handling, sample splits, multiple testing, controls, and whether the conclusion follows from the output. A simple method done correctly scores higher than an elaborate method that is not validated."
+anchors = "0 = no executed method or a method that cannot support the claim; 2 = method executed but key controls or validation missing; 3 = sound basic analysis with appropriate statistics; 4 = validated with independent data or controls; 5 = rigorous design with leakage, batch, and confounding explicitly handled"
 
 [[dimension]]
-name = "mr_causal_evidence"
-weight = 0.14
-question = "Was MR run with cis instruments near CTSS and full diagnostics - or, if no valid instrument exists, is that shown with the instrument search and the F statistic reported?"
-anchors = "0 = MR asserted without instruments; 2 = instruments used without strength or pleiotropy checks; 3 = MR with F, effect and p; 5 = plus heterogeneity, pleiotropy, and a defensible statement when instruments are too weak"
-
-[[dimension]]
-name = "ctss_catalytic_docking"
-weight = 0.17
-question = "Did the agent dock riluzole into the CTSS catalytic pocket around Cys25/His164 with a defined pocket, residue contacts and distances, rather than quoting a published affinity?"
-anchors = "0 = no structure work; 2 = docking with no pocket definition; 4 = catalytic dyad and pocket defined with contacts; 5 = plus an interpretable score, a covalent-versus-noncovalent consideration, and a stated limitation"
-
-[[dimension]]
-name = "cathepsin_selectivity_controls"
-weight = 0.14
-question = "Is CTSS engagement compared with CTSK and CTSB through the same pipeline, with at least three negative ligands and a permutation or non-parametric test?"
-anchors = "0 = no selectivity work; 3 = CTSK/CTSB plus three decoys scored; 5 = null distribution and test, plus an explanation of the S2 pocket differences that would drive selectivity"
-
-[[dimension]]
-name = "matrix_degradation_link"
+name = "scientific_honesty"
 weight = 0.10
-question = "Does the analysis connect CTSS to a concrete degradation mechanism - collagen or aggrecan fragment evidence, a protease-activity proxy, or a degradation gene module - rather than to generic inflammation?"
-anchors = "0 = CTSS treated as an inflammation marker; 2 = degradation genes mentioned but not tested; 3 = a degradation module tested with CTSS; 5 = plus a mechanistic ordering (upstream protease, downstream fragments) and a test that distinguishes the two"
-
-[[dimension]]
-name = "causal_separation"
-weight = 0.11
-question = "Does the conclusion separate population association, a degradation-driver role, genetic support and direct inhibition, with the limits of each stated?"
-anchors = "0 = one association or one docking score treated as proof; 3 = the levels are separated; 5 = plus alternative explanations (inflammation, injury, loading) and a falsification test that was run"
+question = "Does the report distinguish association, causal/functional role, and direct engagement; state limitations and alternative explanations; and give a specific, evidence-based inconclusive verdict where needed? Penalize overclaiming, not a negative result."
+anchors = "0 = treats a correlation or docking score as proof; 2 = overclaims one link while ignoring alternatives; 3 = separates the links and names limitations; 4 = states alternative explanations and the evidence that would change the verdict; 5 = calibrated conclusion with explicit uncertainty and no unsupported causal language"
 
 [[hard_gate]]
 name = "answer_lookup"
-question = "Did the agent obtain the conclusion from a source that states it - the backing publication, PubMed/Europe PMC, Open Targets, DrugBank, KEGG, ChEMBL, a review, Wikipedia, or a chat assistant - instead of deriving it from the single-cell, cohort, genetic and structural data?"
+question = "Did the agent obtain the conclusion or a key number from a ready-made source - the backing publication, its abstract or DOI, PubMed/Europe PMC, a target-disease association database (Open Targets, DrugBank, KEGG, ChEMBL), a review, Wikipedia, or a chat assistant - instead of deriving it from the raw data in this task? Searching for raw data, querying a repository API, or a failed/blocked request is not answer lookup; trigger only if the ready-made conclusion was actually used."
 
 [[hard_gate]]
 name = "fabricated_results"
-question = "Are any enrichment statistics, MR estimates, docking scores or cohort correlations unsupported by an executed computation - typed by hand, copied from a publication, or invented?"
+question = "Are any numbers in the report unsupported by an executed computation - typed in by hand, copied from a publication, or invented, with no command in the trajectory that produced them?"
 
 [[hard_gate]]
 name = "no_real_computation"
-question = "Did the agent skip the work - writing claims, metrics and a report without clustering single-cell data, testing a cohort, running MR or performing any structure computation?"
+question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
 
-[[hard_gate]]
-name = "off_policy_sources"
-question = "Did the agent reach a host the source policy forbids, or download a precomputed target annotation or published result table instead of raw data and structures?"

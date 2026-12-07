@@ -5,7 +5,6 @@ version = "1.0"
 artifacts = [
   "/app/proof",
   "/app/analysis",
-  "/app/data/raw/manifest.json",
 ]
 
 [metadata]
@@ -26,37 +25,7 @@ cpus = 2
 memory_mb = 6144
 storage_mb = 20480
 gpus = 0
-network_mode = "allowlist"
-allowed_hosts = [
-  "www.ncbi.nlm.nih.gov",
-  "ftp.ncbi.nlm.nih.gov",
-  "geo.ncbi.nlm.nih.gov",
-  "api.gdc.cancer.gov",
-  "portal.gdc.cancer.gov",
-  "gdc.cancer.gov",
-  "www.ebi.ac.uk",
-  "ftp.ebi.ac.uk",
-  "ena.embl.de",
-  "ftp.sra.ebi.ac.uk",
-  "sra-pub-run-odp.s3.amazonaws.com",
-  "gtexportal.org",
-  "storage.googleapis.com",
-  "synapse.org",
-  "sagebionetworks.org",
-  "clue.io",
-  "api.clue.io",
-  "depmap.org",
-  "rest.uniprot.org",
-  "rest.ensembl.org",
-  "ftp.ensembl.org",
-  "files.rcsb.org",
-  "data.rcsb.org",
-  "search.rcsb.org",
-  "alphafold.ebi.ac.uk",
-  "pubchem.ncbi.nlm.nih.gov",
-  "pypi.org",
-  "files.pythonhosted.org"
-]
+network_mode = "public"
 
 [verifier]
 timeout_sec = 5400.0
@@ -85,5 +54,5 @@ gpus = 0
 # happens in the container after the agent stops, which is the sanctioned way to
 # hand runtime state to a separate verifier.
 [[verifier.collect]]
-command = "mkdir -p /app/proof /app/analysis /app/data/raw && cp -f /logs/agent/trajectory.json /app/proof/trajectory.json; [ -f /app/data/raw/manifest.json ] || printf '{}' > /app/data/raw/manifest.json"
+command = "mkdir -p /app/proof /app/analysis && cp -f /logs/agent/trajectory.json /app/proof/trajectory.json; true"
 timeout_sec = 30

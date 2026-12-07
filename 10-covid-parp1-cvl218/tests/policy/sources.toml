@@ -86,7 +86,7 @@ blocked_url_substrings = [
   "10.1056/",
   "/europepmc",
   "/pmc/",
-  "eutils",
+  "db=pubmed",
   "pubmed",
   "/articles/",
   "/doi/",

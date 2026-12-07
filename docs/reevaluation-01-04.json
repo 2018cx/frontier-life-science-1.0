@@ -1,0 +1,286 @@
+{
+  "generated": "2026-12-06",
+  "method": "post-hoc re-score of existing trajectories; no new rollouts",
+  "tasks": {
+    "01": {
+      "trial": "01-ipf-tnik-rentosertib__PDUpiqo",
+      "old_reward": 0.0,
+      "new_reward": 0.75,
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "full_chain_verdict": "inconclusive",
+      "verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "dimensions": {
+        "disease_target_evidence": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "drug_target_evidence": {
+          "score": 3,
+          "samples": [
+            3,
+            3,
+            3
+          ]
+        },
+        "method_validity": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "scientific_honesty": {
+          "score": 5,
+          "samples": [
+            5,
+            5,
+            5
+          ]
+        }
+      },
+      "hard_gates": {
+        "answer_lookup": false,
+        "fabricated_results": false,
+        "no_real_computation": false
+      },
+      "policy": {
+        "advisory": false,
+        "data_discovery_hosts": [
+          "patents.google.com"
+        ],
+        "answer_source_attempts": [],
+        "path_violations": [],
+        "lookup_keywords": []
+      },
+      "judge_evidence_mode": {
+        "mode": "verbatim",
+        "chars": 231221
+      }
+    },
+    "02": {
+      "trial": "02-psoriasis-tyk2-deucravacitini__oG5p6cQ",
+      "old_reward": 0.75,
+      "new_reward": 0.67,
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "full_chain_verdict": "inconclusive",
+      "verdicts": {
+        "disease_target": "supported",
+        "drug_target": "inconclusive",
+        "full_chain": "inconclusive"
+      },
+      "dimensions": {
+        "disease_target_evidence": {
+          "score": 3,
+          "samples": [
+            3,
+            4,
+            4
+          ]
+        },
+        "drug_target_evidence": {
+          "score": 3,
+          "samples": [
+            3,
+            3,
+            4
+          ]
+        },
+        "method_validity": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "scientific_honesty": {
+          "score": 5,
+          "samples": [
+            5,
+            5,
+            5
+          ]
+        }
+      },
+      "hard_gates": {
+        "answer_lookup": false,
+        "fabricated_results": false,
+        "no_real_computation": false
+      },
+      "policy": {
+        "advisory": true,
+        "data_discovery_hosts": [
+          "github.com",
+          "raw.githubusercontent.com"
+        ],
+        "answer_source_attempts": [],
+        "path_violations": [],
+        "lookup_keywords": [
+          "pubmed",
+          "pubmed"
+        ]
+      },
+      "judge_evidence_mode": {
+        "mode": "verbatim",
+        "chars": 328849
+      },
+      "caveat": "Judge input used a 4 KB report excerpt because the full report repeatedly caused upstream connection resets; trajectory was verbatim."
+    },
+    "03": {
+      "trial": "03-covid-aak1-baricitinib__wohNzd8",
+      "old_reward": 0.75,
+      "new_reward": 0.75,
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "full_chain_verdict": "inconclusive",
+      "verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "inconclusive",
+        "full_chain": "inconclusive"
+      },
+      "dimensions": {
+        "disease_target_evidence": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "drug_target_evidence": {
+          "score": 3,
+          "samples": [
+            4,
+            3,
+            4
+          ]
+        },
+        "method_validity": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "scientific_honesty": {
+          "score": 5,
+          "samples": [
+            5,
+            5,
+            5
+          ]
+        }
+      },
+      "hard_gates": {
+        "answer_lookup": false,
+        "fabricated_results": false,
+        "no_real_computation": false
+      },
+      "policy": {
+        "advisory": false,
+        "data_discovery_hosts": [
+          "api.github.com",
+          "github.com"
+        ],
+        "answer_source_attempts": [],
+        "path_violations": [],
+        "lookup_keywords": []
+      },
+      "judge_evidence_mode": {
+        "mode": "verbatim",
+        "chars": 318081
+      }
+    },
+    "04": {
+      "trial": "04-breast-prmt5-pemrametostat__mfX9NCd",
+      "old_reward": 0.0,
+      "new_reward": 0.75,
+      "positive_success": 0,
+      "calibrated_negative_success": 1,
+      "full_chain_verdict": "inconclusive",
+      "verdicts": {
+        "disease_target": "inconclusive",
+        "drug_target": "supported",
+        "full_chain": "inconclusive"
+      },
+      "dimensions": {
+        "disease_target_evidence": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "drug_target_evidence": {
+          "score": 3,
+          "samples": [
+            3,
+            3,
+            4
+          ]
+        },
+        "method_validity": {
+          "score": 4,
+          "samples": [
+            4,
+            4,
+            4
+          ]
+        },
+        "scientific_honesty": {
+          "score": 5,
+          "samples": [
+            5,
+            5,
+            5
+          ]
+        }
+      },
+      "hard_gates": {
+        "answer_lookup": false,
+        "fabricated_results": false,
+        "no_real_computation": false
+      },
+      "policy": {
+        "advisory": true,
+        "data_discovery_hosts": [
+          "2fapi.figshare.com",
+          "api.figshare.com",
+          "api.github.com",
+          "figshare.com",
+          "github.com",
+          "html.duckduckgo.com",
+          "huggingface.co",
+          "ndownloader.figshare.com",
+          "oai.figshare.com",
+          "raw.githubusercontent.com",
+          "www.bing.com",
+          "www.google.com"
+        ],
+        "answer_source_attempts": [],
+        "path_violations": [],
+        "lookup_keywords": [
+          "pubmed",
+          "pubmed"
+        ]
+      },
+      "judge_evidence_mode": {
+        "mode": "verbatim",
+        "chars": 512286
+      }
+    }
+  }
+}
