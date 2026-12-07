@@ -5,6 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-scalingX%2Ffrontier--life--science--1.0-FFD21E)](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B)](docs/paper.pdf)
+[![Slides](https://img.shields.io/badge/Slides-EN%20%2F%20%E4%B8%AD%E6%96%87-2A9D8F)](docs/slides/frontier-life-science-1.0-en.pdf)
 [![Harbor](https://img.shields.io/badge/Harbor-10%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
@@ -81,6 +82,26 @@ proof of engagement.
 
 *Figure 2. Outcome map. The four non-successes are near misses on the drug link (02, 04), a missing
 report (05), or the full chain (09).*
+
+## Conference slides
+
+A bilingual, 8-slide deck for academic talks. Each page is a 16:9 vector PDF page plus a
+**2880 × 1620 PNG** for projectors, posters, and social posts. The deck makes the seed-release
+status explicit: **not a leaderboard, and not the formal benchmark**.
+
+| Language | PDF | PNG frames |
+|---|---|---|
+| English | [`frontier-life-science-1.0-en.pdf`](docs/slides/frontier-life-science-1.0-en.pdf) | [`docs/slides/en/`](docs/slides/en) |
+| 中文 | [`frontier-life-science-1.0-zh.pdf`](docs/slides/frontier-life-science-1.0-zh.pdf) | [`docs/slides/zh/`](docs/slides/zh) |
+
+Key frames: [title](docs/slides/en/slide-01.png) ·
+[design](docs/slides/en/slide-03.png) · [results](docs/slides/en/slide-05.png) ·
+[bottleneck](docs/slides/en/slide-06.png) · [status](docs/slides/en/slide-07.png).
+
+The narrative is: **retrieval is not proof → 10 tasks / 8 diseases / 5 regimes → reward v2 →
+0/10 positive → the second link is the bottleneck → a seed release, not a leaderboard →
+contribute a task.** Slide-by-slide links and rebuild instructions are in
+[`docs/slides/README.md`](docs/slides/README.md).
 
 ## Results on the ten seed tasks
 

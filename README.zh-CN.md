@@ -5,6 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-scalingX%2Ffrontier--life--science--1.0-FFD21E)](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B)](docs/paper.pdf)
+[![Slides](https://img.shields.io/badge/Slides-EN%20%2F%20%E4%B8%AD%E6%96%87-2A9D8F)](docs/slides/frontier-life-science-1.0-zh.pdf)
 
 [English](README.md) | [中文](README.zh-CN.md)
 
@@ -61,6 +62,19 @@ Agent 只能使用**公开原始数据和自己的计算**。PubMed/Europe PMC�
 ![结果分布：0 个 positive，6 个 calibrated negative，4 个未成功。](docs/assets/paper-outcomes.png)
 
 *图 2：4 个未成功分别是药物链 near miss（02、04）、没有报告（05）和全链未闭合（09）。*
+
+## 学术演讲 slides
+
+一套中英双语的 8 页学术会议 deck。每页既是 16:9 的矢量 PDF，也导出 **2880 × 1620 PNG**，可直接用于投影、海报和社交媒体。Deck 明确写出当前只是 seed release：**不是排行榜，也不是正式版 benchmark**。
+
+| 语言 | PDF | PNG |
+|---|---|---|
+| English | [`frontier-life-science-1.0-en.pdf`](docs/slides/frontier-life-science-1.0-en.pdf) | [`docs/slides/en/`](docs/slides/en) |
+| 中文 | [`frontier-life-science-1.0-zh.pdf`](docs/slides/frontier-life-science-1.0-zh.pdf) | [`docs/slides/zh/`](docs/slides/zh) |
+
+关键页：[标题](docs/slides/zh/slide-01.png) · [设计](docs/slides/zh/slide-03.png) · [结果](docs/slides/zh/slide-05.png) · [瓶颈](docs/slides/zh/slide-06.png) · [版本定位](docs/slides/zh/slide-07.png)。
+
+叙事线：**检索不是证明 → 10 道题 / 8 个疾病 / 5 种题型 → reward v2 → 0/10 positive → 瓶颈在第二条链 → 这是 Seed 版本，不是排行榜 → 加一道题，来打破它**。逐页链接和重建方式见 [`docs/slides/README.md`](docs/slides/README.md)。
 
 ## 10 题结果
 
