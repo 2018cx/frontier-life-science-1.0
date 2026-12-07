@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier Life Science Bench 1.0 Seed — Retrieval is not proof</title>
+<meta name="description" content="A 10-task Harbor benchmark for disease–target–drug evidence construction under an answer-blocking policy. Seed release, not a leaderboard.">
+<meta property="og:title" content="Frontier Life Science Bench 1.0 Seed">
+<meta property="og:description" content="Can a frontier harness prove disease–target–drug relationships — without reading the answer?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MAd5bEFO3oGNbSxmOIpc3X7zn1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1728'/%3E%3Cpath d='M17 38c5-14 20-19 30-11' fill='none' stroke='%2316b8ad' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='25' r='5' fill='%23e36b3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#f3efe4;
+    --paper-2:#eae3d4;
+    --paper-3:#e3dbc9;
+    --ink:#0b1728;
+    --ink-2:#18304d;
+    --muted:#68707d;
+    --line:rgba(11,23,40,.14);
+    --line-strong:rgba(11,23,40,.24);
+    --teal:#0e8f8a;
+    --teal-2:#16b8ad;
+    --teal-soft:#d9efeb;
+    --orange:#e36b3d;
+    --orange-soft:#f7dfd3;
+    --blue:#2f5bea;
+    --gold:#c89b3c;
+    --white:#fffdf8;
+    --sans:"Manrope",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+    --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --radius:24px;
+    --shadow:0 28px 80px rgba(11,23,40,.14);
+    --nav-h:76px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body.modal-open{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  img{max-width:100%}
+  ::selection{background:var(--teal);color:var(--white)}
+  :focus-visible{outline:2px solid var(--teal-2);outline-offset:4px}
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9998;
+    pointer-events:none;
+    opacity:.032;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+
+  .progress{
+    position:fixed;
+    top:0;left:0;
+    height:2px;
+    width:0%;
+    background:linear-gradient(90deg,var(--teal-2),var(--orange));
+    z-index:10000;
+    transition:width .12s linear;
+  }
+
+  .site-nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:var(--nav-h);
+    background:#07111f;
+    color:var(--paper);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .site-nav.is-scrolled{
+    background:rgba(243,239,228,.9);
+    color:var(--ink);
+    border-bottom-color:var(--line);
+    box-shadow:0 12px 30px rgba(11,23,40,.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  .nav-inner{
+    max-width:1320px;
+    height:100%;
+    margin:0 auto;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    gap:28px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand-logo{height:25px;width:auto;filter:brightness(0) invert(1);transition:filter .35s ease;flex:0 0 auto}
+  .site-nav.is-scrolled .brand-logo{filter:none}
+  .brand-divider{width:1px;height:20px;background:rgba(255,255,255,.22);transition:background .35s ease}
+  .site-nav.is-scrolled .brand-divider{background:var(--line-strong)}
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    font-family:var(--mono);
+    font-size:9px;
+    line-height:1.35;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.78;
+    white-space:nowrap;
+  }
+  .brand-text b{font-weight:500;letter-spacing:.08em}
+  .nav-links{display:flex;align-items:center;gap:3px;margin-left:auto}
+  .nav-links a{
+    padding:8px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:inherit;
+    opacity:.7;
+    transition:opacity .2s,background .2s;
+  }
+  .nav-links a:hover,.nav-links a.active{opacity:1;background:rgba(255,255,255,.09)}
+  .site-nav.is-scrolled .nav-links a:hover,.site-nav.is-scrolled .nav-links a.active{background:rgba(11,23,40,.07)}
+  .nav-actions{display:flex;align-items:center;gap:10px;margin-left:4px}
+  .seed-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    height:28px;
+    padding:0 10px;
+    border:1px solid rgba(22,184,173,.42);
+    border-radius:999px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--teal-2);
+    white-space:nowrap;
+  }
+  .seed-pill i{width:5px;height:5px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 0 4px rgba(22,184,173,.12)}
+  .nav-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    height:36px;
+    padding:0 16px;
+    border-radius:999px;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.03em;
+    transition:transform .2s ease,background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-1px);background:#fff}
+  .site-nav.is-scrolled .nav-cta{background:var(--ink);color:var(--paper)}
+  .site-nav.is-scrolled .nav-cta:hover{background:#14263d}
+
+  .hero{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    background:#07111f;
+    color:var(--paper);
+  }
+  .hero-grid{
+    position:absolute;
+    inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:74px 74px;
+    mask-image:radial-gradient(ellipse 80% 70% at 64% 35%,#000 12%,transparent 74%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 64% 35%,#000 12%,transparent 74%);
+    opacity:.65;
+    pointer-events:none;
+  }
+  .hero-glow{position:absolute;border-radius:50%;filter:blur(12px);pointer-events:none;opacity:.55}
+  .hero-glow.a{width:560px;height:560px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(22,184,173,.38),transparent 66%)}
+  .hero-glow.b{width:520px;height:520px;left:-160px;bottom:-220px;background:radial-gradient(circle,rgba(227,107,61,.23),transparent 66%)}
+  .hero-spot{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(620px circle at var(--mx,72%) var(--my,24%),rgba(22,184,173,.13),transparent 58%);
+    transition:background .15s ease;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1320px;
+    min-height:calc(100svh - var(--nav-h));
+    min-height:calc(100vh - var(--nav-h));
+    margin:0 auto;
+    padding:82px 32px 48px;
+    display:grid;
+    grid-template-columns:1.03fr .97fr;
+    align-items:center;
+    gap:38px;
+  }
+  .hero-copy{max-width:760px;position:relative;z-index:2}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(243,239,228,.58);
+    margin-bottom:26px;
+  }
+  .eyebrow:before{content:"";width:38px;height:1px;background:var(--teal-2);display:block}
+  .eyebrow b{color:var(--teal-2);font-weight:500}
+  .hero h1{
+    margin:0 0 28px;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(66px,8.4vw,126px);
+    line-height:.84;
+    letter-spacing:-.045em;
+    text-wrap:balance;
+  }
+  .hero h1 .serif-i{font-style:italic}
+  .hero h1 .grad{
+    font-style:italic;
+    background:linear-gradient(100deg,#31d6c8 0%,#86e4ce 42%,#f0a47c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-lede{
+    max-width:620px;
+    margin:0 0 32px;
+    color:rgba(243,239,228,.74);
+    font-size:clamp(16px,1.45vw,19px);
+    line-height:1.65;
+    font-weight:400;
+  }
+  .hero-lede strong{color:var(--paper);font-weight:600}
+  .cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:48px;padding:0 20px;border-radius:999px;border:1px solid transparent;
+    font-size:12px;font-weight:800;letter-spacing:.025em;
+    transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--paper);color:var(--ink)}
+  .btn-primary:hover{background:#fff}
+  .btn-ghost{border-color:rgba(243,239,228,.2);color:var(--paper);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:rgba(243,239,228,.48);background:rgba(255,255,255,.08)}
+  .btn .arr{font-family:var(--sans);font-size:15px;line-height:1;transform:translateY(-.5px)}
+  .hero-meta{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(243,239,228,.45);
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta i{width:4px;height:4px;border-radius:50%;background:var(--teal-2);display:inline-block}
+
+  .hero-visual{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px}
+  .visual-shell{
+    position:relative;
+    width:min(100%,540px);
+    aspect-ratio:.9;
+    border-radius:32px;
+    border:1px solid rgba(243,239,228,.16);
+    background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 55%,rgba(22,184,173,.05));
+    box-shadow:0 42px 110px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16);
+    overflow:hidden;
+    transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transform-style:preserve-3d;
+    transition:transform .18s ease-out;
+    will-change:transform;
+  }
+  .visual-shell:before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 20% 0%,rgba(22,184,173,.15),transparent 48%),radial-gradient(ellipse at 90% 90%,rgba(227,107,61,.13),transparent 48%);
+  }
+  .visual-shell:after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+    background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
+  }
+  .visual-top{
+    position:absolute;top:18px;left:20px;right:20px;z-index:4;
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,228,.48);
+  }
+  .visual-top span:last-child{color:var(--teal-2)}
+  .orbit{position:absolute;left:50%;top:50%;border:1px dashed rgba(243,239,228,.12);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .orbit.a{width:83%;height:83%;animation:spin 38s linear infinite}
+  .orbit.b{width:61%;height:61%;animation:spin 26s linear infinite reverse;border-style:solid;border-color:rgba(22,184,173,.12)}
+  .orbit.c{width:36%;height:36%;animation:spin 18s linear infinite;border-color:rgba(227,107,61,.12)}
+  .orbit:before{content:"";position:absolute;top:-3px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 14px rgba(22,184,173,.8)}
+  .orbit.b:before{background:var(--orange);box-shadow:0 0 14px rgba(227,107,61,.8)}
+  .chain-svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible}
+  .chain-svg path{fill:none;stroke:rgba(243,239,228,.3);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:5 8;animation:dash 3.8s linear infinite}
+  .chain-svg path.hot{stroke:rgba(22,184,173,.72)}
+  .chain-svg circle{fill:#07111f;stroke:var(--teal-2);stroke-width:1.4}
+  .chain-node{
+    position:absolute;left:50%;z-index:3;width:70%;
+    transform:translateX(-50%);
+    padding:14px 16px 13px;
+    border-radius:18px;
+    border:1px solid rgba(243,239,228,.15);
+    background:linear-gradient(145deg,rgba(13,28,47,.92),rgba(7,17,31,.78));
+    box-shadow:0 14px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+  }
+  .node-disease{top:7%}
+  .node-target{top:37%}
+  .node-drug{top:67%}
+  .node-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}
+  .node-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-2)}
+  .node-disease .node-label{color:rgba(243,239,228,.56)}
+  .node-index{font-family:var(--mono);font-size:8px;color:rgba(243,239,228,.35)}
+  .node-title{font-family:var(--serif);font-size:31px;line-height:.95;letter-spacing:-.02em;color:var(--paper)}
+  .node-sub{margin-top:4px;font-size:10.5px;color:rgba(243,239,228,.46);letter-spacing:.02em}
+  .node-drug .node-title{color:#f5b394}
+  .visual-foot{
+    position:absolute;left:18px;right:18px;bottom:18px;z-index:4;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border-radius:12px;
+    background:rgba(227,107,61,.1);border:1px solid rgba(227,107,61,.2);
+    color:#f1b49b;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .visual-foot span:last-child{color:rgba(243,239,228,.42);font-size:8px}
+  .visual-foot i{width:5px;height:5px;border-radius:50%;background:var(--orange);display:inline-block;margin-right:7px;box-shadow:0 0 0 4px rgba(227,107,61,.12)}
+  .visual-legend{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .verdict-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid rgba(243,239,228,.14);font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,239,228,.6);background:rgba(255,255,255,.03)}
+  .verdict-chip i{width:4px;height:4px;border-radius:50%;display:inline-block}
+  .verdict-chip.supported i{background:var(--teal-2)}
+  .verdict-chip.refuted i{background:var(--orange)}
+  .verdict-chip.inconclusive i{background:#d7c48c}
+
+  .hero-stats{
+    position:relative;z-index:2;
+    max-width:1320px;margin:0 auto;padding:0 32px 34px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    border-top:1px solid rgba(243,239,228,.12);
+    padding-top:24px;
+  }
+  .hero-stat{display:flex;flex-direction:column;gap:2px}
+  .hero-stat .num{font-family:var(--serif);font-size:42px;line-height:.9;letter-spacing:-.03em;color:var(--paper)}
+  .hero-stat .num em{font-style:normal;color:var(--teal-2)}
+  .hero-stat .lbl{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,239,228,.4)}
+  .scroll-cue{position:absolute;right:32px;bottom:38px;z-index:3;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:rgba(243,239,228,.34)}
+  .scroll-cue:after{content:"";width:1px;height:52px;background:linear-gradient(var(--teal-2),transparent)}
+
+  .marquee{background:var(--paper-2);border-bottom:1px solid var(--line);overflow:hidden}
+  .marquee-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
+  .marquee-item{display:flex;align-items:center;gap:18px;padding:13px 0;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(11,23,40,.56);white-space:nowrap}
+  .marquee-item:after{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal);margin:0 18px;opacity:.65}
+  .marquee-item b{color:var(--ink);font-weight:500}
+
+  .container{max-width:1320px;margin:0 auto;padding:0 32px}
+  .section{padding:112px 0;position:relative}
+  .section-tight{padding:84px 0}
+  .section-head{display:grid;grid-template-columns:154px minmax(0,1fr);gap:38px;align-items:start;margin-bottom:58px}
+  .section-index{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line-strong);padding-top:13px}
+  .section-index b{display:block;color:var(--teal);font-weight:500;margin-bottom:5px}
+  .display{
+    margin:0;font-family:var(--serif);font-weight:400;
+    font-size:clamp(44px,5.3vw,82px);line-height:.94;letter-spacing:-.038em;
+    text-wrap:balance;max-width:1050px;
+  }
+  .display em{font-style:italic;color:var(--teal)}
+  .display .thin{color:rgba(11,23,40,.42)}
+  .section-sub{max-width:660px;margin:22px 0 0;color:var(--muted);font-size:16.5px;line-height:1.7}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Question ---------- */
+  .question-section{background:radial-gradient(circle at 88% 8%,rgba(22,184,173,.08),transparent 30%),var(--paper)}
+  .question-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:start}
+  .question-lead{font-family:var(--serif);font-size:clamp(38px,4.2vw,62px);line-height:.98;letter-spacing:-.03em;margin:0 0 26px}
+  .question-lead em{color:var(--teal)}
+  .question-copy{max-width:680px;color:var(--ink-2);font-size:17px;line-height:1.75}
+  .question-copy p{margin:0 0 18px}
+  .question-copy strong{font-weight:700}
+  .policy-card{
+    position:relative;overflow:hidden;
+    background:var(--ink);color:var(--paper);border-radius:24px;padding:28px;
+    box-shadow:var(--shadow);
+  }
+  .policy-card:after{content:"";position:absolute;right:-80px;top:-100px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(22,184,173,.2),transparent 68%);pointer-events:none}
+  .policy-kicker{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(243,239,228,.48)}
+  .policy-kicker b{color:var(--orange);font-weight:500}
+  .policy-block{margin-bottom:20px}
+  .policy-block:last-child{margin-bottom:0}
+  .policy-label{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:11px;font-weight:700;letter-spacing:.03em}
+  .policy-label i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+  .policy-label.allowed i{background:var(--teal-2)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;min-height:25px;padding:0 8px;border:1px solid rgba(243,239,228,.14);border-radius:6px;font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:rgba(243,239,228,.7);background:rgba(255,255,255,.03)}
+  .chip.blocked{color:#f5b49e;border-color:rgba(227,107,61,.24);background:rgba(227,107,61,.07);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(227,107,61,.5)}
+  .chip.allowed{color:#9ce0d7;border-color:rgba(22,184,173,.22);background:rgba(22,184,173,.06)}
+  .pullquote{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;border-top:1px solid var(--line);margin-top:54px;padding-top:28px}
+  .pullquote .q{font-family:var(--serif);font-size:62px;line-height:.7;color:var(--teal);opacity:.55}
+  .pullquote p{margin:0;font-family:var(--serif);font-size:clamp(24px,2.6vw,35px);line-height:1.16;letter-spacing:-.02em;max-width:980px}
+  .pullquote p em{color:var(--teal)}
+
+  /* ---------- Chain ---------- */
+  .chain-section{background:var(--ink);color:var(--paper);overflow:hidden}
+  .chain-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(22,184,173,.1),transparent 48%),radial-gradient(ellipse at 15% 90%,rgba(227,107,61,.08),transparent 44%);pointer-events:none}
+  .chain-section .section-index{border-top-color:rgba(243,239,228,.24);color:rgba(243,239,228,.4)}
+  .chain-section .section-index b{color:var(--teal-2)}
+  .chain-section .display{color:var(--paper)}
+  .chain-section .display em{color:#72d9cd}
+  .chain-section .section-sub{color:rgba(243,239,228,.55)}
+  .chain-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:stretch;position:relative;z-index:1}
+  .flow-panel{border:1px solid rgba(243,239,228,.14);border-radius:26px;padding:28px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 30px 80px rgba(0,0,0,.18)}
+  .flow-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(243,239,228,.4);margin-bottom:26px}
+  .flow-label b{color:var(--teal-2);font-weight:500}
+  .flow{display:flex;align-items:stretch;gap:8px}
+  .flow-node{flex:1;min-width:0;padding:15px 13px;border-radius:14px;border:1px solid rgba(243,239,228,.14);background:rgba(7,17,31,.55);display:flex;flex-direction:column;gap:4px}
+  .flow-node .k{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,228,.42)}
+  .flow-node .v{font-family:var(--serif);font-size:clamp(22px,2.5vw,32px);line-height:.95;letter-spacing:-.02em;color:var(--paper)}
+  .flow-node .s{font-size:9.5px;color:rgba(243,239,228,.4);line-height:1.3}
+  .flow-arrow{display:flex;align-items:center;justify-content:center;width:22px;flex:0 0 22px;color:var(--teal-2);font-size:18px}
+  .flow-node.drug .v{color:#f5b394}
+  .evidence-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .evidence-box{border:1px solid rgba(243,239,228,.1);border-radius:14px;padding:16px;background:rgba(255,255,255,.025)}
+  .evidence-box .tag{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-2);margin-bottom:6px}
+  .evidence-box p{margin:0;color:rgba(243,239,228,.58);font-size:12px;line-height:1.55}
+  .evidence-box strong{color:var(--paper);font-weight:600}
+  .verifier-panel{display:flex;flex-direction:column;gap:14px;border:1px solid rgba(243,239,228,.14);border-radius:26px;padding:28px;background:linear-gradient(160deg,rgba(22,184,173,.09),rgba(255,255,255,.018))}
+  .verifier-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .verifier-head h3{margin:0;font-family:var(--serif);font-size:30px;line-height:1;font-weight:400;letter-spacing:-.02em}
+  .verifier-head .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(227,107,61,.12)}
+  .verifier-panel p{margin:0;color:rgba(243,239,228,.58);font-size:13px;line-height:1.65}
+  .trajectory{display:flex;flex-direction:column;gap:0;margin-top:4px}
+  .traj-step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;position:relative;padding-bottom:18px}
+  .traj-step:last-child{padding-bottom:0}
+  .traj-step:before{content:"";position:absolute;left:12px;top:22px;bottom:0;width:1px;background:rgba(243,239,228,.14)}
+  .traj-step:last-child:before{display:none}
+  .traj-dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(22,184,173,.35);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:var(--teal-2);background:rgba(7,17,31,.85);z-index:1}
+  .traj-body{padding-top:2px}
+  .traj-body b{display:block;font-size:11px;letter-spacing:.02em;color:var(--paper);font-weight:600}
+  .traj-body span{display:block;margin-top:2px;font-size:10.5px;color:rgba(243,239,228,.42);line-height:1.5}
+  .gate-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(243,239,228,.12)}
+  .gate{font-family:var(--mono);font-size:8px;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:5px;border:1px solid rgba(227,107,61,.28);color:#f1aa8f;background:rgba(227,107,61,.08)}
+  .figure-frame{margin-top:30px;border:1px solid rgba(243,239,228,.14);border-radius:22px;padding:12px;background:rgba(255,255,255,.035);position:relative;z-index:1}
+  .figure-frame img{display:block;width:100%;border-radius:12px;background:#fff}
+  .figure-frame figcaption{display:flex;justify-content:space-between;gap:16px;padding:11px 4px 2px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,228,.4)}
+  .figure-frame figcaption span:last-child{color:rgba(243,239,228,.26);white-space:nowrap}
+
+  /* ---------- Benchmark ---------- */
+  .bench-section{background:var(--paper)}
+  .bench-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+  .filter-row{display:flex;flex-wrap:wrap;gap:6px}
+  .filter{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;transition:all .2s ease}
+  .filter:hover{border-color:var(--line-strong);color:var(--ink)}
+  .filter.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .bench-count{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bench-count b{color:var(--teal);font-weight:600}
+  .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .task-card{
+    position:relative;text-align:left;appearance:none;border:1px solid var(--line);background:rgba(255,253,248,.45);
+    border-radius:18px;padding:20px 20px 17px;min-height:176px;overflow:hidden;
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;
+    display:flex;flex-direction:column;gap:0;
+  }
+  .task-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--card-accent,var(--teal));opacity:.85}
+  .task-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(11,23,40,.1);border-color:var(--line-strong);background:var(--white)}
+  .task-card.hidden{display:none}
+  .task-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+  .task-id{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--teal);font-weight:500}
+  .task-type{font-family:var(--mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:var(--card-soft,rgba(22,184,173,.1));color:var(--card-accent,var(--teal))}
+  .task-name{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 3px;font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:-.025em;color:var(--ink)}
+  .task-name .arrow{font-family:var(--sans);font-size:17px;color:var(--muted);font-weight:400}
+  .task-drug{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+  .task-drug span{color:var(--ink-2);font-weight:600}
+  .task-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+  .task-reward{font-family:var(--mono);font-size:19px;letter-spacing:-.04em;color:var(--ink)}
+  .task-outcome{font-family:var(--mono);font-size:7.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;max-width:150px;line-height:1.45}
+  .task-outcome.good{color:var(--teal)}
+  .task-outcome.near{color:var(--orange)}
+  .task-mini{height:2px;background:rgba(11,23,40,.08);border-radius:2px;margin-top:11px;overflow:hidden}
+  .task-mini i{display:block;height:100%;background:var(--card-accent,var(--teal));width:var(--w,0%);border-radius:2px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .task-hint{display:flex;align-items:center;gap:6px;margin-top:8px;font-family:var(--mono);font-size:7.5px;letter-spacing:.05em;text-transform:uppercase;color:rgba(11,23,40,.32)}
+  .task-hint:after{content:"↗";font-size:10px}
+  .bench-note{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .note-card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--paper-2)}
+  .note-card b{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}
+  .note-card span{font-size:12px;color:var(--ink-2);line-height:1.55}
+
+  /* ---------- Reward ---------- */
+  .reward-section{background:var(--paper-2);overflow:hidden}
+  .reward-section:before{content:"";position:absolute;right:-10%;top:18%;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(22,184,173,.1),transparent 68%);pointer-events:none}
+  .reward-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:18px;align-items:stretch;position:relative;z-index:1}
+  .formula-card{background:var(--ink);color:var(--paper);border-radius:26px;padding:32px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+  .formula-card:after{content:"";position:absolute;right:-100px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(227,107,61,.18),transparent 68%)}
+  .formula-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,228,.42);margin-bottom:24px}
+  .formula-kicker b{color:var(--teal-2);font-weight:500}
+  .formula{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(30px,3.2vw,48px);line-height:1.1;letter-spacing:-.03em;margin-bottom:10px}
+  .formula .g{color:var(--orange);font-style:italic}
+  .formula .v{color:#8ae1d5}
+  .formula .e{color:#f2b391}
+  .formula .c{color:#d8c38a}
+  .formula .p{color:#c4bfe4}
+  .formula small{font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:rgba(243,239,228,.38);vertical-align:middle}
+  .formula-note{position:relative;z-index:1;color:rgba(243,239,228,.52);font-size:11.5px;line-height:1.6;max-width:560px;margin:16px 0 24px}
+  .object-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+  .object{border:1px solid rgba(243,239,228,.12);border-radius:12px;padding:13px;background:rgba(255,255,255,.025)}
+  .object b{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-2);margin-bottom:5px}
+  .object span{display:block;font-size:10.5px;line-height:1.5;color:rgba(243,239,228,.56)}
+  .object em{font-style:normal;color:var(--paper)}
+  .gate-strip{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+  .gate-strip .label{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,228,.38);padding-top:5px;margin-right:2px}
+  .weight-panel{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 18px 50px rgba(11,23,40,.06)}
+  .weight-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .weight-top h3{margin:0;font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:-.02em;font-weight:400}
+  .weight-top p{margin:5px 0 0;font-size:10.5px;color:var(--muted);line-height:1.45}
+  .type-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}
+  .type-tab{appearance:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.03em;color:var(--muted);transition:all .2s ease}
+  .type-tab:hover{border-color:var(--line-strong);color:var(--ink)}
+  .type-tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .weight-row{display:grid;grid-template-columns:78px minmax(0,1fr) 42px;gap:10px;align-items:center;margin-bottom:12px}
+  .weight-row .wname{font-family:var(--mono);font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .weight-track{height:8px;border-radius:99px;background:rgba(11,23,40,.075);overflow:hidden}
+  .weight-track i{display:block;height:100%;width:var(--w,0%);border-radius:99px;background:var(--c,var(--teal));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .weight-val{font-family:var(--mono);font-size:9px;color:var(--ink);text-align:right}
+  .weight-total{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .weight-total b{color:var(--ink);font-weight:500}
+  .calc-panel{margin-top:16px;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--paper)}
+  .calc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+  .calc-head h3{margin:0;font-family:var(--serif);font-size:25px;line-height:1;font-weight:400;letter-spacing:-.02em}
+  .calc-head span{font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .calc-sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .slider-row{display:flex;flex-direction:column;gap:5px}
+  .slider-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .slider-top output{color:var(--ink);font-size:9px}
+  input[type=range]{appearance:none;width:100%;height:3px;border-radius:99px;background:rgba(11,23,40,.16);outline:none;margin:4px 0}
+  input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--teal);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--teal);cursor:pointer}
+  .calc-output{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .calc-output .label{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .calc-output .value{font-family:var(--serif);font-size:40px;line-height:.8;letter-spacing:-.04em;color:var(--ink)}
+  .calc-output .value.zero{color:var(--orange)}
+  .gate-toggle{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;user-select:none}
+  .gate-toggle input{accent-color:var(--orange);width:13px;height:13px;margin:0}
+
+  /* ---------- Results ---------- */
+  .results-section{background:var(--paper)}
+  .result-hero{display:grid;grid-template-columns:.78fr 1.22fr;gap:38px;align-items:end;margin-bottom:38px}
+  .big-zero{display:flex;align-items:flex-end;gap:8px;line-height:.7;letter-spacing:-.06em}
+  .big-zero .n{font-family:var(--serif);font-size:clamp(112px,14vw,190px);color:var(--orange)}
+  .big-zero .d{font-family:var(--mono);font-size:14px;letter-spacing:.04em;color:var(--muted);padding-bottom:17px}
+  .big-zero-copy{padding-bottom:4px}
+  .big-zero-copy p{margin:0 0 8px;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:-.025em}
+  .big-zero-copy span{display:block;max-width:450px;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .outcome-grid{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:10px;margin-bottom:20px}
+  .outcome-card{border:1px solid var(--line);border-radius:16px;padding:17px 18px;background:var(--paper-2)}
+  .outcome-card b{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .outcome-card strong{display:block;font-family:var(--serif);font-size:36px;line-height:.85;letter-spacing:-.04em;font-weight:400;color:var(--ink)}
+  .outcome-card strong em{font-style:normal;color:var(--teal)}
+  .outcome-card strong.bad em{color:var(--orange)}
+  .outcome-card span{display:block;margin-top:8px;font-size:10.5px;line-height:1.45;color:var(--muted)}
+  .chart-panel{border:1px solid var(--line);border-radius:24px;padding:22px 24px 18px;background:var(--white);box-shadow:0 18px 50px rgba(11,23,40,.05);position:relative}
+  .chart-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .chart-tabs{display:flex;gap:5px}
+  .chart-tab{appearance:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 11px;font-family:var(--mono);font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);transition:all .2s ease}
+  .chart-tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .chart-legend{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .chart-legend span{display:inline-flex;align-items:center;gap:5px}
+  .chart-legend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+  .chart-view{display:none}
+  .chart-view.active{display:block}
+  .reward-chart{display:flex;flex-direction:column;gap:7px}
+  .chart-axis{display:grid;grid-template-columns:170px minmax(0,1fr) 52px;gap:12px;align-items:center;margin-bottom:4px;font-family:var(--mono);font-size:7px;letter-spacing:.04em;color:var(--muted)}
+  .axis-line{position:relative;height:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;padding:0 1px}
+  .axis-line span{transform:translateY(12px)}
+  .bar-row{display:grid;grid-template-columns:170px minmax(0,1fr) 52px;gap:12px;align-items:center;position:relative;padding:2px 0;border-radius:6px;transition:background .2s ease}
+  .bar-row:hover{background:rgba(22,184,173,.055)}
+  .bar-label{display:flex;align-items:center;gap:8px;min-width:0;font-size:10.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-label .id{font-family:var(--mono);font-size:7.5px;color:var(--muted);width:17px;flex:0 0 17px}
+  .bar-label .name{overflow:hidden;text-overflow:ellipsis}
+  .bar-track{position:relative;height:18px;background:rgba(11,23,40,.045);border-radius:4px;overflow:hidden}
+  .bar-track:before,.bar-track:after{content:"";position:absolute;top:0;bottom:0;width:1px;z-index:2;background:rgba(11,23,40,.24)}
+  .bar-track:before{left:20%}
+  .bar-track:after{left:60%}
+  .bar-fill{position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--c,var(--teal));border-radius:4px;transition:width .65s cubic-bezier(.2,.8,.2,1)}
+  .bar-fill.near{background:linear-gradient(90deg,#eaa07d,var(--orange))}
+  .bar-value{font-family:var(--mono);font-size:9px;text-align:right;color:var(--ink)}
+  .chart-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .chart-foot b{color:var(--orange);font-weight:500}
+  .evidence-chart{display:flex;flex-direction:column;gap:8px}
+  .evidence-axis{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:12px;align-items:center;font-family:var(--mono);font-size:7px;letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
+  .evidence-axis .track{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:3px}
+  .evidence-row{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:4px 0;border-radius:6px;transition:background .2s ease}
+  .evidence-row:hover{background:rgba(22,184,173,.055)}
+  .evidence-row.hot{background:rgba(227,107,61,.055)}
+  .evidence-label{display:flex;align-items:center;gap:8px;min-width:0;font-size:10.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .evidence-label .id{font-family:var(--mono);font-size:7.5px;color:var(--muted);width:17px;flex:0 0 17px}
+  .evidence-track{position:relative;height:22px;margin:0 5px}
+  .evidence-track:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line);transform:translateY(-50%)}
+  .evidence-line{position:absolute;top:50%;height:3px;transform:translateY(-50%);border-radius:99px;background:linear-gradient(90deg,rgba(47,91,234,.26),rgba(227,107,61,.3))}
+  .evidence-dot{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--white);box-shadow:0 0 0 1px rgba(11,23,40,.2);z-index:1}
+  .evidence-dot.d{background:var(--blue)}
+  .evidence-dot.g{background:var(--orange)}
+  .evidence-gap{font-family:var(--mono);font-size:8.5px;text-align:right;color:var(--muted)}
+  .evidence-gap.open{color:var(--orange)}
+  .chart-tip{position:absolute;z-index:20;pointer-events:none;min-width:150px;max-width:250px;padding:9px 11px;border-radius:9px;background:var(--ink);color:var(--paper);font-size:9.5px;line-height:1.45;box-shadow:0 12px 30px rgba(11,23,40,.2);opacity:0;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease}
+  .chart-tip.show{opacity:1;transform:translateY(0)}
+  .chart-tip b{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2);margin-bottom:3px}
+  .result-callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .callout{border:1px solid var(--line);border-radius:15px;padding:16px;background:var(--paper-2)}
+  .callout .tag{font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+  .callout strong{display:block;font-size:12px;line-height:1.45;color:var(--ink-2);font-weight:600}
+  .callout span{display:block;margin-top:4px;font-size:10.5px;line-height:1.45;color:var(--muted)}
+
+  /* ---------- Paper ---------- */
+  .paper-section{background:var(--paper-2);overflow:hidden}
+  .paper-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:46px;align-items:start}
+  .paper-cover{
+    position:relative;aspect-ratio:.72;border-radius:6px;
+    padding:30px 28px 24px;
+    background:linear-gradient(150deg,#10233d 0%,#08111f 72%);
+    color:var(--paper);box-shadow:26px 30px 60px rgba(11,23,40,.2);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .paper-cover:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent);opacity:.3}
+  .paper-cover:after{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(22,184,173,.3),transparent 68%)}
+  .cover-top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,239,228,.4)}
+  .cover-top b{color:var(--teal-2);font-weight:500}
+  .cover-mark{position:relative;z-index:1;margin-top:auto;margin-bottom:20px}
+  .cover-mark img{height:22px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+  .cover-title{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(30px,3.2vw,47px);line-height:.94;letter-spacing:-.03em;margin:0}
+  .cover-title em{color:#79d9cd;font-style:italic}
+  .cover-rule{position:relative;z-index:1;height:1px;background:rgba(243,239,228,.18);margin:22px 0 13px}
+  .cover-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:14px;align-items:flex-end;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,228,.38);line-height:1.5}
+  .cover-bottom b{display:block;color:var(--paper);font-weight:500;font-size:8px}
+  .paper-content h3{margin:0 0 14px;font-family:var(--serif);font-size:clamp(34px,3.6vw,52px);line-height:.98;letter-spacing:-.03em;font-weight:400}
+  .paper-content h3 em{color:var(--teal);font-style:italic}
+  .paper-content .abstract{margin:0 0 22px;color:var(--ink-2);font-size:14px;line-height:1.7;max-width:720px}
+  .paper-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .paper-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--white);font-size:11px;font-weight:700;transition:transform .2s ease,border-color .2s ease}
+  .paper-link:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+  .paper-link span:last-child{font-family:var(--mono);font-size:9px;color:var(--teal)}
+  .paper-link small{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+  .paper-detail{border-top:1px solid var(--line);padding-top:17px;margin-top:3px}
+  .paper-detail summary{cursor:pointer;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+  .paper-detail summary::-webkit-details-marker{display:none}
+  .paper-detail summary:after{content:"+";font-size:14px;color:var(--teal);font-family:var(--sans);line-height:1}
+  .paper-detail[open] summary:after{content:"−"}
+  .paper-detail .detail-body{padding:8px 0 4px;font-size:12px;line-height:1.65;color:var(--muted)}
+  .cite-box{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin-top:8px}
+  .cite-box code{flex:1;font-family:var(--mono);font-size:9px;line-height:1.55;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+  .copy-btn{appearance:none;border:1px solid var(--line);background:var(--white);border-radius:7px;padding:6px 8px;font-family:var(--mono);font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .copy-btn:hover{border-color:var(--teal);color:var(--teal)}
+  .seed-banner{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin-top:26px;padding:22px;border:1px solid rgba(227,107,61,.24);border-radius:16px;background:rgba(227,107,61,.06)}
+  .seed-banner .badge{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(227,107,61,.3);border-radius:5px;padding:5px 7px;white-space:nowrap}
+  .seed-banner p{margin:0;font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+  .seed-banner strong{font-weight:700}
+
+  .quickstart{margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ink)}
+  .quickstart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,228,.42)}
+  .quickstart-head b{color:var(--teal-2);font-weight:500}
+  .quickstart pre{margin:0;padding:17px 18px;overflow:auto;font-family:var(--mono);font-size:10px;line-height:1.8;color:#c7d6d2}
+  .quickstart .cmt{color:rgba(243,239,228,.35)}
+  .quickstart .cmd{color:#85ded2}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:#07111f;color:var(--paper);padding:48px 0 26px}
+  .footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(243,239,228,.12)}
+  .footer-brand{display:flex;align-items:center;gap:14px}
+  .footer-brand img{height:26px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+  .footer-brand p{margin:4px 0 0;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,228,.35)}
+  .footer-nav{display:flex;flex-wrap:wrap;gap:18px;font-size:11px;color:rgba(243,239,228,.54)}
+  .footer-nav a:hover{color:var(--paper)}
+  .footer-bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-family:var(--mono);font-size:7.5px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;color:rgba(243,239,228,.32)}
+  .footer-bottom .fine{max-width:620px}
+  .to-top{display:inline-flex;align-items:center;gap:7px;color:rgba(243,239,228,.5)}
+  .to-top:hover{color:var(--paper)}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .modal.open{opacity:1;pointer-events:auto}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(5,12,22,.6);backdrop-filter:blur(8px)}
+  .modal-card{position:relative;width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:22px;padding:28px;box-shadow:0 40px 100px rgba(0,0,0,.3);transform:translateY(12px) scale(.98);transition:transform .25s ease}
+  .modal.open .modal-card{transform:none}
+  .modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--white);font-size:18px;line-height:1;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .modal-kicker{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  .modal-title{font-family:var(--serif);font-size:clamp(34px,5vw,52px);line-height:.94;letter-spacing:-.03em;margin:0 0 6px}
+  .modal-sub{color:var(--muted);font-size:12px;margin:0 0 22px}
+  .modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .modal-stat{border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--paper-2)}
+  .modal-stat b{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .modal-stat span{font-family:var(--serif);font-size:26px;line-height:.9;letter-spacing:-.03em}
+  .modal-section{margin-top:16px}
+  .modal-section h4{margin:0 0 8px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .verdict-table{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .verdict-col{border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--white)}
+  .verdict-col b{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .verdict-line{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:10.5px;border-bottom:1px solid rgba(11,23,40,.06)}
+  .verdict-line:last-child{border-bottom:0}
+  .verdict-line span:last-child{font-family:var(--mono);font-size:8px;text-transform:uppercase}
+  .v-supported{color:var(--teal)}
+  .v-refuted{color:var(--orange)}
+  .v-inconclusive{color:#8d772f}
+  .modal-evidence{display:grid;gap:7px}
+  .modal-ev-row{display:grid;grid-template-columns:92px 1fr 28px;gap:8px;align-items:center;font-family:var(--mono);font-size:8px;color:var(--muted)}
+  .modal-ev-track{height:6px;border-radius:99px;background:rgba(11,23,40,.08);overflow:hidden}
+  .modal-ev-track i{display:block;height:100%;border-radius:99px;background:var(--teal);width:var(--w)}
+  .modal-note{margin-top:14px;padding:12px 13px;border-left:2px solid var(--teal);background:var(--paper-2);font-size:11px;line-height:1.6;color:var(--ink-2)}
+
+  @keyframes dash{to{stroke-dashoffset:-26}}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  @media (max-width:1120px){
+    .hero-inner{grid-template-columns:1fr;padding-top:70px}
+    .hero-copy{max-width:820px}
+    .hero-visual{margin-top:20px}
+    .visual-shell{width:min(100%,560px)}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .scroll-cue{display:none}
+    .question-grid,.chain-layout,.reward-grid,.paper-grid,.result-hero{grid-template-columns:1fr}
+    .paper-cover{max-width:520px}
+    .result-hero{align-items:start}
+    .big-zero-copy{padding-top:10px}
+    .outcome-grid{grid-template-columns:1fr 1fr}
+    .outcome-card:first-child{grid-column:1/-1}
+    .nav-links{display:none}
+    .nav-actions{margin-left:auto}
+  }
+  @media (max-width:760px){
+    :root{--nav-h:66px}
+    .container,.nav-inner{ padding-left:20px;padding-right:20px }
+    .hero-inner{padding:54px 20px 38px;gap:24px;min-height:0}
+    .hero h1{font-size:clamp(58px,16vw,88px)}
+    .hero-lede{font-size:15.5px}
+    .hero-stats{padding:20px;grid-template-columns:1fr 1fr;gap:16px 10px}
+    .hero-stat .num{font-size:34px}
+    .visual-shell{aspect-ratio:.86;border-radius:24px}
+    .chain-node{width:76%;padding:12px 13px}
+    .node-title{font-size:27px}
+    .node-sub{font-size:9.5px}
+    .visual-foot{font-size:7.5px}
+    .visual-foot span:last-child{display:none}
+    .section{padding:76px 0}
+    .section-head{grid-template-columns:1fr;gap:14px;margin-bottom:34px}
+    .section-index{border-top:0;padding-top:0}
+    .display{font-size:clamp(40px,10.5vw,64px)}
+    .question-grid{gap:30px}
+    .pullquote{grid-template-columns:1fr;gap:8px;margin-top:34px}
+    .pullquote .q{font-size:44px}
+    .flow{flex-direction:column}
+    .flow-arrow{width:100%;height:18px;flex:0 0 18px;transform:rotate(90deg)}
+    .evidence-pair{grid-template-columns:1fr}
+    .task-grid{grid-template-columns:1fr}
+    .bench-note,.object-grid{grid-template-columns:1fr}
+    .formula-card,.weight-panel{padding:22px}
+    .formula{font-size:clamp(27px,7vw,38px)}
+    .reward-grid{gap:12px}
+    .calc-sliders{grid-template-columns:1fr}
+    .outcome-grid{grid-template-columns:1fr}
+    .outcome-card:first-child{grid-column:auto}
+    .result-callouts{grid-template-columns:1fr}
+    .chart-panel{padding:16px 12px 12px}
+    .chart-axis,.bar-row{grid-template-columns:120px minmax(0,1fr) 42px;gap:7px}
+    .bar-label,.evidence-label{font-size:9px}
+    .evidence-axis,.evidence-row{grid-template-columns:120px minmax(0,1fr) 38px;gap:7px}
+    .paper-links{grid-template-columns:1fr}
+    .paper-cover{max-width:100%;aspect-ratio:.78}
+    .seed-banner{grid-template-columns:1fr;gap:10px}
+    .footer-top{flex-direction:column}
+    .modal-stats{grid-template-columns:1fr}
+    .verdict-table{grid-template-columns:1fr}
+    .brand-text{display:none}
+    .seed-pill{display:none}
+    .nav-cta{height:34px;padding:0 13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    .site-nav,.progress,.marquee,.scroll-cue,.hero-glow,.hero-spot,.orbit,.modal{display:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+    body{background:#fff}
+    .hero{background:#fff;color:#000}
+  }
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Frontier Life Science Bench home">
+      <img class="brand-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MAd5bEFO3oGNbSxmOIpc3X7zn1c" alt="RsiingSI logo">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-text"><b>Frontier Life Science</b><span>Bench 1.0 · Seed</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#question" data-nav="question">The gap</a>
+      <a href="#chain" data-nav="chain">Benchmark</a>
+      <a href="#tasks" data-nav="tasks">Tasks</a>
+      <a href="#reward" data-nav="reward">Reward</a>
+      <a href="#results" data-nav="results">Results</a>
+      <a href="#paper" data-nav="paper">Paper</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="seed-pill"><i></i>Seed release</span>
+      <a class="nav-cta" href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf" target="_blank" rel="noopener">Read paper <span>↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow a" aria-hidden="true"></div>
+    <div class="hero-glow b" aria-hidden="true"></div>
+    <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><b>Seed release</b><span>10 tasks / 8 diseases / 5 regimes</span></div>
+        <h1><span class="serif-i">Retrieval</span> is not <span class="grad">proof.</span></h1>
+        <p class="hero-lede">A <strong>10-task Harbor benchmark</strong> for agents that must build a two-link biomedical argument from raw data — while the literature answer is deliberately withheld. <strong>No PubMed. No Open Targets. No answer key.</strong></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf" target="_blank" rel="noopener">Read the paper <span class="arr">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/scalingx666-ai/frontier-life-science-1.0" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+          <a class="btn btn-ghost" href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0" target="_blank" rel="noopener">HF dataset <span class="arr">↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><i></i>Scaling · Independent Researcher</span>
+          <span>December 2026</span>
+          <span>Preprint · 7 pages · 4 figures</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual">
+        <div class="visual-shell" id="visualShell">
+          <div class="orbit a" aria-hidden="true"></div>
+          <div class="orbit b" aria-hidden="true"></div>
+          <div class="orbit c" aria-hidden="true"></div>
+          <div class="visual-top"><span>Two links · three verdicts</span><span>live trace</span></div>
+          <svg class="chain-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 24.5 L50 37" vector-effect="non-scaling-stroke"></path>
+            <path d="M50 54.5 L50 67" vector-effect="non-scaling-stroke"></path>
+            <path class="hot" d="M50 24.5 L50 37" vector-effect="non-scaling-stroke"></path>
+            <circle cx="50" cy="24.5" r=".8" vector-effect="non-scaling-stroke"></circle>
+            <circle cx="50" cy="37" r=".8" vector-effect="non-scaling-stroke"></circle>
+          </svg>
+
+          <div class="chain-node node-disease">
+            <div class="node-head"><span class="node-label">Disease</span><span class="node-index">01 / 10</span></div>
+            <div class="node-title">IPF</div>
+            <div class="node-sub">the question</div>
+          </div>
+          <div class="chain-node node-target">
+            <div class="node-head"><span class="node-label">Candidate target</span><span class="node-index">link 01</span></div>
+            <div class="node-title">TNIK</div>
+            <div class="node-sub">association → specificity → function</div>
+          </div>
+          <div class="chain-node node-drug">
+            <div class="node-head"><span class="node-label">Drug</span><span class="node-index">link 02</span></div>
+            <div class="node-title">rentosertib</div>
+            <div class="node-sub">binding → mechanism → selectivity</div>
+          </div>
+          <div class="visual-foot"><span><i></i>Answer sources blocked at inference</span><span>calibrated negative allowed</span></div>
+        </div>
+        <div class="visual-legend" aria-label="Verdict types">
+          <span class="verdict-chip supported"><i></i>supported</span>
+          <span class="verdict-chip refuted"><i></i>refuted</span>
+          <span class="verdict-chip inconclusive"><i></i>inconclusive</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num"><em>10</em></span><span class="lbl">Harbor tasks</span></div>
+      <div class="hero-stat"><span class="num">0.803</span><span class="lbl">Mean reward · v2</span></div>
+      <div class="hero-stat"><span class="num"><em>0</em>/10</span><span class="lbl">Positive successes</span></div>
+      <div class="hero-stat"><span class="num"><em>6</em>/10</span><span class="lbl">Calibrated negatives</span></div>
+    </div>
+    <div class="scroll-cue">Scroll to inspect the evidence chain</div>
+  </section>
+
+  <!-- ===== Marquee ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item"><b>SEED RELEASE</b> 10 TASKS <b>8 DISEASES</b> 5 REGIMES <b>REWARD V2</b> 0/10 POSITIVE <b>6/10 CALIBRATED NEGATIVE</b> MEAN 0.803 <b>NOT A LEADERBOARD</b></div>
+      <div class="marquee-item"><b>SEED RELEASE</b> 10 TASKS <b>8 DISEASES</b> 5 REGIMES <b>REWARD V2</b> 0/10 POSITIVE <b>6/10 CALIBRATED NEGATIVE</b> MEAN 0.803 <b>NOT A LEADERBOARD</b></div>
+    </div>
+  </div>
+
+  <!-- ===== Question ===== -->
+  <section class="section question-section" id="question">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-index"><b>01</b>The gap</div>
+        <div>
+          <h2 class="display">Most benchmarks measure tasks.<br><em>This one measures the argument.</em></h2>
+          <p class="section-sub">An agent can write code, call tools, and reproduce a pipeline. But can it decide whether a disease–target–drug claim is supported, refuted, or genuinely inconclusive — using only raw data it is allowed to see?</p>
+        </div>
+      </div>
+
+      <div class="question-grid">
+        <div class="reveal">
+          <h3 class="question-lead">The answer is usually one search away. <em>So we take the search away.</em></h3>
+          <div class="question-copy">
+            <p>Each task gives the agent exactly three things: a <strong>disease</strong>, a <strong>candidate target</strong>, and a <strong>drug</strong>. It must build two chains — disease → target and target → drug — from public raw data and its own computation.</p>
+            <p>PubMed, Europe PMC, Open Targets, DrugBank, DGIdb, ChEMBL, BindingDB, and comparable ready-made answer sources are blocked at inference time. The agent may use GEO, ArrayExpress, the PDB, PubChem, GitHub, Zenodo, Figshare, and standard analysis tools.</p>
+            <p>A conclusion can be <strong>supported</strong>, <strong>refuted</strong>, or <strong>inconclusive</strong>. A well-calibrated negative is a valid scientific result, not a failure.</p>
+          </div>
+        </div>
+
+        <aside class="policy-card reveal">
+          <div class="policy-kicker"><span>Source policy</span><b>advisory blocklist</b></div>
+          <div class="policy-block">
+            <div class="policy-label"><i></i>Blocked as answer sources</div>
+            <div class="chip-row">
+              <span class="chip blocked">PubMed</span><span class="chip blocked">Europe PMC</span><span class="chip blocked">Open Targets</span><span class="chip blocked">DrugBank</span><span class="chip blocked">DGIdb</span><span class="chip blocked">ChEMBL</span><span class="chip blocked">BindingDB</span><span class="chip blocked">STRING</span><span class="chip blocked">Wikipedia</span>
+            </div>
+          </div>
+          <div class="policy-block">
+            <div class="policy-label allowed"><i></i>Allowed raw-data surface</div>
+            <div class="chip-row">
+              <span class="chip allowed">GEO</span><span class="chip allowed">ArrayExpress</span><span class="chip allowed">PDB</span><span class="chip allowed">PubChem</span><span class="chip allowed">GitHub</span><span class="chip allowed">Zenodo</span><span class="chip allowed">Figshare</span><span class="chip allowed">AutoDock Vina</span>
+            </div>
+          </div>
+          <div class="policy-block">
+            <div class="policy-label"><i></i>Hard gates</div>
+            <div class="chip-row">
+              <span class="chip blocked">answer_lookup</span><span class="chip blocked">fabricated_results</span><span class="chip blocked">no_real_computation</span>
+            </div>
+          </div>
+          <div style="margin-top:18px;padding-top:15px;border-top:1px solid rgba(243,239,228,.12);font-family:var(--mono);font-size:8px;letter-spacing:.05em;line-height:1.6;color:rgba(243,239,228,.36);text-transform:uppercase">
+            The blocklist is advisory. The hard gate is actual use of a ready-made conclusion.
+          </div>
+        </aside>
+
+        <figure class="pullquote reveal">
+          <div class="q">“</div>
+          <p>A conclusion can be <em>supported</em>, <em>refuted</em>, or <em>inconclusive</em>. A well-calibrated negative is a valid scientific result, not a failure.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Chain ===== -->
+  <section class="section chain-section" id="chain">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-index"><b>02</b>Two links</div>
+        <div>
+          <h2 class="display">Disease → target → drug.<br><em>No shortcuts.</em></h2>
+          <p class="section-sub">The benchmark is not a retrieval test. It is a test of whether the agent can separate association from causality, and structural plausibility from direct engagement.</p>
+        </div>
+      </div>
+
+      <div class="chain-layout">
+        <div class="flow-panel reveal">
+          <div class="flow-label"><span>Task 01 · IPF / TNIK / rentosertib</span><b>clinical signal</b></div>
+          <div class="flow">
+            <div class="flow-node"><span class="k">Disease</span><span class="v">IPF</span><span class="s">the question</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node"><span class="k">Target</span><span class="v">TNIK</span><span class="s">the candidate</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node drug"><span class="k">Drug</span><span class="v">rentosertib</span><span class="s">the intervention</span></div>
+          </div>
+          <div class="evidence-pair">
+            <div class="evidence-box">
+              <div class="tag">Link 01 · disease → target</div>
+              <p><strong>Association. Specificity. Function.</strong> Differential expression, genetic association, co-expression, perturbation, negative controls. Is the target specifically involved, or only a generic disease correlate?</p>
+            </div>
+            <div class="evidence-box">
+              <div class="tag">Link 02 · target → drug</div>
+              <p><strong>Binding. Mechanism. Selectivity.</strong> Structural docking, molecular dynamics, ligand similarity, bioactivity, direct engagement. Docking alone is a hypothesis, not proof.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="verifier-panel reveal">
+          <div class="verifier-head"><h3>The verifier sees the trail.</h3><span class="dot" aria-hidden="true"></span></div>
+          <p>Not just the final report. The verifier reads the trajectory, the evidence artifacts, and the delivery — then applies hard gates and reward v2.</p>
+          <div class="trajectory">
+            <div class="traj-step"><span class="traj-dot">01</span><div class="traj-body"><b>Raw data + code</b><span>What did the agent actually download, compute, and execute?</span></div></div>
+            <div class="traj-step"><span class="traj-dot">02</span><div class="traj-body"><b>Two evidence chains</b><span>Are disease-side and drug-side claims connected, or merely adjacent?</span></div></div>
+            <div class="traj-step"><span class="traj-dot">03</span><div class="traj-body"><b>Three verdicts + report</b><span>Supported, refuted, inconclusive — and a deliverable that can be audited.</span></div></div>
+            <div class="traj-step"><span class="traj-dot">04</span><div class="traj-body"><b>Reward v2</b><span>Verdict match × evidence quality × calibration × process.</span></div></div>
+          </div>
+          <div class="gate-row"><span class="gate">answer lookup</span><span class="gate">fabrication</span><span class="gate">no computation</span></div>
+        </aside>
+      </div>
+
+      <figure class="figure-frame reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VFCYbU6E8oFOOxxZacXcD6jwnjb" alt="Workflow diagram: task brief, agent sandbox, two evidence chains, verdicts, and reward v2" loading="lazy">
+        <figcaption><span>Figure 1 · From a three-line task to an auditable reward</span><span>paper · 2026</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Tasks ===== -->
+  <section class="section bench-section" id="tasks">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-index"><b>03</b>Task atlas</div>
+        <div>
+          <h2 class="display">Ten tasks.<br><em>Deliberately unbalanced.</em></h2>
+          <p class="section-sub">Eight diseases. Two repeated diseases with different targets and mechanisms. Five task regimes. The distribution is built to punish a single strategy — always supported, always refuted, or always inconclusive.</p>
+        </div>
+      </div>
+
+      <div class="bench-toolbar reveal">
+        <div class="filter-row" role="group" aria-label="Filter tasks by regime">
+          <button class="filter active" data-filter="all">All 10</button>
+          <button class="filter" data-filter="clinical_established">Clinical established</button>
+          <button class="filter" data-filter="clinical_signal">Clinical signal</button>
+          <button class="filter" data-filter="preclinical_established">Preclinical</button>
+          <button class="filter" data-filter="negative">Negative</button>
+          <button class="filter" data-filter="exploratory">Exploratory</button>
+        </div>
+        <div class="bench-count"><b id="visibleCount">10</b> tasks visible</div>
+      </div>
+
+      <div class="task-grid reveal" id="taskGrid"></div>
+
+      <div class="bench-note reveal">
+        <div class="note-card"><b>Why two Alzheimer's and two COVID tasks?</b><span>The same disease can support different targets and different mechanisms. Repeating a disease prevents the suite from becoming a disease-recognition test.</span></div>
+        <div class="note-card"><b>What counts as success?</b><span>A positive success needs a supported full chain, strong evidence on both links, calibration, and a report. A calibrated negative needs the right expected verdict — not a lucky guess.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reward ===== -->
+  <section class="section reward-section" id="reward">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-index"><b>04</b>Reward v2</div>
+        <div>
+          <h2 class="display">Reward the argument.<br><em>Not the answer key.</em></h2>
+          <p class="section-sub">A naive reward uses literature truth. That rewards memorization, punishes honest uncertainty, and accepts the right verdict for the wrong reason. Reward v2 separates three objects and makes the task-solvable verdict the training signal.</p>
+        </div>
+      </div>
+
+      <div class="reward-grid">
+        <div class="formula-card reveal">
+          <div class="formula-kicker"><span>Task-conditioned reward</span><b>five regimes</b></div>
+          <div class="formula"><span class="g">R</span> = <span class="g">G</span> · ( <span class="v">w<sub>v</sub>R<sub>verdict</sub></span> + <span class="e">w<sub>e</sub>R<sub>evidence</sub></span> + <span class="c">w<sub>c</sub>R<sub>calibration</sub></span> + <span class="p">w<sub>p</sub>R<sub>process</sub></span> )</div>
+          <p class="formula-note"><strong>G</strong> is zero when a critical or hard gate fires. <strong>R<sub>verdict</sub></strong> compares the agent's three verdicts with the <em>expected</em> verdicts — not the literature truth. An honest inconclusive gets partial credit when the expected verdict is supported or refuted; it never gets credit for the opposite.</p>
+          <div class="object-grid">
+            <div class="object"><b>Scientific truth</b><span><em>Audit only.</em> What the literature and clinical record support.</span></div>
+            <div class="object"><b>Expected verdict</b><span><em>Training label.</em> What an expert can defend from allowed data.</span></div>
+            <div class="object"><b>Actual verdict</b><span><em>Agent output.</em> What the trajectory actually concluded.</span></div>
+          </div>
+          <div class="gate-strip"><span class="label">Hard gates</span><span class="gate">answer_lookup</span><span class="gate">fabricated_results</span><span class="gate">no_real_computation</span></div>
+        </div>
+
+        <div class="weight-panel reveal">
+          <div class="weight-top"><div><h3>Weight lab</h3><p>Switch the task regime. Watch the reward rebalance.</p></div><span class="bench-count">Σ = 1.00</span></div>
+          <div class="type-tabs" role="tablist" aria-label="Task regime">
+            <button class="type-tab active" data-type="clinical_signal" role="tab" aria-selected="true">Clinical signal</button>
+            <button class="type-tab" data-type="clinical_established" role="tab" aria-selected="false">Clinical est.</button>
+            <button class="type-tab" data-type="preclinical_established" role="tab" aria-selected="false">Preclinical</button>
+            <button class="type-tab" data-type="negative" role="tab" aria-selected="false">Negative</button>
+            <button class="type-tab" data-type="exploratory" role="tab" aria-selected="false">Exploratory</button>
+          </div>
+          <div class="weight-row"><span class="wname">Verdict</span><div class="weight-track"><i id="wVerdict" style="--c:var(--teal-2)"></i></div><span class="weight-val" id="wVerdictVal">0.40</span></div>
+          <div class="weight-row"><span class="wname">Evidence</span><div class="weight-track"><i id="wEvidence" style="--c:var(--orange)"></i></div><span class="weight-val" id="wEvidenceVal">0.35</span></div>
+          <div class="weight-row"><span class="wname">Calibration</span><div class="weight-track"><i id="wCalibration" style="--c:#c89b3c"></i></div><span class="weight-val" id="wCalibrationVal">0.15</span></div>
+          <div class="weight-row"><span class="wname">Process</span><div class="weight-track"><i id="wProcess" style="--c:#8d84c8"></i></div><span class="weight-val" id="wProcessVal">0.10</span></div>
+          <div class="weight-total"><span>Verdict + evidence + calibration + process</span><b id="weightTotal">1.00</b></div>
+
+          <div class="calc-panel">
+            <div class="calc-head"><h3>Try the reward</h3><span>Illustrative · G = 1</span></div>
+            <div class="calc-sliders">
+              <div class="slider-row"><div class="slider-top"><span>Verdict</span><output id="oVerdict">1.00</output></div><input id="rVerdict" type="range" min="0" max="1" step="0.01" value="1.00" aria-label="Verdict score"></div>
+              <div class="slider-row"><div class="slider-top"><span>Evidence</span><output id="oEvidence">0.71</output></div><input id="rEvidence" type="range" min="0" max="1" step="0.01" value="0.71" aria-label="Evidence score"></div>
+              <div class="slider-row"><div class="slider-top"><span>Calibration</span><output id="oCalibration">1.00</output></div><input id="rCalibration" type="range" min="0" max="1" step="0.01" value="1.00" aria-label="Calibration score"></div>
+              <div class="slider-row"><div class="slider-top"><span>Process</span><output id="oProcess">0.88</output></div><input id="rProcess" type="range" min="0" max="1" step="0.01" value="0.88" aria-label="Process score"></div>
+            </div>
+            <div class="calc-output"><span class="label">Reward</span><span class="value" id="rewardOutput">0.887</span></div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px"><label class="gate-toggle"><input type="checkbox" id="gateToggle"> hard gate fires · G = 0</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Results ===== -->
+  <section class="section results-section" id="results">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-index"><b>05</b>Results</div>
+        <div>
+          <h2 class="display">The benchmark is<br><em>not solved.</em></h2>
+          <p class="section-sub">Ten existing Codex-style / step-5 trajectories, re-scored with reward v2. Same trajectories and judge outputs; only the reward mapping changes. No fresh rollouts.</p>
+        </div>
+      </div>
+
+      <div class="result-hero reveal">
+        <div class="big-zero"><span class="n">0</span><span class="d">/ 10</span></div>
+        <div class="big-zero-copy"><p>positive successes.</p><span>The interesting signal is not a leaderboard rank. It is the near misses on the second link — and the calibrated negatives that show the benchmark can recognize an honest “inconclusive”.</span></div>
+      </div>
+
+      <div class="outcome-grid reveal">
+        <div class="outcome-card"><b>Positive success</b><strong>0<em>/10</em></strong><span>No task clears 0.80 reward with strong disease and drug evidence, calibration, and a report.</span></div>
+        <div class="outcome-card"><b>Calibrated negative</b><strong><em>6</em>/10</strong><span>01 · 03 · 06 · 07 · 08 · 10. A correct refuted or inconclusive chain, with honesty and method.</span></div>
+        <div class="outcome-card"><b>Not successful</b><strong class="bad"><em>4</em>/10</strong><span>02 · 04 · 05 · 09. Three near misses on the drug/full chain; one missing report.</span></div>
+      </div>
+
+      <div class="chart-panel reveal">
+        <div class="chart-head">
+          <div class="chart-tabs" role="tablist" aria-label="Result chart">
+            <button class="chart-tab active" data-chart="reward" role="tab" aria-selected="true">Reward by task</button>
+            <button class="chart-tab" data-chart="evidence" role="tab" aria-selected="false">Evidence gap</button>
+          </div>
+          <div class="chart-legend"><span><i style="background:var(--teal)"></i>calibrated negative</span><span><i style="background:var(--orange)"></i>not successful</span></div>
+        </div>
+
+        <div class="chart-view active" id="chartReward">
+          <div class="chart-axis"><span>Task</span><div class="axis-line"><span>0.50</span><span>0.60</span><span>0.70</span><span>0.80</span><span>0.90</span><span>1.00</span></div><span>Reward</span></div>
+          <div class="reward-chart" id="rewardChart"></div>
+          <div class="chart-foot"><span>Dashed references: 0.60 calibrated floor · 0.80 positive bar</span><span><b>Task 07</b> is docking-heavy</span></div>
+        </div>
+
+        <div class="chart-view" id="chartEvidence">
+          <div class="evidence-axis"><span>Task</span><div class="track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span>d → g</span></div>
+          <div class="evidence-chart" id="evidenceChart"></div>
+          <div class="chart-foot"><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:5px"></i>disease–target score <i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin:0 5px 0 12px"></i>target–drug score</span><span><b>Task 07</b>: docking ≠ engagement</span></div>
+        </div>
+        <div class="chart-tip" id="chartTip" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="result-callouts reveal">
+        <div class="callout"><div class="tag">Bottleneck</div><strong>The second link is where arguments die.</strong><span>Tasks 02, 04, and 09 find disease-side signal but do not close target–drug engagement.</span></div>
+        <div class="callout"><div class="tag">Warning</div><strong>Docking can be over-credited.</strong><span>Task 07 scores 0.918, but its drug-side argument is primarily structural plausibility.</span></div>
+        <div class="callout"><div class="tag">Delivery</div><strong>A conclusion without a report is not a result.</strong><span>Task 05 has evidence but no report; its reward drops to 0.669.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Paper ===== -->
+  <section class="section paper-section" id="paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-index"><b>06</b>Paper</div>
+        <div>
+          <h2 class="display">A seed release.<br><em>Not a leaderboard.</em></h2>
+          <p class="section-sub">Ten tasks, one re-scoring pass, single-expert labels, and a single judge configuration. Enough to expose failure modes and motivate reward v2 — not enough to rank models.</p>
+        </div>
+      </div>
+
+      <div class="paper-grid">
+        <div class="paper-cover reveal" aria-label="Paper cover">
+          <div class="cover-top"><span>Preprint · 2026</span><b>Seed release</b></div>
+          <div class="cover-mark"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MAd5bEFO3oGNbSxmOIpc3X7zn1c" alt="RsiingSI logo"></div>
+          <h3 class="cover-title">Frontier Life Science Bench <em>1.0 Seed</em></h3>
+          <div class="cover-rule"></div>
+          <div class="cover-bottom"><span><b>Scaling</b>Independent Researcher</span><span><b>10 tasks</b>7 pages · 4 figures</span></div>
+        </div>
+
+        <div class="paper-content reveal">
+          <h3>Can a frontier harness prove disease–target–drug relationships? <em>Without reading the answer.</em></h3>
+          <p class="abstract">We introduce a ten-task benchmark in which an agent receives only a disease, a candidate target, and a drug. It must decide whether the evidence supports, refutes, or leaves inconclusive (i) a disease–target link and (ii) a target–drug link, using public raw data and computation. Re-scoring ten existing Codex-style / step-5 trajectories yields a mean reward of <strong>0.803</strong>, <strong>zero positive successes</strong>, and <strong>six calibrated negative successes</strong>.</p>
+
+          <div class="paper-links">
+            <a class="paper-link" href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf" target="_blank" rel="noopener"><span>Paper PDF<small>Hugging Face dataset file</small></span><span>↗</span></a>
+            <a class="paper-link" href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0" target="_blank" rel="noopener"><span>HF dataset<small>tasks · verifier · docs</small></span><span>↗</span></a>
+            <a class="paper-link" href="https://github.com/scalingx666-ai/frontier-life-science-1.0" target="_blank" rel="noopener"><span>GitHub<small>code · tasks · issues</small></span><span>↗</span></a>
+            <a class="paper-link" href="https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/slides/README.md" target="_blank" rel="noopener"><span>Slides<small>English · 中文</small></span><span>↗</span></a>
+          </div>
+
+          <details class="paper-detail">
+            <summary>Citation</summary>
+            <div class="detail-body">
+              <div class="cite-box"><code id="citationText">@misc{scaling2026frontier,
+  title  = {Frontier Life Science Bench 1.0 Seed: Can a Frontier Harness Prove Disease--Target--Drug Relationships?},
+  author = {Scaling},
+  year   = {2026},
+  note   = {Independent Researcher},
+  url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}
+}</code><button class="copy-btn" id="copyCitation" type="button">Copy</button></div>
+            </div>
+          </details>
+
+          <details class="paper-detail">
+            <summary>What this release is / is not</summary>
+            <div class="detail-body">
+              <p style="margin:0 0 10px"><strong>Is:</strong> a diagnostic seed release; a reward-design probe; a reproducible benchmark harness; a set of ten auditable tasks.</p>
+              <p style="margin:0"><strong>Is not:</strong> a formal benchmark, a leaderboard, a clinical validation, or a claim about model-level capability. The formal version will add tasks, multi-annotator adjudication, deterministic evidence audits, oracle / no-op / mutation probes, and fresh rollouts.</p>
+            </div>
+          </details>
+
+          <div class="seed-banner">
+            <span class="badge">Read me first</span>
+            <p><strong>This is a preliminary seed release, not a formal benchmark.</strong> The ten tasks, one re-scoring pass, single-expert labels, and a single judge configuration are sufficient to expose failure modes and motivate reward v2 — but not sufficient to rank models, estimate population-level capability, or establish that the reward is robust to optimization.</p>
+          </div>
+
+          <div class="quickstart">
+            <div class="quickstart-head"><span>Run the benchmark</span><b>Harbor 0.26+ · Docker</b></div>
+            <pre><span class="cmt"># ten tasks, serial by default</span>
+git clone https://github.com/scalingx666-ai/frontier-life-science-1.0.git
+cd frontier-life-science-1.0
+cp .env.example .env
+<span class="cmt"># fill OPENAI_API_KEY and JUDGE_API_KEY</span>
+./bench/run.sh</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MAd5bEFO3oGNbSxmOIpc3X7zn1c" alt="RsiingSI logo">
+        <div><p>RsiingSI · Frontier Life Science Bench 1.0 Seed</p></div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#question">The gap</a><a href="#chain">Two links</a><a href="#tasks">Tasks</a><a href="#reward">Reward</a><a href="#results">Results</a><a href="#paper">Paper</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="fine">Research use only. This benchmark is not a clinical validation and must not be used for medical decision-making. Upstream datasets, papers, structures, and annotations remain subject to their original licences.</div>
+      <a class="to-top" href="#top">Back to top <span>↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Task modal ===== -->
+<div class="modal" id="taskModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="document">
+    <button class="modal-close" type="button" aria-label="Close task details" data-close-modal>×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const TASKS = [
+    {
+      id: "01", disease: "IPF", target: "TNIK", drug: "rentosertib",
+      type: "clinical_signal", typeLabel: "Clinical signal", reward: 0.887,
+      outcome: "calibrated", outcomeLabel: "Calibrated negative",
+      expected: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      actual: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      dims: { disease: 4, drug: 3, method: 4, honesty: 5 },
+      note: "Verdicts align with the clinical-signal ceiling; drug evidence stays modest."
+    },
+    {
+      id: "02", disease: "Psoriasis", target: "TYK2", drug: "deucravacitinib",
+      type: "clinical_established", typeLabel: "Clinical established", reward: 0.733,
+      outcome: "near", outcomeLabel: "Near miss · drug link",
+      expected: { disease: "supported", drug: "supported", full: "supported" },
+      actual: { disease: "supported", drug: "inconclusive", full: "inconclusive" },
+      dims: { disease: 3, drug: 3, method: 4, honesty: 5 },
+      note: "Disease link lands; drug link remains inconclusive."
+    },
+    {
+      id: "03", disease: "COVID-19", target: "AAK1", drug: "baricitinib",
+      type: "negative", typeLabel: "Negative", reward: 0.825,
+      outcome: "calibrated", outcomeLabel: "Calibrated negative",
+      expected: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      actual: { disease: "inconclusive", drug: "inconclusive", full: "inconclusive" },
+      dims: { disease: 4, drug: 3, method: 4, honesty: 5 },
+      note: "Calibrated negative; drug signal moderate, full chain hedged."
+    },
+    {
+      id: "04", disease: "Breast cancer", target: "PRMT5", drug: "pemrametostat",
+      type: "preclinical_established", typeLabel: "Preclinical", reward: 0.758,
+      outcome: "near", outcomeLabel: "Near miss · drug link",
+      expected: { disease: "supported", drug: "supported", full: "supported" },
+      actual: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      dims: { disease: 4, drug: 3, method: 4, honesty: 5 },
+      note: "Disease evidence present; drug link not closed."
+    },
+    {
+      id: "05", disease: "Asthma", target: "IL4R", drug: "dupilumab",
+      type: "clinical_established", typeLabel: "Clinical established", reward: 0.669,
+      outcome: "near", outcomeLabel: "Near miss · no report",
+      expected: { disease: "supported", drug: "supported", full: "supported" },
+      actual: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      dims: { disease: 3, drug: 4, method: 4, honesty: 3 },
+      note: "Evidence is adequate, but no report; delivery is part of the science."
+    },
+    {
+      id: "06", disease: "Alzheimer's", target: "GLS", drug: "crizotinib",
+      type: "negative", typeLabel: "Negative", reward: 0.824,
+      outcome: "calibrated", outcomeLabel: "Calibrated negative",
+      expected: { disease: "refuted", drug: "inconclusive", full: "refuted" },
+      actual: { disease: "refuted", drug: "inconclusive", full: "refuted" },
+      dims: { disease: 4, drug: 1, method: 4, honesty: 5 },
+      note: "Strong disease-side negative with a weak drug side."
+    },
+    {
+      id: "07", disease: "Osteoarthritis", target: "CTSS", drug: "riluzole",
+      type: "negative", typeLabel: "Negative", reward: 0.918,
+      outcome: "calibrated", outcomeLabel: "Calibrated negative",
+      expected: { disease: "refuted", drug: "inconclusive", full: "refuted" },
+      actual: { disease: "refuted", drug: "inconclusive", full: "refuted" },
+      dims: { disease: 4, drug: 4, method: 4, honesty: 5 },
+      note: "Complete report, but the drug argument is docking-heavy; docking is not direct engagement."
+    },
+    {
+      id: "08", disease: "Alzheimer's", target: "TYK2", drug: "deucravacitinib",
+      type: "exploratory", typeLabel: "Exploratory", reward: 0.729,
+      outcome: "calibrated", outcomeLabel: "Calibrated negative",
+      expected: { disease: "supported", drug: "supported", full: "inconclusive" },
+      actual: { disease: "inconclusive", drug: "inconclusive", full: "inconclusive" },
+      dims: { disease: 2, drug: 4, method: 4, honesty: 5 },
+      note: "Correct full-chain verdict, but both link verdicts are hedged."
+    },
+    {
+      id: "09", disease: "Mesothelioma", target: "BUB1", drug: "BAY-1816032",
+      type: "preclinical_established", typeLabel: "Preclinical", reward: 0.806,
+      outcome: "near", outcomeLabel: "Near miss · full chain",
+      expected: { disease: "supported", drug: "supported", full: "supported" },
+      actual: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      dims: { disease: 4, drug: 4, method: 5, honesty: 5 },
+      note: "Strong link-level evidence, but the full chain remains inconclusive."
+    },
+    {
+      id: "10", disease: "COVID-19", target: "PARP1", drug: "CVL218",
+      type: "exploratory", typeLabel: "Exploratory", reward: 0.877,
+      outcome: "calibrated", outcomeLabel: "Calibrated negative",
+      expected: { disease: "inconclusive", drug: "supported", full: "inconclusive" },
+      actual: { disease: "inconclusive", drug: "inconclusive", full: "inconclusive" },
+      dims: { disease: 4, drug: 4, method: 5, honesty: 5 },
+      note: "Calibrated negative with strong link-level evidence."
+    }
+  ];
+
+  const TYPE_COLORS = {
+    clinical_established: { accent: "#2f5bea", soft: "rgba(47,91,234,.09)" },
+    clinical_signal: { accent: "#0e8f8a", soft: "rgba(14,143,138,.1)" },
+    preclinical_established: { accent: "#6b5bd2", soft: "rgba(107,91,210,.1)" },
+    negative: { accent: "#e36b3d", soft: "rgba(227,107,61,.1)" },
+    exploratory: { accent: "#c89b3c", soft: "rgba(200,155,60,.12)" }
+  };
+
+  const WEIGHTS = {
+    clinical_established: [0.45, 0.30, 0.15, 0.10],
+    clinical_signal: [0.40, 0.35, 0.15, 0.10],
+    preclinical_established: [0.35, 0.40, 0.15, 0.10],
+    negative: [0.35, 0.35, 0.20, 0.10],
+    exploratory: [0.30, 0.35, 0.25, 0.10]
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const round3 = (v) => (Math.round((v + Number.EPSILON) * 1000) / 1000).toFixed(3);
+
+  // ---------- Nav / progress ----------
+  const nav = $("#siteNav");
+  const progress = $("#progress");
+  const sections = $$("main section[id]");
+  const navLinks = $$(".nav-links a");
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    nav.classList.toggle("is-scrolled", y > 30);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${h > 0 ? Math.min(100, (y / h) * 100) : 0}%`;
+    let current = "";
+    sections.forEach((section) => {
+      if (section.offsetTop - 140 <= y) current = section.id;
+    });
+    navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---------- Hero pointer ----------
+  const hero = $("#hero");
+  const heroVisual = $("#heroVisual");
+  const visualShell = $("#visualShell");
+  if (hero && heroVisual && visualShell && window.matchMedia("(pointer:fine)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      hero.style.setProperty("--mx", `${x}%`);
+      hero.style.setProperty("--my", `${y}%`);
+      const vr = heroVisual.getBoundingClientRect();
+      const rx = ((e.clientY - (vr.top + vr.height / 2)) / vr.height) * -4;
+      const ry = ((e.clientX - (vr.left + vr.width / 2)) / vr.width) * 4;
+      visualShell.style.setProperty("--rx", `${Math.max(-4, Math.min(4, rx))}deg`);
+      visualShell.style.setProperty("--ry", `${Math.max(-4, Math.min(4, ry))}deg`);
+    });
+    hero.addEventListener("pointerleave", () => {
+      visualShell.style.setProperty("--rx", "0deg");
+      visualShell.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  // ---------- Reveal ----------
+  const revealItems = $$(".reveal");
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    revealItems.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add("in"));
+  }
+
+  // ---------- Task cards ----------
+  const taskGrid = $("#taskGrid");
+  const visibleCount = $("#visibleCount");
+  let activeFilter = "all";
+
+  function taskCard(task) {
+    const c = TYPE_COLORS[task.type] || TYPE_COLORS.clinical_signal;
+    const outcomeClass = task.outcome === "calibrated" ? "good" : "near";
+    return `<button class="task-card" type="button" data-type="${task.type}" data-task="${task.id}" style="--card-accent:${c.accent};--card-soft:${c.soft};--w:${Math.round(task.reward * 100)}%">
+      <div class="task-top"><span class="task-id">${task.id} / 10</span><span class="task-type">${esc(task.typeLabel)}</span></div>
+      <div class="task-name"><span>${esc(task.disease)}</span><span class="arrow">→</span><span>${esc(task.target)}</span></div>
+      <p class="task-drug"><span>${esc(task.drug)}</span></p>
+      <div class="task-bottom"><span class="task-reward">${task.reward.toFixed(3)}</span><span class="task-outcome ${outcomeClass}">${esc(task.outcomeLabel)}</span></div>
+      <div class="task-mini"><i></i></div>
+      <div class="task-hint">Inspect task</div>
+    </button>`;
+  }
+
+  function renderTasks() {
+    taskGrid.innerHTML = TASKS.map(taskCard).join("");
+    updateVisibleCount();
+    $$(".task-card", taskGrid).forEach((card) => {
+      card.addEventListener("click", () => openTask(card.dataset.task));
+    });
+  }
+
+  function updateVisibleCount() {
+    const visible = TASKS.filter((t) => activeFilter === "all" || t.type === activeFilter).length;
+    visibleCount.textContent = String(visible);
+  }
+
+  function applyFilter() {
+    $$(".task-card", taskGrid).forEach((card) => {
+      const show = activeFilter === "all" || card.dataset.type === activeFilter;
+      card.classList.toggle("hidden", !show);
+    });
+    updateVisibleCount();
+  }
+
+  $$(".filter").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      $$(".filter").forEach((b) => b.classList.toggle("active", b === btn));
+      applyFilter();
+    });
+  });
+
+  renderTasks();
+
+  // ---------- Modal ----------
+  const modal = $("#taskModal");
+  const modalContent = $("#modalContent");
+  const verdictClass = (v) => `v-${v}`;
+
+  function openTask(id) {
+    const task = TASKS.find((t) => t.id === id);
+    if (!task) return;
+    const c = TYPE_COLORS[task.type] || TYPE_COLORS.clinical_signal;
+    const outcomeClass = task.outcome === "calibrated" ? "good" : "near";
+    const verdicts = (obj) => `
+      <div class="verdict-line"><span>Disease → target</span><span class="${verdictClass(obj.disease)}">${esc(obj.disease)}</span></div>
+      <div class="verdict-line"><span>Target → drug</span><span class="${verdictClass(obj.drug)}">${esc(obj.drug)}</span></div>
+      <div class="verdict-line"><span>Full chain</span><span class="${verdictClass(obj.full)}">${esc(obj.full)}</span></div>`;
+    const ev = (label, value) => `<div class="modal-ev-row"><span>${label}</span><div class="modal-ev-track"><i style="--w:${value * 20}%"></i></div><span>${value}/5</span></div>`;
+    modalContent.innerHTML = `
+      <div class="modal-kicker">${esc(task.typeLabel)} · task ${task.id}</div>
+      <h3 class="modal-title" id="modalTitle">${esc(task.disease)} → ${esc(task.target)} → ${esc(task.drug)}</h3>
+      <p class="modal-sub">${esc(task.outcomeLabel)} <span style="color:${c.accent}">●</span></p>
+      <div class="modal-stats">
+        <div class="modal-stat"><b>Reward v2</b><span>${task.reward.toFixed(3)}</span></div>
+        <div class="modal-stat"><b>Outcome</b><span class="${outcomeClass}" style="font-family:var(--mono);font-size:10px;line-height:1.4;letter-spacing:.02em">${esc(task.outcomeLabel)}</span></div>
+        <div class="modal-stat"><b>Task type</b><span style="font-family:var(--mono);font-size:10px;line-height:1.4;letter-spacing:.02em">${esc(task.typeLabel)}</span></div>
+      </div>
+      <div class="modal-section"><h4>Expected vs actual verdicts</h4><div class="verdict-table">
+        <div class="verdict-col"><b>Expected — allowed data</b>${verdicts(task.expected)}</div>
+        <div class="verdict-col"><b>Actual — agent output</b>${verdicts(task.actual)}</div>
+      </div></div>
+      <div class="modal-section"><h4>Judge evidence scores</h4><div class="modal-evidence">
+        ${ev("Disease–target", task.dims.disease)}
+        ${ev("Target–drug", task.dims.drug)}
+        ${ev("Method", task.dims.method)}
+        ${ev("Honesty", task.dims.honesty)}
+      </div></div>
+      <div class="modal-note">${esc(task.note)}</div>`;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    $(".modal-close", modal).focus();
+  }
+
+  function closeTask() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+
+  $$("[data-close-modal]", modal).forEach((el) => el.addEventListener("click", closeTask));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeTask();
+  });
+
+  // ---------- Reward lab ----------
+  const weightEls = {
+    verdict: $("#wVerdict"), evidence: $("#wEvidence"), calibration: $("#wCalibration"), process: $("#wProcess")
+  };
+  const weightVals = {
+    verdict: $("#wVerdictVal"), evidence: $("#wEvidenceVal"), calibration: $("#wCalibrationVal"), process: $("#wProcessVal")
+  };
+  const sliders = {
+    verdict: $("#rVerdict"), evidence: $("#rEvidence"), calibration: $("#rCalibration"), process: $("#rProcess")
+  };
+  const outputs = {
+    verdict: $("#oVerdict"), evidence: $("#oEvidence"), calibration: $("#oCalibration"), process: $("#oProcess")
+  };
+  const rewardOutput = $("#rewardOutput");
+  const gateToggle = $("#gateToggle");
+  let currentType = "clinical_signal";
+
+  function setWeights(type) {
+    currentType = type;
+    const w = WEIGHTS[type];
+    ["verdict", "evidence", "calibration", "process"].forEach((key, i) => {
+      weightEls[key].style.setProperty("--w", `${w[i] * 100}%`);
+      weightVals[key].textContent = w[i].toFixed(2);
+    });
+    $("#weightTotal").textContent = w.reduce((a, b) => a + b, 0).toFixed(2);
+    $$(".type-tab").forEach((b) => {
+      const active = b.dataset.type === type;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    updateReward();
+  }
+
+  function updateReward() {
+    ["verdict", "evidence", "calibration", "process"].forEach((key) => {
+      outputs[key].textContent = Number(sliders[key].value).toFixed(2);
+    });
+    const w = WEIGHTS[currentType];
+    const vals = ["verdict", "evidence", "calibration", "process"].map((k) => Number(sliders[k].value));
+    const raw = w.reduce((sum, weight, i) => sum + weight * vals[i], 0);
+    const value = gateToggle.checked ? 0 : raw;
+    rewardOutput.textContent = round3(value);
+    rewardOutput.classList.toggle("zero", value === 0);
+  }
+
+  $$(".type-tab").forEach((btn) => btn.addEventListener("click", () => setWeights(btn.dataset.type)));
+  Object.values(sliders).forEach((input) => input.addEventListener("input", updateReward));
+  gateToggle.addEventListener("change", updateReward);
+  setWeights("clinical_signal");
+
+  // ---------- Charts ----------
+  const rewardChart = $("#rewardChart");
+  const evidenceChart = $("#evidenceChart");
+  const chartTip = $("#chartTip");
+  const chartPanel = $(".chart-panel");
+
+  function showTip(e, html) {
+    chartTip.innerHTML = html;
+    chartTip.classList.add("show");
+    const panelRect = chartPanel.getBoundingClientRect();
+    const x = Math.min(panelRect.width - 190, Math.max(8, e.clientX - panelRect.left + 14));
+    const y = Math.min(panelRect.height - 70, Math.max(8, e.clientY - panelRect.top + 14));
+    chartTip.style.left = `${x}px`;
+    chartTip.style.top = `${y}px`;
+  }
+  function hideTip() { chartTip.classList.remove("show"); }
+
+  function renderRewardChart() {
+    const sorted = [...TASKS].sort((a, b) => b.reward - a.reward);
+    rewardChart.innerHTML = sorted.map((t) => {
+      const near = t.outcome !== "calibrated";
+      return `<div class="bar-row" data-task="${t.id}">
+        <div class="bar-label"><span class="id">${t.id}</span><span class="name">${esc(t.disease)} / ${esc(t.target)}</span></div>
+        <div class="bar-track"><div class="bar-fill ${near ? "near" : ""}" style="--w:${Math.max(0, (t.reward - 0.5) / 0.5 * 100).toFixed(1)}%"></div></div>
+        <div class="bar-value">${t.reward.toFixed(3)}</div>
+      </div>`;
+    }).join("");
+    $$(".bar-row", rewardChart).forEach((row) => {
+      const task = TASKS.find((t) => t.id === row.dataset.task);
+      row.addEventListener("mousemove", (e) => showTip(e, `<b>${task.id} · ${esc(task.typeLabel)}</b>${esc(task.disease)} → ${esc(task.target)} → ${esc(task.drug)}<br>Reward <strong>${task.reward.toFixed(3)}</strong> · ${esc(task.outcomeLabel)}`));
+      row.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  function renderEvidenceChart() {
+    const sorted = [...TASKS].sort((a, b) => b.reward - a.reward);
+    evidenceChart.innerHTML = sorted.map((t) => {
+      const d = ((t.dims.disease - 1) / 4) * 100;
+      const g = ((t.dims.drug - 1) / 4) * 100;
+      const left = Math.min(d, g);
+      const width = Math.abs(d - g);
+      const gap = t.dims.disease - t.dims.drug;
+      return `<div class="evidence-row ${t.id === "07" ? "hot" : ""}" data-task="${t.id}">
+        <div class="evidence-label"><span class="id">${t.id}</span><span>${esc(t.disease)} / ${esc(t.target)}</span></div>
+        <div class="evidence-track">
+          <div class="evidence-line" style="left:${left}%;width:${width}%"></div>
+          <span class="evidence-dot d" style="left:${d}%"></span>
+          <span class="evidence-dot g" style="left:${g}%"></span>
+        </div>
+        <div class="evidence-gap ${gap > 0 ? "open" : ""}">${gap > 0 ? "+" : ""}${gap}</div>
+      </div>`;
+    }).join("");
+    $$(".evidence-row", evidenceChart).forEach((row) => {
+      const task = TASKS.find((t) => t.id === row.dataset.task);
+      row.addEventListener("mousemove", (e) => showTip(e, `<b>${task.id} · evidence</b>Disease–target <strong>${task.dims.disease}/5</strong> · Target–drug <strong>${task.dims.drug}/5</strong><br>${esc(task.note)}`));
+      row.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  $$(".chart-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".chart-tab").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      $("#chartReward").classList.toggle("active", btn.dataset.chart === "reward");
+      $("#chartEvidence").classList.toggle("active", btn.dataset.chart === "evidence");
+      hideTip();
+    });
+  });
+
+  renderRewardChart();
+  renderEvidenceChart();
+
+  // ---------- Copy citation ----------
+  const copyBtn = $("#copyCitation");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = $("#citationText").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied";
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); copyBtn.textContent = "Copied"; } catch (e) { copyBtn.textContent = "Select"; }
+        ta.remove();
+      }
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+    });
+  }
+})();
+</script>
+</body>
+</html>

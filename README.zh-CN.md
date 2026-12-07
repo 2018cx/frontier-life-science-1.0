@@ -3,6 +3,7 @@
 **前沿 harness 能否在没有答案的情况下，证明「疾病—靶点—药物」关系？**
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
+[![Project page](https://img.shields.io/badge/Website-Project%20page-0E8F8A?logo=googlechrome&logoColor=white)](https://scalingx666-ai.github.io/frontier-life-science-1.0/)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-scalingX%2Ffrontier--life--science--1.0-FFD21E)](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B)](docs/paper.pdf)
 [![Slides](https://img.shields.io/badge/Slides-EN%20%2F%20%E4%B8%AD%E6%96%87-2A9D8F)](docs/slides/frontier-life-science-1.0-zh.pdf)
