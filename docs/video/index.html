@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval is not proof. — Frontier Life Science Bench 1.0 Seed</title>
+<meta name="description" content="An 82-second code-rendered film about a 10-task benchmark where agents must prove disease–target–drug relationships from raw data, with the answer sources blocked.">
+<meta property="og:title" content="Retrieval is not proof. — Frontier Life Science Bench 1.0 Seed">
+<meta property="og:description" content="10 tasks. 8 diseases. 5 regimes. 0/10 positive. 6/10 calibrated negative. An 82-second film.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://scalingx666-ai.github.io/frontier-life-science-1.0/video/poster.png">
+<meta property="og:video" content="https://scalingx666-ai.github.io/frontier-life-science-1.0/video/frontier-life-science-1.0-seed_1080p.mp4">
+<style>
+  :root{
+    --paper:#f3efe4;
+    --ink:#0b1728;
+    --ink-2:#18304d;
+    --teal:#0e8f8a;
+    --teal-2:#16b8ad;
+    --orange:#e36b3d;
+    --gold:#c89b3c;
+    --line:rgba(243,239,228,.14);
+    --line-strong:rgba(243,239,228,.24);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#07111f;color:var(--paper)}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(760px 520px at 78% -8%,rgba(22,184,173,.10),transparent 66%),
+      radial-gradient(620px 480px at 10% 18%,rgba(227,107,61,.07),transparent 70%),
+      #07111f;
+    min-height:100vh;
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .serif{font-family:"New York","Iowan Old Style",Georgia,"Songti SC",serif}
+  a{color:inherit}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:22px 0 18px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand img{height:22px;width:auto;filter:brightness(0) invert(1);opacity:.92}
+  .brand .divider{width:1px;height:20px;background:var(--line-strong)}
+  .brand .txt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,239,228,.52)}
+  .back{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,239,228,.56);text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .back:hover{color:var(--teal-2)}
+  .hero{padding:64px 0 34px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,228,.46)}
+  .eyebrow b{color:var(--teal-2);font-weight:500}
+  .eyebrow i{width:4px;height:4px;border-radius:50%;background:var(--orange);display:inline-block}
+  h1{
+    font-family:"New York","Iowan Old Style",Georgia,"Songti SC",serif;
+    font-size:clamp(46px,7.4vw,96px);line-height:.94;letter-spacing:-.04em;font-weight:500;
+    margin:18px 0 0;max-width:1100px;
+  }
+  h1 em{font-style:italic;color:var(--orange)}
+  .lede{max-width:760px;margin:20px 0 0;font-size:15px;line-height:1.65;color:rgba(243,239,228,.58)}
+  .lede b{color:rgba(243,239,228,.88);font-weight:500}
+  .player-wrap{margin:34px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#050b13;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .player{position:relative;aspect-ratio:16/9;background:#050b13}
+  .player video{width:100%;height:100%;display:block;object-fit:cover;background:#050b13}
+  .play{
+    position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;
+    display:flex;align-items:flex-end;justify-content:flex-end;padding:0 24px 22px;
+    transition:opacity .25s ease;
+  }
+  .play:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,17,31,.55),transparent 38%);opacity:.7}
+  .play span{
+    position:relative;z-index:1;border-radius:999px;
+    border:1px solid rgba(243,239,228,.5);background:rgba(7,17,31,.48);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--paper);
+    padding:11px 17px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:9px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+    transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  }
+  .play:hover span{transform:translateY(-1px);border-color:var(--teal-2);background:rgba(14,143,138,.24)}
+  .play.is-hidden{opacity:0;pointer-events:none}
+  .meta{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+    padding:14px 18px;border-top:1px solid var(--line);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,239,228,.4);
+  }
+  .meta b{color:var(--teal-2);font-weight:500}
+  .meta .right{margin-left:auto;color:rgba(243,239,228,.28)}
+  .chapters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .chapters button{
+    appearance:none;border:1px solid var(--line);background:transparent;color:rgba(243,239,228,.55);
+    border-radius:999px;padding:8px 13px;cursor:pointer;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+    transition:border-color .2s ease,color .2s ease,background .2s ease;
+  }
+  .chapters button:hover,.chapters button.is-active{border-color:rgba(22,184,173,.55);color:var(--paper);background:rgba(22,184,173,.08)}
+  .chapters button b{color:var(--orange);font-weight:500;margin-right:7px}
+  .foot{
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px;
+    padding:46px 0 58px;margin-top:42px;border-top:1px solid var(--line);
+  }
+  .foot .quote{font-family:"New York","Iowan Old Style",Georgia,serif;font-size:clamp(24px,3vw,38px);line-height:1.1;letter-spacing:-.02em;max-width:720px}
+  .foot .quote em{color:var(--teal-2);font-style:italic}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{
+    text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--line-strong);border-radius:999px;padding:10px 14px;color:rgba(243,239,228,.7);
+  }
+  .links a:hover{border-color:var(--teal-2);color:var(--paper)}
+  .links a.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  @media(max-width:720px){
+    .wrap{padding:0 18px}
+    header{padding:16px 0 14px}
+    .brand .txt{display:none}
+    .hero{padding:44px 0 24px}
+    .lede{font-size:14px}
+    .play span{width:auto;height:auto;padding:9px 12px;font-size:8px;gap:6px}
+    .play{padding:0 14px 14px}
+    .meta{font-size:7.5px;gap:8px 12px}
+    .meta .right{display:none}
+    .foot{padding:34px 0 44px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="../assets/rsi-logo.png" alt="RsiingSI">
+      <span class="divider" aria-hidden="true"></span>
+      <span class="txt">Frontier Life Science Bench<br>1.0 Seed · film</span>
+    </div>
+    <a class="back" href="../">← Project page</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><b>An 82-second film</b><i></i><span>seven movements · code-rendered</span></div>
+      <h1>Retrieval is not <em>proof.</em></h1>
+      <p class="lede">A 10-task Harbor benchmark for agents that must build a two-link biomedical argument from raw data — while <b>PubMed, Open Targets, DrugBank, DGIdb and ChEMBL are blocked at inference.</b> The result is not a leaderboard. It is a diagnosis.</p>
+
+      <div class="player-wrap">
+        <div class="player" id="player">
+          <video id="film" poster="poster.png" preload="metadata" playsinline controlsList="nodownload">
+            <source src="frontier-life-science-1.0-seed_1080p.mp4" type="video/mp4">
+          </video>
+          <button class="play" id="play" aria-label="Play the film"><span>▶&nbsp; Play film</span></button>
+        </div>
+        <div class="meta">
+          <span><b>82 sec</b></span>
+          <span>1920 × 1080</span>
+          <span>30 fps</span>
+          <span>English on-screen · Chinese narration</span>
+          <span class="right">score + voice synthesized locally</span>
+        </div>
+      </div>
+
+      <div class="chapters" id="chapters" aria-label="Chapters">
+        <button data-t="0"><b>01</b>The input</button>
+        <button data-t="7"><b>02</b>The lock</button>
+        <button data-t="17"><b>03</b>The task</button>
+        <button data-t="31"><b>04</b>The bottleneck</button>
+        <button data-t="43"><b>05</b>Reward v2</button>
+        <button data-t="57"><b>06</b>Results</button>
+        <button data-t="72"><b>07</b>Seed release</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="quote">The second link is <em>still open.</em></div>
+      <div class="links">
+        <a class="primary" href="../">Project page</a>
+        <a href="https://github.com/scalingx666-ai/frontier-life-science-1.0" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf" target="_blank" rel="noopener">Paper</a>
+        <a href="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0" target="_blank" rel="noopener">Dataset</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+  const video = document.getElementById('film');
+  const play = document.getElementById('play');
+  const chapters = document.getElementById('chapters');
+
+  function hidePlay(){ play.classList.add('is-hidden'); }
+  function showPlay(){ play.classList.remove('is-hidden'); }
+
+  play.addEventListener('click', async () => {
+    try {
+      await video.play();
+      hidePlay();
+    } catch (e) {
+      // If the browser blocks playback, leave the native controls available.
+      video.controls = true;
+      showPlay();
+    }
+  });
+
+  video.addEventListener('play', () => {
+    hidePlay();
+    video.controls = true;
+  });
+  video.addEventListener('ended', showPlay);
+  video.addEventListener('pause', () => {
+    if (!video.ended) video.controls = true;
+  });
+
+  chapters.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-t]');
+    if (!btn) return;
+    const t = Number(btn.dataset.t);
+    video.currentTime = t;
+    video.controls = true;
+    video.play().then(hidePlay).catch(() => {});
+    [...chapters.querySelectorAll('button')].forEach(b => b.classList.toggle('is-active', b === btn));
+  });
+
+  video.addEventListener('timeupdate', () => {
+    const t = video.currentTime;
+    const marks = [0, 7, 17, 31, 43, 57, 72];
+    let idx = 0;
+    for (let i = 0; i < marks.length; i++) if (t >= marks[i]) idx = i;
+    [...chapters.querySelectorAll('button')].forEach((b, i) => b.classList.toggle('is-active', i === idx));
+  });
+</script>
+</body>
+</html>
