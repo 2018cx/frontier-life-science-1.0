@@ -25,7 +25,12 @@ tags:
 **Can a frontier harness prove disease–target–drug relationships — without reading the answer?**
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
-[![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B)](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/paper.pdf)
+[![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B)](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf)
+[![Slides](https://img.shields.io/badge/Slides-EN%20%2F%20%E4%B8%AD%E6%96%87-2A9D8F)](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/slides/README.md)
+
+**Paper:** [HF-hosted PDF](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) ·
+[Markdown source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.md) ·
+[GitHub mirror](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/paper.pdf)
 
 This is the Hugging Face mirror of the **10-task Harbor benchmark** for agentic evidence construction
 in biomedicine. The canonical, runnable source is the GitHub repository:
@@ -45,6 +50,14 @@ is used to choose the triplet and audit the label; it is not given to the agent.
 
 A conclusion can be **`supported`**, **`refuted`**, or **`inconclusive`**. A well-calibrated negative
 is a valid scientific result.
+
+> **Status: preliminary seed release, not a formal benchmark.** Ten tasks and one re-scoring pass
+> are enough to expose failure modes and motivate reward v2; they are not enough to rank models or
+> estimate population-level capability. This release has no positive anchor, no oracle / no-op /
+> mutation probes, and no fresh rollouts. A formal version will expand the task suite, add
+> multi-annotator adjudication, replace judge-only evidence scoring with deterministic evidence
+> audits plus a calibrated judge ensemble, validate the reward against oracle / no-op / mutation
+> probes, and report fresh rollouts with held-out and contamination checks.
 
 ![The benchmark workflow: task brief, agent sandbox, two evidence chains, verdicts, and reward v2.](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/assets/paper-pipeline.png)
 
@@ -217,16 +230,21 @@ It covers:
 
 ## Paper and citation
 
-The paper is [`docs/paper.pdf`](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/paper.pdf);
+The paper is hosted directly on the Hub:
+[`docs/paper.pdf`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf)
+([Markdown source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.md));
 the engineering appendix is
-[`docs/technical-report.pdf`](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/technical-report.pdf).
+[`docs/technical-report.pdf`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/technical-report.pdf).
+Bilingual talk slides are on GitHub:
+[English](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/slides/frontier-life-science-1.0-en.pdf) ·
+[中文](https://github.com/scalingx666-ai/frontier-life-science-1.0/blob/main/docs/slides/frontier-life-science-1.0-zh.pdf).
 
 ```bibtex
 @misc{scaling2026frontier,
   title  = {Frontier Life Science Bench 1.0 Seed: Can a Frontier Harness Prove Disease--Target--Drug Relationships?},
   author = {Scaling},
   year   = {2026},
-  note   = {Independent Researcher},
+  note   = {Independent Researcher; preliminary seed release},
   url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}
 }
 ```
