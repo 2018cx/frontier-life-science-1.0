@@ -263,6 +263,13 @@ def main() -> None:
     peak = float(np.max(np.abs(mix)))
     mix = mix / max(1e-6, peak) * 0.94
     mix = np.tanh(mix * 1.08) * 0.92
+
+    # Match the picture: a short head fade and a 1.4 s tail fade to black.
+    fade_in = int(0.35 * SR)
+    mix[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)[:, None]
+    fade_out = int(1.4 * SR)
+    mix[-fade_out:] *= (np.linspace(1.0, 0.0, fade_out, dtype=np.float32) ** 1.25)[:, None]
+
     write_wav(os.path.join(OUT_DIR, "final_mix.wav"), mix)
     write_wav(os.path.join(OUT_DIR, "score.wav"), music)
     write_wav(os.path.join(OUT_DIR, "voice.wav"), voice)
