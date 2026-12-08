@@ -94,6 +94,12 @@ Agent 只能使用**公开原始数据和自己的计算**。PubMed/Europe PMC�
 | 09 | 间皮瘤 / BUB1 / BAY-1816032 | preclinical | 0.806 | near miss — 全链 |
 | 10 | COVID-19 / PARP1 / CVL218 | exploratory | 0.877 | calibrated negative |
 
+新增任务（未纳入种子版统计）：
+
+| # | 疾病 / 靶点 / 药物 | 类型 |
+|---|---|---|
+| [12](12-ccrcc-hif2a-belzutifan/) | 肾透明细胞癌 / 人 HIF-2A / belzutifan | clinical signal |
+
 主要瓶颈是**第二条链**：疾病侧信号通常能找到，但药物—靶点的直接结合/机制证据经常没有闭合。07 是最典型的警告：结论正确、报告完整，但药物侧主要靠 docking，judge 仍可能高估结构上的“看起来能结合”。
 
 ## 快速开始
