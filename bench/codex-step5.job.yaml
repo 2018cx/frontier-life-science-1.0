@@ -1,6 +1,6 @@
 schema_version: 1
 
-# One job = ten tasks, one agent, one judge. Run from the repository root:
+# One job, one agent, one judge. Run from the repository root:
 #   harbor run -c bench/codex-step5.job.yaml --env-file .env
 job_name: frontier-codex-step5-v5
 jobs_dir: jobs
@@ -40,3 +40,4 @@ tasks:
   - path: 08-alzheimer-tyk2-deucravacitinib
   - path: 09-mesothelioma-bub1-bay1816032
   - path: 10-covid-parp1-cvl218
+  - path: 11-cf-cftr-f312del-ivacaftor

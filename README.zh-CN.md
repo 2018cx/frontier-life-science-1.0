@@ -94,6 +94,12 @@ Agent 只能使用**公开原始数据和自己的计算**。PubMed/Europe PMC�
 | 09 | 间皮瘤 / BUB1 / BAY-1816032 | preclinical | 0.806 | near miss — 全链 |
 | 10 | COVID-19 / PARP1 / CVL218 | exploratory | 0.877 | calibrated negative |
 
+新增任务（不计入上述 10 道 Seed 题的结果）：
+
+| # | 疾病 / 靶点 / 药物 | 类型 |
+|---|---|---|
+| [11](11-cf-cftr-f312del-ivacaftor/) | 囊性纤维化 / CFTR F312del / ivacaftor | exploratory |
+
 主要瓶颈是**第二条链**：疾病侧信号通常能找到，但药物—靶点的直接结合/机制证据经常没有闭合。07 是最典型的警告：结论正确、报告完整，但药物侧主要靠 docking，judge 仍可能高估结构上的“看起来能结合”。
 
 ## 快速开始

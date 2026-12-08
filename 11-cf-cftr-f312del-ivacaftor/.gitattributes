@@ -1,0 +1,4 @@
+*.sh text eol=lf
+environment/data/*.csv text eol=lf
+environment/data/*.cif text eol=lf whitespace=-blank-at-eol
+environment/data/SHA256SUMS text eol=lf
