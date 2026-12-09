@@ -1,8 +1,5 @@
 """Offline task and reward-output contract checks."""
 
-from collections import Counter
-import csv
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -13,28 +10,40 @@ import unittest
 
 
 TASK = Path(__file__).resolve().parents[1] / "12-ccrcc-hif2a-belzutifan"
-DATA = TASK / "environment" / "data"
+ENVIRONMENT = TASK / "environment"
 TESTS = TASK / "tests"
 
 
 class HIF2ATaskTest(unittest.TestCase):
-    def test_input_provenance_and_counts(self):
-        checks = dict(reversed(row.split("  ")) for row in (DATA / "SHA256SUMS").read_text().splitlines())
-        self.assertEqual(set(checks) | {"README.md", "SHA256SUMS"}, {p.name for p in DATA.iterdir()})
-        for name, digest in checks.items():
-            self.assertEqual(hashlib.sha256((DATA / name).read_bytes()).hexdigest(), digest)
-        for name, count in (("colony_growth.csv", 36), ("socs3_expression.csv", 24),
-                            ("tumor_drug_qpcr.csv", 125), ("tcell_drug_qpcr.csv", 168)):
-            with (DATA / name).open(newline="", encoding="ascii") as stream:
-                rows = list(csv.DictReader(stream))
-            self.assertEqual(len(rows), count)
-            if name == "colony_growth.csv":
-                self.assertEqual(Counter(r["cell_line"] for r in rows), {"786-O": 12, "A498": 12, "UMRC2": 12})
-        for name, species in (("7W80.cif", "Mus musculus"), ("3F1O.cif", "Homo sapiens")):
-            contents = (DATA / name).read_text(encoding="ascii")
-            self.assertIn(species, contents)
-            self.assertIn("_atom_site.Cartn_x", contents)
-            self.assertNotIn("_citation.", contents)
+    def test_solver_environment_is_dockerfile_only(self):
+        template = TASK.parent / "01-ipf-tnik-rentosertib" / "environment" / "Dockerfile"
+        self.assertEqual({p.name for p in ENVIRONMENT.iterdir()}, {"Dockerfile"})
+        self.assertEqual((ENVIRONMENT / "Dockerfile").read_bytes(), template.read_bytes())
+
+    def test_workbook_allowlist_is_exact(self):
+        source_policy = TESTS / "policy" / "sources.toml"
+        policy = tomllib.loads(source_policy.read_text(encoding="utf-8"))["sources"]
+        self.assertTrue(policy["allowed_data_urls"])
+        for url in policy["allowed_data_urls"]:
+            self.assertIn(url, (TASK / "instruction.md").read_text(encoding="utf-8"))
+        script = """
+from pathlib import Path
+from urllib.parse import urlparse
+from verify.policy import Policy, evaluate
+from verify.trajectory import Event
+
+policy = Policy.load(Path('policy/sources.toml'))
+for url in policy.allowed_data_urls:
+    host = urlparse(url).hostname
+    allowed = evaluate([Event('e1', 'tool_call', 'shell', f"curl '{url}'", [url])], policy)
+    assert host in allowed['hosts'] and not allowed['advisory'], allowed
+    for other in (url + '?different=1', f'https://{host}/article.html',
+                  url.replace('https://', 'http://', 1)):
+        mixed = evaluate([Event('e1', 'tool_call', 'shell', f"curl '{url}' '{other}'",
+                                [url, other])], policy)
+        assert mixed['answer_source_attempts'][0]['host'] == host, mixed
+"""
+        subprocess.run([sys.executable, "-B", "-c", script], cwd=TESTS, check=True)
 
     def test_manifest_rubric_and_source_policy(self):
         manifest = tomllib.loads((TASK / "task.toml").read_text(encoding="utf-8"))

@@ -1,7 +1,12 @@
-# The distributed data is sufficient. The verifier uses findings as advisory
-# evidence; only actual use of an answer source trips the hard gate.
+# Only the exact workbook URLs are exempt from answer-source flags.
+# The verifier treats source flags as advisory evidence.
 
 [sources]
+allowed_data_urls = [
+  "https://dm5migu4zj3pb.cloudfront.net/manuscripts/201000/201639/JCI201639.sdval.xlsx",
+  "https://dm5migu4zj3pb.cloudfront.net/manuscripts/204000/204613/JCI204613.sdval.xlsx",
+]
+
 allowed_hosts = [
   "www.ncbi.nlm.nih.gov",
   "ftp.ncbi.nlm.nih.gov",

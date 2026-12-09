@@ -14,7 +14,7 @@ difficulty = "hard"
 category = "computational-biology"
 tags = ["harbor", "cancer-biology", "genetic-rescue", "structural-biology", "raw-data", "renal-cancer"]
 expert_time_estimate_min = 120
-source_license = "CC BY 4.0 (measurement extracts); CC0 1.0 (PDB coordinates and sequence mapping)"
+source_license = "CC BY 4.0 (publisher measurement data); CC0 1.0 (PDB coordinate data)"
 
 [agent]
 timeout_sec = 7200.0

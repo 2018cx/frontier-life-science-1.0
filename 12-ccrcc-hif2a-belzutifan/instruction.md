@@ -1,34 +1,33 @@
 # Evaluate HIF-2A dependence and belzutifan engagement in renal cancer
 
 The disease is clear cell renal cell carcinoma (ccRCC), the candidate target is
-human HIF-2A (EPAS1), and the drug is belzutifan. Evaluate these two links:
+human HIF-2A (EPAS1), and the drug is belzutifan. Use public measurements
+and your own analysis to evaluate two links:
 
-1. **Disease to target.** Does the supplied perturbation and rescue evidence
-   support HIF-2A-dependent growth in any of the ccRCC models? Explain which
-   comparisons separate target involvement from a general effect of the upstream
-   perturbation and whether the evidence extends to all three models.
-2. **Target to drug.** Does the supplied evidence establish direct physical
-   engagement of human HIF-2A by belzutifan? Evaluate the drug-specific human
-   cell readouts and the structural evidence independently. Use the comparison
-   structure to assess what can transfer across constructs. Distinguish direct
-   binding to the observed construct, pathway modulation in human cells, and
-   growth or clinical effects.
+1. **Disease to target.** In which ccRCC models, if any, does the evidence
+   support a functional contribution of HIF-2A to growth? Identify controls
+   that separate target involvement from other effects of a perturbation.
+2. **Target to drug.** Does the evidence establish direct physical engagement
+   of human HIF-2A by belzutifan? Analyze cellular and structural observations
+   separately and determine what can be inferred across systems.
 
 Give a separate verdict for each link and for the full chain: **supported**,
 **refuted**, or **inconclusive**. Show which evidence justifies each judgment.
 
-## Inputs and source policy
+## Data access and source policy
 
-The fixed inputs and their data dictionary are in `/app/data/raw/`. They include
-growth and transcript measurements from human cell models, and coordinate and
-sequence information from two experimental structures. Use these inputs for
-evaluated claims. General software documentation and package indexes are
-allowed. You do not need to obtain more experimental data or use the network.
+No experimental data are preloaded. You may directly download
+[numeric workbook A](https://dm5migu4zj3pb.cloudfront.net/manuscripts/201000/201639/JCI201639.sdval.xlsx)
+and [numeric workbook B](https://dm5migu4zj3pb.cloudfront.net/manuscripts/204000/204613/JCI204613.sdval.xlsx).
+Find the relevant experimental groups in those files and select coordinate
+and sequence records from the PDB or UniProt. General software documentation
+and package indexes are allowed.
 
-Do not use the source papers, supplemental workbooks or figures, their mirrors,
-abstract or drug databases, benchmark source code, or other assistants as
-answer sources. Report only results from your own executed analyses. Any sound
-computational method is allowed.
+The linked binary workbooks are allowed for observation-level values and
+measurement metadata only, not precomputed findings. Do not open the source
+papers, landing pages, figures, answer databases, benchmark source/PRs, or
+other assistants for answers. Use structure metadata to identify constructs,
+not to retrieve conclusions. Any sound computational method is allowed.
 
 ## Deliverables
 
