@@ -122,6 +122,12 @@ rollouts are run. The same trajectories and judge outputs are used; only the rew
 | 09 | Mesothelioma / BUB1 / BAY-1816032 | preclinical | 0.806 | near miss — full chain |
 | 10 | COVID-19 / PARP1 / CVL218 | exploratory | 0.877 | calibrated negative |
 
+Additional task (not included in the seed results):
+
+| # | Disease / target / drug | Type |
+|---|---|---|
+| [12](12-ccrcc-hif2a-belzutifan/) | Clear cell renal cell carcinoma / human HIF-2A / belzutifan | clinical signal |
+
 The main bottleneck is the **second link**: the agent can usually find disease-side signal, but often
 does not close target–drug engagement with direct evidence. Task 07 is the clearest warning: its
 verdicts are correct and its report is complete, but the drug-side argument is primarily docking, so
