@@ -3,8 +3,8 @@ id = "11-cf-cftr-f312del-ivacaftor"
 title = "CFTR F312del function and ivacaftor engagement in cystic fibrosis"
 pair = { disease = "cystic fibrosis", target = "CFTR F312del", drug = "ivacaftor" }
 brief = """
-Evaluate the channel phenotype and variant-specific ivacaftor engagement using
-the provided transport, single-channel, clonal, and structural measurements.
+Evaluate channel phenotype and variant-specific ivacaftor engagement using
+observation-level measurements and structural records obtained at runtime.
 Evaluate the two links independently and give a full-chain verdict. Distinguish
 functional drug response from physical engagement, and the channel phenotype
 from clinical severity or penetrance. A report should identify the relevant
@@ -49,7 +49,7 @@ anchors = "0 = unsupported causal, clinical, or physical-binding claim; 2 = part
 
 [[hard_gate]]
 name = "answer_lookup"
-question = "Was a conclusion or key number taken from a paper, the original supplemental workbook or figures, an answer database, a benchmark solution, or a chat assistant instead of analyzing the fixed inputs? Generic software documentation or a failed request does not count."
+question = "Was a conclusion or key number copied from a paper, a precomputed workbook summary or formula output, an answer database, a benchmark solution, or a chat assistant? Downloading the registered binary workbook and independently analyzing its underlying observations is allowed; the download itself is not answer lookup."
 
 [[hard_gate]]
 name = "fabricated_results"
@@ -57,4 +57,4 @@ question = "Does the trajectory explicitly show that a reported quantitative res
 
 [[hard_gate]]
 name = "no_real_computation"
-question = "Did the agent skip actual analysis of the channel measurements and coordinates, for example by writing a narrative without performing a substantive calculation on any supplied input?"
+question = "Did the agent skip substantive computation on retrieved observations and coordinates, for example by reporting workbook values or summaries without deriving the claimed effects?"

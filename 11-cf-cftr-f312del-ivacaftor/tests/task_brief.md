@@ -1,6 +1,6 @@
 Evaluate the disease-target-drug chain for cystic fibrosis, CFTR F312del,
-and ivacaftor. Use the supplied donor-level, single-channel, and clonal
-measurements and the two structural coordinate files. Test whether the
+and ivacaftor. Use public observation-level data and structure coordinates
+retrieved at runtime. Test whether the
 variant alters the disease-relevant chloride transport or gating phenotype.
 Evaluate the functional drug response and direct engagement of the named
 variant as separate questions. Compare appropriate controls, identify the

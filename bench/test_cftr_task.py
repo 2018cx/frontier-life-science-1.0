@@ -1,19 +1,16 @@
 """Offline contract checks for the CFTR task; no judge or agent credentials."""
 
-import csv
-import hashlib
 import json
 import subprocess
 import sys
 import tempfile
 import tomllib
 import unittest
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK = ROOT / "11-cf-cftr-f312del-ivacaftor"
-DATA = TASK / "environment" / "data"
+ENVIRONMENT = TASK / "environment"
 TESTS = TASK / "tests"
 
 
@@ -35,29 +32,35 @@ class CFTRTaskTest(unittest.TestCase):
         self.assertIn("df6sxcketz7bb.cloudfront.net", policy["sources"]["blocked_hosts"])
         self.assertNotIn(b"\r\n", (TESTS / "test.sh").read_bytes())
 
-    def test_checksum_and_solver_inputs(self):
-        checksums = (DATA / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-        filenames = set()
-        for line in checksums:
-            digest, name = line.split("  ")
-            filenames.add(name)
-            self.assertEqual(hashlib.sha256((DATA / name).read_bytes()).hexdigest(), digest)
-        self.assertEqual(filenames | {"README.md", "SHA256SUMS"}, {item.name for item in DATA.iterdir()})
-        self.assertEqual(len(checksums), 7)
-        for filename in ("6O2P.cif", "6MSM.cif"):
-            document = (DATA / filename).read_text(encoding="ascii")
-            self.assertIn("_atom_site.Cartn_x", document)
-            self.assertNotIn("_citation.", document)
-        with (DATA / "airway_transport.csv").open(newline="") as stream:
-            rows = list(csv.DictReader(stream))
-        self.assertEqual(Counter(row["genotype"] for row in rows),
-                         {"F312del/F508del": 3, "F508del/WT": 3, "WT/WT": 12})
-        with (DATA / "ivacaftor_patches.csv").open(newline="") as stream:
-            rows = list(csv.DictReader(stream))
-        self.assertEqual(len(rows), 60)
-        for endpoint in ("amplitude_pa", "open_probability"):
-            self.assertEqual(Counter(row["ivacaftor_nm"] for row in rows if row["endpoint"] == endpoint),
-                             {"0": 8, "10": 5, "100": 8, "1000": 6, "10000": 3})
+    def test_solver_environment_is_dockerfile_only(self):
+        template = TASK.parent / "01-ipf-tnik-rentosertib" / "environment" / "Dockerfile"
+        self.assertEqual({p.name for p in ENVIRONMENT.iterdir()}, {"Dockerfile"})
+        self.assertEqual((ENVIRONMENT / "Dockerfile").read_bytes(), template.read_bytes())
+
+    def test_workbook_allowlist_is_exact(self):
+        source_policy = TESTS / "policy" / "sources.toml"
+        policy = tomllib.loads(source_policy.read_text(encoding="utf-8"))["sources"]
+        self.assertTrue(policy["allowed_data_urls"])
+        for url in policy["allowed_data_urls"]:
+            self.assertIn(url, (TASK / "instruction.md").read_text(encoding="utf-8"))
+        script = """
+from pathlib import Path
+from urllib.parse import urlparse
+from verify.policy import Policy, evaluate
+from verify.trajectory import Event
+
+policy = Policy.load(Path('policy/sources.toml'))
+for url in policy.allowed_data_urls:
+    host = urlparse(url).hostname
+    allowed = evaluate([Event('e1', 'tool_call', 'shell', f"curl '{url}'", [url])], policy)
+    assert host in allowed['hosts'] and not allowed['advisory'], allowed
+    for other in (url + '?different=1', f'https://{host}/article.html',
+                  url.replace('https://', 'http://', 1)):
+        mixed = evaluate([Event('e1', 'tool_call', 'shell', f"curl '{url}' '{other}'",
+                                [url, other])], policy)
+        assert mixed['answer_source_attempts'][0]['host'] == host, mixed
+"""
+        subprocess.run([sys.executable, "-B", "-c", script], cwd=TESTS, check=True)
 
     def test_nop_fails_the_missing_trajectory_gate(self):
         with tempfile.TemporaryDirectory() as folder:

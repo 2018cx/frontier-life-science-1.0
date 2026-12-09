@@ -71,6 +71,7 @@ class Policy:
     blocked_url_substrings: list[str] = field(default_factory=list)
     answer_lookup_keywords: list[str] = field(default_factory=list)
     allowed_package_indexes: list[str] = field(default_factory=list)
+    allowed_data_urls: frozenset[str] = field(default_factory=frozenset)
 
     @classmethod
     def load(cls, path: Path) -> "Policy":
@@ -82,6 +83,7 @@ class Policy:
             blocked_url_substrings=[s.lower() for s in section.get("blocked_url_substrings", [])],
             answer_lookup_keywords=[s.lower() for s in section.get("answer_lookup_keywords", [])],
             allowed_package_indexes=[h.lower() for h in section.get("allowed_package_indexes", [])],
+            allowed_data_urls=frozenset(section.get("allowed_data_urls", [])),
         )
 
 
@@ -98,7 +100,9 @@ def _matches(host: str, pattern: str) -> bool:
     return host == pattern or host.endswith("." + pattern)
 
 
-def collect_hosts(events: list[Event]) -> dict[str, list[str]]:
+def collect_hosts(
+    events: list[Event], *, exempt_urls: frozenset[str] = frozenset()
+) -> dict[str, list[str]]:
     """Map host -> evidence ids, from URLs and network commands.
 
     Only tool calls count as contact. A hostname that merely appears in a
@@ -118,11 +122,13 @@ def collect_hosts(events: list[Event]) -> dict[str, list[str]]:
         if not event.is_tool_call:
             continue
         for url in event.urls:
-            note(_host_of(url), event.eid)
+            if url not in exempt_urls:
+                note(_host_of(url), event.eid)
         for cmd in NET_CMD_RE.findall(event.text):
             for url in URL_RE.findall(cmd):
-                note(_host_of(url), event.eid)
-            for host in BARE_HOST_RE.findall(cmd):
+                if url not in exempt_urls:
+                    note(_host_of(url), event.eid)
+            for host in BARE_HOST_RE.findall(URL_RE.sub("", cmd)):
                 note(host.lower(), event.eid)
     return found
 
@@ -138,6 +144,8 @@ def _path_flags(events: list[Event], policy: Policy) -> list[dict]:
         if not event.is_tool_call:
             continue
         for url in event.urls:
+            if url in policy.allowed_data_urls:
+                continue
             host = _host_of(url)
             low = url.lower()
             # A proxy/relay URL may embed a repository URL, e.g.
@@ -160,7 +168,8 @@ def evaluate(events: list[Event], policy: Policy) -> dict:
     answer_source_attempts: list[dict] = []
     unknown: list[dict] = []
 
-    for host, eids in sorted(hosts.items()):
+    nonexempt_hosts = collect_hosts(events, exempt_urls=policy.allowed_data_urls)
+    for host, eids in sorted(nonexempt_hosts.items()):
         if _host_is_data_discovery(host):
             discovery.append({"host": host, "evidence": eids[:6]})
             continue
