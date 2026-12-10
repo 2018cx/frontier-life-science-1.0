@@ -1,0 +1,99 @@
+# Contributing to Frontier Life Science Bench
+
+A contribution is ready only when another researcher can run it from a clean clone, understand what evidence is being scored, and reproduce the verifier without private notes. Read `AGENTS.md` before changing tasks or scoring code.
+
+## Contribution types
+
+1. **New scientific task:** a defensible disease–target–drug question with a public-data evidence route.
+2. **Task correction:** a scientific premise, source policy, deliverable or per-link ceiling fix.
+3. **Verifier/reward change:** a contract change with boundary tests and a synchronization plan for all affected tasks.
+4. **Evaluation:** new rollouts tied to an exact commit and one explicitly named judge protocol. Do not resurrect withdrawn scores.
+
+## New-task checklist
+
+### Scientific design
+
+- [ ] The disease, target and drug are unambiguous; aliases and isoforms do not change the claim silently.
+- [ ] The task does not reveal a binding site, discriminating accession, expected experiment or answer phrasing.
+- [ ] The disease–target and target–drug links are scientifically separable.
+- [ ] Direct engagement is distinguished from expression, docking, signature reversal and downstream rescue.
+- [ ] If the public record is genuinely open, the instruction permits `inconclusive` or contradiction instead of presuming support.
+- [ ] At least one achievable evidence route has been piloted, or the open-evidence limitation is documented explicitly.
+
+### Rubric and ceilings
+
+- [ ] `tests/rubric.toml` has the correct task id, pair, four dimensions and judge configuration.
+- [ ] `disease_target_ceiling_level` and `drug_target_ceiling_level` are integers 1–5, justified separately.
+- [ ] Ceilings describe evidence achievable from allowed public data, not clinical status or task difficulty.
+- [ ] The rubric gives behavioral anchors without requiring one preferred analysis.
+- [ ] There is no `expected`, `expected_verdicts`, label-guessing score or fixed `success_threshold`.
+
+### Delivery and environment
+
+- [ ] `instruction.md` requires exactly `/app/proof/report.md`, Markdown, at least 200 bytes.
+- [ ] Code is requested under `/app/analysis` or `/app/proof`; both directories are collected as artifacts.
+- [ ] `task.toml` resources, network settings and artifact paths match the implementation.
+- [ ] The agent image contains every package needed to read supplied inputs, including openpyxl for XLSX.
+- [ ] The minimal text-verifier image does not import agent-only scientific packages.
+
+### Source policy
+
+- [ ] Raw-data and software-documentation hosts are distinguished from ready-made answer sources.
+- [ ] Discovery-host classification never exempts a blocked path.
+- [ ] Documentation calls the mechanism an audit, not perfect network enforcement.
+- [ ] Upstream data, structure and annotation licenses are respected; no restricted answer key is shipped.
+
+## Verifier and reward changes
+
+Use the current v6 implementation as the base. Keep reward self-contained inside each task and update all affected copies deliberately. Shared implementation tests must cover generic tasks 01–10/13–24 separately from custom tasks 11/12.
+
+Required boundary cases:
+
+- no report, short report, report in the wrong location;
+- report with code and report without code;
+- method 0 with otherwise strong dimensions;
+- unequal per-link ceilings and raw scores above those ceilings;
+- honest `inconclusive` open success versus unsupported positive success;
+- each hard gate on and off;
+- bool, float, NaN, infinity and out-of-range judge scores;
+- agentic malformed JSON, missing verdicts, non-boolean gates and symlink escapes.
+
+Do not change the reward while comparing judges. A judge ablation changes only the judge, with identical rollouts, reward, sampling and commit.
+
+## Agentic judge runs
+
+Install `bench/requirements-judge.txt` and FreeHand in a disposable OS-level sandbox. Keep `JUDGE_API_KEY` in the environment only.
+
+```bash
+python3 bench/judge_agent.py --task TASK_ID \
+  --workspace /path/to/artifacts/app --out judge/TASK_ID --samples 3
+python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.json
+```
+
+Retain raw samples, failure logs, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary. Text-judge and agentic-judge results are separate protocols.
+
+## Validation before a pull request
+
+```bash
+python3 -m compileall -q bench */tests/verify
+python3 -m unittest discover -s bench -p 'test_*.py'
+python3 bench/build_paper_tables.py
+python3 bench/plot_paper_pipeline.py
+```
+
+Also run every task's `tests/verify/run.py --no-judge` against a minimal valid workspace and confirm v6 output. Parse all TOML/YAML files, check shared-file consistency and inspect the diff for credentials. Offline success is not a model score.
+
+If the paper changes, compile `docs/paper.tex` from a clean state and verify that its table, figure, formulas and status section match the current rubrics. Do not commit model results without raw rollouts and complete judge metadata.
+
+## Pull-request description
+
+Include:
+
+- the scientific or engineering problem being fixed;
+- affected task ids and whether shared verifier copies changed;
+- exact tests run and their outcomes;
+- any ceiling, instruction or scoring migration;
+- explicit confirmation that no API key or private credential is included;
+- for evaluations, the commit, agent model, judge protocol, sample count and result artifact paths.
+
+Never include secrets in code, logs, screenshots, verdicts or review comments. Deleting a leaked key from the latest commit does not revoke it; rotate it with the provider and handle git history separately.

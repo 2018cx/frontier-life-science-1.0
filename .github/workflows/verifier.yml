@@ -1,0 +1,60 @@
+name: verifier-contracts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile verifier and bench code
+        run: python3 -m compileall -q bench */tests/verify
+      - name: Run offline tests
+        run: python3 -m unittest discover -s bench -p 'test_*.py' -v
+      - name: Parse task configuration
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          from pathlib import Path
+          tasks = sorted(Path('.').glob('[0-9][0-9]-*'))
+          assert len(tasks) == 24
+          for task in tasks:
+              for path in [task/'task.toml', task/'tests/rubric.toml', task/'tests/policy/sources.toml']:
+                  with path.open('rb') as handle:
+                      tomllib.load(handle)
+          print('parsed TOML for 24 tasks')
+          PY
+      - name: Exercise all 24 no-judge verifier paths
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys, tempfile
+          from pathlib import Path
+          for task in sorted(Path('.').glob('[0-9][0-9]-*')):
+              with tempfile.TemporaryDirectory() as temp:
+                  root = Path(temp)
+                  workspace = root/'workspace'
+                  (workspace/'proof').mkdir(parents=True)
+                  (workspace/'analysis').mkdir()
+                  (workspace/'proof/trajectory.json').write_text('{"steps": []}')
+                  (workspace/'proof/report.md').write_text('x'*300)
+                  (workspace/'analysis/check.py').write_text('print(1)')
+                  subprocess.run([
+                      sys.executable, '-m', 'verify.run', '--workspace', str(workspace),
+                      '--logs', str(root/'logs'), '--tests', str((task/'tests').resolve()), '--no-judge',
+                  ], cwd=task/'tests', check=True)
+                  audit = json.loads((root/'logs/verifier/score_breakdown.json').read_text())
+                  assert audit['reward_version'] == 'v6'
+                  assert audit['reward_details']['delivery']['code'] is True
+          print('all 24 no-judge verifier paths passed')
+          PY
+      - name: Check for common committed credential patterns
+        run: |
+          if git grep -n -I -E '(sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})' -- .; then
+            echo 'Potential credential found' >&2
+            exit 1
+          fi

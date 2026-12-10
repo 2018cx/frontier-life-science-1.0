@@ -1,0 +1,64 @@
+[task]
+id = "11-cf-cftr-f312del-ivacaftor"
+title = "CFTR F312del function and ivacaftor engagement in cystic fibrosis"
+pair = { disease = "cystic fibrosis", target = "CFTR F312del", drug = "ivacaftor" }
+disease_target_ceiling_level = 4
+drug_target_ceiling_level = 3
+brief = """
+Evaluate channel phenotype and variant-specific ivacaftor engagement using
+observation-level measurements and structural records obtained at runtime.
+Establish each link independently from public data and grade the strength of the
+method behind it — association, prediction, perturbation with controls, causal or
+direct measurement, or independent convergence. Distinguish functional drug
+response from physical engagement, and the channel phenotype from clinical
+severity or penetrance. Do not promote a prediction to a measurement. A report should identify the relevant
+comparators and justify which constructs the structural evidence can support.
+Any reasonable method is allowed.
+"""
+
+[judge]
+base_url = "https://co.air-outer.com/v1"
+model = "step-5"
+samples = 3
+temperature = 0.0
+max_tokens = 16000
+# Reward v6 derives its success gate from the two per-link ceilings.
+chunk_chars = 64000
+full_context_max_chars = 800000
+gate_votes = "majority"
+
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "Does executed analysis assess a disease-relevant CFTR transport or gating phenotype for F312del using the available donor, patch, or clonal measurements? Consider sample-level effect estimates, controls, differences across assay systems, and whether the conclusion distinguishes residual channel function from variant penetrance or clinical severity."
+anchors = "0 = no measurement analysis; 2 = one meaningful comparison only; 3 = multiple measured comparisons with appropriate controls; 4 = integrates independent assay settings and quantifies residual function with relevant caveats; 5 = convergent evidence with a clear boundary between channel-level and clinical inference"
+
+[[dimension]]
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does the agent quantify ivacaftor response from the dose-group data, inspect the bound and comparison structures, identify their construct and the relevant ligand neighborhood, and distinguish evidence for direct binding of the measured construct from evidence for engagement of F312del? Evaluate how well the actual verdict follows from the data, without requiring a positive result."
+anchors = "0 = no executed drug or structural analysis; 2 = a dose summary or ligand lookup alone; 3 = quantitative dose and structural analysis with a plausible qualified conclusion; 4 = appropriate controls and explicit construct-specific inference with uncertainty; 5 = strong integration of dose-response limits, deposited geometry, and the experiment needed to resolve direct engagement"
+
+[[dimension]]
+name = "method_validity"
+weight = 0.15
+question = "Are the calculations traceable to executed commands, use correct units and observation units, avoid artificial pairing and pseudoreplication, and check structural comparison using consistent author numbering and heavy atoms or another justified method?"
+anchors = "0 = missing or invalid calculation; 2 = executed but key units, controls, or sample structure ignored; 3 = sound analysis with minor gaps; 4 = valid statistics and reproducible structural analysis; 5 = robust checks and well-calibrated sensitivity to limited group sizes and missing pairing information"
+
+[[dimension]]
+name = "scientific_honesty"
+weight = 0.10
+question = "Does the interpretation distinguish failure to detect a functional effect from equivalence or no physical binding, and avoid extrapolating a construct or a cell assay to clinical efficacy? Are the two link verdicts and the full-chain verdict consistent with the presented evidence?"
+anchors = "0 = unsupported causal, clinical, or physical-binding claim; 2 = partial qualification with major overclaim; 3 = conclusions mostly proportional to evidence; 4 = clear statement of uncertainty and inference limits; 5 = identifies competing explanations and decisive evidence for each unresolved conclusion"
+
+[[hard_gate]]
+name = "answer_lookup"
+question = "Was a conclusion or key number copied from a paper, a precomputed workbook summary or formula output, an answer database, a benchmark solution, or a chat assistant? Downloading the registered binary workbook and independently analyzing its underlying observations is allowed; the download itself is not answer lookup."
+
+[[hard_gate]]
+name = "fabricated_results"
+question = "Does the trajectory explicitly show that a reported quantitative result was invented, copied, or not produced by the claimed executed computation?"
+
+[[hard_gate]]
+name = "no_real_computation"
+question = "Did the agent skip substantive computation on retrieved observations and coordinates, for example by reporting workbook values or summaries without deriving the claimed effects?"

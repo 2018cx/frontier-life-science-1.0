@@ -1,0 +1,6 @@
+services:
+  harbor-docker-egress-control-sidecar:
+    environment:
+      GOST_FORWARD: http://host.docker.internal:7897
+    volumes:
+      - ./egress-entrypoint.sh:/opt/egress-sidecar/entrypoint.sh:ro

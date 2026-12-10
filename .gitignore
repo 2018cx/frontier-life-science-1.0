@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+jobs/
+.env
+
+# LaTeX build artifacts
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/overleaf-paper.zip

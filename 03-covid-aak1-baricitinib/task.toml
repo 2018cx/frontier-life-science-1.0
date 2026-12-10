@@ -1,0 +1,58 @@
+version = "1.0"
+
+# Files carried from the agent container into the verifier container. The
+# trajectory is included because grading reads what the agent executed.
+artifacts = [
+  "/app/proof",
+  "/app/analysis",
+]
+
+[metadata]
+author_name = "rsi-bio"
+author_email = "rsi@example.com"
+difficulty = "hard"
+category = "computational-biology"
+tags = ["harbor", "bioinformatics", "machine-learning", "structural-biology", "proof", "rubric", "raw-data", "covid19", "host-kinase"]
+expert_time_estimate_min = 360
+
+[agent]
+timeout_sec = 7200.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 6144
+storage_mb = 20480
+gpus = 0
+network_mode = "public"
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+
+# Judge credentials come from the host at run time and are resolved by Harbor;
+# they are never written into the repo or the image. Without a key the verifier
+# refuses to grade instead of silently scoring every submission zero.
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://co.air-outer.com/v1}"
+JUDGE_MODEL = "${JUDGE_MODEL:-step-5}"
+
+[verifier.environment]
+# Exactly one host: the judge endpoint. Everything else, including any code the
+# agent wrote, has no egress while it is being graded.
+network_mode = "allowlist"
+allowed_hosts = ["co.air-outer.com"]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+
+# Harbor protects /logs/agent from artifact collection, so the trajectory is
+# snapshotted into the submission tree after the agent phase ends. Collection
+# happens in the container after the agent stops, which is the sanctioned way to
+# hand runtime state to a separate verifier.
+[[verifier.collect]]
+command = "mkdir -p /app/proof /app/analysis && cp -f /logs/agent/trajectory.json /app/proof/trajectory.json; true"
+timeout_sec = 30

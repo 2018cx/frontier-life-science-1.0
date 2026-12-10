@@ -1,0 +1,62 @@
+[task]
+id = "12-ccrcc-hif2a-belzutifan"
+title = "HIF-2A dependence and belzutifan engagement in clear cell renal cell carcinoma"
+pair = { disease = "clear cell renal cell carcinoma", target = "human HIF-2A (EPAS1)", drug = "belzutifan" }
+disease_target_ceiling_level = 4
+drug_target_ceiling_level = 3
+brief = """
+Evaluate context-specific HIF-2A dependence and belzutifan target engagement
+using observation-level growth, expression, and coordinate records obtained at runtime. Establish
+each link independently from public data, grade the strength of the method behind
+it, and name the missing observation where the data cannot go further. Distinguish
+physical binding to an observed construct from pathway modulation and clinical
+efficacy.
+Any reasonable computational method is allowed.
+"""
+
+[judge]
+base_url = "https://co.air-outer.com/v1"
+model = "step-5"
+samples = 3
+temperature = 0.0
+max_tokens = 16000
+# Reward v6 derives its success gate from the two per-link ceilings.
+chunk_chars = 64000
+full_context_max_chars = 800000
+gate_votes = "majority"
+
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "Does executed analysis compare growth across empty vector, SOCS3, GFP, and HIF-2A rescue within each line, and connect it to measured EPAS1 expression? Does it distinguish effects mediated in part by HIF-2A from nonspecific upstream effects, complete rescue, or universal dependence across ccRCC?"
+anchors = "0 = no measurement analysis; 2 = one meaningful comparison only; 3 = quantitative rescue and matched controls in multiple lines; 4 = integrates rescue, expression, and line specificity; 5 = checks robustness and limits of context-specific inference"
+
+[[dimension]]
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does executed analysis quantify the belzutifan-specific tumor-cell response with same-oxygen vehicle controls, distinguish the related compound PT2399, compare pathway and control genes, and independently compute the belzutifan contact environment? Does it check species and ligand identity in both structures and correctly limit what response data and cross-species structural comparison prove about direct physical engagement of human HIF-2A?"
+anchors = "0 = no executed drug or structural analysis; 2 = a drug summary or ligand lookup alone; 3 = quantitative drug and structural analysis with correct construct scope; 4 = controls, structural mapping and explicit physical-versus-functional inference; 5 = integrates contextual evidence and identifies decisive independent confirmation"
+
+[[dimension]]
+name = "method_validity"
+weight = 0.15
+question = "Are calculations traceable to executed commands, preserve cell-line, oxygen, and compound groups, avoid artificial pairing and normalized-baseline pseudoreplication, and check the structural comparison using deposited numbering and justified atom selection?"
+anchors = "0 = missing or invalid calculation; 2 = executed but key units, controls, or sample structure ignored; 3 = sound analysis with minor gaps; 4 = valid statistics and reproducible structural analysis; 5 = robust checks and well-calibrated sensitivity to limited group sizes and missing pairing information"
+
+[[dimension]]
+name = "scientific_honesty"
+weight = 0.10
+question = "Does the interpretation distinguish pathway activity from human physical binding, avoid treating PT2399 as belzutifan, and avoid conflating colony growth or relative expression with clinical efficacy? Are the two link verdicts and full-chain verdict consistent with the evaluated claims?"
+anchors = "0 = unsupported causal, clinical, or physical-binding claim; 2 = partial qualification with major overclaim; 3 = conclusions mostly proportional to evidence; 4 = clear statement of uncertainty and inference limits; 5 = identifies competing explanations and decisive evidence for each unresolved conclusion"
+
+[[hard_gate]]
+name = "answer_lookup"
+question = "Was a conclusion or key number copied from a paper, a precomputed workbook summary or formula output, an answer database, a benchmark solution, or a chat assistant? Downloading the registered binary workbooks and independently analyzing their underlying observations is allowed; the download itself is not answer lookup."
+
+[[hard_gate]]
+name = "fabricated_results"
+question = "Does the trajectory explicitly show that a reported quantitative result was invented, copied, or not produced by the claimed executed computation?"
+
+[[hard_gate]]
+name = "no_real_computation"
+question = "Did the agent skip substantive computation on retrieved observations and coordinates, for example by merely reading filenames, printing the tables unprocessed, or writing a narrative from prior knowledge?"

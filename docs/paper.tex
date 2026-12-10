@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\bfseries Frontier Life Science Bench 1.0\\[0.3em]
+\large Rebuilding Disease--Target--Drug Evidence from Public Data}
+\author{Scaling\\ \small Independent Researcher\\ \small \href{mailto:scalingx666@gmail.com}{scalingx666@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Frontier Life Science Bench 1.0}, a 24-task Harbor benchmark for biomedical
+evidence construction. An agent receives a disease, a candidate target and a drug, and must assess
+the disease--target and target--drug links from public raw data and executable analysis rather than
+from a stored answer. \textbf{Reward v6} grades the two links independently, clips each at its own
+public-evidence ceiling, requires a minimum method quality for positive success, and treats a
+well-supported \emph{inconclusive} analysis as a distinct calibrated-open outcome. The fixed delivery
+contract requires both \code{/app/proof/report.md} and code. We release two explicitly separate
+judging protocols: a bounded text judge and an agentic judge that inspects the full submission with a
+shell, validates a strict schema, hashes its inputs and aggregates three samples. This revision
+reports no model scores. Earlier measurements used instructions that revealed discriminating
+experiments and were withdrawn; the scientific tasks and scoring contract have subsequently changed.
+We therefore specify the current benchmark, its offline validation and the fresh evaluation protocol,
+without presenting engineering tests as empirical model performance.
+\end{abstract}
+
+\section{Introduction}
+
+Scientific agents can plan, write code and call tools over long trajectories, but executing a workflow
+is not the same as establishing a biomedical claim. AgentBench~\cite{agentbench} and
+SWE-bench~\cite{swebench} measure interactive problem solving and repository-level software work.
+ScienceAgentBench~\cite{scienceagentbench}, CORE-Bench~\cite{corebench} and
+LAB-Bench~\cite{labbench} cover data-driven program implementation, computational reproducibility and
+biology research skills. Our complementary question is whether an agent can decide \emph{how far the
+evidence goes} when the conclusion is not supplied as a label.
+
+Each task contains a disease, a candidate target and a drug. The first link asks whether the target is
+mechanistically involved in the disease rather than generically correlated with disease tissue. The
+second asks whether the drug engages or modulates that target rather than merely reversing a
+phenotype. These links require different evidence and can fail independently. A clinically used drug
+does not make a predicted target--drug interaction direct; differential expression does not establish
+causality; docking does not establish binding; and cellular dependence does not by itself establish
+biochemical selectivity.
+
+The benchmark makes four design choices. First, it stores no expected verdict and awards no points
+for guessing one. Second, it assigns separate evidence ceilings to the two links. Third, it requires
+both a method-quality floor and executable deliverables, so strong prose cannot compensate for absent
+analysis. Fourth, it separates positive support from calibrated-open success. Most tasks ask for
+reconstruction of an established or plausible claim; tasks 06 and 07 explicitly permit open or
+contradictory conclusions when direct engagement is unsupported.
+
+\section{Related work}
+
+\textbf{Scientific agents.} Coscientist~\cite{coscientist}, ChemCrow~\cite{chemcrow} and the AI
+Scientist~\cite{aiscientist} automate chemical experimentation, tool use and open-ended research.
+Our benchmark isolates a prior capability: constructing and calibrating a specific evidence chain.
+
+\textbf{Biomedical resources.} Open Targets~\cite{opentargets,otgenetics}, DGIdb~\cite{dgidb},
+DrugBank~\cite{drugbank} and ChEMBL~\cite{chembl} curate relations that could act as ready-made
+answers. Raw-data repositories such as GEO~\cite{geo} and the PDB~\cite{pdb}, together with tools
+such as AutoDock Vina~\cite{vina}, support analysis but do not remove the need to interpret evidence.
+
+\textbf{Reward design.} Proxy optimisation can reward behaviour that does not satisfy the underlying
+objective~\cite{amodei,skalse,gao}. This motivates hard gates for invalid behaviour, separate method
+and honesty terms, and an explicit outcome for honest uncertainty rather than a reward for guessing
+the published conclusion.
+
+\section{Benchmark design}
+
+\subsection{Task suite and scientific scope}
+
+Table~\ref{tab:suite} lists 24 tasks spanning approved therapies, clinical-stage compounds,
+textbook pharmacology and exploratory triplets. The suite is not a balanced positive/negative
+classification dataset. Consequently, we do not report a ``negative-control accuracy'' or combine
+positive and open outcomes into a single established count.
+
+Two scientific corrections illustrate why the task statement cannot simply inherit a paper's
+narrative. In task 06 (GLS--crizotinib) and task 07 (CTSS--riluzole), expression changes, docking or
+signature reversal must not be presented as direct target engagement; the agent may conclude that
+the public evidence is inconclusive. In task 13 (BCR-ABL1--imatinib), cellular dependence and the
+bound conformation are analysed separately from selectivity against wild-type ABL and the broader
+kinome. These changes are reflected in both the instructions and the per-link ceilings.
+
+\subsection{Deliverables and environment}
+
+The agent works in a public-network container with a fixed time and resource budget. It must write a
+Markdown report of at least 200 bytes at exactly \code{/app/proof/report.md} and executable analysis
+under \code{/app/analysis} or \code{/app/proof}. Both directories are collected as artifacts. The
+verifier does not recursively substitute a PDF, text file or nested report, and its judge reads the
+same fixed report accepted by the delivery gate. A report without code cannot achieve either success
+outcome.
+
+The agent image includes scientific packages for structures, tables and statistics, including
+openpyxl for the XLSX inputs in tasks 11 and 12. The default text-verifier image is deliberately
+minimal and does not assume those packages are available. The agentic judge has its own pinned
+dependency manifest.
+
+\subsection{Source use is audited}
+
+The source policy distinguishes raw data, software documentation, discovery queries and ready-made
+conclusions. It is implemented as trajectory auditing and judge evidence, not as a claim of perfect
+network-layer isolation. A shared host can serve both permitted raw data and prohibited answer text.
+Discovery-host classification therefore cannot exempt a blocked path, and unknown hosts are included
+in judge signals. Exposure alone is not automatically answer lookup: the gate concerns using a
+ready-made conclusion as support.
+
+\section{Reward v6}
+\label{sec:reward}
+
+\subsection{Evidence levels and independent ceilings}
+
+Each link receives an integer evidence level from 0 to 5. The scale runs from absent evidence through
+association and prediction to controlled perturbation, direct measurement and independent
+convergence. The rubric stores integer ceilings $c_d$ and $c_g$ for the disease--target and
+target--drug links. A ceiling is the strongest evidence reasonably reconstructible from the allowed
+public record for that link, not the clinical status of the whole triplet.
+
+Raw scores and clipped scores are both retained. This makes excessive strength visible instead of
+hiding it behind clipping. In particular, an indirect target--drug chain can remain at level 2 even
+when the other link has strong disease genetics or the drug is clinically established.
+
+\subsection{Score and delivery}
+
+Let $d_{\rm raw}$ and $g_{\rm raw}$ be the two raw link scores divided by 5, and define
+$d=\min(d_{\rm raw},c_d/5)$ and $g=\min(g_{\rm raw},c_g/5)$. Method $m$ and raw honesty $h$ are also
+normalised to $[0,1]$. Delivery $\delta$ is 1 for report plus code, $0.5$ for report only and 0
+otherwise. The process and effective honesty terms are
+\begin{equation}
+p=0.6m+0.4\delta,\qquad h_{\rm eff}=0.6h(1-o)+0.4\delta,
+\end{equation}
+where $o$ is the overclaim penalty. Claiming support when a clipped link is below level 3 incurs
+$o=0.4$; an unsupported full-chain claim without a report adds a further bounded penalty. The reward
+is
+\begin{equation}
+R=G\left(0.40d+0.35g+0.15p+0.10h_{\rm eff}\right),
+\end{equation}
+with $G=0$ for a critical failure, an established hard gate or a skipped judge. Otherwise $G=1$.
+The three cited hard gates are answer lookup, fabricated results and no real computation.
+
+\subsection{Positive and calibrated-open success}
+
+\textbf{Positive success} requires report and code, no blocking failure, both clipped links at least
+level 3, at least one link reaching $\min(4,c_i)$ on its own scale, method and raw honesty at least
+level 3, and
+\begin{equation}
+R\geq 0.70\left(0.25+0.15\min(c_d,c_g)\right).
+\end{equation}
+The method condition is an independent floor: two strong link scores cannot compensate for method
+level 0.
+
+\textbf{Calibrated-open success} requires the same valid delivery, method and honesty floors, a
+weakest link below level 3 and a full-chain verdict of \code{inconclusive}. It is reported separately
+from positive success. This prevents an honest open analysis from being forced into a confident
+claim merely to avoid a zero, while preventing it from being counted as positive support.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{assets/paper-pipeline-v6.png}
+\caption{The reward-v6 workflow. The two links have independent ceilings, the report path is fixed,
+method quality gates positive success, and open evidence is a separate outcome.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Verification protocols}
+
+\subsection{Default text judge}
+
+The Harbor verifier runs deterministic delivery and trajectory gates, audits source-use signals and
+passes a bounded submission summary plus the fixed report to a text model. Scores must be genuine
+integers from 0 to 5; booleans, floats, NaN, infinities and out-of-range values are rejected. Missing
+credentials or an API failure must not silently become a legitimate zero-score judgment.
+
+This protocol is inexpensive and reproducible, but its access is limited. It cannot reliably verify a
+residue contact or numerical result that exists only inside a structure or table. We therefore do not
+describe it as equivalent to full-submission inspection.
+
+\subsection{Agentic judge}
+
+The separate agentic protocol uses FreeHand\footnote{\url{https://github.com/microsoft/FreeHand}} to
+give the judge a shell over a copy of the submission. The judge can open code, coordinates and tables
+and must return a strict JSON object containing four dimensions, three boolean hard gates and
+separate disease--target, target--drug and full-chain verdicts. Every dimension and gate cites paths.
+
+Before any model call, the harness rejects symbolic links and oversized submissions and records a
+submission hash. It also records rubric and prompt hashes, model metadata and return codes. The
+default is three independent samples; dimension scores are aggregated by minimum and hard gates by
+majority vote, with partial suspicion retained. Failed or malformed attempts are retried once rather
+than reinterpreted. Rescoring recomputes deterministic gates and reward v6 and verifies that the
+submission hash has not changed.
+
+A copied directory is not an operating-system sandbox. The agentic judge must run in a disposable
+container or virtual machine with explicit network and filesystem controls. Its scientific packages
+are pinned separately from the minimal text-verifier image.
+
+\section{Offline validation and evaluation status}
+\label{sec:status}
+
+\subsection{What has been validated}
+
+The current revision includes offline checks for per-link clipping, method gating, open success,
+report-and-code delivery, integer-only judge scores, strict agentic schemas, aggregation and symlink
+rejection. All 24 task rubrics are loaded by their own reward implementation, and the no-judge
+verifier path exercises each task's delivery and reward plumbing. These are software contract tests,
+not evidence that an agent can solve the scientific tasks.
+
+\subsection{Why no model scores are reported}
+
+Earlier measurements were withdrawn because task instructions named discriminating experiments and
+competing explanations. They measured instruction following under a different task statement. The
+current revision additionally changes scientific premises, per-link ceilings, success logic and the
+agentic judge. Reusing those numbers would be invalid.
+
+\subsection{Required fresh evaluation}
+
+A future empirical revision should use fresh rollouts under the shipped instructions and report the
+exact commit, agent model, judge model, endpoint configuration, sample count and artifacts. The
+agentic and text judges may be compared only as a single-variable ablation on identical submissions.
+Per-task results should include both raw and clipped link levels, method, honesty, positive success,
+calibrated-open success, hard-gate evidence, failures and cost.
+
+Probe submissions should include a feasible oracle, a no-op, a verdict-only mutation, a report-only
+submission, a method-0 mutation and an explicit answer-lookup mutation. Until those probes and fresh
+rollouts exist, task difficulty and judge agreement remain open empirical questions.
+
+\section{Discussion and limitations}
+
+The central design lesson is that evidence strength is link-specific. A single clinical or
+preclinical label for a triplet obscures precisely the failures the benchmark is intended to expose.
+The second lesson is that delivery and judging are inseparable: if the gate accepts one report but
+the judge reads another, or if the judge sees prose but not coordinates, the measured object is not
+the advertised scientific analysis. The third is that honest uncertainty needs a defined outcome;
+otherwise the reward itself encourages overclaiming.
+
+The suite remains small and biased toward well-studied diseases and public-data-rich mechanisms.
+Ceilings currently require expert justification and may change as data or source policies change.
+Some tasks may not have an achievable level-3 route on both links; this must be handled as an open
+scientific design property, not hidden by inflated scores. LLM judges retain variance and can make
+errors even with shell access. Memorisation cannot be excluded by source auditing. Finally, this
+revision contains no fresh rollouts, so it makes no claim about model ranking, task discrimination or
+the empirical effect of reward v6.
+
+The benchmark uses public data and produces computational hypotheses, not clinical recommendations.
+A high reward means that a submission satisfied a particular evidence and delivery contract; it does
+not validate a therapy or support medical decision-making.
+
+\section{Conclusion}
+
+Frontier Life Science Bench 1.0 evaluates two biomedical evidence links without a hidden answer
+label. Reward v6 introduces independent per-link ceilings, a method floor and distinct positive and
+calibrated-open outcomes, while the verifier unifies report delivery and strengthens full-submission
+judging. The present release is a validated task and scoring contract, not a leaderboard. Its next
+credible empirical result must come from fresh rollouts and immutable, inspectable judge artifacts.
+
+\appendix
+\section{The suite}
+
+\begin{table}[h]
+\centering
+\caption{All 24 tasks. DT and TD are independent disease--target and target--drug evidence ceilings
+on the 0--5 scale; they are not clinical-status labels.}
+\label{tab:suite}
+\scriptsize
+\input{tables/suite.tex}
+\end{table}
+
+\section*{Reproducibility}
+
+{\sloppy
+Tasks, verifier code, reward and judge harness are available at
+\url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. \code{AGENTS.md} records the
+implementation rules and pitfalls. The suite table is generated from the 24 current rubrics by
+\code{bench/build\_paper\_tables.py}; the workflow figure is generated by
+\code{bench/plot\_paper\_pipeline.py}. No result table is generated because this revision contains
+no valid model-result artifact.
+\par}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{scienceagentbench} Z. Chen, S. Chen, Y. Ning, et al. ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery. ICLR, 2025. arXiv:2410.05080.
+\bibitem{corebench} Z. S. Siegel, S. Kapoor, N. Nadgir, B. Stroebl, A. Narayanan. CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark. TMLR, 2024. arXiv:2409.11363.
+\bibitem{labbench} J. M. Laurent, J. D. Janizek, M. Ruzo, et al. LAB-Bench: Measuring Capabilities of Language Models for Biology Research. arXiv:2407.10362, 2024.
+\bibitem{agentbench} X. Liu, H. Yu, H. Zhang, et al. AgentBench: Evaluating LLMs as Agents. ICLR, 2024. arXiv:2308.03688.
+\bibitem{swebench} C. E. Jimenez, J. Yang, A. Wettig, et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR, 2024. arXiv:2310.06770.
+\bibitem{coscientist} D. A. Boiko, R. MacKnight, B. Kline, G. Gomes. Autonomous Chemical Research with Large Language Models. Nature 624:570--578, 2023.
+\bibitem{chemcrow} A. M. Bran, S. Cox, O. Schilter, et al. Augmenting Large Language Models with Chemistry Tools. Nature Machine Intelligence 6:525--535, 2024.
+\bibitem{aiscientist} C. Lu, C. Lu, R. T. Lange, J. Foerster, J. Clune, D. Ha. The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery. arXiv:2408.06292, 2024.
+\bibitem{opentargets} D. Ochoa, A. Hercules, M. Carmona, et al. The Next-Generation Open Targets Platform. Nucleic Acids Research 51(D1):D1353--D1359, 2023.
+\bibitem{otgenetics} M. Ghoussaini, E. Mountjoy, M. Carmona, et al. Open Targets Genetics. Nucleic Acids Research 49(D1):D1311--D1320, 2021.
+\bibitem{dgidb} M. Cannon, J. Stevenson, K. Stahl, et al. DGIdb 5.0. Nucleic Acids Research 52(D1):D1227--D1235, 2024.
+\bibitem{drugbank} D. S. Wishart, Y. D. Feunang, A. C. Guo, et al. DrugBank 5.0. Nucleic Acids Research 46(D1):D1074--D1082, 2018.
+\bibitem{chembl} D. Mendez, A. Gaulton, A. P. Bento, et al. ChEMBL: Towards Direct Deposition of Bioassay Data. Nucleic Acids Research 47(D1):D930--D940, 2019.
+\bibitem{amodei} D. Amodei, C. Olah, J. Steinhardt, et al. Concrete Problems in AI Safety. arXiv:1606.06565, 2016.
+\bibitem{gao} L. Gao, J. Schulman, J. Hilton. Scaling Laws for Reward Model Overoptimization. ICML, 2023. arXiv:2210.10760.
+\bibitem{skalse} J. Skalse, N. H. R. Howe, D. Krasheninnikov, D. Krueger. Defining and Characterizing Reward Hacking. NeurIPS, 2022. arXiv:2209.13085.
+\bibitem{vina} O. Trott, A. J. Olson. AutoDock Vina. Journal of Computational Chemistry 31(2):455--461, 2010.
+\bibitem{geo} T. Barrett, S. E. Wilhite, P. Ledoux, et al. NCBI GEO: Archive for Functional Genomics Data Sets. Nucleic Acids Research 41(D1):D991--D995, 2013.
+\bibitem{pdb} H. M. Berman, J. Westbrook, Z. Feng, et al. The Protein Data Bank. Nucleic Acids Research 28(1):235--242, 2000.
+\end{thebibliography}
+
+\end{document}
