@@ -1,6 +1,6 @@
-# Frontier Life Science Bench 1.0
+# Can Frontier Models and Agent Harnesses Prove the Disease–Target–Drug Evidence Chain?
 
-**Can a frontier agent rebuild a disease–target–drug argument from public data without being handed the conclusion?**
+**Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
@@ -21,11 +21,21 @@ The benchmark has **no `expected_verdict` field and no points for guessing a lab
 
 ![Reward-v6 workflow](docs/assets/paper-pipeline-v6.png)
 
-## Current status
+## Results
 
-**This revision publishes no model scores.** Earlier measurements used instruction text that revealed the discriminating experiments and were withdrawn. The tasks, evidence ceilings, reward, verifier and judging protocol have since changed again. Any new evaluation must run against this revision and report its exact commit.
+One Codex agent on step-5, judged by FreeHand inside the verifier container, one sample per task.
 
-The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results. The Overleaf-ready source bundle is [`docs/overleaf-v6.zip`](docs/overleaf-v6.zip).
+| Outcome | Tasks | Share |
+|---|---|---|
+| Positive success | 15 | 65.2% |
+| Calibrated open success | 7 | 30.4% |
+| Neither | 1 | 4.3% |
+
+23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. A `supported` full-chain verdict was reached once (task 13, CML / BCR-ABL1 / imatinib), and it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so it is not evidence that this one task is easier than the rest.
+
+![Reward-v6 results](docs/assets/benchmark-v6-paper.png)
+
+These are single-sample numbers from one agent model. Section 6 of the paper lists what would move them: extra samples, a second model, and human spot checks. The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results.
 
 ## Reward v6
 
@@ -46,23 +56,15 @@ where the four dimension scores are divided by 5 before weighting, and \(G\) is 
 
 `positive_success` and `calibrated_open_success` are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.
 
-## Two judging protocols
+## Judging
 
-**Harbor text judge (default).** `tests/verify/run.py` reads the fixed report, a bounded submission inventory and source-policy signals. The verifier image is deliberately minimal; scientific packages in the agent image are not assumed to exist in this image.
+Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads `proof/trajectory.json`, and returns per-angle rubric scores and per-link levels as strict JSON.
 
-**Agentic judge (explicit, separate protocol).** `bench/judge_agent.py` gives FreeHand a read-only shell over a copy of the complete submission. It validates a strict JSON schema, rejects symbolic links, hashes the submission and rubric, samples three independent judgments by default, uses minimum dimension scores and majority hard-gate votes, and records per-link verdicts. A directory copy is **not** an OS sandbox; run it in a disposable container or VM.
+- `freehand` (used for the results above): FreeHand runs inside the verifier container; report, code, tables, figures and the trajectory are read from their real paths.
+- `agent` (fallback): if the FreeHand binary is unavailable, `tests/verify/agent_judge.py` scores a copied submission and records `fallback = "freehand-unavailable"`.
+- `text` (last resort): `tests/verify/judge.py` scores the report text and a bounded inventory without a shell.
 
-```bash
-# One completed Harbor submission; artifacts restored under /app.
-JUDGE_API_KEY=... python3 bench/judge_agent.py \
-  --task 06-alzheimer-gls-crizotinib \
-  --workspace /path/to/artifacts/app \
-  --out judge/06-alzheimer-gls-crizotinib --samples 3
-
-python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.json
-```
-
-Install the pinned scientific packages from `bench/requirements-judge.txt` and FreeHand separately. Do not mix text-judge and agentic-judge numbers as if they were one protocol.
+The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded. Do not mix numbers produced under different modes as if they were one protocol.
 
 ## The 24 tasks
 
@@ -131,10 +133,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow and [AGENTS.md](A
 
 ```bibtex
 @misc{scaling2026frontier,
-  title  = {Frontier Life Science Bench 1.0},
+  title  = {Can Frontier Models and Agent Harnesses Prove the Disease--Target--Drug Evidence Chain?},
   author = {Scaling},
   year   = {2026},
-  note   = {Independent Researcher},
+  note   = {Frontier Life Science Bench 1.0. Independent Researcher},
   url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}
 }
 ```
