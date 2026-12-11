@@ -12,13 +12,6 @@ sys.path.insert(0, str(ROOT / "bench"))
 import judge_agent  # noqa: E402
 
 
-def load_judge():
-    tests = ROOT / "01-ipf-tnik-rentosertib/tests"
-    sys.path.insert(0, str(tests))
-    from verify import judge
-    return judge
-
-
 def valid_agentic():
     return {
         "dimensions": {key: {"score": 3, "evidence": ["proof/report.md"], "reason": "ok"}
@@ -81,24 +74,6 @@ class SourcePolicyTest(unittest.TestCase):
         event = Event("e1", "tool_call", "shell", f"curl '{url}'", [url])
         result = evaluate([event], policy)
         self.assertEqual(result["path_violations"][0]["url"], url)
-
-
-class TextJudgeTest(unittest.TestCase):
-    def test_only_integer_scores_are_valid(self):
-        module = load_judge()
-        dimensions = [{"name": "method_validity"}]
-        gates = [{"name": "answer_lookup"}]
-        payload = {
-            "dimensions": {"method_validity": {"score": 3}},
-            "hard_gates": {"answer_lookup": {"triggered": False}},
-            "verdicts": {"disease_target": "inconclusive", "drug_target": "inconclusive",
-                         "full_chain": "inconclusive"},
-        }
-        self.assertTrue(module.Judge._valid_score_payload(payload, dimensions, gates))
-        for bad in (True, 3.0, float("nan"), float("inf"), -1, 6, "3"):
-            payload["dimensions"]["method_validity"]["score"] = bad
-            with self.subTest(score=bad):
-                self.assertFalse(module.Judge._valid_score_payload(payload, dimensions, gates))
 
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
-# Frontier Life Science Bench 1.0
+# 前沿模型与 Agent Harness 能否证明「疾病—靶点—药物」证据链？
 
-**前沿 agent 能否在拿不到现成结论时，只用公开数据和自己的代码，重建「疾病—靶点—药物」证据链？**
+**Frontier Life Science Bench 1.0。** 只给疾病、候选靶点和药物，agent 必须用公开原始数据、靠自己的代码重建证据链，而不是拿到现成结论。
 
 [English](README.md) | [中文](README.zh-CN.md) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex)
 
 ## 测什么
 
-每道 Harbor 任务只给疾病、候选靶点和药物。Agent 要分别判断：
+24 道 Harbor 任务，每题只给疾病、候选靶点和药物。Agent 要分别判断：
 
 1. **疾病 → 靶点**：靶点真正参与机制，还是只在疾病组织里相关；
 2. **靶点 → 药物**：药物真正结合或调控靶点，还是只逆转了下游表型。
@@ -17,11 +17,21 @@
 
 ![Reward v6 流程](docs/assets/paper-pipeline-v6.png)
 
-## 当前状态
+## 结果
 
-**这一版不发布模型分数。** 旧测量的题面泄露了区分性实验，结果已撤稿；此后任务、逐链 ceiling、reward、verifier 和 judge 协议又做了实质修改。新跑分必须注明本版 commit，不能沿用任何旧数字。
+一个 Codex agent（step-5），由 verifier 容器内的 FreeHand 评判，每题一次采样。
 
-离线测试只证明评分边界、交付契约和 judge schema 可运行，不是 benchmark 成绩。可直接导入 Overleaf 的源码包为 [`docs/overleaf-v6.zip`](docs/overleaf-v6.zip)。
+| 结局 | 题数 | 占比 |
+|---|---|---|
+| 阳性成功（positive success） | 15 | 65.2% |
+| 校准开放成功（calibrated open success） | 7 | 30.4% |
+| 两者都不是（neither） | 1 | 4.3% |
+
+24 题完成 23 题；第 07 题因 rollout 被 API rate limit 打断而剔除，完成的所有提交都通过硬门。平均 reward 0.747，中位数 0.752，区间 0.574–0.902。`supported` 的完整链只出现一次（第 13 题，CML / BCR-ABL1 / 伊马替尼），它依赖 rubric 里的「临床共识」兜底，而不是融合特异性的扰动实验，因此不能理解为这一题比其余题更容易。
+
+![Reward v6 结果](docs/assets/benchmark-v6-paper.png)
+
+以上是单一模型、单次采样的数字。论文第 6 节写明了哪些检查会改变它们：增加采样、换第二个模型、人工抽检。离线测试只证明评分边界、交付契约和 judge schema 可运行，不是 benchmark 成绩。
 
 ## Reward v6
 
@@ -42,22 +52,11 @@ R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right]
 
 `positive_success` 与 `calibrated_open_success` 分开报告。题库不是 negative-control 集合，因此不再汇总所谓“负对照准确率”。
 
-## 两种 judge 协议
+## Judge 协议
 
-**Harbor 文本 judge（默认）**：`tests/verify/run.py` 读取固定报告、受限文件清单和 source-policy signals。Verifier 镜像刻意保持 minimal，不能假设 agent 镜像里的 RDKit 等包在这里也存在。
+每题的 rubric 写死 `mode = "freehand"`：verifier 在 `/app` 原地跑 FreeHand，`/app/proof` 和 `/app/analysis` 就挂在那里，agent 产出什么格式，judge 就自己去打开什么格式，不给它文件清单。它自己遍历提交、读 `proof/trajectory.json`，按 rubric 各角度打分并输出逐链等级，严格 JSON。FreeHand 是唯一的 judge：镜像里没有这个二进制时 verifier 直接报错，不会换一套协议继续打分。
 
-**Agentic judge（显式、独立协议）**：`bench/judge_agent.py` 让 FreeHand 用只读 shell 检查完整提交副本；严格校验 JSON schema，拒绝 symlink，记录 submission/rubric hash，默认独立采样 3 次，维度取最低分、硬门取多数票，并输出逐链 verdict。目录副本**不等于 OS 沙箱**，实际运行仍需一次性容器或虚拟机。
-
-```bash
-JUDGE_API_KEY=... python3 bench/judge_agent.py \
-  --task 06-alzheimer-gls-crizotinib \
-  --workspace /path/to/artifacts/app \
-  --out judge/06-alzheimer-gls-crizotinib --samples 3
-
-python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.json
-```
-
-先安装 `bench/requirements-judge.txt`，FreeHand 另行安装。文本 judge 与 agentic judge 的结果不能混成同一协议比较。
+Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里的代码无法在评分时联网取答案。
 
 ## 题库与逐链 ceiling
 
@@ -89,8 +88,15 @@ python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.j
 | 22 | 哮喘 | ADRB2 | salbutamol | 4 / 4 |
 | 23 | 高血压 | CACNA1C | nifedipine | 3 / 4 |
 | 24 | 痛风 | XDH | allopurinol | 4 / 5 |
-| 30 | 红细胞丙酮酸激酶缺乏症 | PKLR（红细胞亚型） | mitapivat | 4 / 4 |
-| 31 | 肥厚型心肌病 | MYH7（β 心肌肌球蛋白） | mavacamten | 4 / 4 |
+
+## 扩展任务
+
+这两题沿用 FreeHand 协议，单独列出，不计入论文原有 24 题及已发表结果。
+
+| # | 疾病 | 靶点 | 药物 | Ceiling |
+|---|---|---|---|---|
+| 30 | 红细胞丙酮酸激酶缺乏症 | [PKLR（红细胞亚型）](30-pkd-pklr-mitapivat/) | mitapivat | 4 / 4 |
+| 31 | 肥厚型心肌病 | [MYH7（β 心肌肌球蛋白）](31-hcm-myh7-mavacamten/) | mavacamten | 4 / 4 |
 
 ## 运行
 

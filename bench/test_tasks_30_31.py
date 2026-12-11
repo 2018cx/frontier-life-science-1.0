@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 
@@ -27,6 +28,13 @@ class Tasks30To31Test(unittest.TestCase):
                 self.assertEqual({p.name for p in (root / "environment").iterdir()}, {"Dockerfile"})
                 for name in SHARED:
                     self.assertEqual((root / name).read_bytes(), (TEMPLATE / name).read_bytes(), name)
+                self.assertEqual(
+                    {p.name for p in (root / "tests/verify").glob("*.py")},
+                    {p.name for p in (TEMPLATE / "tests/verify").glob("*.py")},
+                )
+                rubric = tomllib.loads((root / "tests/rubric.toml").read_text(encoding="utf-8"))
+                template = tomllib.loads((TEMPLATE / "tests/rubric.toml").read_text(encoding="utf-8"))
+                self.assertEqual(rubric["judge"], template["judge"])
                 instruction = (root / "instruction.md").read_text(encoding="utf-8")
                 self.assertNotRegex(instruction, re.compile(r"\b(?:8XFD|9GZ[12]|P30613|P12883|WV2|XB2|NCT\d+)\b", re.I))
                 self.assertIn("/app/proof/report.md", instruction)
@@ -55,6 +63,18 @@ class Tasks30To31Test(unittest.TestCase):
                     self.assertEqual(result["gates"]["report_present"]["passed"], with_artifacts)
                     self.assertEqual(result["gates"]["analysis_files_present"]["passed"], with_artifacts)
                     self.assertEqual(result["gates"]["trajectory_present"]["passed"], with_artifacts)
+
+    def test_published_suite_table_excludes_extensions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "suite.tex"
+            subprocess.run(
+                [sys.executable, str(ROOT / "bench/build_paper_tables.py"), "--out", str(out)],
+                check=True, timeout=30,
+            )
+            self.assertEqual(
+                out.read_text(encoding="utf-8"),
+                (ROOT / "docs/tables/suite.tex").read_text(encoding="utf-8"),
+            )
 
 
 if __name__ == "__main__":

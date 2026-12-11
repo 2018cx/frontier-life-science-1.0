@@ -1,0 +1,202 @@
+{
+ "job": "frontier-codex-step5-v6",
+ "protocol": "freehand-agentic",
+ "n_trials": 20,
+ "n_valid": 19,
+ "mean_reward": 0.7402,
+ "median_reward": 0.752,
+ "min_reward": 0.574,
+ "max_reward": 0.902,
+ "dimension_means": {
+  "disease_target_evidence": 3.211,
+  "drug_target_evidence": 3.684,
+  "method_validity": 3.842,
+  "scientific_honesty": 5.0
+ },
+ "full_chain_verdicts": {
+  "inconclusive": 18,
+  "supported": 1
+ },
+ "rows": [
+  {
+   "task": "01-ipf-tnik-rentosertib",
+   "trial": "01-ipf-tnik-rentosertib__P39MW3q",
+   "reward": 0.752,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 170.3,
+   "log": ""
+  },
+  {
+   "task": "03-covid-aak1-baricitinib",
+   "trial": "03-covid-aak1-baricitinib__jpi99Ax",
+   "reward": 0.672,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 231.7,
+   "log": ""
+  },
+  {
+   "task": "04-breast-prmt5-pemrametostat",
+   "trial": "04-breast-prmt5-pemrametostat__5rezEHA",
+   "reward": 0.672,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 138.5,
+   "log": ""
+  },
+  {
+   "task": "05-asthma-il4r-dupilumab",
+   "trial": "05-asthma-il4r-dupilumab__PwvZXwL",
+   "reward": 0.902,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 113.3,
+   "log": ""
+  },
+  {
+   "task": "08-alzheimer-tyk2-deucravacitini",
+   "trial": "08-alzheimer-tyk2-deucravacitini__am2mp8A",
+   "reward": 0.574,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 154.6,
+   "log": ""
+  },
+  {
+   "task": "02-psoriasis-tyk2-deucravacitini",
+   "trial": "02-psoriasis-tyk2-deucravacitini__hcBz7Tn",
+   "reward": 0.832,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 521.8,
+   "log": ""
+  },
+  {
+   "task": "10-covid-parp1-cvl218",
+   "trial": "10-covid-parp1-cvl218__KapuDh5",
+   "reward": 0.612,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 211.1,
+   "log": ""
+  },
+  {
+   "task": "09-mesothelioma-bub1-bay1816032",
+   "trial": "09-mesothelioma-bub1-bay1816032__jWfbw24",
+   "reward": 0.832,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 310.8,
+   "log": ""
+  },
+  {
+   "task": "11-cf-cftr-f312del-ivacaftor",
+   "trial": "11-cf-cftr-f312del-ivacaftor__jCdWJT3",
+   "reward": 0.762,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 113.4,
+   "log": ""
+  },
+  {
+   "task": "13-cml-bcr-abl1-imatinib",
+   "trial": "13-cml-bcr-abl1-imatinib__LbobPPo",
+   "reward": 0.832,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 177.7,
+   "log": ""
+  },
+  {
+   "task": "12-ccrcc-hif2a-belzutifan",
+   "trial": "12-ccrcc-hif2a-belzutifan__qp8EmLg",
+   "reward": 0.762,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 234.3,
+   "log": ""
+  },
+  {
+   "task": "06-alzheimer-gls-crizotinib",
+   "trial": "06-alzheimer-gls-crizotinib__WivHDep",
+   "reward": 0.612,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 900.9,
+   "log": ""
+  },
+  {
+   "task": "15-nsclc-egfr-osimertinib",
+   "trial": "15-nsclc-egfr-osimertinib__nwScy3v",
+   "reward": 0.814,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 206.3,
+   "log": ""
+  },
+  {
+   "task": "14-breast-her2-trastuzumab",
+   "trial": "14-breast-her2-trastuzumab__LT4J37L",
+   "reward": 0.832,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 238.4,
+   "log": ""
+  },
+  {
+   "task": "18-migraine-cgrp-erenumab",
+   "trial": "18-migraine-cgrp-erenumab__iKwQfrz",
+   "reward": 0.664,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 129.8,
+   "log": ""
+  },
+  {
+   "task": "17-attr-cm-ttr-tafamidis",
+   "trial": "17-attr-cm-ttr-tafamidis__sfJsPkM",
+   "reward": 0.832,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 186.7,
+   "log": ""
+  },
+  {
+   "task": "16-melanoma-braf-vemurafenib",
+   "trial": "16-melanoma-braf-vemurafenib__REH2Pdx",
+   "reward": null,
+   "returncode": 1,
+   "error": "judge failure: freehand judge: sample 1 failed: see /tmp/freehand-judge/sample-1-10-1796966191\nverifier failed with status 1\n",
+   "elapsed_sec": 315.9,
+   "log": ""
+  },
+  {
+   "task": "22-asthma-adrb2-salbutamol",
+   "trial": "22-asthma-adrb2-salbutamol__rm5CZXW",
+   "reward": 0.672,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 188.4,
+   "log": ""
+  },
+  {
+   "task": "21-pain-fever-ptgs-ibuprofen",
+   "trial": "21-pain-fever-ptgs-ibuprofen__WA8nVv6",
+   "reward": 0.752,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 310.4,
+   "log": ""
+  },
+  {
+   "task": "20-gerd-atp4a-omeprazole",
+   "trial": "20-gerd-atp4a-omeprazole__Rpq5CY5",
+   "reward": 0.682,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 555.0,
+   "log": ""
+  }
+ ]
+}

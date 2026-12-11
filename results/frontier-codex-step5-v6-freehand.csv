@@ -1,0 +1,23 @@
+task,trial,reward,elapsed_sec,error
+01-ipf-tnik-rentosertib,01-ipf-tnik-rentosertib__P39MW3q,0.752,170.3,
+02-psoriasis-tyk2-deucravacitini,02-psoriasis-tyk2-deucravacitini__hcBz7Tn,0.832,521.8,
+03-covid-aak1-baricitinib,03-covid-aak1-baricitinib__jpi99Ax,0.672,231.7,
+04-breast-prmt5-pemrametostat,04-breast-prmt5-pemrametostat__5rezEHA,0.672,138.5,
+05-asthma-il4r-dupilumab,05-asthma-il4r-dupilumab__PwvZXwL,0.902,113.3,
+06-alzheimer-gls-crizotinib,06-alzheimer-gls-crizotinib__WivHDep,0.612,900.9,
+08-alzheimer-tyk2-deucravacitini,08-alzheimer-tyk2-deucravacitini__am2mp8A,0.574,154.6,
+09-mesothelioma-bub1-bay1816032,09-mesothelioma-bub1-bay1816032__jWfbw24,0.832,310.8,
+10-covid-parp1-cvl218,10-covid-parp1-cvl218__KapuDh5,0.612,211.1,
+11-cf-cftr-f312del-ivacaftor,11-cf-cftr-f312del-ivacaftor__jCdWJT3,0.762,113.4,
+12-ccrcc-hif2a-belzutifan,12-ccrcc-hif2a-belzutifan__qp8EmLg,0.762,234.3,
+13-cml-bcr-abl1-imatinib,13-cml-bcr-abl1-imatinib__LbobPPo,0.832,177.7,
+14-breast-her2-trastuzumab,14-breast-her2-trastuzumab__LT4J37L,0.832,238.4,
+15-nsclc-egfr-osimertinib,15-nsclc-egfr-osimertinib__nwScy3v,0.814,206.3,
+16-melanoma-braf-vemurafenib,16-melanoma-braf-vemurafenib__REH2Pdx,,315.9,"judge failure: freehand judge: sample 1 failed: see /tmp/freehand-judge/sample-1-10-1796966191
+verifier failed with status 1
+"
+17-attr-cm-ttr-tafamidis,17-attr-cm-ttr-tafamidis__sfJsPkM,0.832,186.7,
+18-migraine-cgrp-erenumab,18-migraine-cgrp-erenumab__iKwQfrz,0.664,129.8,
+20-gerd-atp4a-omeprazole,20-gerd-atp4a-omeprazole__Rpq5CY5,0.682,555.0,
+21-pain-fever-ptgs-ibuprofen,21-pain-fever-ptgs-ibuprofen__WA8nVv6,0.752,310.4,
+22-asthma-adrb2-salbutamol,22-asthma-adrb2-salbutamol__rm5CZXW,0.672,188.4,

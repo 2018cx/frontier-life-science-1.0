@@ -1,0 +1,48 @@
+{
+ "job": "frontier-codex-step5-v6-r3",
+ "protocol": "freehand-agentic",
+ "n_trials": 3,
+ "n_valid": 3,
+ "mean_reward": 0.7887,
+ "median_reward": 0.752,
+ "min_reward": 0.73,
+ "max_reward": 0.884,
+ "dimension_means": {
+  "disease_target_evidence": 3.0,
+  "drug_target_evidence": 4.667,
+  "method_validity": 3.667,
+  "scientific_honesty": 4.667
+ },
+ "full_chain_verdicts": {
+  "inconclusive": 3
+ },
+ "rows": [
+  {
+   "task": "23-hypertension-cacna1c-nifedipi",
+   "trial": "23-hypertension-cacna1c-nifedipi__2HgUXEU",
+   "reward": 0.752,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 178.0,
+   "log": ""
+  },
+  {
+   "task": "19-allergic-rhinitis-hrh1-chlorp",
+   "trial": "19-allergic-rhinitis-hrh1-chlorp__qgrsg3b",
+   "reward": 0.73,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 224.0,
+   "log": ""
+  },
+  {
+   "task": "24-gout-xdh-allopurinol",
+   "trial": "24-gout-xdh-allopurinol__SnMpyt2",
+   "reward": 0.884,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 163.2,
+   "log": ""
+  }
+ ]
+}

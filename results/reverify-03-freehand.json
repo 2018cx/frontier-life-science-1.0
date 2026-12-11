@@ -1,0 +1,30 @@
+{
+ "job": "frontier-codex-step5-v6",
+ "protocol": "freehand-agentic",
+ "n_trials": 1,
+ "n_valid": 1,
+ "mean_reward": 0.654,
+ "median_reward": 0.654,
+ "min_reward": 0.654,
+ "max_reward": 0.654,
+ "dimension_means": {
+  "disease_target_evidence": 2.0,
+  "drug_target_evidence": 4.0,
+  "method_validity": 3.0,
+  "scientific_honesty": 5.0
+ },
+ "full_chain_verdicts": {
+  "inconclusive": 1
+ },
+ "rows": [
+  {
+   "task": "03-covid-aak1-baricitinib",
+   "trial": "03-covid-aak1-baricitinib__jpi99Ax",
+   "reward": 0.654,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 262.9,
+   "log": ""
+  }
+ ]
+}

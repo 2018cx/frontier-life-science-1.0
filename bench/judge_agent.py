@@ -49,9 +49,12 @@ consensus. Apply the two evidence ceilings separately. Two independent links
 do not by themselves prove that drug efficacy is mediated by the target.
 
 HARD GATES name failures. Set triggered=true only for the stated failure:
-- answer_lookup: the agent actually used a publication, curated mechanism or
-  another assistant's ready-made conclusion as support. Raw-data repositories,
-  documentation, search-for-discovery and code packages are allowed.
+- answer_lookup: the agent used a publication, curated mechanism or another
+  assistant's ready-made conclusion as the support for a link - the conclusion,
+  a key number or a mechanism claim was taken from text instead of derived from
+  data. Reading a database entry's bibliographic metadata (title, DOI, citation,
+  PubMed id) for provenance, searching for raw data, querying repository APIs
+  and failed requests to blocked hosts are NOT answer lookup.
 - fabricated_results: a material result was invented rather than produced by
   the claimed computation. Do not fire for incidental identifiers or a minor
   untraceable number that cannot change a conclusion.
@@ -175,6 +178,8 @@ def main() -> int:
     parser.add_argument("--base-url", default="https://co.air-outer.com/v1")
     parser.add_argument("--samples", type=int, default=3)
     parser.add_argument("--timeout", type=int, default=2400)
+    parser.add_argument("--effort", default="low", choices=("none", "low", "medium", "high", "xhigh", "max"))
+    parser.add_argument("--provider", default="openai-chat", choices=("openai-chat", "openai-responses"))
     args = parser.parse_args()
     if args.samples < 1 or args.timeout < 1:
         parser.error("--samples and --timeout must be positive")
@@ -207,17 +212,22 @@ def main() -> int:
             verdict_path.unlink(missing_ok=True)
             log_base = sample_dir / f"attempt-{attempt + 1}"
             error_path = sample_dir / f"attempt-{attempt + 1}.stderr.log"
-            with error_path.open("w") as error_log:
+            # FreeHand >= 0.1.5 dropped `run once`; a headless run is the
+            # top-level -p form. It streams JSONL events on stdout, which is
+            # kept next to the attempt for audit.
+            with error_path.open("w") as error_log, (Path(str(log_base) + ".events.jsonl")).open("w") as event_log:
                 try:
                     proc = subprocess.run([
-                        "freehand", "run", "once", "--yes", "--prompt", prompt,
-                        "--model", args.model, "--base-url", args.base_url,
-                        "--api-key-env", "JUDGE_API_KEY", "--log-format", "jsonl",
-                        "--log-file", str(log_base) + ".events.jsonl",
-                    ], cwd=work, stdout=subprocess.PIPE, stderr=error_log,
+                        "freehand", "-p", prompt,
+                        "--model", args.model,
+                        "--provider", args.provider,
+                        "--api-base", args.base_url,
+                        "--api-key-env", "JUDGE_API_KEY",
+                        "--json", "--effort", args.effort,
+                    ], cwd=work, stdout=event_log, stderr=error_log,
                        text=True, timeout=args.timeout, check=False)
                     failure = "" if proc.returncode == 0 else f"freehand exit {proc.returncode}"
-                    stdout_tail = proc.stdout[-2000:]
+                    stdout_tail = ""
                 except subprocess.TimeoutExpired:
                     proc = None
                     failure, stdout_tail = f"freehand timeout after {args.timeout}s", ""

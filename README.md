@@ -1,16 +1,16 @@
-# Frontier Life Science Bench 1.0
+# Can Frontier Models and Agent Harnesses Prove the Disease–Target–Drug Evidence Chain?
 
-**Can a frontier agent rebuild a disease–target–drug argument from public data without being handed the conclusion?**
+**Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
-[![Harbor](https://img.shields.io/badge/Harbor-26%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
+[![Harbor](https://img.shields.io/badge/Harbor-24%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 
 [English](README.md) | [中文](README.zh-CN.md)
 
 ## What this benchmark measures
 
-Each Harbor task supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
+Each of the 24 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
 
 1. **Disease → target:** is the target mechanistically involved, or merely associated with disease tissue?
 2. **Target → drug:** does the drug engage or modulate that target, or only reverse a downstream phenotype?
@@ -21,11 +21,21 @@ The benchmark has **no `expected_verdict` field and no points for guessing a lab
 
 ![Reward-v6 workflow](docs/assets/paper-pipeline-v6.png)
 
-## Current status
+## Results
 
-**This revision publishes no model scores.** Earlier measurements used instruction text that revealed the discriminating experiments and were withdrawn. The tasks, evidence ceilings, reward, verifier and judging protocol have since changed again. Any new evaluation must run against this revision and report its exact commit.
+One Codex agent on step-5, judged by FreeHand inside the verifier container, one sample per task.
 
-The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results. The Overleaf-ready source bundle is [`docs/overleaf-v6.zip`](docs/overleaf-v6.zip).
+| Outcome | Tasks | Share |
+|---|---|---|
+| Positive success | 15 | 65.2% |
+| Calibrated open success | 7 | 30.4% |
+| Neither | 1 | 4.3% |
+
+23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. A `supported` full-chain verdict was reached once (task 13, CML / BCR-ABL1 / imatinib), and it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so it is not evidence that this one task is easier than the rest.
+
+![Reward-v6 results](docs/assets/benchmark-v6-paper.png)
+
+These are single-sample numbers from one agent model. Section 6 of the paper lists what would move them: extra samples, a second model, and human spot checks. The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results.
 
 ## Reward v6
 
@@ -46,25 +56,13 @@ where the four dimension scores are divided by 5 before weighting, and \(G\) is 
 
 `positive_success` and `calibrated_open_success` are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.
 
-## Two judging protocols
+## Judging
 
-**Harbor text judge (default).** `tests/verify/run.py` reads the fixed report, a bounded submission inventory and source-policy signals. The verifier image is deliberately minimal; scientific packages in the agent image are not assumed to exist in this image.
+Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads `proof/trajectory.json`, and returns per-angle rubric scores and per-link levels as strict JSON. FreeHand is the only judge: if the binary is not installed the verifier raises instead of grading with a different protocol.
 
-**Agentic judge (explicit, separate protocol).** `bench/judge_agent.py` gives FreeHand a read-only shell over a copy of the complete submission. It validates a strict JSON schema, rejects symbolic links, hashes the submission and rubric, samples three independent judgments by default, uses minimum dimension scores and majority hard-gate votes, and records per-link verdicts. A directory copy is **not** an OS sandbox; run it in a disposable container or VM.
+The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
-```bash
-# One completed Harbor submission; artifacts restored under /app.
-JUDGE_API_KEY=... python3 bench/judge_agent.py \
-  --task 06-alzheimer-gls-crizotinib \
-  --workspace /path/to/artifacts/app \
-  --out judge/06-alzheimer-gls-crizotinib --samples 3
-
-python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.json
-```
-
-Install the pinned scientific packages from `bench/requirements-judge.txt` and FreeHand separately. Do not mix text-judge and agentic-judge numbers as if they were one protocol.
-
-## Tasks
+## The 24 tasks
 
 Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidence scale.
 
@@ -94,8 +92,15 @@ Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidenc
 | 22 | Asthma | ADRB2 | salbutamol | 4 / 4 |
 | 23 | Hypertension | CACNA1C | nifedipine | 3 / 4 |
 | 24 | Gout | XDH | allopurinol | 4 / 5 |
-| 30 | Red-cell pyruvate kinase deficiency | PKLR (red-cell isoform) | mitapivat | 4 / 4 |
-| 31 | Hypertrophic cardiomyopathy | MYH7 (beta-cardiac myosin) | mavacamten | 4 / 4 |
+
+## Extension tasks
+
+These tasks use the same FreeHand protocol and are outside the published 24-task suite and reported results.
+
+| # | Disease | Target | Drug | Ceilings |
+|---|---|---|---|---|
+| 30 | Red-cell pyruvate kinase deficiency | [PKLR (red-cell isoform)](30-pkd-pklr-mitapivat/) | mitapivat | 4 / 4 |
+| 31 | Hypertrophic cardiomyopathy | [MYH7 (beta-cardiac myosin)](31-hcm-myh7-mavacamten/) | mavacamten | 4 / 4 |
 
 ## Run a task
 
@@ -133,10 +138,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow and [AGENTS.md](A
 
 ```bibtex
 @misc{scaling2026frontier,
-  title  = {Frontier Life Science Bench 1.0},
+  title  = {Can Frontier Models and Agent Harnesses Prove the Disease--Target--Drug Evidence Chain?},
   author = {Scaling},
   year   = {2026},
-  note   = {Independent Researcher},
+  note   = {Frontier Life Science Bench 1.0. Independent Researcher},
   url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}
 }
 ```

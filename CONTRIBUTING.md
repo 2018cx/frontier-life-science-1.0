@@ -45,7 +45,7 @@ A contribution is ready only when another researcher can run it from a clean clo
 
 ## Verifier and reward changes
 
-Use the current v6 implementation as the base. Keep reward self-contained inside each task and update all affected copies deliberately. Shared implementation tests must cover the generic tasks separately from custom tasks 11/12.
+Use the current v6 implementation as the base. Keep reward self-contained inside each task and update all affected copies deliberately. Shared implementation tests must cover generic tasks 01–10/13–24 separately from custom tasks 11/12.
 
 Required boundary cases:
 

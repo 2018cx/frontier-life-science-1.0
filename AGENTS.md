@@ -104,7 +104,7 @@ R = G × (0.40×min(d, cd) + 0.35×min(g, cg) + 0.15×m + 0.10×h_eff)
 4. 默认 3 个独立样本；维度取最小值，硬门取多数票，保留 suspected/votes。
 5. 严格校验 dimensions、boolean `triggered`、1–6 条 gate evidence，以及 `disease_target`、`drug_target`、`full_chain` 三个 verdict。
 6. 每次 model call 前不能从旧 `/tmp` 路径或其他任务目录读 verdict。
-7. `bench/rescore_agentic.py` 从 `--judge-dir` 通用读取任务，重新计算 deterministic gates 与 reward，并核对 submission hash；不得再依赖旧 10 题映射和临时目录。
+7. `bench/rescore_agentic.py` 从 `--judge-dir` 通用读取 24 题，重新计算 deterministic gates 与 reward，并核对 submission hash；不得再依赖旧 10 题映射和临时目录。
 
 Agentic judge 的科学包固定在 `bench/requirements-judge.txt`。FreeHand 独立安装；凭据只从 `JUDGE_API_KEY` 环境变量读取。
 
@@ -126,7 +126,7 @@ python3 bench/build_paper_tables.py
 python3 bench/plot_paper_pipeline.py
 ```
 
-还要用 `--no-judge` 跑全部任务的 delivery/reward 通路，并检查 shared verifier 文件一致性。离线样例只能写“契约测试通过”，不能写成模型 benchmark 成绩。
+还要用 `--no-judge` 跑 24 题的 delivery/reward 通路，并检查 shared verifier 文件一致性。离线样例只能写“契约测试通过”，不能写成模型 benchmark 成绩。
 
 新跑分必须保存：任务 commit、agent/judge 模型与端点、采样次数、原始 verdict、submission/rubric hash、成本、失败日志。文本 judge 与 agentic judge 若做消融，只能改变 judge 一个变量，不能同时改题面、reward 或采样数。
 
@@ -134,5 +134,5 @@ python3 bench/plot_paper_pipeline.py
 
 - 当前版本没有模型分数；摘要、表格、图和结论都不得出现旧 reward 数字。
 - 论文使用 per-link ceiling、method floor、positive/open 双结果，不再使用 v5 单一 ceiling 或 negative split。
-- 题库表由 `bench/build_paper_tables.py` 从各任务的 rubric 生成；流程图由 `bench/plot_paper_pipeline.py` 生成。
+- 题库表由 `bench/build_paper_tables.py` 从 24 份 rubric 生成；流程图由 `bench/plot_paper_pipeline.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。

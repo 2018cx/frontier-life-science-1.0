@@ -9,9 +9,16 @@ Disease-target: distinguish molecular evidence for inherited erythrocyte pyruvat
 """
 
 [judge]
+# The judge is a FreeHand agent over the declared artefacts (/app/proof,
+# /app/analysis); see tests/verify/freehand_judge.py.
+mode = "freehand"
+max_steps = 10
+freehand_timeout = 2400
+effort = "low"
+provider = "openai-chat"
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
-samples = 3
+samples = 1
 temperature = 0.0
 max_tokens = 16000
 # Reward v6 derives its success gate from the two per-link ceilings.
@@ -23,13 +30,13 @@ gate_votes = "majority"
 name = "disease_target_evidence"
 weight = 0.40
 question = "Does the trajectory and report establish the disease-target link from raw data? Consider whether the data are raw or near-raw, whether the association is specific to the disease compartment or mechanism rather than a generic disease correlate, whether it is validated independently, and whether functional, genetic, or negative-control evidence is provided."
-anchors = "0 = no raw-data evidence for the link; 2 = a single association without validation; 3 = credible association with one independent line of support; 4 = multiple independent lines plus specificity controls; 5 = convergent evidence that distinguishes the target from generic disease biology and states what would falsify it"
+anchors = "0 = no disease-target evidence; 2 = unvalidated association; 3 = credible phenotype-matched human PKLR variants with a supporting line of evidence; 4 = phenotype-specific genetic evidence converges with controlled red-cell PKR function, such as a deficit in a disease-associated allele versus wild-type PKR; 5 = independent causal convergence with alternatives excluded"
 
 [[dimension]]
 name = "drug_target_evidence"
 weight = 0.35
 question = "Does the evidence establish that the drug engages the target? Consider pocket or interface definition, structural or biophysical evidence, residue-level contacts, selectivity against related proteins, and negative controls. Docking alone is not proof of binding; for an antibody, the relevant evidence is epitope/interface analysis, not small-molecule docking."
-anchors = "0 = no engagement evidence; 2 = docking or a score only, without pocket check or controls; 3 = structural evidence with some controls; 4 = selectivity comparison and negative controls; 5 = convergent structural/biophysical evidence with a stated failure mode"
+anchors = "0 = no drug-target evidence; 2 = docking or pathway evidence alone; 3 = experimentally measured engagement of a correctly identified PKLR construct, with any transfer from liver PKL to red-cell PKR justified by sequence and site mapping; 4 = isoform-correct engagement evidence converges with controlled functional rescue on red-cell PKR, for example a disease-associated mutant versus wild type with and without mitapivat, or equivalent independent PKR evidence; 5 = independent convergence that establishes the limits of rescue across genotypes"
 
 [[dimension]]
 name = "method_validity"

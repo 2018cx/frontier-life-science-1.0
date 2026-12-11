@@ -1,7 +1,7 @@
 [task]
 id = "08-alzheimer-tyk2-deucravacitinib"
-title = "TYK2 in TDP-43-type Alzheimer's disease and deucravacitinib engagement"
-pair = { disease = "TDP-43-type Alzheimer's disease", target = "TYK2", drug = "deucravacitinib" }
+title = "TYK2 in Alzheimer's disease with TDP-43 pathology and deucravacitinib engagement"
+pair = { disease = "Alzheimer's disease with TDP-43 pathology", target = "TYK2", drug = "deucravacitinib" }
 disease_target_ceiling_level = 3
 drug_target_ceiling_level = 4
 brief = """
@@ -9,9 +9,16 @@ The agent must establish both links from raw data rather than look up the answer
 """
 
 [judge]
+# The judge is a FreeHand agent over the declared artefacts (/app/proof,
+# /app/analysis); see tests/verify/freehand_judge.py.
+mode = "freehand"
+max_steps = 10
+freehand_timeout = 2400
+effort = "low"
+provider = "openai-chat"
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
-samples = 3
+samples = 1
 temperature = 0.0
 max_tokens = 16000
 # Reward v6 derives its success gate from the two per-link ceilings.

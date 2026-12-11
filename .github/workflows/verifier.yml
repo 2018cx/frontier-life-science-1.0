@@ -16,7 +16,7 @@ jobs:
         run: python3 -m compileall -q bench */tests/verify
       - name: Run offline tests
         run: python3 -m unittest discover -s bench -p 'test_*.py' -v
-      - name: Parse task configuration
+      - name: Check task configuration and FreeHand-only protocol
         run: |
           python3 - <<'PY'
           import tomllib
@@ -27,7 +27,14 @@ jobs:
               for path in [task/'task.toml', task/'tests/rubric.toml', task/'tests/policy/sources.toml']:
                   with path.open('rb') as handle:
                       tomllib.load(handle)
-          print(f'parsed TOML for {len(tasks)} tasks')
+              tests = task/'tests'
+              rubric = tomllib.loads((tests/'rubric.toml').read_text(encoding='utf-8'))
+              assert rubric['judge'].get('mode') == 'freehand', task
+              verify = tests/'verify'
+              assert (verify/'freehand_judge.py').is_file(), task
+              assert not any((verify/name).exists() for name in ('judge.py', 'agent_judge.py')), task
+              assert 'freehand-ai==0.1.5' in (tests/'Dockerfile').read_text(encoding='utf-8'), task
+          print(f'validated TOML and the FreeHand-only protocol for {len(tasks)} tasks')
           PY
       - name: Exercise all no-judge verifier paths
         run: |

@@ -1,7 +1,9 @@
 version = "1.0"
 
-# Files carried from the agent container into the verifier container. The
-# trajectory is included because grading reads what the agent executed.
+# Files carried from the agent container into the verifier container.
+# /logs/agent is a protected path: Harbor's lint rejects artifacts that overlap
+# the agent or verifier log dirs. The trajectory is therefore snapshotted into
+# the submission tree by the collect hook below, before collection runs.
 artifacts = [
   "/app/proof",
   "/app/analysis",
@@ -50,10 +52,10 @@ memory_mb = 4096
 storage_mb = 10240
 gpus = 0
 
-# Harbor protects /logs/agent from artifact collection, so the trajectory is
-# snapshotted into the submission tree after the agent phase ends. Collection
-# happens in the container after the agent stops, which is the sanctioned way to
-# hand runtime state to a separate verifier.
+# The artifact above already carries the real snapshot. This hook only mirrors it
+# into the submission tree for readers that inspect /app/proof after the fact; it
+# is written to fail visibly (no trailing `true`) so a missing trajectory shows
+# up in the trial log instead of silently grading nothing.
 [[verifier.collect]]
-command = "mkdir -p /app/proof /app/analysis && cp -f /logs/agent/trajectory.json /app/proof/trajectory.json; true"
+command = "mkdir -p /app/proof /app/analysis; test -s /logs/agent/trajectory.json; cp -f /logs/agent/trajectory.json /app/proof/trajectory.json"
 timeout_sec = 30
