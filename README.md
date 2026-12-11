@@ -58,13 +58,9 @@ where the four dimension scores are divided by 5 before weighting, and \(G\) is 
 
 ## Judging
 
-Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads `proof/trajectory.json`, and returns per-angle rubric scores and per-link levels as strict JSON.
+Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads `proof/trajectory.json`, and returns per-angle rubric scores and per-link levels as strict JSON. FreeHand is the only judge: if the binary is not installed the verifier raises instead of grading with a different protocol.
 
-- `freehand` (used for the results above): FreeHand runs inside the verifier container; report, code, tables, figures and the trajectory are read from their real paths.
-- `agent` (fallback): if the FreeHand binary is unavailable, `tests/verify/agent_judge.py` scores a copied submission and records `fallback = "freehand-unavailable"`.
-- `text` (last resort): `tests/verify/judge.py` scores the report text and a bounded inventory without a shell.
-
-The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded. Do not mix numbers produced under different modes as if they were one protocol.
+The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
 ## The 24 tasks
 

@@ -92,11 +92,11 @@ class RewardV6Test(unittest.TestCase):
 class ConsistencyTest(unittest.TestCase):
     def test_shared_files_are_identical(self):
         generic = [task for task in TASKS if int(task.name[:2]) not in (11, 12)]
-        for filename in ("reward.py", "run.py", "gates.py", "judge.py", "policy.py"):
+        for filename in ("reward.py", "run.py", "gates.py", "freehand_judge.py", "policy.py"):
             digests = {hashlib.sha256((task / "tests/verify" / filename).read_bytes()).hexdigest()
                        for task in generic}
             self.assertEqual(len(digests), 1, filename)
-        for filename in ("reward.py", "run.py", "gates.py", "judge.py", "policy.py"):
+        for filename in ("reward.py", "run.py", "gates.py", "freehand_judge.py", "policy.py"):
             self.assertEqual((ROOT / "11-cf-cftr-f312del-ivacaftor/tests/verify" / filename).read_bytes(),
                              (ROOT / "12-ccrcc-hif2a-belzutifan/tests/verify" / filename).read_bytes(), filename)
 

@@ -54,13 +54,9 @@ R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right]
 
 ## Judge 协议
 
-每题的 rubric 写死 `mode = "freehand"`：verifier 在 `/app` 原地跑 FreeHand，`/app/proof` 和 `/app/analysis` 就挂在那里，agent 产出什么格式，judge 就自己去打开什么格式，不给它文件清单。它自己遍历提交、读 `proof/trajectory.json`，按 rubric 各角度打分并输出逐链等级，严格 JSON。
+每题的 rubric 写死 `mode = "freehand"`：verifier 在 `/app` 原地跑 FreeHand，`/app/proof` 和 `/app/analysis` 就挂在那里，agent 产出什么格式，judge 就自己去打开什么格式，不给它文件清单。它自己遍历提交、读 `proof/trajectory.json`，按 rubric 各角度打分并输出逐链等级，严格 JSON。FreeHand 是唯一的 judge：镜像里没有这个二进制时 verifier 直接报错，不会换一套协议继续打分。
 
-- `freehand`（本轮结果用的就是这个）：FreeHand 跑在 verifier 容器里，报告、代码、表、图、trajectory 全部按真实路径读。
-- `agent`（兜底）：FreeHand 二进制不可用时，`tests/verify/agent_judge.py` 对提交副本评分，并记录 `fallback = "freehand-unavailable"`。
-- `text`（最后兜底）：`tests/verify/judge.py` 不开 shell，只读报告文本和受限文件清单。
-
-Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里的代码无法在评分时联网取答案。不同 mode 下的分数不能混成同一协议比较。
+Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里的代码无法在评分时联网取答案。
 
 ## 题库与逐链 ceiling
 

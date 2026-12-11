@@ -1,0 +1,30 @@
+{
+ "job": "frontier-codex-step5-v6-r3",
+ "protocol": "freehand-agentic",
+ "n_trials": 1,
+ "n_valid": 1,
+ "mean_reward": 0.832,
+ "median_reward": 0.832,
+ "min_reward": 0.832,
+ "max_reward": 0.832,
+ "dimension_means": {
+  "disease_target_evidence": 4.0,
+  "drug_target_evidence": 4.0,
+  "method_validity": 4.0,
+  "scientific_honesty": 5.0
+ },
+ "full_chain_verdicts": {
+  "inconclusive": 1
+ },
+ "rows": [
+  {
+   "task": "24-gout-xdh-allopurinol",
+   "trial": "24-gout-xdh-allopurinol__SnMpyt2",
+   "reward": 0.832,
+   "returncode": 0,
+   "error": "",
+   "elapsed_sec": 207.0,
+   "log": ""
+  }
+ ]
+}
