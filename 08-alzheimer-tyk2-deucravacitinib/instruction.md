@@ -1,4 +1,4 @@
-# Establish: TYK2 in TDP-43-type Alzheimer's disease, and deucravacitinib engagement
+# Establish: TYK2 in Alzheimer's disease with TDP-43 pathology, and deucravacitinib engagement
 
 You are given a disease, a candidate target, and a drug. Your job is to determine, from raw data and your own analysis, whether the evidence supports the full chain:
 

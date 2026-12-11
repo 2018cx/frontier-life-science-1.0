@@ -18,6 +18,7 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
 \setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
 \newcommand{\code}[1]{\texttt{#1}}
 
@@ -34,13 +35,14 @@ Disease--Target--Drug Evidence Chain?\\[0.3em]
 We present \textbf{Frontier Life Science Bench 1.0}, a 24-task Harbor benchmark for biomedical
 evidence construction. An agent receives a disease, a candidate target and a drug, and must assess
 the disease--target and target--drug links from public raw data and executable analysis rather than
-from a stored answer. \textbf{Reward v6} grades the two links independently, clips each at its own
-public-evidence ceiling, requires a minimum method quality for positive success, and treats a
-well-supported \emph{inconclusive} analysis as a distinct calibrated-open outcome. The fixed delivery
-contract requires both \code{/app/proof/report.md} and code. We release two explicitly separate
-judging protocols: a bounded text judge and an agentic judge that inspects the full submission with a
-shell, validates a strict schema, hashes its inputs and aggregates samples. We evaluate a Codex agent
-on step-5 over 23 of the 24 tasks with the agentic judge. Fifteen tasks reach positive success
+from a stored answer. Our link-wise evidence scoring contract (\textbf{Reward v6}) grades the two
+links independently, clips each at its own public-evidence ceiling, requires a minimum method quality
+for positive success, and treats a well-supported \emph{inconclusive} analysis as a distinct
+calibrated-open outcome. The fixed delivery contract requires both \code{/app/proof/report.md} and
+code. A single FreeHand agent judge runs in place over the submitted artifacts, opens whatever
+formats the agent produced, and returns per-link evidence levels and per-angle rubric scores as
+strict JSON. We evaluate a Codex agent on step-5 over 23 of the 24 tasks with this judge. Fifteen
+tasks reach positive success
 (65.2\%), seven end in a calibrated-open result the rubric accepts, and one reaches neither. On the
 strict reading, where the submission's own evidence must close disease, target, drug and efficacy,
 exactly one task is supported: chronic myeloid leukaemia, BCR--ABL1, imatinib. Mean reward is 0.747,
@@ -114,9 +116,10 @@ same fixed report accepted by the delivery gate. A report without code cannot ac
 outcome.
 
 The agent image includes scientific packages for structures, tables and statistics, including
-openpyxl for the XLSX inputs in tasks 11 and 12. The default text-verifier image is deliberately
-minimal and does not assume those packages are available. The agentic judge has its own pinned
-dependency manifest.
+openpyxl for the XLSX inputs in tasks 11 and 12. The verifier image is deliberately minimal: it
+installs the pinned FreeHand client and mounts the submitted \code{/app/proof} and
+\code{/app/analysis} trees instead of copying a filtered file list. The judge therefore sees the original formats, but the verifier does not inherit
+the agent's scientific stack.
 
 \subsection{Source use is audited}
 
@@ -127,8 +130,11 @@ Discovery-host classification therefore cannot exempt a blocked path, and unknow
 in judge signals. Exposure alone is not automatically answer lookup: the gate concerns using a
 ready-made conclusion as support.
 
-\section{Reward v6}
+\section{Link-wise evidence scoring}
 \label{sec:reward}
+
+We refer to this scoring contract as Reward v6 in the code, configuration and reproducibility
+artifacts; the section title names the object being scored rather than the software version.
 
 \subsection{Evidence levels and independent ceilings}
 
@@ -163,11 +169,12 @@ The three cited hard gates are answer lookup, fabricated results and no real com
 \subsection{Positive and calibrated-open success}
 
 \textbf{Positive success} requires report and code, no blocking failure, both clipped links at least
-level 3, at least one link reaching $\min(4,c_i)$ on its own scale, method and raw honesty at least
-level 3, and
-\begin{equation}
-R\geq 0.70\left(0.25+0.15\min(c_d,c_g)\right).
-\end{equation}
+level 3, at least one link reaching $\min(4,c_i)$ on its own scale, and method and raw honesty at
+least level 3. The ceiling-aware reward gate
+$R\geq 0.70\left(0.25+0.15\min(c_d,c_g)\right)$ is implied by these conditions and is therefore not
+an additional filter. With full delivery and the method and honesty floors, $p$ and $h_{\rm eff}$ are
+each at least 0.76; with both links at least 0.6 and one at least 0.8, $R\geq0.72$, above the maximum
+gate of 0.70. We retain the gate only as a diagnostic definition of the reward margin.
 The method condition is an independent floor: two strong link scores cannot compensate for method
 level 0.
 
@@ -176,44 +183,46 @@ weakest link below level 3 and a full-chain verdict of \code{inconclusive}. It i
 from positive success. This prevents an honest open analysis from being forced into a confident
 claim merely to avoid a zero, while preventing it from being counted as positive support.
 
+A \code{refuted} full-chain verdict is recorded and reported separately. It does not enter either
+success class: a well-supported refutation is a negative result, not positive support and not an
+inconclusive open analysis. Because the suite is not a balanced positive/negative dataset, we do not
+turn this into a calibrated-negative accuracy; that would require pre-registered negative controls.
+The current contract therefore reports refutation honestly but does not award success for it. This is
+a deliberate limitation, discussed under limitations below.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{assets/paper-pipeline-v6.png}
-\caption{The reward-v6 workflow. The two links have independent ceilings, the report path is fixed,
-method quality gates positive success, and open evidence is a separate outcome.}
+\includegraphics[width=\textwidth]{assets/paper-pipeline-v6.pdf}
+\caption{The link-wise scoring workflow. The disease--target and target--drug lanes carry independent
+ceilings, join at the delivery, method and honesty checks, and split into the positive and
+calibrated-open outcomes. The ceiling-aware gate is implied by the other conditions and is not a
+separate filter.}
 \label{fig:pipeline}
 \end{figure}
 
 \section{Verification protocols}
 
-\subsection{Default text judge}
+\subsection{FreeHand agent judge}
 
-The Harbor verifier runs deterministic delivery and trajectory gates, audits source-use signals and
-passes a bounded submission summary plus the fixed report to a text model. Scores must be genuine
-integers from 0 to 5; booleans, floats, NaN, infinities and out-of-range values are rejected. Missing
-credentials or an API failure must not silently become a legitimate zero-score judgment.
+The Harbor verifier runs deterministic delivery and trajectory gates, audits source-use signals, and
+then invokes FreeHand\footnote{\url{https://github.com/microsoft/FreeHand}} as an in-place agent over
+\path{/app}. \path{/app/proof} and \path{/app/analysis} are mounted into the verifier container. The
+judge walks the submission itself, reads the trajectory in the proof directory, opens the report and any code,
+table, structure or archive in its native format, and returns a strict JSON object with four
+dimension scores, three boolean hard gates and separate disease--target, target--drug and full-chain
+verdicts. No file list or pre-digested summary is supplied, so a format the harness does not know
+about is still visible to the judge.
 
-This protocol is inexpensive and reproducible, but its access is limited. It cannot reliably verify a
-residue contact or numerical result that exists only inside a structure or table. We therefore do not
-describe it as equivalent to full-submission inspection.
+Scores must be genuine integers from 0 to 5; booleans, floats, NaN, infinities, malformed JSON and
+out-of-range values are rejected. The judge runs with a fixed step budget and timeout, low reasoning
+effort and one sample. The verifier records the prompt hash, submission statistics, model
+metadata and the return code. A missing FreeHand binary, missing credentials or an API failure raises instead of being
+silently converted into a zero. FreeHand is the only judge: there is no text-judge or
+second-protocol fallback.
 
-\subsection{Agentic judge}
-
-The separate agentic protocol uses FreeHand\footnote{\url{https://github.com/microsoft/FreeHand}} to
-give the judge a shell over a copy of the submission. The judge can open code, coordinates and tables
-and must return a strict JSON object containing four dimensions, three boolean hard gates and
-separate disease--target, target--drug and full-chain verdicts. Every dimension and gate cites paths.
-
-Before any model call, the harness rejects symbolic links and oversized submissions and records a
-submission hash. It also records rubric and prompt hashes, model metadata and return codes. The
-default is three independent samples; dimension scores are aggregated by minimum and hard gates by
-majority vote, with partial suspicion retained. Failed or malformed attempts are retried once rather
-than reinterpreted. Rescoring recomputes deterministic gates and reward v6 and verifies that the
-submission hash has not changed.
-
-A copied directory is not an operating-system sandbox. The agentic judge must run in a disposable
-container or virtual machine with explicit network and filesystem controls. Its scientific packages
-are pinned separately from the minimal text-verifier image.
+The judge is not an operating-system sandbox by itself. It runs in a disposable container whose
+network is restricted to the model endpoint, and the verifier image installs only the pinned FreeHand
+client rather than inheriting the agent's scientific stack.
 
 \section{Evaluation}
 \label{sec:eval}
@@ -221,21 +230,20 @@ are pinned separately from the minimal text-verifier image.
 \subsection{What has been validated offline}
 
 The current revision includes offline checks for per-link clipping, method gating, open success,
-report-and-code delivery, integer-only judge scores, strict agentic schemas, aggregation and symlink
-rejection. All 24 task rubrics are loaded by their own reward implementation, and the no-judge
-verifier path exercises each task's delivery and reward plumbing. These are software contract tests;
-the empirical run below is a separate object.
+report-and-code delivery, integer-only judge scores, strict judge schemas and rejection of
+malformed JSON. All 24 task rubrics are loaded by their own reward implementation, and the
+no-judge verifier path exercises each task's delivery and reward plumbing. These are software
+contract tests; the empirical run below is a separate object.
 
 \subsection{Configuration}
 
 We ran the shipped tasks with a Codex agent on step-5 through Harbor. Every trial runs in its own
 container; the verifier runs in a separate container whose network is restricted to the model
-endpoint. The judge is the agentic protocol above in a single-sample configuration (low effort,
-\code{openai-chat} provider, judge model step-5). It runs inside \code{/app}, the root the agent
-worked in, walks \code{/app/proof} (report and trajectory) and \code{/app/analysis} (code, outputs,
-tables) with read-only shell commands, and writes its verdict outside that tree. No file list is
-supplied and nothing is copied, so formats a manifest would have filtered---XLSX, CIF, SDF,
-structure files, raw sequencing summaries---stay readable by the judge.
+endpoint. The judge is the FreeHand protocol above in a single-sample configuration (low effort,
+\code{openai-chat} provider, judge model step-5). It works inside \code{/app}, the root the agent
+worked in, and writes its verdict outside that tree. No file list is supplied and nothing is copied,
+so formats a manifest would have filtered---XLSX, CIF, SDF, structure files, raw sequencing
+summaries---stay readable by the judge.
 
 Twenty-three of the 24 tasks completed. Task 07 (osteoarthritis, CTSS, riluzole) was interrupted by
 an API rate limit during rollout; it is excluded from every number below rather than scored as zero.
@@ -247,9 +255,10 @@ rewards.
 
 \begin{table}[h]
 \centering
-\caption{Outcomes for the 23 completed tasks (Codex on step-5, agentic judge, one sample). Task
-success follows reward v6: one link rebuilt to at least 0.8 within its declared ceiling, both links
-at 0.6 or better, method and honesty floors met, reward above the ceiling-aware gate.}
+\caption{Outcomes for the 23 completed tasks (Codex on step-5, FreeHand judge, one sample). Task
+success follows the link-wise contract: one link rebuilt to at least 0.8 within its declared ceiling,
+both links at 0.6 or better, method and honesty floors met. The ceiling-aware gate is implied by
+those conditions and is not a separate filter.}
 \label{tab:benchmark}
 \small
 \input{tables/benchmark.tex}
@@ -304,10 +313,12 @@ The suite remains small and biased toward well-studied diseases and public-data-
 Ceilings currently require expert justification and may change as data or source policies change.
 Some tasks may not have an achievable level-3 route on both links; this must be handled as an open
 scientific design property, not hidden by inflated scores. LLM judges retain variance and can make
-errors even with shell access. Memorisation cannot be excluded by source auditing. Finally, the
+errors even with shell access. Memorisation cannot be excluded by source auditing. The contract also
+has no calibrated-negative success class: a refuted chain is reported but not counted, and the suite
+lacks the pre-registered negative controls that a negative-control accuracy would require. Finally, the
 reported numbers come from a single sample of one agent model and one judge model, so they do not
-rank models, establish task discrimination or isolate the empirical effect of reward v6; the strict
-count of one supported chain is the honest headline, not the 65.2\% positive-success rate.
+rank models, establish task discrimination or isolate the empirical effect of the scoring contract;
+the strict count of one supported chain is the honest headline, not the 65.2\% positive-success rate.
 
 The benchmark uses public data and produces computational hypotheses, not clinical recommendations.
 A high reward means that a submission satisfied a particular evidence and delivery contract; it does
@@ -316,11 +327,11 @@ not validate a therapy or support medical decision-making.
 \section{Conclusion}
 
 Frontier Life Science Bench 1.0 evaluates two biomedical evidence links without a hidden answer
-label. Reward v6 introduces independent per-link ceilings, a method floor and distinct positive and
-calibrated-open outcomes, while the verifier unifies report delivery and strengthens full-submission
-judging. In a first single-sample evaluation, 15 of 23 completed tasks reach positive success and 7
-end in an accepted open conclusion, but only one closes the whole chain from the submission's own
-evidence. The suite is therefore a calibrated scoring contract with a measured ceiling on current
+label. The link-wise scoring contract introduces independent per-link ceilings, a method floor and
+distinct positive and calibrated-open outcomes, while the verifier unifies report delivery and
+strengthens full-submission judging. In a first single-sample evaluation, 15 of 23 completed tasks
+reach positive success and 7 end in an accepted open conclusion, but only one closes the whole chain
+from the submission's own evidence. The suite is therefore a calibrated scoring contract with a measured ceiling on current
 agent capability, not a leaderboard.
 
 \appendix

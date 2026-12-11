@@ -69,7 +69,7 @@ DIMS = [
 
 OUTCOMES = {
     "resolved": ("#2f7d4f", "task success: one link at 0.8+ within its ceiling"),
-    "honest open": ("#5b7fa6", "honest open: refused a link the data cannot carry"),
+    "honest open": ("#5b7fa6", "calibrated-open: refused a link the data cannot carry"),
     "neither": ("#c2503a", "neither: both links rebuilt weakly"),
 }
 
@@ -138,21 +138,21 @@ def draw_paper(rows, counts, mean, median, out: Path) -> None:
     ax.legend(
         handles=[Patch(facecolor=OUTCOMES[name][0], label=f"{short} ({counts[name]})")
                  for name, short in (("resolved", "task success"),
-                                     ("honest open", "honest open"),
+                                     ("honest open", "calibrated-open"),
                                      ("neither", "neither"))],
         loc="upper left", bbox_to_anchor=(0.0, -0.105), ncol=3, fontsize=5.9,
         frameon=False, handlelength=1.0, columnspacing=1.2,
     )
     fig.text(0.008, 0.965,
-             "codex + step-5 · agentic judge, one sample · 23 of 24 tasks completed",
+             "codex + step-5 · FreeHand judge, one sample · 23 of 24 tasks completed",
              fontsize=7.0, color="#1f1f1f")
     fig.text(0.008, 0.925,
-             f"task success 15 (65.2%)  ·  honest open 7  ·  neither 1  ·  "
+             f"task success 15 (65.2%)  ·  calibrated-open 7  ·  neither 1  ·  "
              f"full chain supported 1  ·  mean {mean:.3f}  ·  median {median:.3f}",
              fontsize=6.0, color="#333333")
     fig.text(0.008, 0.030,
              "Task success: one link at 0.8 or better within its ceiling, both links at 0.6 or better,\n"
-             "method and honesty floors met, reward above the ceiling-aware gate. Honest open: weakest\n"
+             "method and honesty floors met, ceiling-aware gate implied by the other conditions. Calibrated-open: weakest\n"
              "link below 0.6 with an inconclusive full chain. 07 excluded (API rate limit).",
              fontsize=5.3, color="#5b5b5b", linespacing=1.5)
     fig.subplots_adjust(left=0.315, right=0.985, top=0.885, bottom=0.215)
@@ -246,10 +246,10 @@ def main() -> None:
     )
     fig.text(0.008, 0.047,
              "Task success: one link at 0.8 or better within its declared ceiling, both links at 0.6 or better, "
-             "method and honesty floors met, reward above the ceiling-aware gate.",
+             "method and honesty floors met; the ceiling-aware gate is implied by these conditions.",
              fontsize=7.0, color="#5b5b5b")
     fig.text(0.008, 0.028,
-             "Honest open: weakest link below 0.6, inconclusive full-chain verdict, floors met. "
+             "Calibrated-open: weakest link below 0.6, inconclusive full-chain verdict, floors met. "
              "Bold row: the only supported full-chain verdict.",
              fontsize=7.0, color="#5b5b5b")
     fig.text(0.008, 0.009,

@@ -1,7 +1,7 @@
 [task]
 id = "08-alzheimer-tyk2-deucravacitinib"
-title = "TYK2 in TDP-43-type Alzheimer's disease and deucravacitinib engagement"
-pair = { disease = "TDP-43-type Alzheimer's disease", target = "TYK2", drug = "deucravacitinib" }
+title = "TYK2 in Alzheimer's disease with TDP-43 pathology and deucravacitinib engagement"
+pair = { disease = "Alzheimer's disease with TDP-43 pathology", target = "TYK2", drug = "deucravacitinib" }
 disease_target_ceiling_level = 3
 drug_target_ceiling_level = 4
 brief = """
