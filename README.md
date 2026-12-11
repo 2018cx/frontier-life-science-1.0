@@ -4,13 +4,13 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
-[![Harbor](https://img.shields.io/badge/Harbor-24%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
+[![Harbor](https://img.shields.io/badge/Harbor-26%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 
 [English](README.md) | [中文](README.zh-CN.md)
 
 ## What this benchmark measures
 
-Each of the 24 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
+Each Harbor task supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
 
 1. **Disease → target:** is the target mechanistically involved, or merely associated with disease tissue?
 2. **Target → drug:** does the drug engage or modulate that target, or only reverse a downstream phenotype?
@@ -64,7 +64,7 @@ python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.j
 
 Install the pinned scientific packages from `bench/requirements-judge.txt` and FreeHand separately. Do not mix text-judge and agentic-judge numbers as if they were one protocol.
 
-## The 24 tasks
+## Tasks
 
 Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidence scale.
 
@@ -94,6 +94,8 @@ Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidenc
 | 22 | Asthma | ADRB2 | salbutamol | 4 / 4 |
 | 23 | Hypertension | CACNA1C | nifedipine | 3 / 4 |
 | 24 | Gout | XDH | allopurinol | 4 / 5 |
+| 30 | Red-cell pyruvate kinase deficiency | PKLR (red-cell isoform) | mitapivat | 4 / 4 |
+| 31 | Hypertrophic cardiomyopathy | MYH7 (beta-cardiac myosin) | mavacamten | 4 / 4 |
 
 ## Run a task
 

@@ -54,3 +54,5 @@ tasks:
   - path: 22-asthma-adrb2-salbutamol
   - path: 23-hypertension-cacna1c-nifedipine
   - path: 24-gout-xdh-allopurinol
+  - path: 30-pkd-pklr-mitapivat
+  - path: 31-hcm-myh7-mavacamten

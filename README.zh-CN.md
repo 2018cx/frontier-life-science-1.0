@@ -6,7 +6,7 @@
 
 ## 测什么
 
-24 道 Harbor 任务，每题只给疾病、候选靶点和药物。Agent 要分别判断：
+每道 Harbor 任务只给疾病、候选靶点和药物。Agent 要分别判断：
 
 1. **疾病 → 靶点**：靶点真正参与机制，还是只在疾病组织里相关；
 2. **靶点 → 药物**：药物真正结合或调控靶点，还是只逆转了下游表型。
@@ -89,6 +89,8 @@ python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.j
 | 22 | 哮喘 | ADRB2 | salbutamol | 4 / 4 |
 | 23 | 高血压 | CACNA1C | nifedipine | 3 / 4 |
 | 24 | 痛风 | XDH | allopurinol | 4 / 5 |
+| 30 | 红细胞丙酮酸激酶缺乏症 | PKLR（红细胞亚型） | mitapivat | 4 / 4 |
+| 31 | 肥厚型心肌病 | MYH7（β 心肌肌球蛋白） | mavacamten | 4 / 4 |
 
 ## 运行
 

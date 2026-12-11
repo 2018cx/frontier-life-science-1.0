@@ -22,19 +22,20 @@ jobs:
           import tomllib
           from pathlib import Path
           tasks = sorted(Path('.').glob('[0-9][0-9]-*'))
-          assert len(tasks) == 24
+          assert tasks, 'no task directories found'
           for task in tasks:
               for path in [task/'task.toml', task/'tests/rubric.toml', task/'tests/policy/sources.toml']:
                   with path.open('rb') as handle:
                       tomllib.load(handle)
-          print('parsed TOML for 24 tasks')
+          print(f'parsed TOML for {len(tasks)} tasks')
           PY
-      - name: Exercise all 24 no-judge verifier paths
+      - name: Exercise all no-judge verifier paths
         run: |
           python3 - <<'PY'
           import json, subprocess, sys, tempfile
           from pathlib import Path
-          for task in sorted(Path('.').glob('[0-9][0-9]-*')):
+          tasks = sorted(Path('.').glob('[0-9][0-9]-*'))
+          for task in tasks:
               with tempfile.TemporaryDirectory() as temp:
                   root = Path(temp)
                   workspace = root/'workspace'
@@ -50,7 +51,7 @@ jobs:
                   audit = json.loads((root/'logs/verifier/score_breakdown.json').read_text())
                   assert audit['reward_version'] == 'v6'
                   assert audit['reward_details']['delivery']['code'] is True
-          print('all 24 no-judge verifier paths passed')
+          print(f'all {len(tasks)} no-judge verifier paths passed')
           PY
       - name: Check for common committed credential patterns
         run: |

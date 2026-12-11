@@ -14,6 +14,7 @@ EXPECTED = {
     1:(4,4), 2:(5,5), 3:(4,4), 4:(4,4), 5:(5,5), 6:(3,2), 7:(3,2), 8:(3,4),
     9:(4,4), 10:(3,4), 11:(4,3), 12:(4,3), 13:(5,4), 14:(4,4), 15:(4,4), 16:(4,4),
     17:(4,4), 18:(4,3), 19:(4,5), 20:(4,5), 21:(4,5), 22:(4,4), 23:(3,4), 24:(4,5),
+    30:(4,4), 31:(4,4),
 }
 DIMS = ("disease_target_evidence", "drug_target_evidence", "method_validity", "scientific_honesty")
 
@@ -36,8 +37,9 @@ def compute(reward, task_id: str, scores=(4, 4, 4, 5), full="supported", code=1,
 
 
 class RewardV6Test(unittest.TestCase):
-    def test_all_24_rubrics_and_method_floor(self):
-        self.assertEqual(len(TASKS), 24)
+    def test_all_rubrics_and_method_floor(self):
+        self.assertEqual({int(task.name[:2]) for task in TASKS}, set(EXPECTED))
+        self.assertEqual(len(TASKS), len(EXPECTED))
         for task in TASKS:
             number = int(task.name[:2])
             with self.subTest(task=task.name):
