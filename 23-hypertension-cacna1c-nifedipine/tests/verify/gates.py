@@ -42,7 +42,12 @@ def _code_files(workspace: Path) -> list[Path]:
     return found
 
 
-def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
+def run(
+    workspace: Path,
+    spec: dict,
+    policy_report: dict | None = None,
+    trajectory_path: Path | None = None,
+) -> dict:
     """Return {"gates": {...}, "critical_failed": bool, "metrics": {...}}."""
     gates: dict[str, dict] = {}
     proof = workspace / "proof"
@@ -50,7 +55,9 @@ def run(workspace: Path, spec: dict, policy_report: dict | None = None) -> dict:
     def gate(name: str, ok: bool, detail: str, critical: bool = True) -> None:
         gates[name] = {"passed": bool(ok), "detail": detail, "critical": critical}
 
-    snapshot = proof / "trajectory.json"
+    # Harbor's own snapshot (/logs/agent/trajectory.json) wins when the caller
+    # resolved one; the submission copy stays as the fallback for ad-hoc runs.
+    snapshot = trajectory_path if trajectory_path is not None else proof / "trajectory.json"
     trajectory_ok = snapshot.is_file() and snapshot.stat().st_size > 0
     gate(
         "trajectory_present",

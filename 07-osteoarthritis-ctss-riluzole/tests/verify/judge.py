@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -50,7 +51,7 @@ Skip small talk. Keep at most 40 entries, most consequential first.
 @CHUNK@
 </TRAJECTORY>
 
-Return one JSON object: {"actions": [...]}"""
+Do not deliberate. Return one JSON object and nothing else: {"actions": [...]}"""
 
 SCORE_PROMPT = """Grade one submission against the rubric.
 
@@ -105,7 +106,11 @@ Return exactly this shape:
  "verdicts": {"disease_target": "supported|refuted|inconclusive|not_assessed",
               "drug_target": "supported|refuted|inconclusive|not_assessed",
               "full_chain": "supported|refuted|inconclusive|not_assessed"},
- "hard_gates": {"NAME": {"triggered": false, "reason": "...", "evidence": ["e0001"]}}}"""
+ "hard_gates": {"NAME": {"triggered": false, "reason": "...", "evidence": ["e0001"]}}}
+
+Do not deliberate in the answer. Reason silently, then emit one JSON object and
+nothing else: no preamble, no restatement of the rubric, no notes after the
+object. Keep every ``reason`` under 25 words."""
 
 
 _TAG_RE = re.compile(
@@ -143,6 +148,21 @@ class JudgeConfig:
     full_context_max_chars: int = 800_000
     reasoning_effort: str | None = None
     timeout: int = 180
+    # Agentic judging (see agent_judge.py). mode="agent" makes run.py use the
+    # tool-using judge; "single" keeps the one-shot scorer for debugging.
+    mode: str = "agent"
+    max_steps: int = 12
+    tool_output_chars: int = 4000
+    read_max_chars: int = 12000
+
+    def __post_init__(self) -> None:
+        # step-5 is a deliberating model: at the default effort it spends the
+        # whole completion budget thinking in the content channel and never
+        # emits the JSON object (measured: 33k chars, finish_reason=length).
+        # The rubric prompt forbids visible deliberation, but only "low"
+        # effort actually keeps the answer inside the budget.
+        if not self.reasoning_effort:
+            self.reasoning_effort = "low"
 
 
 class JudgeError(RuntimeError):
@@ -170,13 +190,18 @@ class Judge:
             "Content-Type": "application/json",
         }
         last: Exception | None = None
-        for _attempt in range(3):
+        for attempt in range(4):
+            if attempt:
+                # The gateway drops connections under load; a short, growing
+                # pause is what turns those resets back into answers.
+                time.sleep(min(2 ** attempt, 8))
             request = urllib.request.Request(url, data=body, headers=headers, method="POST")
             try:
                 with urllib.request.urlopen(request, timeout=self.config.timeout) as response:
                     self.calls += 1
                     parsed = json.loads(response.read().decode("utf-8"))
-                message = parsed["choices"][0]["message"]
+                choice = (parsed.get("choices") or [{}])[0]
+                message = choice.get("message") or {}
                 content = message.get("content")
                 if not isinstance(content, str) or not content.strip():
                     # Some step-5 responses put the whole answer in the
@@ -190,17 +215,22 @@ class Judge:
                 if not isinstance(content, str) or not content.strip():
                     last = JudgeError("empty judge response")
                     continue
+                if choice.get("finish_reason") == "length":
+                    # A truncated answer cannot contain the full object; say so
+                    # instead of letting the JSON repair mask half a verdict.
+                    last = JudgeError(f"response hit the {self.config.max_tokens}-token cap")
+                    continue
                 return content
             except urllib.error.HTTPError as exc:
                 detail = exc.read().decode("utf-8", "ignore")[:300]
-                if exc.code >= 500:
+                if exc.code >= 500 or exc.code == 429:
                     last = JudgeError(f"upstream {exc.code}: {detail}")
                     continue
                 raise JudgeError(f"request rejected {exc.code}: {detail}") from exc
             except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as exc:
                 last = exc
                 continue
-        raise JudgeError(f"judge unavailable after 3 attempts: {last}")
+        raise JudgeError(f"judge unavailable after 4 attempts: {last}")
 
     @staticmethod
     def _json_object(text: str) -> dict:

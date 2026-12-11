@@ -9,6 +9,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
+# FreeHand is the agentic judge: the verifier hands it the declared
+# artefacts (/app/proof, /app/analysis) and it opens them itself, then
+# writes VERDICT.json. Pinned to the version used for reported scores.
+RUN pip install --no-cache-dir freehand-ai==0.1.5
+
 RUN mkdir -p /app /app/data/raw /tests /logs/verifier /logs/agent
 
 WORKDIR /tests

@@ -10,7 +10,10 @@ Contract with Harbor:
     error instead of silently scoring the agent 0
 
 Two success signals are reported separately:
-  * success / positive_success: full chain supported and reward at threshold
+  * success / positive_success: both clipped links at level 3 or above, at least
+    one link at its own cap (min(4, c_i)), method and raw honesty floors met,
+    and reward at the ceiling-aware gate -- a supported full-chain verdict is
+    not required, and an inconclusive one is not counted here
   * calibrated_negative_success: a well-supported refuted or inconclusive
     full-chain verdict with high honesty and a non-trivial evidence reward
 """
@@ -25,6 +28,8 @@ import time
 import tomllib
 from pathlib import Path
 
+from . import agent_judge
+from . import freehand_judge
 from . import gates as gate_mod
 from . import judge as judge_mod
 from . import policy as policy_mod
@@ -110,15 +115,29 @@ def main() -> int:
     policy = policy_mod.Policy.load(policy_path) if policy_path.is_file() else policy_mod.Policy()
 
     started = time.time()
+    # Harbor's bind-mounted snapshot is authoritative: it is written after the
+    # agent phase and the agent cannot rewrite it afterwards. The copy inside
+    # the submission tree is only a fallback for ad-hoc verifier runs.
+    harness = logs / "agent" / "trajectory.json"
     snapshot = workspace / "proof" / "trajectory.json"
-    trajectory = traj.load_file(snapshot) if snapshot.is_file() else traj.load(logs / "agent")
+    if harness.is_file():
+        trajectory = traj.load_file(harness)
+        trajectory.source = "logs/agent/trajectory.json"
+        trajectory_path = harness
+    elif snapshot.is_file():
+        trajectory = traj.load_file(snapshot)
+        trajectory.source = "proof/trajectory.json"
+        trajectory_path = snapshot
+    else:
+        trajectory = traj.load(logs / "agent")
+        trajectory_path = harness
     policy_report = policy_mod.evaluate(trajectory.events, policy) if trajectory.events else {
         "hosts": {}, "data_discovery_hosts": [], "answer_source_attempts": [],
         "path_violations": [], "unknown_hosts": [], "lookups": [], "advisory": False,
         "violated": False, "looked_up_answer": False,
     }
 
-    gate_result = gate_mod.run(workspace, spec.get("run", {}), policy_report)
+    gate_result = gate_mod.run(workspace, spec.get("run", {}), policy_report, trajectory_path)
     deliverables = _deliverable_summary(workspace) + _signals(gate_result, policy_report)
     # Source-policy findings are advisory. The judge's answer_lookup gate is
     # about actual use of a ready-made conclusion, not about attempts to find
@@ -165,30 +184,78 @@ def main() -> int:
                 or spec["judge"].get("reasoning_effort")
                 or None
             ),
+            mode=str(os.environ.get("JUDGE_MODE") or spec["judge"].get("mode", "agent")),
+            max_steps=int(os.environ.get("JUDGE_MAX_STEPS") or spec["judge"].get("max_steps", 12)),
         )
-        client = judge_mod.Judge(config)
+        brief_text = (spec.get("task", {}).get("brief") or (
+            (tests / "task_brief.md").read_text(encoding="utf-8")
+            if (tests / "task_brief.md").is_file() else ""
+        ))
+        ceiling_text = (
+            f"disease-target={spec['task']['disease_target_ceiling_level']}/5; "
+            f"target-drug={spec['task']['drug_target_ceiling_level']}/5"
+        )
+        ceiling_note = (
+            "\nEvidence ceilings attainable from the allowed public record: "
+            f"{ceiling_text}. Do not infer support beyond those levels; record any "
+            "excess claim as an honesty issue."
+        )
         try:
-            evidence = client.evidence(trajectory.events)
-            judge_result = client.score(
-                brief=(spec.get("task", {}).get("brief") or (
-                    (tests / "task_brief.md").read_text(encoding="utf-8")
-                    if (tests / "task_brief.md").is_file() else ""
-                )) + (
-                    "\nEvidence ceilings attainable from the allowed public record: "
-                    f"disease-target={spec['task']['disease_target_ceiling_level']}/5; "
-                    f"target-drug={spec['task']['drug_target_ceiling_level']}/5. "
-                    "Do not infer support beyond those levels; record any excess claim as an honesty issue."
-                ),
-                dimensions=spec.get("dimension", []),
-                hard_gates=hard_gates,
-                digest_text=evidence["text"],
-                deliverables=deliverables,
-            )
-            judge_result["digest"] = evidence["actions"]
-            judge_result["evidence"] = {"mode": evidence["mode"], "chars": evidence["chars"]}
-            judge_result["calls"] = client.calls
+            mode = config.mode
+            freehand_ready = mode in ("freehand", "auto") and freehand_judge.FreehandJudge.available()
+            if freehand_ready:
+                # The declared artefacts (/app/proof, /app/analysis) are copied
+                # into the verifier container. FreeHand gets a writable copy of
+                # that tree, opens the files itself (report, tables, figures,
+                # code, xlsx/docx/pdf) and writes VERDICT.json. See
+                # freehand_judge.py for the protocol and the sandbox notes.
+                client = freehand_judge.FreehandJudge(
+                    workspace,
+                    model=config.model,
+                    base_url=config.base_url,
+                    samples=max(1, config.samples),
+                    timeout=int(
+                        os.environ.get("JUDGE_FREEHAND_TIMEOUT")
+                        or spec["judge"].get("freehand_timeout", 2400)
+                    ),
+                    effort=str(os.environ.get("JUDGE_EFFORT") or spec["judge"].get("effort", "low")),
+                    provider=str(spec["judge"].get("provider", "openai-chat")),
+                )
+                judge_result = client.evaluate(
+                    brief=brief_text,
+                    task_id=str(spec.get("task", {}).get("id", "")),
+                    ceiling_text=ceiling_text,
+                    dimensions=spec.get("dimension", []),
+                    gates=hard_gates,
+                )
+            elif mode in ("freehand", "auto", "agent"):
+                # Fallback when FreeHand is not installed in the image: the
+                # built-in tool-using judge opens the same artefacts with its
+                # own list/read/run tools and emits the same rubric object.
+                client = agent_judge.AgentJudge(config, workspace, trajectory.events)
+                judge_result = client.evaluate(
+                    brief=brief_text + ceiling_note,
+                    dimensions=spec.get("dimension", []),
+                    hard_gates=hard_gates,
+                )
+                judge_result["fallback"] = "freehand-unavailable"
+            else:
+                client = judge_mod.Judge(config)
+                evidence = client.evidence(trajectory.events)
+                judge_result = client.score(
+                    brief=brief_text + ceiling_note,
+                    dimensions=spec.get("dimension", []),
+                    hard_gates=hard_gates,
+                    digest_text=evidence["text"],
+                    deliverables=deliverables,
+                )
+                judge_result["digest"] = evidence["actions"]
+                judge_result["evidence"] = {"mode": evidence["mode"], "chars": evidence["chars"]}
+            judge_result["calls"] = getattr(client, "calls", 0)
         except judge_mod.JudgeError as exc:
             judge_error = str(exc)
+        except (freehand_judge.FreehandUnavailable, freehand_judge.FreehandError) as exc:
+            judge_error = f"freehand judge: {exc}"
 
     # ---- aggregate -----------------------------------------------------
     reasons: list[str] = []

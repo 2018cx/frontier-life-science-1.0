@@ -28,7 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         nodejs \
         npm \
         ripgrep \
-    && npm install -g @openai/codex@0.174.0 \
+    && npm config set registry https://registry.npmmirror.com && npm install -g @openai/codex@0.174.0 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

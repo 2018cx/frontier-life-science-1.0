@@ -2,12 +2,18 @@ schema_version: 1
 
 # One job, one agent, one judge. Run from the repository root:
 #   harbor run -c bench/codex-step5.job.yaml --env-file .env
-job_name: frontier-codex-step5-v5
+job_name: frontier-codex-step5-v6
 jobs_dir: jobs
 n_attempts: 1
-# The task containers ask for 6 GB and the verifier for 4 GB; on an 8 GB
-# Docker VM only one trial fits at a time.
-n_concurrent_trials: 1
+# The 6 GB / 4 GB figures are container limits, not reservations: a live agent
+# container sits near 200 MB. Four trials in flight measured fine on the 8 GB
+# Docker VM, and the workload is API-bound, so four waves finish in hours
+# instead of a full day.
+n_concurrent_trials: 4
+# npm's default registry is not reachable from this network; the first image
+# build took over the 1200 s default. The mirror fix in the Dockerfiles is the
+# real repair, this only keeps a cold cache from looking like a hang.
+environment_build_timeout_multiplier: 6
 
 agents:
   - name: codex

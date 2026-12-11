@@ -1,0 +1,34 @@
+schema_version: 1
+
+# Re-run of the three trials that were killed when Docker Desktop quit at
+# 08:05 on 2026-12-11 (19 / 23 / 24). Everything else in
+# frontier-codex-step5-v6 is already scored; this job only fills the gap.
+#   harbor run -c bench/codex-step5-r3.job.yaml --env-file .env -y
+job_name: frontier-codex-step5-v6-r3
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 3
+environment_build_timeout_multiplier: 6
+
+agents:
+  - name: codex
+    model_name: step-5
+    base_url: https://co.air-outer.com/v1
+    kwargs:
+      disable_web_search: true
+      config:
+        model_provider: step5_http
+        model_context_window: 1000000
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          step5_http:
+            name: Step5 HTTP
+            base_url: https://co.air-outer.com/v1
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+
+tasks:
+  - path: 19-allergic-rhinitis-hrh1-chlorphenamine
+  - path: 23-hypertension-cacna1c-nifedipine
+  - path: 24-gout-xdh-allopurinol

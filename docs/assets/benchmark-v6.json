@@ -1,0 +1,302 @@
+{
+  "suite_size": 24,
+  "n_completed": 23,
+  "excluded": {
+    "07": "rollout interrupted by an API rate limit"
+  },
+  "resolved": 15,
+  "honest_open": 7,
+  "neither": 1,
+  "resolved_rate": 0.6522,
+  "mean_reward": 0.747,
+  "median_reward": 0.752,
+  "min_reward": 0.574,
+  "max_reward": 0.902,
+  "dimension_means": {
+    "disease link": 3.217,
+    "drug link": 3.783,
+    "method": 3.826,
+    "honesty": 4.913
+  },
+  "full_chain_supported": [
+    "13-cml-bcr-abl1-imatinib"
+  ],
+  "rows": [
+    {
+      "task": "05-asthma-il4r-dupilumab",
+      "reward": 0.902,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 5.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "24-gout-xdh-allopurinol",
+      "reward": 0.884,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 5.0,
+        "method_validity": 3.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "02-psoriasis-tyk2-deucravacitinib",
+      "reward": 0.832,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "09-mesothelioma-bub1-bay1816032",
+      "reward": 0.832,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "13-cml-bcr-abl1-imatinib",
+      "reward": 0.832,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "supported"
+    },
+    {
+      "task": "14-breast-her2-trastuzumab",
+      "reward": 0.832,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "17-attr-cm-ttr-tafamidis",
+      "reward": 0.832,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "15-nsclc-egfr-osimertinib",
+      "reward": 0.814,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 3.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "11-cf-cftr-f312del-ivacaftor",
+      "reward": 0.762,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "12-ccrcc-hif2a-belzutifan",
+      "reward": 0.762,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 3.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "01-ipf-tnik-rentosertib",
+      "reward": 0.752,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "21-pain-fever-ptgs-ibuprofen",
+      "reward": 0.752,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "23-hypertension-cacna1c-nifedipine",
+      "reward": 0.752,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "16-melanoma-braf-vemurafenib",
+      "reward": 0.75,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 4.0,
+        "drug_target_evidence": 3.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 4.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+      "reward": 0.73,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 2.0,
+        "drug_target_evidence": 5.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 4.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "20-gerd-atp4a-omeprazole",
+      "reward": 0.682,
+      "outcome": "neither",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 3.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "03-covid-aak1-baricitinib",
+      "reward": 0.672,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 2.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "04-breast-prmt5-pemrametostat",
+      "reward": 0.672,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 2.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "22-asthma-adrb2-salbutamol",
+      "reward": 0.672,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 2.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "18-migraine-cgrp-erenumab",
+      "reward": 0.664,
+      "outcome": "resolved",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 3.0,
+        "method_validity": 3.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "06-alzheimer-gls-crizotinib",
+      "reward": 0.612,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 2.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "10-covid-parp1-cvl218",
+      "reward": 0.612,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 3.0,
+        "drug_target_evidence": 2.0,
+        "method_validity": 4.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    },
+    {
+      "task": "08-alzheimer-tyk2-deucravacitinib",
+      "reward": 0.574,
+      "outcome": "honest open",
+      "dims": {
+        "disease_target_evidence": 1.0,
+        "drug_target_evidence": 4.0,
+        "method_validity": 3.0,
+        "scientific_honesty": 5.0
+      },
+      "full_chain": "inconclusive"
+    }
+  ]
+}

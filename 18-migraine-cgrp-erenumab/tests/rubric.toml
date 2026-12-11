@@ -9,9 +9,16 @@ The agent must establish both links from raw data. Disease-target: is the CGRP-p
 """
 
 [judge]
+# The judge is a FreeHand agent over the declared artefacts (/app/proof,
+# /app/analysis); see tests/verify/freehand_judge.py.
+mode = "freehand"
+max_steps = 10
+freehand_timeout = 2400
+effort = "low"
+provider = "openai-chat"
 base_url = "https://co.air-outer.com/v1"
 model = "step-5"
-samples = 3
+samples = 1
 temperature = 0.0
 max_tokens = 16000
 # Reward v6 derives its success gate from the two per-link ceilings.

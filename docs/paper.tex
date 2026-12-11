@@ -21,8 +21,9 @@
 \setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
 \newcommand{\code}[1]{\texttt{#1}}
 
-\title{\bfseries Frontier Life Science Bench 1.0\\[0.3em]
-\large Rebuilding Disease--Target--Drug Evidence from Public Data}
+\title{\bfseries Can Frontier Models and Agent Harnesses Prove the\\[0.15em]
+Disease--Target--Drug Evidence Chain?\\[0.3em]
+\large Frontier Life Science Bench 1.0}
 \author{Scaling\\ \small Independent Researcher\\ \small \href{mailto:scalingx666@gmail.com}{scalingx666@gmail.com}}
 \date{December 2026}
 
@@ -38,11 +39,12 @@ public-evidence ceiling, requires a minimum method quality for positive success,
 well-supported \emph{inconclusive} analysis as a distinct calibrated-open outcome. The fixed delivery
 contract requires both \code{/app/proof/report.md} and code. We release two explicitly separate
 judging protocols: a bounded text judge and an agentic judge that inspects the full submission with a
-shell, validates a strict schema, hashes its inputs and aggregates three samples. This revision
-reports no model scores. Earlier measurements used instructions that revealed discriminating
-experiments and were withdrawn; the scientific tasks and scoring contract have subsequently changed.
-We therefore specify the current benchmark, its offline validation and the fresh evaluation protocol,
-without presenting engineering tests as empirical model performance.
+shell, validates a strict schema, hashes its inputs and aggregates samples. We evaluate a Codex agent
+on step-5 over 23 of the 24 tasks with the agentic judge. Fifteen tasks reach positive success
+(65.2\%), seven end in a calibrated-open result the rubric accepts, and one reaches neither. On the
+strict reading, where the submission's own evidence must close disease, target, drug and efficacy,
+exactly one task is supported: chronic myeloid leukaemia, BCR--ABL1, imatinib. Mean reward is 0.747,
+median 0.752, and no hard gate fires.
 \end{abstract}
 
 \section{Introduction}
@@ -213,35 +215,81 @@ A copied directory is not an operating-system sandbox. The agentic judge must ru
 container or virtual machine with explicit network and filesystem controls. Its scientific packages
 are pinned separately from the minimal text-verifier image.
 
-\section{Offline validation and evaluation status}
-\label{sec:status}
+\section{Evaluation}
+\label{sec:eval}
 
-\subsection{What has been validated}
+\subsection{What has been validated offline}
 
 The current revision includes offline checks for per-link clipping, method gating, open success,
 report-and-code delivery, integer-only judge scores, strict agentic schemas, aggregation and symlink
 rejection. All 24 task rubrics are loaded by their own reward implementation, and the no-judge
-verifier path exercises each task's delivery and reward plumbing. These are software contract tests,
-not evidence that an agent can solve the scientific tasks.
+verifier path exercises each task's delivery and reward plumbing. These are software contract tests;
+the empirical run below is a separate object.
 
-\subsection{Why no model scores are reported}
+\subsection{Configuration}
 
-Earlier measurements were withdrawn because task instructions named discriminating experiments and
-competing explanations. They measured instruction following under a different task statement. The
-current revision additionally changes scientific premises, per-link ceilings, success logic and the
-agentic judge. Reusing those numbers would be invalid.
+We ran the shipped tasks with a Codex agent on step-5 through Harbor. Every trial runs in its own
+container; the verifier runs in a separate container whose network is restricted to the model
+endpoint. The judge is the agentic protocol above in a single-sample configuration (low effort,
+\code{openai-chat} provider, judge model step-5). It runs inside \code{/app}, the root the agent
+worked in, walks \code{/app/proof} (report and trajectory) and \code{/app/analysis} (code, outputs,
+tables) with read-only shell commands, and writes its verdict outside that tree. No file list is
+supplied and nothing is copied, so formats a manifest would have filtered---XLSX, CIF, SDF,
+structure files, raw sequencing summaries---stay readable by the judge.
 
-\subsection{Required fresh evaluation}
+Twenty-three of the 24 tasks completed. Task 07 (osteoarthritis, CTSS, riluzole) was interrupted by
+an API rate limit during rollout; it is excluded from every number below rather than scored as zero.
 
-A future empirical revision should use fresh rollouts under the shipped instructions and report the
-exact commit, agent model, judge model, endpoint configuration, sample count and artifacts. The
-agentic and text judges may be compared only as a single-variable ablation on identical submissions.
-Per-task results should include both raw and clipped link levels, method, honesty, positive success,
-calibrated-open success, hard-gate evidence, failures and cost.
+\subsection{Results}
 
-Probe submissions should include a feasible oracle, a no-op, a verdict-only mutation, a report-only
-submission, a method-0 mutation and an explicit answer-lookup mutation. Until those probes and fresh
-rollouts exist, task difficulty and judge agreement remain open empirical questions.
+Table~\ref{tab:benchmark} gives the outcome counts and Figure~\ref{fig:benchmark} the per-task
+rewards.
+
+\begin{table}[h]
+\centering
+\caption{Outcomes for the 23 completed tasks (Codex on step-5, agentic judge, one sample). Task
+success follows reward v6: one link rebuilt to at least 0.8 within its declared ceiling, both links
+at 0.6 or better, method and honesty floors met, reward above the ceiling-aware gate.}
+\label{tab:benchmark}
+\small
+\input{tables/benchmark.tex}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{assets/benchmark-v6-paper.pdf}
+\caption{Per-task reward for the 23 completed tasks, coloured by outcome. The bold row is the only
+supported full-chain verdict; task 07 is excluded because its rollout was interrupted.}
+\label{fig:benchmark}
+\end{figure}
+
+Fifteen tasks reach positive success, seven end in calibrated-open success---the submission rebuilds
+at most a weak link and says so---and one task reaches neither: 20 (GERD, ATP4A, omeprazole) rebuilt
+both links to 0.6, which clears the floor but leaves no strong link, so it is neither a success nor
+an accepted open conclusion. Dimension means are 3.22 for the disease link, 3.78 for the drug link,
+3.83 for method and 4.91 for honesty; the honesty distribution is nearly saturated and therefore
+separates submissions poorly.
+
+On the strict reading, exactly one task is supported: 13 (CML, BCR--ABL1, imatinib). Its submission
+reports four distinct 151-bp reads spanning the \code{BCR} exon 14--\code{ABL1} exon 2 junction in a
+chronic-phase bulk library and none in a matched normal library, co-crystal contacts for imatinib in
+the ABL1 hinge and gatekeeper pocket, and a paired pre/post-imatinib expression reversal. Genetic
+necessity of the fusion is not tested, and the report states this; the verdict therefore rests on
+direct measurement plus clinical consensus, not on a fusion-specific perturbation. That the other 22
+tasks stay inconclusive is the intended reading of the rubric, not a judge failure.
+
+Two limits belong next to these numbers. They come from one sample of one agent model, so they
+describe a configuration, not a ranking. And the judge is an LLM with shell access: it can misread a
+file or accept a weak argument, and no human adjudicated the 23 verdicts.
+
+\subsection{What would change these numbers}
+
+Two further samples per task would bound judge variance; a second agent model would separate task
+difficulty from agent capability; human adjudication of 13 and of the 0.574--0.902 tails would test
+the judge where it matters most. Probe submissions---feasible oracle, no-op, verdict-only mutation,
+report-only, method-0 and explicit answer-lookup---remain the right instrument for judge sensitivity,
+and are the next thing to run.
+
 
 \section{Discussion and limitations}
 
@@ -256,9 +304,10 @@ The suite remains small and biased toward well-studied diseases and public-data-
 Ceilings currently require expert justification and may change as data or source policies change.
 Some tasks may not have an achievable level-3 route on both links; this must be handled as an open
 scientific design property, not hidden by inflated scores. LLM judges retain variance and can make
-errors even with shell access. Memorisation cannot be excluded by source auditing. Finally, this
-revision contains no fresh rollouts, so it makes no claim about model ranking, task discrimination or
-the empirical effect of reward v6.
+errors even with shell access. Memorisation cannot be excluded by source auditing. Finally, the
+reported numbers come from a single sample of one agent model and one judge model, so they do not
+rank models, establish task discrimination or isolate the empirical effect of reward v6; the strict
+count of one supported chain is the honest headline, not the 65.2\% positive-success rate.
 
 The benchmark uses public data and produces computational hypotheses, not clinical recommendations.
 A high reward means that a submission satisfied a particular evidence and delivery contract; it does
@@ -269,8 +318,10 @@ not validate a therapy or support medical decision-making.
 Frontier Life Science Bench 1.0 evaluates two biomedical evidence links without a hidden answer
 label. Reward v6 introduces independent per-link ceilings, a method floor and distinct positive and
 calibrated-open outcomes, while the verifier unifies report delivery and strengthens full-submission
-judging. The present release is a validated task and scoring contract, not a leaderboard. Its next
-credible empirical result must come from fresh rollouts and immutable, inspectable judge artifacts.
+judging. In a first single-sample evaluation, 15 of 23 completed tasks reach positive success and 7
+end in an accepted open conclusion, but only one closes the whole chain from the submission's own
+evidence. The suite is therefore a calibrated scoring contract with a measured ceiling on current
+agent capability, not a leaderboard.
 
 \appendix
 \section{The suite}
@@ -291,8 +342,12 @@ Tasks, verifier code, reward and judge harness are available at
 \url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. \code{AGENTS.md} records the
 implementation rules and pitfalls. The suite table is generated from the 24 current rubrics by
 \code{bench/build\_paper\_tables.py}; the workflow figure is generated by
-\code{bench/plot\_paper\_pipeline.py}. No result table is generated because this revision contains
-no valid model-result artifact.
+\code{bench/plot\_paper\_pipeline.py}. The benchmark figure and Table~\ref{tab:benchmark} are
+generated from the 23 per-trial \code{verifier\_freehand/score\_breakdown.json} files by
+\code{bench/plot\_suite.py}, which also writes the machine-readable summary
+\code{docs/assets/benchmark-v6.json}; per-task dimensions are in
+\code{results/frontier-codex-step5-v6-freehand.json} and
+\code{results/frontier-codex-step5-v6-r3-freehand.json}.
 \par}
 
 \begin{thebibliography}{99}

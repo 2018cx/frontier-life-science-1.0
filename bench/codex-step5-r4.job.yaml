@@ -1,0 +1,33 @@
+schema_version: 1
+
+# Fill the last gap in frontier-codex-step5-v6: task 07 was scored
+# reward_valid=false because codex exec was interrupted by a Step-5 429
+# (ApiRateLimitError) at 2026-12-11 ~02:00. Single trial, one at a time, so
+# the rate limit is not hit again.
+#   harbor run -c bench/codex-step5-r4.job.yaml --env-file .env -y
+job_name: frontier-codex-step5-v6-r4
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 1
+environment_build_timeout_multiplier: 6
+
+agents:
+  - name: codex
+    model_name: step-5
+    base_url: https://co.air-outer.com/v1
+    kwargs:
+      disable_web_search: true
+      config:
+        model_provider: step5_http
+        model_context_window: 1000000
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          step5_http:
+            name: Step5 HTTP
+            base_url: https://co.air-outer.com/v1
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+
+tasks:
+  - path: 07-osteoarthritis-ctss-riluzole
