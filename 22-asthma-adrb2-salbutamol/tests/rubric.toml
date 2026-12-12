@@ -2,8 +2,6 @@
 id = "22-asthma-adrb2-salbutamol"
 title = "ADRB2 in Asthma (acute bronchospasm) and salbutamol engagement"
 pair = { disease = "Asthma (acute bronchospasm)", target = "ADRB2", drug = "salbutamol" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 4
 brief = """
 The agent must establish both links from raw data. Disease-target: is beta-2 signalling causal for relaxation, shown with a functional contraction-relaxation readout? Target-drug: are partial agonism and beta-1/beta-2 selectivity argued quantitatively at therapeutic exposure? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A binding affinity is not a functional potency.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

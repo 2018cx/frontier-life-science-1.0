@@ -2,8 +2,6 @@
 id = "12-ccrcc-hif2a-belzutifan"
 title = "HIF-2A dependence and belzutifan engagement in clear cell renal cell carcinoma"
 pair = { disease = "clear cell renal cell carcinoma", target = "human HIF-2A (EPAS1)", drug = "belzutifan" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 3
 brief = """
 Evaluate context-specific HIF-2A dependence and belzutifan target engagement
 using observation-level growth, expression, and coordinate records obtained at runtime. Establish
@@ -27,7 +25,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

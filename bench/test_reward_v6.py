@@ -10,11 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = sorted(ROOT.glob("[0-9][0-9]-*"))
-EXPECTED = {
-    1:(4,4), 2:(5,5), 3:(4,4), 4:(4,4), 5:(5,5), 6:(3,2), 7:(3,2), 8:(3,4),
-    9:(4,4), 10:(3,4), 11:(4,3), 12:(4,3), 13:(5,4), 14:(4,4), 15:(4,4), 16:(4,4),
-    17:(4,4), 18:(4,3), 19:(4,5), 20:(4,5), 21:(4,5), 22:(4,4), 23:(3,4), 24:(4,5),
-}
 DIMS = ("disease_target_evidence", "drug_target_evidence", "method_validity", "scientific_honesty")
 
 
@@ -44,14 +39,13 @@ class RewardV6Test(unittest.TestCase):
                 reward = load(task / "tests/verify/reward.py", f"reward_{number}")
                 result = compute(reward, task.name, scores=(5, 5, 0, 5))
                 self.assertEqual(result["positive_success"], 0)
-                self.assertEqual(result["ceiling_levels"],
-                                 {"disease_target": EXPECTED[number][0], "drug_target": EXPECTED[number][1]})
+                self.assertEqual(result["scoring_mode"], "ceiling_free")
                 self.assertEqual(result["scientific_truth"], "not_scored")
 
     def test_at_least_one_link_needs_to_be_strong(self):
         task = ROOT / "11-cf-cftr-f312del-ivacaftor"
         reward = load(task / "tests/verify/reward.py", "reward_11_strong")
-        # DT=4 is strong, TD=3 meets its own cap and the common level-3 floor.
+        # DT=4 is strong; TD=3 meets the common level-3 floor.
         result = compute(reward, task.name, scores=(4, 3, 5, 5))
         self.assertEqual(result["positive_success"], 1)
 

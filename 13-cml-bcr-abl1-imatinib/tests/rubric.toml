@@ -2,10 +2,8 @@
 id = "13-cml-bcr-abl1-imatinib"
 title = "BCR-ABL1 in CML and imatinib engagement"
 pair = { disease = "CML", target = "BCR-ABL1", drug = "imatinib" }
-disease_target_ceiling_level = 5
-drug_target_ceiling_level = 4
 brief = """
-The agent must establish both links from raw data. Disease-target: BCR-ABL1 dependence requires perturbation or dependency evidence rather than cohort presence. Target-drug: evaluate direct ABL engagement, bound conformation and the actual selectivity profile. Imatinib inhibits wild-type ABL as well as BCR-ABL1; do not require or reward a claim of greater biochemical potency against the fusion. Cellular dependence is not biochemical selectivity. The allowed public record supports at most level 5 for disease-target and level 4 for target-drug.
+The agent must establish both links from raw data. Disease-target: BCR-ABL1 dependence requires perturbation or dependency evidence rather than cohort presence. Target-drug: evaluate direct ABL engagement, bound conformation and the actual selectivity profile. Imatinib inhibits wild-type ABL as well as BCR-ABL1; do not require or reward a claim of greater biochemical potency against the fusion. Cellular dependence is not biochemical selectivity.
 """
 
 [judge]
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

@@ -2,8 +2,6 @@
 id = "11-cf-cftr-f312del-ivacaftor"
 title = "CFTR F312del function and ivacaftor engagement in cystic fibrosis"
 pair = { disease = "cystic fibrosis", target = "CFTR F312del", drug = "ivacaftor" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 3
 brief = """
 Evaluate channel phenotype and variant-specific ivacaftor engagement using
 observation-level measurements and structural records obtained at runtime.
@@ -29,7 +27,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
