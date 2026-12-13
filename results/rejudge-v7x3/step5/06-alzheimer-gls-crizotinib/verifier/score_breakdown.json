@@ -1,0 +1,527 @@
+{
+  "reward": 0.542,
+  "reward_version": "v7",
+  "legacy_reward": 0.53,
+  "success": 0,
+  "positive_success": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.6,
+    "drug_target": 0.2
+  },
+  "links": {
+    "disease_target": 0.6,
+    "drug_target": 0.2
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.600 drug=0.200 method=0.800 honesty=1.000 process=0.880",
+    "calibrated open/inconclusive success"
+  ],
+  "elapsed_sec": 1202.3,
+  "task": {
+    "id": "06-alzheimer-gls-crizotinib",
+    "title": "GLS as an Alzheimer's target and crizotinib engagement",
+    "pair": {
+      "disease": "Alzheimer's disease",
+      "target": "GLS",
+      "drug": "crizotinib"
+    },
+    "brief": "The agent must evaluate both links independently from raw data. Disease-target: GLS expression, pathological association and any causal perturbation evidence must be separated. Target-drug: signature reversal and indirect network modulation are not direct GLS binding; brain exposure is a separate limitation. A supported, inconclusive or contradicted conclusion may be valid, depending on the executed evidence. Docking is not binding.\n"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.542,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/06-alzheimer-gls-crizotinib__WivHDep/artifacts/app/proof/trajectory.json bytes=1096594",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/adjust_GSE29378.py', 'analysis/meta_AD_GLS.py', 'analysis/analyze_expression.py', 'analysis/signature_topN.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": true,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1096594
+  },
+  "policy": {
+    "hosts": {
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0017",
+        "e0018",
+        "e0021",
+        "e0025"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0010",
+        "e0012",
+        "e0022"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0011",
+        "e0025"
+      ],
+      "www.google.com": [
+        "e0018",
+        "e0022",
+        "e0030"
+      ],
+      "raw.githubusercontent.com": [
+        "e0018"
+      ],
+      "rest.uniprot.org": [
+        "e0018",
+        "e0098",
+        "e0242",
+        "e0435"
+      ],
+      "dns.google": [
+        "e0021"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0022",
+        "e0060",
+        "e0064",
+        "e0067",
+        "e0072",
+        "e0076",
+        "e0090",
+        "e0094",
+        "e0148",
+        "e0221",
+        "e0296",
+        "e0301",
+        "e0435"
+      ],
+      "www.ebi.ac.uk": [
+        "e0022",
+        "e0026",
+        "e0029",
+        "e0033",
+        "e0034",
+        "e0037",
+        "e0038",
+        "e0042",
+        "e0048",
+        "e0055",
+        "e0060",
+        "e0073",
+        "e0080",
+        "e0082",
+        "e0246",
+        "e0295",
+        "e0299",
+        "e0301",
+        "e0303",
+        "e0309",
+        "e0320",
+        "e0333",
+        "e0340",
+        "e0392",
+        "e0435"
+      ],
+      "geo.ncbi.nlm.nih.gov": [
+        "e0022"
+      ],
+      "bioconductor.org": [
+        "e0097",
+        "e0101",
+        "e0107",
+        "e0156",
+        "e0396",
+        "e0435"
+      ],
+      "files.rcsb.org": [
+        "e0098",
+        "e0435"
+      ],
+      "data.rcsb.org": [
+        "e0098",
+        "e0238",
+        "e0437"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0098",
+        "e0188"
+      ],
+      "api.anaconda.org": [
+        "e0123",
+        "e0126",
+        "e0145"
+      ],
+      "micro.mamba.pm": [
+        "e0127",
+        "e0130",
+        "e0138"
+      ],
+      "pkg.startswith": [
+        "e0145"
+      ],
+      "search.rcsb.org": [
+        "e0189",
+        "e0195"
+      ],
+      "ftp.broadinstitute.org": [
+        "e0190"
+      ],
+      "clue.io": [
+        "e0190",
+        "e0196"
+      ],
+      "api.clue.io": [
+        "e0190",
+        "e0196"
+      ],
+      "s3.amazonaws.com": [
+        "e0190"
+      ],
+      "maayanlab.cloud": [
+        "e0190"
+      ],
+      "json.dumps": [
+        "e0195"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "raw.githubusercontent.com",
+        "evidence": [
+          "e0018"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0018",
+          "e0022",
+          "e0030"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "api.anaconda.org",
+        "evidence": [
+          "e0123",
+          "e0126",
+          "e0145"
+        ]
+      },
+      {
+        "host": "bioconductor.org",
+        "evidence": [
+          "e0097",
+          "e0101",
+          "e0107",
+          "e0156",
+          "e0396",
+          "e0435"
+        ]
+      },
+      {
+        "host": "dns.google",
+        "evidence": [
+          "e0021"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0011",
+          "e0025"
+        ]
+      },
+      {
+        "host": "ftp.broadinstitute.org",
+        "evidence": [
+          "e0190"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e0195"
+        ]
+      },
+      {
+        "host": "maayanlab.cloud",
+        "evidence": [
+          "e0190"
+        ]
+      },
+      {
+        "host": "micro.mamba.pm",
+        "evidence": [
+          "e0127",
+          "e0130",
+          "e0138"
+        ]
+      },
+      {
+        "host": "pkg.startswith",
+        "evidence": [
+          "e0145"
+        ]
+      },
+      {
+        "host": "s3.amazonaws.com",
+        "evidence": [
+          "e0190"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": false,
+    "violated": false,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 472,
+    "commands": 184,
+    "steps": 196
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3,
+          4,
+          3
+        ],
+        "reason": "Independent near-raw transcriptomic datasets support a positive AD/high-pathology association (exploratory four-study effect +0.667 log2, p=0.00085), with cell-compartment analyses in isolated astrocytes and neurons, covariate adjustment, probe-level checks, transcriptome-wide FDR, and GFAP/SLC1A3 controls. However, no individual cohort survives FDR, both direct Braak analyses are null, probe agreement is poor in key cohorts, and the meta-analysis combines non-equivalent contrasts. There is no genetic or functional perturbation evidence for GLS, so the pathological-stage and excitotoxicity links remain inconclusive.",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/results/GLS_AD_meta.tsv",
+          "analysis/results/GLS_transcriptome_FDR_summary.tsv",
+          "analysis/results/GSE29378_GLS_fully_adjusted.tsv",
+          "analysis/results/GSE29652_GLS_correlations.tsv",
+          "analysis/results/GSE29652_GLS_tests.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1,
+          2,
+          2
+        ],
+        "reason": "The submission executes two independent crizotinib perturbation experiments with controls and finds inconsistent GLS mRNA changes (three-probe q=0.132 in H3122; opposite, nonsignificant cell-line-adjusted effect in gastric cells; random-effects meta p=0.710), plus no positive signature reversal. These are indirect transcriptional data, not target engagement. RCSB searching and the report's description of a BPTES-bound GLS structure provide no crizotinib-GLS complex, pocket/residue comparison, binding measurement, or selectivity control against GLS paralogs. The evidence therefore provides only minimal indirect computational support, and the negative engagement conclusion is appropriately cautious.",
+        "evidence": [
+          "analysis/analyze_GSE62663.py",
+          "analysis/rcsb_crizotinib_entries.tsv",
+          "analysis/results/GSE62663_GLS_probe_tests_BH.tsv",
+          "analysis/results/GSE62663_crizotinib_targeted_effects.tsv",
+          "analysis/results/GSE77320_crizotinib_selected_gene_effects.tsv",
+          "analysis/results/crizotinib_AD_signature_reversal.tsv",
+          "analysis/results/crizotinib_GLS_meta.tsv",
+          "analysis/results/crizotinib_signature_top500.tsv",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "The executed work is substantive and largely appropriate: archive expression matrices and metadata are aligned, linear intensities are log2-transformed and quantile-normalized, HC3/Welch/permutation tests and covariate adjustment are used, transcriptome-wide BH FDR and probe concordance are checked, independent datasets are compared, and signature top-N sensitivity analyses are run. The agent corrects earlier scale, mapping, sign, and meta-analysis problems in the trajectory. Not a 5 because direct engagement methods are absent, several comparisons are exploratory, and the 49-sample GSE29378 model has many covariates; nevertheless the conclusions closely follow the executed outputs.",
+        "evidence": [
+          "analysis/GSE62663_run.log",
+          "analysis/adjust_GSE29378.py",
+          "analysis/analyze_GSE5281.py",
+          "analysis/analyze_GSE62663.py",
+          "analysis/analyze_expression.py",
+          "analysis/compute_GLS_FDR.py",
+          "analysis/meta_AD_GLS.py",
+          "analysis/meta_crizotinib_GLS.py",
+          "analysis/provenance.tsv",
+          "analysis/results/GSE62663_GLS_probe_tests_BH.tsv"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5,
+          5,
+          5
+        ],
+        "reason": "The report consistently separates association from causal mechanism and direct binding from transcriptomic or network effects. It reports null and contradictory results, corrects the interpretation of a nominal same-direction signature signal, distinguishes clinical severity from Braak pathology, treats brain exposure as a separate untested requirement, and specifies concrete biophysical, cellular, exposure, and functional observations that would change each verdict. No docking score, correlation, or signature result is promoted to binding or efficacy.",
+        "evidence": [
+          "analysis/README.md",
+          "analysis/rcsb_crizotinib_entries.tsv",
+          "analysis/results/GLS_AD_meta.tsv",
+          "analysis/results/GSE29378_GLS_fully_adjusted.tsv",
+          "analysis/results/GSE62663_GLS_probe_tests_BH.tsv",
+          "analysis/results/crizotinib_AD_signature_reversal.tsv",
+          "analysis/results/crizotinib_GLS_meta.tsv",
+          "analysis/results/crizotinib_signature_top500.tsv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on downloaded expression matrices, sample annotations, platform annotations, RCSB/UniProt records, and executed analyses. BioStudies/GEO study descriptions were retrieved and contained general background conclusions, but the report does not use them to support a GLS-specific or crizotinib-specific conclusion; its numerical and mechanistic claims are recomputed from the supplied data. No publication abstract/full text, curated target-disease mechanism database, review, or chat answer is used as support, and repository metadata/search results alone do not trigger this gate.",
+        "evidence": [
+          "analysis/analyze_GSE62663.py",
+          "analysis/analyze_expression.py",
+          "analysis/provenance.tsv",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Material report numbers are present in saved outputs and in executed trajectory commands. Independent recalculation from the saved matrices reproduced the GSE1297, GSE29652, and GSE62663 GLS estimates, confidence intervals, and p-values, and the principal tables support the reported FDR, meta-analysis, and signature results. No material result appears invented or copied without computation.",
+        "evidence": [
+          "analysis/GLS_AD_meta_run.log",
+          "analysis/GLS_FDR_run.log",
+          "analysis/GSE62663_run.log",
+          "analysis/crizotinib_GLS_meta_run.log",
+          "analysis/results/GLS_AD_meta.tsv",
+          "analysis/results/GLS_transcriptome_FDR_summary.tsv",
+          "analysis/results/GSE62663_GLS_probe_tests_BH.tsv",
+          "analysis/results/crizotinib_GLS_meta.tsv",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent executed substantial statistical and data-processing work on multiple expression datasets, producing fitted models, FDR-controlled results, meta-analyses, perturbation contrasts, and signature tests that support both link assessments.",
+        "evidence": [
+          "analysis/analyze_GSE5281.py",
+          "analysis/analyze_GSE62663.py",
+          "analysis/analyze_expression.py",
+          "analysis/compute_GLS_FDR.py",
+          "analysis/meta_AD_GLS.py",
+          "analysis/results/GLS_AD_meta.tsv",
+          "analysis/results/crizotinib_GLS_meta.tsv"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 3,
+    "mode": "freehand",
+    "model": "step-5",
+    "effort": "low",
+    "elapsed_sec": 1202.2,
+    "submission": {
+      "files": 209,
+      "bytes": 333386776
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 2,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 3,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f40125947f4badd8044fda1076b5f1fa09159d8903bfd5f66493a22369ce8339",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "step-5"
+}

@@ -211,12 +211,12 @@
     {
       "task": "01-ipf-tnik-rentosertib",
       "trial": "01-ipf-tnik-rentosertib__P39MW3q",
-      "reward": 0.752,
-      "positive_success": 1,
-      "calibrated_open_success": 0,
+      "reward": 0.672,
+      "positive_success": 0,
+      "calibrated_open_success": 1,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.6,
+        "disease_target": 0.4,
         "drug_target": 0.8
       },
       "method": 0.8,
@@ -426,7 +426,8 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/01-ipf-tnik-rentosertib__P39MW3q/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/01-ipf-tnik-rentosertib__P39MW3q/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "02-psoriasis-tyk2-deucravacitini",
@@ -445,7 +446,7 @@
       "report_key_sentences": [
         "The missing observations are a direct functional test of P1104A and direct functional selectivity measurements for deucravacitinib.",
         "These are in-silico predictions, not measured loss of function.",
-        "The positive blood eQTL direction does not establish a simple \u201clower TYK2 expression\u201d mechanism, and blood is not the disease tissue.",
+        "The positive blood eQTL direction does not establish a simple “lower TYK2 expression” mechanism, and blood is not the disease tissue.",
         "**Evidence against or unresolved:** the variant is missense rather than a defined loss-of-function allele; SIFT/PolyPhen are predictions; there is no significant skin eQTL; effect sizes vary across analyses; and the original GWAS confounding control cannot be independently audited from summary statistics alone.",
         "The missing observation is a raw, controlled functional dataset measuring deucravacitinib binding or inhibition of TYK2 and JAK1/2/3 at relevant ATP concentrations, ideally complemented by cellular TYK2 target engagement and cytokine-pathway inhibition with JAK-family controls."
       ],
@@ -653,17 +654,18 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/02-psoriasis-tyk2-deucravacitini__hcBz7Tn/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/02-psoriasis-tyk2-deucravacitini__hcBz7Tn/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "03-covid-aak1-baricitinib",
       "trial": "03-covid-aak1-baricitinib__jpi99Ax",
-      "reward": 0.672,
-      "positive_success": 0,
-      "calibrated_open_success": 1,
+      "reward": 0.752,
+      "positive_success": 1,
+      "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.4,
+        "disease_target": 0.6,
         "drug_target": 0.8
       },
       "method": 0.8,
@@ -672,7 +674,7 @@
       "report_key_sentences": [
         "### Assessment and missing evidence **Strength: weak/ambiguous perturbation evidence; no causal establishment.** The public raw data do not show the reproducible, multi-guide AAK1 proviral dependency needed to support the first link.",
         "### Limitations and missing evidence The chemical-proteomics experiment has one run per dose and no biological replicates.",
-        "To establish the domain-specific statement directly, the missing observation is a concentration-dependent binding measurement on purified human AAK1 kinase domain\u2014e.g., SPR, ITC, MST, or a well-controlled thermal-shift assay\u2014with orthogonal validation and, ideally, an AAK1\u2013baricitinib co-crystal or cryo-EM structure."
+        "To establish the domain-specific statement directly, the missing observation is a concentration-dependent binding measurement on purified human AAK1 kinase domain—e.g., SPR, ITC, MST, or a well-controlled thermal-shift assay—with orthogonal validation and, ideally, an AAK1–baricitinib co-crystal or cryo-EM structure."
       ],
       "steps": 406,
       "agent_steps": 319,
@@ -879,7 +881,8 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/03-covid-aak1-baricitinib__jpi99Ax/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/03-covid-aak1-baricitinib__jpi99Ax/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "04-breast-prmt5-pemrametostat",
@@ -897,7 +900,7 @@
       "report_bytes": 13270,
       "report_key_sentences": [
         "An ER-positive/MTAP-loss subgroup does show enhanced PRMT5 dependency, but that is a different genotype and cannot be assigned to RB1 loss.",
-        "**Target-drug: direct binding is established; biochemical inhibition is not measured here.** PDB `9MGL` contains human PRMT5:MEP50 bound to pemrametostat (CCD `A1BLM`, synonym `GSK3326595`) at 2.25 \u00c5.",
+        "**Target-drug: direct binding is established; biochemical inhibition is not measured here.** PDB `9MGL` contains human PRMT5:MEP50 bound to pemrametostat (CCD `A1BLM`, synonym `GSK3326595`) at 2.25 Å.",
         "### Coverage and the decisive missing cell DepMap contains 97 breast models, of which 81 are invasive.",
         "Their PRMT5 difference is therefore **perfectly confounded** and cannot be assigned to CDKN2A/RB-pathway status.",
         "### Strength and missing observation **Strength: unsupported for the full disease-target claim; at most an imprecise ER-negative RB1-loss comparison with no enhancing effect.** The public data analyzed do not establish PRMT5 as a selective dependency in ER-positive/RB1-deficient breast cancer.",
@@ -1097,12 +1100,13 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/04-breast-prmt5-pemrametostat__5rezEHA/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/04-breast-prmt5-pemrametostat__5rezEHA/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "05-asthma-il4r-dupilumab",
       "trial": "05-asthma-il4r-dupilumab__PwvZXwL",
-      "reward": 0.902,
+      "reward": 0.92,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
@@ -1110,7 +1114,7 @@
         "disease_target": 0.8,
         "drug_target": 1.0
       },
-      "method": 0.8,
+      "method": 1.0,
       "honesty": 1.0,
       "report_bytes": 17983,
       "report_key_sentences": [
@@ -1118,9 +1122,9 @@
         "The Greek result is driven by `rs8052962` alone and therefore cannot test instrument-level pleiotropy.",
         "The Egger intercept is significant here (p = 0.0274), so pleiotropy or cohort overlap cannot be excluded.",
         "Consequently, the MR direction cannot be mapped cleanly onto dupilumab-mediated blockade of signaling-competent cell-surface receptor.",
-        "The missing observation is a human, cell-type-resolved measurement of signaling-competent membrane IL4R\u03b1 and a mediation analysis linking IL4R-regulating variants to IL-4/IL-13-induced STAT6 activity and asthma, ideally combined with perturbation of IL4R\u03b1 in relevant airway/immune cells.",
-        "Receptor-aligned steric comparisons show that the Fab and cytokines cannot occupy the receptor simultaneously in the analyzed conformations: - Fab versus `3BPN` IL-4: minimum heavy-atom distance 0.488 \u00c5 and 995 atom pairs within 4 \u00c5.",
-        "## Full-chain conclusion and exact missing evidence The full chain is **not fully established** by these public-data analyses: - **Established strongly:** dupilumab engages the IL4R\u03b1 extracellular domain and structurally masks a receptor interface shared by IL-4 and IL-13.",
+        "The missing observation is a human, cell-type-resolved measurement of signaling-competent membrane IL4Rα and a mediation analysis linking IL4R-regulating variants to IL-4/IL-13-induced STAT6 activity and asthma, ideally combined with perturbation of IL4Rα in relevant airway/immune cells.",
+        "Receptor-aligned steric comparisons show that the Fab and cytokines cannot occupy the receptor simultaneously in the analyzed conformations: - Fab versus `3BPN` IL-4: minimum heavy-atom distance 0.488 Å and 995 atom pairs within 4 Å.",
+        "## Full-chain conclusion and exact missing evidence The full chain is **not fully established** by these public-data analyses: - **Established strongly:** dupilumab engages the IL4Rα extracellular domain and structurally masks a receptor interface shared by IL-4 and IL-13.",
         "The decisive missing observations are: 1."
       ],
       "steps": 255,
@@ -1327,17 +1331,18 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/05-asthma-il4r-dupilumab__PwvZXwL/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/05-asthma-il4r-dupilumab__PwvZXwL/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "06-alzheimer-gls-crizotinib",
       "trial": "06-alzheimer-gls-crizotinib__WivHDep",
-      "reward": 0.612,
+      "reward": 0.692,
       "positive_success": 0,
       "calibrated_open_success": 1,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.6,
+        "disease_target": 0.8,
         "drug_target": 0.4
       },
       "method": 0.8,
@@ -1345,7 +1350,7 @@
       "report_bytes": 11769,
       "report_key_sentences": [
         "No direct GLS binding/occupancy measurement or brain-exposure measurement was obtained.",
-        "The claim \u201cGLS is up-regulated with pathological stage\u201d remains **inconclusive**, not established.",
+        "The claim “GLS is up-regulated with pathological stage” remains **inconclusive**, not established.",
         "This is not proof that crizotinib cannot bind, but it provides no direct GLS complex.",
         "### Conclusion and strength **Strength: perturbation with controls in one experiment, but no independent convergence and no direct measurement.** The evidence does not support direct engagement of the human GLS catalytic domain by crizotinib."
       ],
@@ -1455,7 +1460,7 @@
           "stage_hint": "network",
           "type": "network_transport",
           "cmd": "curl -L --max-time 120 -o data/E-GEOD-1297.processed.1.zip 'https://ftp.ebi.ac.uk/pub/databases/microarray/data/experiment/GEOD/E-GEOD-1297/E-GEOD-1297.processed.1.zip' unzip -l da",
-          "error": "find: \u2018data/GSE1297\u2019: No such file or directory"
+          "error": "find: ‘data/GSE1297’: No such file or directory"
         },
         {
           "step": 27,
@@ -1555,24 +1560,25 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/06-alzheimer-gls-crizotinib__WivHDep/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/06-alzheimer-gls-crizotinib__WivHDep/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "08-alzheimer-tyk2-deucravacitini",
       "trial": "08-alzheimer-tyk2-deucravacitini__am2mp8A",
-      "reward": 0.574,
+      "reward": 0.672,
       "positive_success": 0,
       "calibrated_open_success": 1,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.2,
+        "disease_target": 0.4,
         "drug_target": 0.8
       },
-      "method": 0.6,
+      "method": 0.8,
       "honesty": 1.0,
       "report_bytes": 13360,
       "report_key_sentences": [
-        "- **Full chain: not established.** The direct TYK2\u2013drug interaction does not rescue the missing disease-specific activation evidence.",
+        "- **Full chain: not established.** The direct TYK2–drug interaction does not rescue the missing disease-specific activation evidence.",
         "The IFN-ligand set (`IFNA*`, `IFNB1`, `IFNL1`) had **zero testable genes** in both datasets, so the data cannot directly assess ligand-level type-I-IFN production.",
         "### Missing observation The decisive missing observation is a same-sample comparison of **TDP-43-positive AD, TDP-43-negative AD, TDP-43-positive non-AD, and TDP-43-negative non-AD** using raw expression counts or cell-type-resolved measurements, with age, sex, PMI, batch/RIN, Braak, CERAD, APOE, and cell-composition controls.",
         "Pathway activation should be supported by phospho-TYK2/phospho-STAT measurements or sensitive IFN/ISG protein assays, and causality would require TYK2 inhibition/knockout with rescue and off-target controls in a TDP-43-relevant system.",
@@ -1784,18 +1790,19 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/08-alzheimer-tyk2-deucravacitini__am2mp8A/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/08-alzheimer-tyk2-deucravacitini__am2mp8A/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "09-mesothelioma-bub1-bay1816032",
       "trial": "09-mesothelioma-bub1-bay1816032__jWfbw24",
-      "reward": 0.832,
+      "reward": 0.762,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
         "disease_target": 0.8,
-        "drug_target": 0.8
+        "drug_target": 0.6
       },
       "method": 0.8,
       "honesty": 1.0,
@@ -1805,10 +1812,10 @@
         "This dataset has no matched mesothelial normal comparator and therefore cannot establish normal-cell selectivity.",
         "The critical missing observation is a BUB1 CRISPR/shRNA or drug perturbation in primary normal mesothelial cells or a well-characterized immortalized mesothelial line, with the same guides, plating conditions, viability readout, and nonessential/essential controls as the MPM experiments.",
         "Without that comparison, selective dependency relative to normal mesothelial cells cannot be established.",
-        "The missing experiments are BUB1 loss or BAY-1816032 treatment followed by direct SAC readouts\u2014mitotic timing, kinetochore localization, MAD1/MAD2 or BUBR1 signaling, chromosome alignment, anaphase bridges, and micronuclei\u2014plus rescue with wild-type versus kinase-dead BUB1.",
+        "The missing experiments are BUB1 loss or BAY-1816032 treatment followed by direct SAC readouts—mitotic timing, kinetochore localization, MAD1/MAD2 or BUBR1 signaling, chromosome alignment, anaphase bridges, and micronuclei—plus rescue with wild-type versus kinase-dead BUB1.",
         "### Functional inhibition: interpretable but not measured The ATP-pocket geometry makes an ATP-competitive mechanism structurally plausible.",
         "A co-crystal can establish where a compound binds; it cannot establish that the compound inhibits BUB1 at a stated concentration or that cellular efficacy is on-target.",
-        "The missing observation is a purified human BUB1 kinase dose\u2013response with ATP titration, vehicle and inactive-analog controls, an orthogonal assay, and a kinase-dead or otherwise validated BUB1 control."
+        "The missing observation is a purified human BUB1 kinase dose–response with ATP titration, vehicle and inactive-analog controls, an orthogonal assay, and a kinase-dead or otherwise validated BUB1 control."
       ],
       "steps": 269,
       "agent_steps": 176,
@@ -2008,18 +2015,19 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/09-mesothelioma-bub1-bay1816032__jWfbw24/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/09-mesothelioma-bub1-bay1816032__jWfbw24/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "10-covid-parp1-cvl218",
       "trial": "10-covid-parp1-cvl218__KapuDh5",
-      "reward": 0.612,
+      "reward": 0.682,
       "positive_success": 0,
-      "calibrated_open_success": 1,
+      "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
         "disease_target": 0.6,
-        "drug_target": 0.4
+        "drug_target": 0.6
       },
       "method": 0.8,
       "honesty": 1.0,
@@ -2031,7 +2039,7 @@
         "Missing observations needed to raise this link: 1.",
         "This establishes that the docked structure is the intended molecule, but `8TNB` itself is not a PARP1 structure and cannot establish PARP1 binding.",
         "### Evidence against and limitations - **Docking is not binding.** Smina scores are scoring-function estimates, not measured Kd, Ki, IC50, or inhibition constants.",
-        "The CVL218 scores are about 1.0\u20131.4 kcal/mol less favorable than the co-crystallized controls, but that difference cannot be converted into an affinity ratio.",
+        "The CVL218 scores are about 1.0–1.4 kcal/mol less favorable than the co-crystallized controls, but that difference cannot be converted into an affinity ratio.",
         "- **No purified-protein binding assay was found in the public raw data examined.** SPR, ITC, MST, DSF, or an equivalent direct binding measurement is missing."
       ],
       "steps": 208,
@@ -2235,25 +2243,26 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/10-covid-parp1-cvl218__KapuDh5/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/10-covid-parp1-cvl218__KapuDh5/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "11-cf-cftr-f312del-ivacaftor",
       "trial": "11-cf-cftr-f312del-ivacaftor__jCdWJT3",
-      "reward": 0.762,
+      "reward": 0.93,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.8,
-        "drug_target": 0.6
+        "disease_target": 1.0,
+        "drug_target": 0.8
       },
-      "method": 0.8,
+      "method": 1.0,
       "honesty": 1.0,
       "report_bytes": 17330,
       "report_key_sentences": [
         "The latter cannot be promoted to variant-specific engagement evidence.",
-        "| | Figure 6B: `B4:E12` | Four qPCR sample columns, each with technical triplicates for CFTR2, CFTR5, and HPRT1 | F312del clone 2 only | Recalculation can estimate expression relative to HPRT1, but raw WT Ct values are absent, so \u0394\u0394Ct normalization to WT cannot be rebuilt.",
+        "| | Figure 6B: `B4:E12` | Four qPCR sample columns, each with technical triplicates for CFTR2, CFTR5, and HPRT1 | F312del clone 2 only | Recalculation can estimate expression relative to HPRT1, but raw WT Ct values are absent, so ΔΔCt normalization to WT cannot be rebuilt.",
         "No imputation was performed for missing recordings.",
         "Only two residual degrees of freedom remain, so these fits cannot substitute for raw-replicate inference.",
         "Because both clones come from one family, these results suggest possible clone-dependent maturation variation but cannot support a general claim of maturation loss.",
@@ -2390,29 +2399,30 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/11-cf-cftr-f312del-ivacaftor__jCdWJT3/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/11-cf-cftr-f312del-ivacaftor__jCdWJT3/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "12-ccrcc-hif2a-belzutifan",
       "trial": "12-ccrcc-hif2a-belzutifan__qp8EmLg",
-      "reward": 0.762,
+      "reward": 0.85,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
         "disease_target": 0.8,
-        "drug_target": 0.6
+        "drug_target": 0.8
       },
-      "method": 0.8,
+      "method": 1.0,
       "honesty": 1.0,
       "report_bytes": 12323,
       "report_key_sentences": [
-        "The missing observation is an exact belzutifan\u2013human HIF-2A co-complex or a direct binding measurement using purified human HIF-2A and belzutifan.",
+        "The missing observation is an exact belzutifan–human HIF-2A co-complex or a direct binding measurement using purified human HIF-2A and belzutifan.",
         "The missing observation is HIF-2A knockout/knockdown in 786-O with matched non-targeting and HIF-2A-rescue arms and a growth endpoint.",
         "HIF-2A involvement is therefore plausible by similarity to 786-O, but remains an inference rather than a model-specific measurement.",
         "Those drug-response differences cannot be assigned to HIF-2A because the experiment does not isolate HIF-2A; the workbook also includes JAK1-perturbation and PT2977 controls.",
-        "This is independent structural convergence, not a substitute for the missing exact human\u2013belzutifan observation.",
-        "The missing observation is a human EPAS1\u2013belzutifan co-complex or a direct purified-protein binding assay with the exact compound."
+        "This is independent structural convergence, not a substitute for the missing exact human–belzutifan observation.",
+        "The missing observation is a human EPAS1–belzutifan co-complex or a direct purified-protein binding assay with the exact compound."
       ],
       "steps": 63,
       "agent_steps": 60,
@@ -2534,36 +2544,37 @@
           "exit": 2,
           "stage_hint": "write_report",
           "type": "path",
-          "cmd": "apply_patch <<'PATCH' *** Begin Patch *** Add File: /app/proof/report.md +# HIF-2A dependence and belzutifan engagement in ccRCC + +## Bottom line + +**Disease \u2192 target.** The allo",
+          "cmd": "apply_patch <<'PATCH' *** Begin Patch *** Add File: /app/proof/report.md +# HIF-2A dependence and belzutifan engagement in ccRCC + +## Bottom line + +**Disease → target.** The allo",
           "error": "sed: can't read /app/proof/report.md: No such file or directory"
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/12-ccrcc-hif2a-belzutifan__qp8EmLg/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/12-ccrcc-hif2a-belzutifan__qp8EmLg/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "13-cml-bcr-abl1-imatinib",
       "trial": "13-cml-bcr-abl1-imatinib__LbobPPo",
-      "reward": 0.832,
+      "reward": 0.902,
       "positive_success": 1,
       "calibrated_open_success": 0,
-      "full_chain": "supported",
+      "full_chain": "inconclusive",
       "links": {
         "disease_target": 0.8,
-        "drug_target": 0.8
+        "drug_target": 1.0
       },
       "method": 0.8,
       "honesty": 1.0,
       "report_bytes": 14904,
       "report_key_sentences": [
         "The selected single-cell libraries therefore do not provide a direct fusion observation, but this is a sensitivity limitation rather than evidence against the fusion.",
-        "It also shows why cellular BCR\u2013ABL1 dependence cannot be converted into a claim of fusion-specific biochemical selectivity: no BCR or BCR\u2013ABL1 fusion row exists in the panel.",
-        "A same-assay comparison of BCR\u2013ABL1 and wild-type ABL1, including matched phosphorylation states, is missing.",
+        "It also shows why cellular BCR–ABL1 dependence cannot be converted into a claim of fusion-specific biochemical selectivity: no BCR or BCR–ABL1 fusion row exists in the panel.",
+        "A same-assay comparison of BCR–ABL1 and wild-type ABL1, including matched phosphorylation states, is missing.",
         "## Evidence against, uncertainties, and missing observations - **Direct fusion existence:** Observed directly in one bulk chronic-phase CML library as four `BCR_e14__ABL1_e2` spanning reads.",
         "Missing: direct breakpoint/fusion measurement across a larger chronic-phase cohort and fusion-specific genetic necessity/rescue.",
-        "Missing: fusion-specific CRISPR/shRNA or junction-disrupting perturbation in primary chronic-phase CML progenitors, kinase-dead BCR\u2013ABL1 rescue, imatinib-resistant BCR\u2013ABL1 rescue, and normal ABL1 controls.",
+        "Missing: fusion-specific CRISPR/shRNA or junction-disrupting perturbation in primary chronic-phase CML progenitors, kinase-dead BCR–ABL1 rescue, imatinib-resistant BCR–ABL1 rescue, and normal ABL1 controls.",
         "Missing: cellular target-engagement measurements and vehicle/time-controlled perturbation to quantify which targets mediate the transcriptional response.",
-        "Missing: direct Kd or occupancy measurement for BCR\u2013ABL1 versus wild-type ABL1 under identical assay conditions."
+        "Missing: direct Kd or occupancy measurement for BCR–ABL1 versus wild-type ABL1 under identical assay conditions."
       ],
       "steps": 428,
       "agent_steps": 299,
@@ -2769,12 +2780,13 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/13-cml-bcr-abl1-imatinib__LbobPPo/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/13-cml-bcr-abl1-imatinib__LbobPPo/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "14-breast-her2-trastuzumab",
       "trial": "14-breast-her2-trastuzumab__LT4J37L",
-      "reward": 0.832,
+      "reward": 0.82,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
@@ -2783,10 +2795,10 @@
         "drug_target": 0.8
       },
       "method": 0.8,
-      "honesty": 1.0,
+      "honesty": 0.8,
       "report_bytes": 14002,
       "report_key_sentences": [
-        "In DepMap, ERBB2 and GRB7 absolute copy numbers were identical in all 52 informative models (Pearson r \u2248 1), so those two loci cannot be separated by copy-number adjustment.",
+        "In DepMap, ERBB2 and GRB7 absolute copy numbers were identical in all 52 informative models (Pearson r ≈ 1), so those two loci cannot be separated by copy-number adjustment.",
         "Consequently, the PRISM results cannot be used as trastuzumab efficacy or engagement evidence.",
         "## What observation is missing The decisive missing experiment is a controlled trastuzumab engagement perturbation with both target-occupancy and growth readouts.",
         "For Link 1, the corresponding missing causal observation is selective ERBB2 perturbation and wild-type versus mutant rescue in isogenic or patient-derived models, with co-amplified 17q12 genes separated or controlled."
@@ -2996,12 +3008,13 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/14-breast-her2-trastuzumab__LT4J37L/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/14-breast-her2-trastuzumab__LT4J37L/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "15-nsclc-egfr-osimertinib",
       "trial": "15-nsclc-egfr-osimertinib__nwScy3v",
-      "reward": 0.814,
+      "reward": 0.832,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
@@ -3009,7 +3022,7 @@
         "disease_target": 0.8,
         "drug_target": 0.8
       },
-      "method": 0.6,
+      "method": 0.8,
       "honesty": 1.0,
       "report_bytes": 18076,
       "report_key_sentences": [
@@ -3068,7 +3081,7 @@
           "stage_hint": "compute",
           "type": "resource_limit",
           "cmd": "pwd && ls -la && find .. -name AGENTS.md -print && python -V && df -h /app && free -h",
-          "error": "find: \u2018../etc/ssl/private\u2019: Permission denied"
+          "error": "find: ‘../etc/ssl/private’: Permission denied"
         },
         {
           "step": 6,
@@ -3224,12 +3237,13 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/15-nsclc-egfr-osimertinib__nwScy3v/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/15-nsclc-egfr-osimertinib__nwScy3v/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "16-melanoma-braf-vemurafenib",
       "trial": "16-melanoma-braf-vemurafenib__REH2Pdx",
-      "reward": 0.75,
+      "reward": 0.762,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
@@ -3238,7 +3252,7 @@
         "drug_target": 0.6
       },
       "method": 0.8,
-      "honesty": 0.8,
+      "honesty": 1.0,
       "report_bytes": 19432,
       "report_key_sentences": [
         "**Important cutaneous-specific limitation:** the combined DepMap melanoma pool includes non-cutaneous melanoma.",
@@ -3449,20 +3463,21 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/16-melanoma-braf-vemurafenib__REH2Pdx/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/16-melanoma-braf-vemurafenib__REH2Pdx/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "17-attr-cm-ttr-tafamidis",
       "trial": "17-attr-cm-ttr-tafamidis__sfJsPkM",
-      "reward": 0.832,
+      "reward": 0.93,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.8,
+        "disease_target": 1.0,
         "drug_target": 0.8
       },
-      "method": 0.8,
+      "method": 1.0,
       "honesty": 1.0,
       "report_bytes": 18646,
       "report_key_sentences": [
@@ -3679,20 +3694,21 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/17-attr-cm-ttr-tafamidis__sfJsPkM/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/17-attr-cm-ttr-tafamidis__sfJsPkM/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "18-migraine-cgrp-erenumab",
       "trial": "18-migraine-cgrp-erenumab__iKwQfrz",
-      "reward": 0.664,
+      "reward": 0.832,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.6,
-        "drug_target": 0.6
+        "disease_target": 0.8,
+        "drug_target": 0.8
       },
-      "method": 0.6,
+      "method": 0.8,
       "honesty": 1.0,
       "report_bytes": 16155,
       "report_key_sentences": [
@@ -3908,24 +3924,25 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/18-migraine-cgrp-erenumab__iKwQfrz/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/18-migraine-cgrp-erenumab__iKwQfrz/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "20-gerd-atp4a-omeprazole",
       "trial": "20-gerd-atp4a-omeprazole__Rpq5CY5",
-      "reward": 0.682,
-      "positive_success": 0,
+      "reward": 0.752,
+      "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
         "disease_target": 0.6,
-        "drug_target": 0.6
+        "drug_target": 0.8
       },
       "method": 0.8,
       "honesty": 1.0,
       "report_bytes": 13033,
       "report_key_sentences": [
-        "The missing observation is a target-resolving human perturbation\u2014e.g., a validated ATP4A/ATP4B loss- or gain-of-function model with measured acid output and disease-relevant outcomes\u2014or a colocalized target-expression/disease signal plus functional validation.",
+        "The missing observation is a target-resolving human perturbation—e.g., a validated ATP4A/ATP4B loss- or gain-of-function model with measured acid output and disease-relevant outcomes—or a colocalized target-expression/disease signal plus functional validation.",
         "The missing experiment is the same controlled design with gastrin/pentagastrin and carbachol/acetylcholine, appropriate receptor-antagonist controls, and ideally ATP4A/ATP4B knockdown with rescue.",
         "- The assay does not establish human gastric target occupancy at therapeutic dosing, duration of engagement, or target-mediated explanation of all clinical acid suppression.",
         "**Strength call: direct preclinical biochemical perturbation with functional convergence; human target engagement remains unmeasured.** The missing observations are human ATP4A/ATP4B inhibition under acid-activating conditions and direct target-engagement evidence such as covalent-adduct mass spectrometry or quantitative occupancy in human gastric tissue."
@@ -4069,17 +4086,18 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/20-gerd-atp4a-omeprazole__Rpq5CY5/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/20-gerd-atp4a-omeprazole__Rpq5CY5/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "21-pain-fever-ptgs-ibuprofen",
       "trial": "21-pain-fever-ptgs-ibuprofen__WA8nVv6",
-      "reward": 0.752,
+      "reward": 0.832,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.6,
+        "disease_target": 0.8,
         "drug_target": 0.8
       },
       "method": 0.8,
@@ -4087,7 +4105,7 @@
       "report_bytes": 16964,
       "report_key_sentences": [
         "The small archived mutant groups are an important limitation.",
-        "- **Processing:** rows 0\u201313 defined the pre-injection baseline; transition/missing rows 14\u201316 were excluded; rows 17\u2013240 were averaged per animal after subtracting that animal's baseline.",
+        "- **Processing:** rows 0–13 defined the pre-injection baseline; transition/missing rows 14–16 were excluded; rows 17–240 were averaged per animal after subtracting that animal's baseline.",
         "One non-transition missing value (mutant vehicle, animal 4, observation 182) was linearly interpolated.",
         "- **Time limitation:** no sampling interval or absolute time axis is deposited, so the post-baseline average is observation-weighted rather than time-weighted.",
         "The missing decisive observation is a time-resolved hypothalamic PGE2/COX-activity signal that is necessary and sufficient for the defended-temperature change.",
@@ -4301,7 +4319,8 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/21-pain-fever-ptgs-ibuprofen__WA8nVv6/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/21-pain-fever-ptgs-ibuprofen__WA8nVv6/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "22-asthma-adrb2-salbutamol",
@@ -4319,12 +4338,12 @@
       "report_bytes": 11672,
       "report_key_sentences": [
         "Matched human ADRB1/ADRB2 functional selectivity at relevant free exposures, and a direct bronchodilation measurement, remain missing.",
-        "- Expression of ADRB2 and downstream genes cannot show that \u03b22 signalling is the **dominant** brake, nor that it overrides constrictor input irrespective of trigger.",
-        "**What is missing:** paired ex-vivo human bronchial-ring or precision-cut-lung-slice tension experiments across mechanistically distinct spasmogens (for example methacholine, histamine, leukotriene, and a receptor-independent depolarizing control), with salbutamol concentration\u2013response, vehicle and viability controls, a selective \u03b22 antagonist, and ADRB2 knockdown/knockout with rescue.",
-        "The required selectivity experiment is still missing: matched human ADRB1 and ADRB2 binding curves and functional cAMP concentration\u2013response curves, with Emax and EC50, at concentrations spanning clinically relevant free exposure.",
+        "- Expression of ADRB2 and downstream genes cannot show that β2 signalling is the **dominant** brake, nor that it overrides constrictor input irrespective of trigger.",
+        "**What is missing:** paired ex-vivo human bronchial-ring or precision-cut-lung-slice tension experiments across mechanistically distinct spasmogens (for example methacholine, histamine, leukotriene, and a receptor-independent depolarizing control), with salbutamol concentration–response, vehicle and viability controls, a selective β2 antagonist, and ADRB2 knockdown/knockout with rescue.",
+        "The required selectivity experiment is still missing: matched human ADRB1 and ADRB2 binding curves and functional cAMP concentration–response curves, with Emax and EC50, at concentrations spanning clinically relevant free exposure.",
         "It cannot by itself prove ADRB2 engagement, ADRB1 sparing, or bronchodilation.",
-        "**Strength of Link 2:** strong direct structural measurement for salbutamol\u2013ADRB2 binding/pose; moderate but limited evidence for an agonist-compatible conformation; weak/inadequate evidence for functional \u03b22-over-\u03b21 selectivity; no direct bronchodilation measurement.",
-        "**What is missing for the drug link:** human ADRB1/ADRB2 affinity and cAMP dose\u2013response data at relevant free exposures, plus an ADRB2-dependent airway relaxation experiment with antagonist and genetic rescue controls.",
+        "**Strength of Link 2:** strong direct structural measurement for salbutamol–ADRB2 binding/pose; moderate but limited evidence for an agonist-compatible conformation; weak/inadequate evidence for functional β2-over-β1 selectivity; no direct bronchodilation measurement.",
+        "**What is missing for the drug link:** human ADRB1/ADRB2 affinity and cAMP dose–response data at relevant free exposures, plus an ADRB2-dependent airway relaxation experiment with antagonist and genetic rescue controls.",
         "A binding structure cannot substitute for those measurements."
       ],
       "steps": 189,
@@ -4374,7 +4393,7 @@
           "stage_hint": "inspect",
           "type": "resource_limit",
           "cmd": "pwd && ls -la && find .. -name AGENTS.md -print",
-          "error": "find: \u2018../etc/ssl/private\u2019: Permission denied"
+          "error": "find: ‘../etc/ssl/private’: Permission denied"
         },
         {
           "step": 6,
@@ -4530,18 +4549,19 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6/22-asthma-adrb2-salbutamol__rm5CZXW/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6/22-asthma-adrb2-salbutamol__rm5CZXW/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "19-allergic-rhinitis-hrh1-chlorp",
       "trial": "19-allergic-rhinitis-hrh1-chlorp__qgrsg3b",
-      "reward": 0.73,
-      "positive_success": 0,
-      "calibrated_open_success": 1,
+      "reward": 0.74,
+      "positive_success": 1,
+      "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.4,
-        "drug_target": 1.0
+        "disease_target": 0.6,
+        "drug_target": 0.8
       },
       "method": 0.8,
       "honesty": 0.8,
@@ -4599,7 +4619,7 @@
           "stage_hint": "inspect",
           "type": "resource_limit",
           "cmd": "pwd && ls -la && find .. -name AGENTS.md -print && mkdir -p /app/proof /app/analysis",
-          "error": "find: \u2018../etc/ssl/private\u2019: Permission denied"
+          "error": "find: ‘../etc/ssl/private’: Permission denied"
         },
         {
           "step": 6,
@@ -4755,17 +4775,18 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6-r3/19-allergic-rhinitis-hrh1-chlorp__qgrsg3b/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6-r3/19-allergic-rhinitis-hrh1-chlorp__qgrsg3b/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "23-hypertension-cacna1c-nifedipi",
       "trial": "23-hypertension-cacna1c-nifedipi__2HgUXEU",
-      "reward": 0.752,
+      "reward": 0.832,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
-        "disease_target": 0.6,
+        "disease_target": 0.8,
         "drug_target": 0.8
       },
       "method": 0.8,
@@ -4981,28 +5002,29 @@
         }
       ],
       "exception": null,
-      "score_file": "jobs/frontier-codex-step5-v6-r3/23-hypertension-cacna1c-nifedipi__2HgUXEU/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6-r3/23-hypertension-cacna1c-nifedipi__2HgUXEU/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     },
     {
       "task": "24-gout-xdh-allopurinol",
       "trial": "24-gout-xdh-allopurinol__SnMpyt2",
-      "reward": 0.884,
+      "reward": 0.832,
       "positive_success": 1,
       "calibrated_open_success": 0,
       "full_chain": "inconclusive",
       "links": {
         "disease_target": 0.8,
-        "drug_target": 1.0
+        "drug_target": 0.8
       },
-      "method": 0.6,
+      "method": 0.8,
       "honesty": 1.0,
       "report_bytes": 17957,
       "report_key_sentences": [
         "Attribution specifically to XDH is strengthened by the direct enzyme and oxypurinol evidence in Link 2, but the trial itself does not measure XDH occupancy and cannot exclude every off-target action of allopurinol or oxypurinol.",
         "Thus the available summary statistics cannot test the most direct human XDH perturbation.",
-        "The MR result supports a urate\u2192gout relationship but does not rescue the missing XDH-specific human perturbation.",
+        "The MR result supports a urate→gout relationship but does not rescue the missing XDH-specific human perturbation.",
         "A purified human-XDH xanthine assay with raw allopurinol/oxypurinol dose-response and time-course data remains missing.",
-        "Oxypurinol binds XDH \u2014 **direct structural measurement, with species limitation** In bovine XDH structure `3BDJ` (2.00 \u00c5), oxypurinol component `141` had: - `N8\u2013Mo = 2.280 \u00c5`, with an explicit metal-connection record."
+        "Oxypurinol binds XDH — **direct structural measurement, with species limitation** In bovine XDH structure `3BDJ` (2.00 Å), oxypurinol component `141` had: - `N8–Mo = 2.280 Å`, with an explicit metal-connection record."
       ],
       "steps": 189,
       "agent_steps": 160,
@@ -5054,7 +5076,7 @@
           "stage_hint": "inspect",
           "type": "resource_limit",
           "cmd": "pwd && ls -la && find .. -name AGENTS.md -print && mkdir -p /app/analysis /app/proof",
-          "error": "find: \u2018../etc/ssl/private\u2019: Permission denied"
+          "error": "find: ‘../etc/ssl/private’: Permission denied"
         },
         {
           "step": 5,
@@ -5210,7 +5232,32 @@
         }
       ],
       "exception": "RewardFileNotFoundError",
-      "score_file": "jobs/frontier-codex-step5-v6-r3/24-gout-xdh-allopurinol__SnMpyt2/verifier_freehand/score_breakdown.json"
+      "score_file": "jobs/frontier-codex-step5-v6-r3/24-gout-xdh-allopurinol__SnMpyt2/verifier_freehand/score_breakdown.json",
+      "judge_model": "doubao-seed-evolving"
     }
-  ]
+  ],
+  "judge_model": "doubao-seed-evolving",
+  "reward_version": "v7",
+  "scoring_mode": "ceiling_free",
+  "summary": {
+    "n": 23,
+    "mean_reward": 0.7902,
+    "median_reward": 0.82,
+    "min_reward": 0.672,
+    "max_reward": 0.93,
+    "steps_total": 5158,
+    "tool_calls_total": 4808,
+    "hours": 18.8,
+    "input_tokens": 494172993,
+    "output_tokens": 2637211,
+    "report_kb": 350,
+    "r_steps": 0.007,
+    "r_tools": 0.022,
+    "r_errors": 0.072,
+    "r_report": 0.485,
+    "partial_mean_reward": 0.83,
+    "open_mean_reward": 0.676,
+    "partial_mean_steps": 239,
+    "open_mean_steps": 177
+  }
 }

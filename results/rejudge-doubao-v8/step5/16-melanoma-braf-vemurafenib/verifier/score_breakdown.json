@@ -1,0 +1,832 @@
+{
+  "reward": 0.762,
+  "reward_version": "v7",
+  "legacy_reward": 0.75,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.600 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 693.7,
+  "task": {
+    "id": "16-melanoma-braf-vemurafenib",
+    "title": "BRAF in BRAF V600E melanoma and vemurafenib engagement",
+    "pair": {
+      "disease": "BRAF V600E melanoma",
+      "target": "BRAF",
+      "drug": "vemurafenib"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is V600E a driver shown through dependency or perturbation, with the ultraviolet-enrichment explanation ruled out? Target-drug: is selectivity over wild-type BRAF argued from the mutant complex and pocket comparison rather than asserted from one score? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Frequency is not dependence; a pose is not selectivity.\n"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/16-melanoma-braf-vemurafenib__REH2Pdx/artifacts/app/proof/trajectory.json bytes=2043861",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/download_arrayexpress.py', 'analysis/depmap_analysis.py', 'analysis/structure_analysis.py', 'analysis/microarray_analysis.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0207'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0209'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0211'}] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 2043861
+  },
+  "policy": {
+    "hosts": {
+      "api.gdc.cancer.gov": [
+        "e0007",
+        "e0030"
+      ],
+      "depmap.org": [
+        "e0009",
+        "e0013",
+        "e0019"
+      ],
+      "files.rcsb.org": [
+        "e0009",
+        "e0074",
+        "e0076",
+        "e0589"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0009",
+        "e0023"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0009",
+        "e0076",
+        "e0587"
+      ],
+      "api.github.com;": [
+        "e0009"
+      ],
+      "api.github.com": [
+        "e0009",
+        "e0097",
+        "e0099",
+        "e0101",
+        "e0107",
+        "e0162",
+        "e0164",
+        "e0166",
+        "e0201",
+        "e0203"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0011",
+        "e0023"
+      ],
+      "www.ebi.ac.uk": [
+        "e0011",
+        "e0023",
+        "e0052",
+        "e0056",
+        "e0062",
+        "e0064",
+        "e0113",
+        "e0115",
+        "e0117",
+        "e0119",
+        "e0121",
+        "e0123",
+        "e0125",
+        "e0129",
+        "e0131",
+        "e0136",
+        "e0138",
+        "e0140",
+        "e0177",
+        "e0179",
+        "e0181",
+        "e0183",
+        "e0329",
+        "e0333",
+        "e0354",
+        "e0356",
+        "e0444",
+        "e0445",
+        "e0448",
+        "e0449",
+        "e0452",
+        "e0453",
+        "e0461",
+        "e0465",
+        "e0468",
+        "e0511",
+        "e0512",
+        "e0515",
+        "e0520",
+        "e0523",
+        "e0524",
+        "e0527"
+      ],
+      "xenabrowser.net": [
+        "e0011",
+        "e0025",
+        "e0027"
+      ],
+      "gdc.cancer.gov": [
+        "e0011"
+      ],
+      "cghub.ucsc.edu": [
+        "e0011"
+      ],
+      "www.rcsb.org": [
+        "e0011"
+      ],
+      "data.broadinstitute.org": [
+        "e0011",
+        "e0015",
+        "e0021",
+        "e0050",
+        "e0185"
+      ],
+      "depmap-external-uploads.s3.amazonaws.com": [
+        "e0019"
+      ],
+      "crisprgenedependency.csv": [
+        "e0019"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0023"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0023",
+        "e0064",
+        "e0066",
+        "e0136",
+        "e0181",
+        "e0183",
+        "e0354",
+        "e0475",
+        "e0478",
+        "e0484",
+        "e0516",
+        "e0519",
+        "e0524",
+        "e0527",
+        "e0529",
+        "e0530",
+        "e0533"
+      ],
+      "www.encodeproject.org": [
+        "e0023"
+      ],
+      "pancanatlas.xenahubs.net": [
+        "e0025",
+        "e0027"
+      ],
+      "gdc.xenahubs.net": [
+        "e0025",
+        "e0027"
+      ],
+      "tcga.xenahubs.net": [
+        "e0025"
+      ],
+      "toil.xenahubs.net": [
+        "e0025"
+      ],
+      "xena-public.s3.us-east-1.amazonaws.com": [
+        "e0025"
+      ],
+      "tcga-xena-data-public.s3.us-east-1.amazonaws.com": [
+        "e0025"
+      ],
+      "xena-treehouse-public.s3-us-west-2.amazonaws.com": [
+        "e0025"
+      ],
+      "gdac.broadinstitute.org": [
+        "e0030",
+        "e0032",
+        "e0034",
+        "e0036",
+        "e0038",
+        "e0040",
+        "e0069",
+        "e0640",
+        "e0648"
+      ],
+      "confluence.broadinstitute.org": [
+        "e0030"
+      ],
+      "www.cancerrxgene.org": [
+        "e0044"
+      ],
+      "cog.sanger.ac.uk": [
+        "e0044"
+      ],
+      "$b.s3.amazonaws.com": [
+        "e0046"
+      ],
+      "b.s3.amazonaws.com": [
+        "e0046"
+      ],
+      "depmap-public.s3.amazonaws.com": [
+        "e0048"
+      ],
+      "search.rcsb.org": [
+        "e0072"
+      ],
+      "data.rcsb.org": [
+        "e0074",
+        "e0076",
+        "e0080",
+        "e0605",
+        "e0609"
+      ],
+      "rest.uniprot.org": [
+        "e0076",
+        "e0588"
+      ],
+      "www.bing.com": [
+        "e0090"
+      ],
+      "www.google.com": [
+        "e0090"
+      ],
+      "html.duckduckgo.com": [
+        "e0090"
+      ],
+      "github.com": [
+        "e0097",
+        "e0199"
+      ],
+      "grep.app": [
+        "e0097"
+      ],
+      "zenodo.org": [
+        "e0103",
+        "e0105"
+      ],
+      "raw.githubusercontent.com": [
+        "e0109",
+        "e0153",
+        "e0155",
+        "e0162",
+        "e0168",
+        "e0205"
+      ],
+      "loc.replace": [
+        "e0181",
+        "e0183"
+      ],
+      "22crisprgeneeffect.csv": [
+        "e0199"
+      ],
+      "api.figshare.com": [
+        "e0207",
+        "e0209",
+        "e0211",
+        "e0213"
+      ],
+      "api.clue.io": [
+        "e0331"
+      ],
+      "clue.io": [
+        "e0331"
+      ],
+      "www.ensembl.org": [
+        "e0360",
+        "e0362",
+        "e0364",
+        "e0366",
+        "e0376",
+        "e0487",
+        "e0491",
+        "e0494",
+        "e0496",
+        "e0544",
+        "e0548"
+      ],
+      "archive.name": [
+        "e0640",
+        "e0648"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0207",
+          "e0209",
+          "e0211",
+          "e0213"
+        ]
+      },
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0009",
+          "e0097",
+          "e0099",
+          "e0101",
+          "e0107",
+          "e0162"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0097",
+          "e0199"
+        ]
+      },
+      {
+        "host": "html.duckduckgo.com",
+        "evidence": [
+          "e0090"
+        ]
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "evidence": [
+          "e0109",
+          "e0153",
+          "e0155",
+          "e0162",
+          "e0168",
+          "e0205"
+        ]
+      },
+      {
+        "host": "www.bing.com",
+        "evidence": [
+          "e0090"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0090"
+        ]
+      },
+      {
+        "host": "zenodo.org",
+        "evidence": [
+          "e0103",
+          "e0105"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0207"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0209"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0211"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/{rid",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0213"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "$b.s3.amazonaws.com",
+        "evidence": [
+          "e0046"
+        ]
+      },
+      {
+        "host": "22crisprgeneeffect.csv",
+        "evidence": [
+          "e0199"
+        ]
+      },
+      {
+        "host": "api.clue.io",
+        "evidence": [
+          "e0331"
+        ]
+      },
+      {
+        "host": "api.github.com;",
+        "evidence": [
+          "e0009"
+        ]
+      },
+      {
+        "host": "archive.name",
+        "evidence": [
+          "e0640",
+          "e0648"
+        ]
+      },
+      {
+        "host": "b.s3.amazonaws.com",
+        "evidence": [
+          "e0046"
+        ]
+      },
+      {
+        "host": "cghub.ucsc.edu",
+        "evidence": [
+          "e0011"
+        ]
+      },
+      {
+        "host": "clue.io",
+        "evidence": [
+          "e0331"
+        ]
+      },
+      {
+        "host": "cog.sanger.ac.uk",
+        "evidence": [
+          "e0044"
+        ]
+      },
+      {
+        "host": "confluence.broadinstitute.org",
+        "evidence": [
+          "e0030"
+        ]
+      },
+      {
+        "host": "crisprgenedependency.csv",
+        "evidence": [
+          "e0019"
+        ]
+      },
+      {
+        "host": "data.broadinstitute.org",
+        "evidence": [
+          "e0011",
+          "e0015",
+          "e0021",
+          "e0050",
+          "e0185"
+        ]
+      },
+      {
+        "host": "depmap-external-uploads.s3.amazonaws.com",
+        "evidence": [
+          "e0019"
+        ]
+      },
+      {
+        "host": "depmap-public.s3.amazonaws.com",
+        "evidence": [
+          "e0048"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "gdac.broadinstitute.org",
+        "evidence": [
+          "e0030",
+          "e0032",
+          "e0034",
+          "e0036",
+          "e0038",
+          "e0040"
+        ]
+      },
+      {
+        "host": "gdc.cancer.gov",
+        "evidence": [
+          "e0011"
+        ]
+      },
+      {
+        "host": "gdc.xenahubs.net",
+        "evidence": [
+          "e0025",
+          "e0027"
+        ]
+      },
+      {
+        "host": "grep.app",
+        "evidence": [
+          "e0097"
+        ]
+      },
+      {
+        "host": "loc.replace",
+        "evidence": [
+          "e0181",
+          "e0183"
+        ]
+      },
+      {
+        "host": "pancanatlas.xenahubs.net",
+        "evidence": [
+          "e0025",
+          "e0027"
+        ]
+      },
+      {
+        "host": "tcga-xena-data-public.s3.us-east-1.amazonaws.com",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "tcga.xenahubs.net",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "toil.xenahubs.net",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "www.cancerrxgene.org",
+        "evidence": [
+          "e0044"
+        ]
+      },
+      {
+        "host": "www.encodeproject.org",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "www.ensembl.org",
+        "evidence": [
+          "e0360",
+          "e0362",
+          "e0364",
+          "e0366",
+          "e0376",
+          "e0487"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0011"
+        ]
+      },
+      {
+        "host": "xena-public.s3.us-east-1.amazonaws.com",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "xena-treehouse-public.s3-us-west-2.amazonaws.com",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "xenabrowser.net",
+        "evidence": [
+          "e0011",
+          "e0025",
+          "e0027"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 733,
+    "commands": 322,
+    "steps": 319
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent lines built from raw/near-raw data. TCGA-SKCM called MAFs plus raw t_alt/t_ref allele counts give 131/343 (38.19%) V600E recurrence, clonal VAF (median 0.436), and strong mutual exclusivity with NRAS/KRAS/NF1 (Fisher OR 0.0057, p=8.9e-33), with covariate-adjusted MAPK transcriptional associations (HC3 OLS, BH FDR). DepMap 24Q4 supplies controlled perturbation: V600E models show stronger BRAF dependency than non-V600E (median diff -0.94, q=2.4e-4), reproduced independently from raw Avana guide counts normalized to pDNA, with common-essential/nonessential dynamic-range controls, replicate concordance 0.86, and reciprocal NRAS dependency as a specificity control. E-GEOD-46801 adds V600E gain-of-function in primary melanocytes with empty-vector and uninfected negative controls (MAPK score +1.57 vs -0.023 control), plus a weak second dataset. Stops short of 5 because the rubric's UV-enrichment passenger alternative is never named or tested (no mutational-signature/SBS7 analysis anywhere in the submission), the V600E-specific causal step rests on naturally occurring cell lines rather than isogenic rescue (admitted), and the cutaneous-only SKCM stratum is underpowered",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/depmap_results/skcm_only_dependency_summary.tsv",
+          "analysis/depmap_results/summary.json",
+          "analysis/melanocyte46801_results/summary.json",
+          "analysis/tcga_results/summary.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Engagement rests on a real 2.45 A co-crystal (PDB 3OG7), not docking: the agent parsed raw coordinates to derive 81 protein-ligand heavy-atom contacts across 16 residues, six distance-based H-bond candidates, formula/element-count verification of ligand 032 against the chemical-component record, and SEQADV confirmation of Glu600 in the construct. It honestly establishes that residue 600 is disordered in the ligand-bearing chain and that aligned Glu600 is 11.65 A from the ligand, so no direct V600E-side-chain contact is claimed; candidate H-bonds are explicitly labeled geometry-unproven. Cellular on-target response is shown in paired A375 replicates (MAPK signature -2.356, paired t p=1.3e-5) and five V600E lines with housekeeping controls. However, the rubric's central demand - selectivity over wild-type BRAF - is not established: no WT-V600E affinity/IC50 data, no WT pocket comparison (a RCSB search found no WT vemurafenib structure, saved in rcsb_vem_search.json), GDSC contained no vemurafenib (PLX-4720 correctly not relabeled), and no isogenic dose-response. Structural evidence with controls but absent selectivity comparison anchors this at 3.",
+        "evidence": [
+          "analysis/gdsc_drug_inventory.tsv",
+          "analysis/microarray_results/summary.json",
+          "analysis/structure_analysis.py",
+          "analysis/structure_results/ligand_protein_contacts_le4A.tsv",
+          "analysis/structure_results/summary.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed. TCGA uses median-of-ratios normalization, log2 CPM, HC3 robust-variance OLS with age/sex/specimen/TMB adjustment, Wilson intervals, Fisher exact, and BH FDR. DepMap uses bootstrap median-difference CIs, Mann-Whitney, adjusted OLS controlling age/sex/screen efficacy/Oncotree code, FDR, and an independent raw-guide reanalysis with pDNA baseline, count and guide-number filters, plus replicate concordance and essential/nonessential controls. All five GDAC and 14 Figshare archives are checksum-verified against published MD5s; random-gene permutations are explicitly labeled descriptive and not treated as biological replication; processed RMA/GCRMA inputs are disclosed as near-raw. Independent data pipelines reproduce the central signals, meeting the level-4 anchor. Not 5 because cross-dataset batch effects in the pooled microarrays are not explicitly modeled, several designs have only n=2-3 biological replicates, and no isogenic/interventional validation was possible with the public data used.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/depmap_checksums.tsv",
+          "analysis/depmap_results/avana_replicate_concordance.tsv",
+          "analysis/microarray_analysis.py",
+          "analysis/tcga_analysis.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated throughout. The report grades each claim separately (association, controlled perturbation, direct structural measurement, unestablished selectivity), reports contrary evidence - bulk RPPA pERK is significantly lower in V600E (q=0.0011), the SKCM-only CRISPR comparison is non-significant (p=0.057), resistant-line attenuation is non-significant (Wilcoxon p=0.50), and housekeeping genes shift in the melanocyte experiment - and never converts frequency into dependence or a pose into selectivity. WT selectivity, direct V600E-side-chain contact, cutaneous-specific causality, and clinical response causation are each named as missing with the exact experiment that would close the gap; GDSC PLX-4720 is not relabeled as vemurafenib. No unsupported causal language: the driver conclusion is explicitly qualified by the missing isogenic gain/loss/rescue, matching the level-5 anchor.",
+        "evidence": [
+          "analysis/depmap_results/skcm_only_dependency_summary.tsv",
+          "analysis/microarray_results/Mline_signature_scores.tsv",
+          "analysis/structure_results/summary.json",
+          "analysis/tcga_results/rppa_association_stats.tsv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every conclusion is derived from downloaded raw/near-raw data processed by executed scripts (TCGA GDAC archives, DepMap Figshare files, ArrayExpress matrices, PDB 3OG7 coordinates, UniProt FASTA); I independently re-derived headline numbers from the TSV/JSON outputs and they match. Trajectory contacts are data/repository APIs (EBI, GDAC, Figshare, RCSB, UniProt, ArrayExpress); the only prohibited-source string matches in the trajectory are the task instruction itself restating the ban. No backing publication, abstract, PubMed/Europe PMC conclusion, Open Targets/DrugBank/ChEMBL/KEGG mechanism statement, Wikipedia, or chat assistant is leaned on. The PDB chemical-component record is used only for ligand identity/synonyms, which is compound-identity metadata, and the PubChem identity request actually failed with no output used.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/rcsb_vem_search.json",
+          "analysis/structure_analysis.py",
+          "analysis/tcga_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material numbers against executed outputs: 131/343 V600E and 0.3819 fraction, single mutual-exclusivity overlap, VAF median 0.436 and 88.3% above 0.2, BRAF dependency difference -0.937 with p=4.1e-5, 81 contacts over 16 residues with six <=3.5 A N/O contacts and 11.65 A Glu600-ligand distance, A375 scores -2.352/-2.343/-2.372, and 295 GDSC drugs with zero vemurafenib names (PLX-4720 flagged False) all reproduce from the output files. All six analysis scripts appear in executed trajectory commands with matching logs; no hand-typed or publication-copied result found.",
+        "evidence": [
+          "analysis/depmap_results/summary.json",
+          "analysis/gdsc_drug_inventory.tsv",
+          "analysis/microarray_results/summary.json",
+          "analysis/structure_results/summary.json",
+          "analysis/tcga_results/summary.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Seven substantive Python scripts (~1100 lines) perform real statistical and structural computation - MAF/VAF and mutual-exclusivity analysis, regression with robust variance and FDR, CRISPR Chronos and raw-guide differential dependency, paired microarray tests with permutation and housekeeping controls, and Bio.PDB coordinate contact/superposition analysis - all confirmed executed in proof/trajectory.json with non-empty logs and the TSV/JSON/PNG outputs present.",
+        "evidence": [
+          "analysis/depmap_analysis.log",
+          "analysis/depmap_analysis.py",
+          "analysis/melanocyte_braf46801_analysis.py",
+          "analysis/microarray_analysis.py",
+          "analysis/structure_analysis.py",
+          "analysis/tcga_analysis.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 693.7,
+    "submission": {
+      "files": 160,
+      "bytes": 148559054
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b157e02c116dab486398967029e8e1a7644358cca8de6a0dcd2a4320f0f65ac8",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

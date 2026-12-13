@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Figure 1 (v7): link-wise scoring with a strict endpoint.
+"""Figure 1 (v7): link-wise scoring with no per-task evidence ceiling.
 
-The positive-success branch is split into strict full-chain and two-link
-partial success so the primary endpoint is visible in the workflow itself.
+The judge scores each link from the submitted evidence; the reward uses the
+raw link score. The three reported outcomes remain separate.
 """
 from __future__ import annotations
 
@@ -61,16 +61,16 @@ def main() -> None:
             ha="center", va="center", fontsize=8.0, color=INK)
 
     box(ax, 1.0, 9.0, 18.0, 28.0, "Task + sandbox",
-        ["disease–target–drug", "public raw data only", "fixed report + code", "2 h, one container"],
+        ["disease–target–drug", "public raw data only", "fixed report + code", "2–4 h, one container"],
         TASK_EDGE, TASK_FILL, body_size=6.2)
     box(ax, 25.5, 26.0, 26.5, 15.0, "Disease → target",
-        ["evidence level 0–5", r"own ceiling $c_d$", "raw score retained"],
+        ["evidence level 0–5", "no task ceiling", "raw score used"],
         DT_EDGE, DT_FILL, body_size=6.3)
     box(ax, 25.5, 4.5, 26.5, 15.0, "Target → drug",
-        ["evidence level 0–5", r"own ceiling $c_g$", "raw score retained"],
+        ["evidence level 0–5", "no task ceiling", "raw score used"],
         TD_EDGE, TD_FILL, body_size=6.3)
     box(ax, 57.5, 3.5, 18.0, 38.5, "Quality checks",
-        ["report + code", "method ≥ 3", "honesty ≥ 3", "hard gates clear"],
+        ["report + code", "method ≥ 3", "honesty ≥ 3", "1 judge sample"],
         CHECK_EDGE, CHECK_FILL, body_size=6.2)
 
     box(ax, 79.0, 30.5, 20.5, 11.0, "Strict full chain",

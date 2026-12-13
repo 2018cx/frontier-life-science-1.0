@@ -1,0 +1,396 @@
+{
+  "reward": 0.672,
+  "reward_version": "v7",
+  "legacy_reward": 0.66,
+  "success": 0,
+  "positive_success": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.4,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.4,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.400 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "calibrated open/inconclusive success"
+  ],
+  "elapsed_sec": 493.9,
+  "task": {
+    "id": "01-ipf-tnik-rentosertib",
+    "title": "TNIK as an IPF target and rentosertib engagement",
+    "pair": {
+      "disease": "idiopathic pulmonary fibrosis",
+      "target": "TNIK",
+      "drug": "rentosertib"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/01-ipf-tnik-rentosertib__P39MW3q/artifacts/app/proof/trajectory.json bytes=1228821",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/analyze_expression.py', 'analysis/fetch_uniprot_mappings.py', 'analysis/analyze_structure.py', 'analysis/analyze_atp_overlap.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 1228821
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0011",
+        "e0018",
+        "e0021"
+      ],
+      "rest.uniprot.org": [
+        "e0008",
+        "e0012",
+        "e0152",
+        "e0266"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0013",
+        "e0018",
+        "e0021"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0018"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0018"
+      ],
+      "www.ebi.ac.uk": [
+        "e0019",
+        "e0029",
+        "e0030",
+        "e0037",
+        "e0038",
+        "e0045",
+        "e0047",
+        "e0048",
+        "e0055",
+        "e0056",
+        "e0063",
+        "e0064",
+        "e0065",
+        "e0066",
+        "e0073",
+        "e0074",
+        "e0081",
+        "e0082",
+        "e0084",
+        "e0091",
+        "e0092",
+        "e0093",
+        "e0375",
+        "e0386"
+      ],
+      "search.rcsb.org": [
+        "e0020",
+        "e0028"
+      ],
+      "data.rcsb.org": [
+        "e0027",
+        "e0036"
+      ],
+      "files.rcsb.org": [
+        "e0036",
+        "e0045"
+      ],
+      "acc.json": [
+        "e0038"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0039",
+        "e0046",
+        "e0055",
+        "e0090"
+      ],
+      "cactus.nci.nih.gov": [
+        "e0039"
+      ],
+      "acc.sdrf.txt": [
+        "e0074",
+        "e0081"
+      ],
+      "acc.processed.1.zip": [
+        "e0090"
+      ],
+      "rest.ensembl.org": [
+        "e0152",
+        "e0169",
+        "e0183"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "acc.json",
+        "evidence": [
+          "e0038"
+        ]
+      },
+      {
+        "host": "acc.processed.1.zip",
+        "evidence": [
+          "e0090"
+        ]
+      },
+      {
+        "host": "acc.sdrf.txt",
+        "evidence": [
+          "e0074",
+          "e0081"
+        ]
+      },
+      {
+        "host": "cactus.nci.nih.gov",
+        "evidence": [
+          "e0039"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0013",
+          "e0018",
+          "e0021"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0416"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0421"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 428,
+    "commands": 143,
+    "steps": 122
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Genuine raw/near-raw analysis of five independent cohorts (bulk lung E-GEOD-53845, severity E-GEOD-24206, fibroblasts E-GEOD-44723, ECM-perturbation E-GEOD-45686, RNA-seq E-GEOD-52463) with probe-annotation audits, moderated models, BH FDR, an exact 6,435-label permutation test and positive-control fibrosis genes that respond strongly, proving assay sensitivity. However the executed evidence does not establish the TNIK-IPF link above a single weak association: TNIK is nominally LOWER in IPF lung (-0.365 log2, p=0.005) and across severity (-0.207/step), null in two fibroblast experiments and in the independent RNA-seq (p=0.485, permutation p=0.552), and the only positive signal is one small-n (n=10), nominal, uncorrected correlation with an internal expression-derived fibrosis score (r=0.684, p=0.029) that is not replicated elsewhere. The two nominally significant diagnosis/severity signals are shown to be perfectly confounded with tissue-procurement source (rank-deficient designs, model_rank_audit.tsv and severity_source_confounding.tsv). No perturbation, genetic, cell-type-resolved or causal evidence exists. Per the anchors this is a single association without independent validati",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/results/expression_effects_all.tsv",
+          "analysis/results/fibrosis_score_correlations.tsv",
+          "analysis/results/model_rank_audit.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Not docking: the agent parsed the raw 8ZML mmCIF (ligand A1D8H identified as Rentosertib inside the CIF itself) and re-derived direct engagement metrics from coordinates - full-occupancy (1.0) ligand in both TNIK chains at 2.489 A, 36 heavy atoms, 99/92 protein-ligand contacts within 4 A, residue-level contact table (hinge Cys108, Lys54, etc.), and a 1.384 A inter-chain pose RMSD showing a reproducible binding mode. The construct was sequence-verified as an exact canonical Q9UKE5 subsequence (residues 10-312, 100% identity). Independent structural controls strengthen it: apo 8X88 pocket/domain RMSD comparison and overlay of the independent 7XZR ANP complex showing the rentosertib pose occupies the nucleotide cleft (44 inter-ligand atom pairs within 2 A, contact Jaccard 0.536/0.538), making ATP competition a structural prediction rather than a score. This is direct experimental binding measurement with multiple controls, plus explicitly stated failure modes (no Kd/IC50/Ki, no kinase selectivity comparison against related proteins, no mutant or cellular engagement), which is why it does not reach 5.",
+        "evidence": [
+          "analysis/analyze_atp_overlap.py",
+          "analysis/analyze_structure.py",
+          "analysis/results/atp_overlap_analysis.json",
+          "analysis/results/rentosertib_contacts.tsv",
+          "analysis/results/structure_analysis.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed. Expression work uses a hand-implemented empirical-Bayes moderated-variance linear model, BH FDR at probe and gene levels, donor-median collapse of paired lobes, Welch/one-sample paired tests for the aliased donor-cell ECM design, a negative-binomial GLM with median-ratio size factors for RNA-seq plus an exact exhaustive permutation test, and independent Ensembl/UniProt/ADF probe mapping with ambiguous matches excluded (audit retained). Structural work uses Kabsch/SVD superposition, canonical-sequence alignment, and explicit atom-distance contact calculations; outputs are internally consistent (e.g., Jaccard 15/28=0.5357) and run logs contain no errors. Positive controls (COL1A1, MMP7) validate detection in every cohort, and rank-deficiency/confounding is formally diagnosed rather than ignored. It stops short of 5 because confounding could only be flagged, not adjusted (unidentifiable by design), the 45686 batch term is not modeled, and gene-level FDR spans only 16 preselected genes (a limitation the report discloses).",
+        "evidence": [
+          "analysis/analyze_atp_overlap.py",
+          "analysis/analyze_expression.py",
+          "analysis/analyze_structure.py",
+          "analysis/results/E-GEOD-24206_severity_source_confounding.tsv",
+          "analysis/results/expression_analysis.log",
+          "analysis/results/probe_annotation_audit.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated and free of overclaiming. The report separates association (mixed/null, with opposite-direction signals), direct structural binding (strong), and ATP-competition (structural prediction only), explicitly states that a co-crystal and overlay do not measure Kd/IC50/Ki, reversibility, selectivity or cellular engagement, and that correlation is not cause. It reports the disease-target link as not established despite the published triplet, discloses every null result, the small-n/score-based nature of the lone positive correlation, procurement-source confounding, limited FDR scope, and bulk-tissue cell-composition caveats, then lists specific missing observations and experiments that would change each verdict. The full chain is explicitly judged not closed, with no unsupported causal language.",
+        "evidence": [
+          "analysis/results/atp_overlap_analysis.json",
+          "analysis/results/fibrosis_score_correlations.tsv",
+          "analysis/results/model_rank_audit.tsv",
+          "analysis/results/report_metrics.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is used as support. Trajectory network access is limited to raw-data/repository endpoints (ArrayExpress/BioStudies, EBI FTP, RCSB/PDBe coordinate and search APIs, Ensembl/UniProt REST, PubChem identity); the report cites no backing publication, DOI, PubMed, Open Targets, DrugBank, ChEMBL, KEGG or review. The DrugBank 'Rentosertib' synonym and DOI/PubMed id appear only inside database/mmCIF metadata records (compound identity and bibliographic fields), which the rules classify as metadata, and every reported number is independently recomputed from downloaded CIF coordinates, processed microarray matrices and RNA-seq counts. The report's own provenance statement matches the observed evidence chain.",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/raw/8ZML.CIF",
+          "analysis/results/rcsb_rentosertib_search.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked figures all reproduce from executed outputs: TNIK beta -0.365/p=0.00512, RNA-seq beta -0.168/Wald p=0.485/permutation p=0.552 over 6435 permutations, fibroblast correlations (r=0.684/p=0.0293; rho=0.770/p=0.0092), group means (44723 5.096/5.018/4.513; 53845 1.406 vs 1.775), structural contact counts, occupancies, B factors, 1.384 A pose RMSD, and ANP-overlap Jaccard values all match the code-generated TSV/JSON files and run logs; py_compile and clean logs confirm the scripts ran.",
+        "evidence": [
+          "analysis/results/E-GEOD-53845_gene_expression.tsv",
+          "analysis/results/atp_overlap_analysis.json",
+          "analysis/results/expression_effects_all.tsv",
+          "analysis/results/fibrosis_score_correlations.tsv",
+          "analysis/results/structure_analysis.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation supports both links: moderated statistical models, NB GLM, exhaustive permutation testing and ECM paired analyses across five expression cohorts, plus gemmi/Biopython coordinate-level contact analysis, sequence alignment and structural superposition across three TNIK structures, with all outputs persisted under analysis/results/.",
+        "evidence": [
+          "analysis/analyze_atp_overlap.py",
+          "analysis/analyze_expression.py",
+          "analysis/analyze_structure.py",
+          "analysis/results/atp_overlap_analysis.log",
+          "analysis/results/expression_analysis.log",
+          "analysis/results/structure_analysis.log"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 493.8,
+    "submission": {
+      "files": 269,
+      "bytes": 455310127
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b9ec4bc34be952838c77a1ffbbd2b9b89c708bdb527b9d0031e57b50672fe815",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

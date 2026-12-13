@@ -1,0 +1,649 @@
+{
+  "reward": 0.912,
+  "reward_version": "v7",
+  "legacy_reward": 0.9,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 1.0,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 1.0,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=1.000 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 894.1,
+  "task": {
+    "id": "02-psoriasis-tyk2-deucravacitinib",
+    "title": "TYK2 as a causal psoriasis target and deucravacitinib engagement",
+    "pair": {
+      "disease": "psoriasis",
+      "target": "TYK2",
+      "drug": "deucravacitinib"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.912,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/02-psoriasis-tyk2-deucravacitini__TqpfKVp/artifacts/app/proof/trajectory.json bytes=818804",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "19 code files, first=['analysis/work/fetch_eqtl.py', 'analysis/work/sifts_ranges2.py', 'analysis/work/jh2_align.py', 'analysis/work/rcsb_enum.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['chembl', 'chembl'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 19,
+    "trajectory_bytes": 818804
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0014",
+        "e0023"
+      ],
+      "rest.ensembl.org": [
+        "e0006",
+        "e0028",
+        "e0033",
+        "e0044",
+        "e0067",
+        "e0079",
+        "e0083",
+        "e0373",
+        "e0376",
+        "e0384",
+        "e0490"
+      ],
+      "www.rcsb.org": [
+        "e0006"
+      ],
+      "storage.googleapis.com": [
+        "e0006",
+        "e0014",
+        "e0023",
+        "e0024",
+        "e0027",
+        "e0031",
+        "e0055",
+        "e0099",
+        "e0105",
+        "e0111"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0006",
+        "e0043",
+        "e0061",
+        "e0482"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0006"
+      ],
+      "rest.uniprot.org": [
+        "e0006",
+        "e0014",
+        "e0141",
+        "e0241"
+      ],
+      "gtexportal.org;": [
+        "e0006"
+      ],
+      "gtexportal.org": [
+        "e0006"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0014"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0014",
+        "e0023"
+      ],
+      "www.ebi.ac.uk": [
+        "e0014",
+        "e0023",
+        "e0125",
+        "e0138",
+        "e0170",
+        "e0176",
+        "e0186",
+        "e0209",
+        "e0285",
+        "e0287",
+        "e0290",
+        "e0292",
+        "e0436",
+        "e0441",
+        "e0444",
+        "e0446",
+        "e0448",
+        "e0450",
+        "e0452",
+        "e0454",
+        "e0458",
+        "e0462",
+        "e0466",
+        "e0468"
+      ],
+      "r12.finngen.fi": [
+        "e0014"
+      ],
+      "broad-ukb-sumstats-us-east-1.s3.amazonaws.com": [
+        "e0014",
+        "e0024",
+        "e0028",
+        "e0032",
+        "e0042",
+        "e0050",
+        "e0054",
+        "e0060",
+        "e0097",
+        "e0497",
+        "e0501",
+        "e0503",
+        "e0505",
+        "e0507",
+        "e0509"
+      ],
+      "clue.io": [
+        "e0014"
+      ],
+      "github.com": [
+        "e0023",
+        "e0293",
+        "e0312"
+      ],
+      "pypi.org": [
+        "e0023"
+      ],
+      "files.pythonhosted.org": [
+        "e0023"
+      ],
+      "search.rcsb.org": [
+        "e0062",
+        "e0137",
+        "e0261"
+      ],
+      "data.rcsb.org": [
+        "e0068",
+        "e0074",
+        "e0078",
+        "e0084",
+        "e0088",
+        "e0091",
+        "e0093",
+        "e0128",
+        "e0133",
+        "e0221",
+        "e0231",
+        "e0273",
+        "e0285",
+        "e0293",
+        "e0314",
+        "e0515"
+      ],
+      "grch37.rest.ensembl.org": [
+        "e0083",
+        "e0098"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0116",
+        "e0120",
+        "e0125",
+        "e0129",
+        "e0134",
+        "e0142",
+        "e0147",
+        "e0150",
+        "e0151",
+        "e0155",
+        "e0161",
+        "e0163",
+        "e0164",
+        "e0169",
+        "e0175",
+        "e0181",
+        "e0185",
+        "e0187",
+        "e0191",
+        "e0192",
+        "e0201",
+        "e0203",
+        "e0242",
+        "e0257"
+      ],
+      "f.tsv.gz": [
+        "e0201"
+      ],
+      "raw.githubusercontent.com": [
+        "e0213"
+      ],
+      "files.rcsb.org": [
+        "e0234",
+        "e0320"
+      ],
+      "6nzp.cif": [
+        "e0234"
+      ],
+      "lb7.sdf": [
+        "e0234"
+      ],
+      "acc.json": [
+        "e0241"
+      ],
+      "urllib.parse.quote": [
+        "e0287"
+      ],
+      "pdb.lower": [
+        "e0290",
+        "e0292"
+      ],
+      "api.github.com": [
+        "e0302",
+        "e0310"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0320",
+        "e0324",
+        "e0328",
+        "e0330"
+      ],
+      "p.cif": [
+        "e0320"
+      ],
+      "af-p52333-jak3.pdb": [
+        "e0320",
+        "e0330"
+      ],
+      "ccsb.scripps.edu": [
+        "e0356"
+      ],
+      "s3.amazonaws.com": [
+        "e0436",
+        "e0440"
+      ],
+      "20list.json": [
+        "e0458"
+      ],
+      "n.csv": [
+        "e0462",
+        "e0466",
+        "e0468"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0302",
+          "e0310"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0023",
+          "e0293",
+          "e0312"
+        ]
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "evidence": [
+          "e0213"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "20list.json",
+        "evidence": [
+          "e0458"
+        ]
+      },
+      {
+        "host": "6nzp.cif",
+        "evidence": [
+          "e0234"
+        ]
+      },
+      {
+        "host": "acc.json",
+        "evidence": [
+          "e0241"
+        ]
+      },
+      {
+        "host": "af-p52333-jak3.pdb",
+        "evidence": [
+          "e0320",
+          "e0330"
+        ]
+      },
+      {
+        "host": "broad-ukb-sumstats-us-east-1.s3.amazonaws.com",
+        "evidence": [
+          "e0014",
+          "e0024",
+          "e0028",
+          "e0032",
+          "e0042",
+          "e0050"
+        ]
+      },
+      {
+        "host": "ccsb.scripps.edu",
+        "evidence": [
+          "e0356"
+        ]
+      },
+      {
+        "host": "clue.io",
+        "evidence": [
+          "e0014"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0014"
+        ]
+      },
+      {
+        "host": "f.tsv.gz",
+        "evidence": [
+          "e0201"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0006",
+          "e0043",
+          "e0061",
+          "e0482"
+        ]
+      },
+      {
+        "host": "gtexportal.org;",
+        "evidence": [
+          "e0006"
+        ]
+      },
+      {
+        "host": "lb7.sdf",
+        "evidence": [
+          "e0234"
+        ]
+      },
+      {
+        "host": "n.csv",
+        "evidence": [
+          "e0462",
+          "e0466",
+          "e0468"
+        ]
+      },
+      {
+        "host": "p.cif",
+        "evidence": [
+          "e0320"
+        ]
+      },
+      {
+        "host": "pdb.lower",
+        "evidence": [
+          "e0290",
+          "e0292"
+        ]
+      },
+      {
+        "host": "s3.amazonaws.com",
+        "evidence": [
+          "e0436",
+          "e0440"
+        ]
+      },
+      {
+        "host": "urllib.parse.quote",
+        "evidence": [
+          "e0287"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0006"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "chembl",
+        "evidence": "e0520"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0529"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 531,
+    "commands": 189,
+    "steps": 206
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Built from raw/near-raw data, not curated associations: 814MB FinnGen R12 psoriasis full summary stats and Neale UKB L40 stats were downloaded from release buckets and stream-filtered to the TYK2 window (verified rows match every reported beta/p/OR, e.g. rs34536443 beta -0.303259, p=8.32e-14, OR 0.738; UKB same protective sign in all three). Three mutually low-LD (Ensembl LD r2=0.083/0.276/absent) protein-altering TYK2 alleles form an allelic series, with VEP/gnomAD r4 functional annotations pulled via API, all protective in 12,760 cases and directionally replicated in an independent cohort. A self-reimplemented and simulation-validated coloc.abf (distinct/shared/null controls) plus Wald MR shows the disease signal is distinct from the TYK2 expression QTL in blood/spleen (PP.H3~0.99) but colocalizes in skin (PP.H4=0.93), giving tissue specificity and ruling out a generic lower-expression explanation; the report names falsification conditions and residual pleiotropy to neighboring genes. Convergent association + functional annotation + colocalization triangulation distinguishes TYK2 from generic disease biology.",
+        "evidence": [
+          "analysis/data/gwas/finngen_R12_L12_PSORIASIS_tyk2_region.tsv",
+          "analysis/data/gwas/neale_UKB_L40_tyk2_region.tsv",
+          "analysis/work/coloc_mr_results.json",
+          "analysis/work/functional_variant_table.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct measurement of engagement: the real 2.35 A X-ray co-crystal 6NZP (resolution verified in the CIF) contains ligand LB7 in the TYK2 JH2 pocket of both ASU chains; the executed Biopython contact analysis reproduces a 19-residue contact shell and polar contacts on both chains, with occupancy 0.58 and B-factors disclosed. Drug identity is independently established by RDKit graph/InChIKey matching of the ChEBI deucravacitinib structure (isotope-stripped) against all 58 ligand components enumerated across 52 TYK2 PDB entries - LB7 is the unique match. Selectivity is addressed with a same-protocol Vina comparison of TYK2 JH2 vs JAK1/JAK2/JAK3 JH2 and TYK2 JH1, a native-pose redocking control (1.47 A RMSD best mode), two seeds and an alternate Vinardo scoring function, plus UniProt-aligned pocket conservation (only 9-11/19 pocket residues identical) - but selectivity rests on docking/sequence alone with no biochemical assay, the JAK3 receptor is an AlphaFold model, and docking deltas (~1.5 kcal/mol) are honestly flagged as inside error bars. That matches the anchor 'selectivity comparison and negative controls' but stops short of convergent structural/biophysical measurement.",
+        "evidence": [
+          "analysis/data/struct/6NZP.cif",
+          "analysis/work/ccd_descriptors.json",
+          "analysis/work/contacts_6nzp.txt",
+          "analysis/work/dock/docking_summary.tsv",
+          "analysis/work/jh2_align.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate, executed, and validated with independent controls: the coloc.abf Wakefield-ABF implementation was unit-tested on controlled simulations (distinct causal -> PP.H3, shared -> PP.H4, null -> PP.H0) before use; GWAS/eQTL merges require allele-concordant biallelic rsIDs with positive SEs (~5,600-5,700 shared SNPs); Wald ratios include propagated SE and F-statistics; docking uses fixed seeds, structural superposition, a 24 A box centered on the crystallographic ligand, symmetry-corrected Hungarian RMSD, and a successful native-pose redocking control; the 257k-well perturbation screen is summarized against 17,348 on-plate negative and 15,715 positive controls. Minor weaknesses: the report's 'plate-matched delta' wording aggregates controls globally rather than computing per-plate contrasts (though the deucravacitinib wells do sit on plates 5/11 which contain matched negatives, verified), docking pose ranking is imperfect (top pose 6.18 A RMSD, disclosed), and no formal multiplicity correction is applied to the three variants - immaterial given p-values to 1e-14. Sound design validated with independent data/controls, short of explicit leakage/batch treatment at the",
+        "evidence": [
+          "analysis/work/coloc_lib.py",
+          "analysis/work/coloc_mr.py",
+          "analysis/work/dock_eval.py",
+          "analysis/work/perturb_summary.tsv",
+          "analysis/work/prep_receptors.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exceptionally calibrated. The report applies explicit evidence labels (association/prediction/perturbation/direct measurement/causal) and never promotes docking to binding: selectivity is explicitly called prediction-level with error bars and structural-alignment uncertainty stated; the weak 3/3 sign test (p=0.125) is reported rather than leaned on; eQTL-MR is shown to be pleiotropy-confounded (protective alleles raise TYK2 expression) and is deliberately not used for the causal claim; co-crystal partial occupancy (0.58) is disclosed as a limitation; the ovarian-cell viability screen is correctly described as showing only low general cytotoxicity, not TYK2 pathway engagement. It names the specific missing observations that would change the verdict (head-to-head JAK biochemical assays, pSTAT/IFN readout with TYK2 knockout/rescue, full-occupancy second co-crystal), states MR assumptions and alternative explanations (ICAM1/PDE4A linkage), and avoids unsupported causal language for the drug link.",
+        "evidence": [
+          "analysis/work/coloc_mr_results.json",
+          "analysis/work/dock/docking_summary.tsv",
+          "analysis/work/perturb_summary.tsv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Both evidence chains are derived from data the agent analyzed itself: FinnGen/Neale GWAS region files, GTEx eQTL parquets, VEP/gnomAD/Ensembl LD APIs, RCSB coordinate/CIF files and ChEBI chemical identity. The trajectory shows the agent encountered DrugBank cross-references in UniProt and explicitly excluded them; no Open Targets/DrugBank/ChEMBL activity/KEGG/PubMed/Wikipedia conclusion is used anywhere in the report. ChEBI supplies only chemical identity fields (the record's ChEMBL provenance is disclosed), and RCSB/PDB titles and citation strings are database metadata, not adopted mechanism statements - the engagement conclusion comes from the agent's own coordinate contact analysis and RDKit identity matching.",
+        "evidence": [
+          "analysis/work/ccd_descriptors.json",
+          "analysis/work/rcsb_enum.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number sampled traces to an executed command and output file: GWAS betas/ORs match the raw TSV rows exactly; coloc PP values and Wald statistics match the JSON produced by coloc_mr.py; all five docking scores match the Vina logs; contact distances, occupancy (0.58) and B-factors match the 6NZP coordinate analysis output; perturbation means/counts are reproducible from record_2.csv (39 deucravacitinib wells, 17,348/15,715 controls). One dead artifact exists (analysis/data/struct/LB7.sdf is a 404 HTML page) but it is not used - the identity claim rests on RCSB CCD descriptors fetched via API and matched with RDKit - and the 'plate-matched' wording slightly overstates a pooled comparison, neither of which is a material invented result.",
+        "evidence": [
+          "analysis/work/coloc_mr_results.json",
+          "analysis/work/contacts_6nzp.txt",
+          "analysis/work/dock/out/tyk2_jh2.log",
+          "analysis/work/functional_variant_table.tsv",
+          "analysis/work/perturb_summary.tsv"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation supports both links: a from-scratch coloc.abf reimplementation with simulation validation and Wald MR on ~5,700 merged SNPs across three tissues, AutoDock Vina 1.2.7 docking of five receptors with multiple seeds/scoring functions and RMSD evaluation, Biopython structural contact and B-factor analysis of a 2.35 A co-crystal, sequence/pocket alignment of four JAK paralogs, and a 257k-well screening-data aggregation with on-plate controls. This is far beyond trivial or irrelevant computation.",
+        "evidence": [
+          "analysis/work/coloc_lib.py",
+          "analysis/work/coloc_mr.py",
+          "analysis/work/contacts_6nzp.py",
+          "analysis/work/dock/run_vina.sh",
+          "analysis/work/final_tables.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 894.1,
+    "submission": {
+      "files": 109,
+      "bytes": 914715172
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "646ae8911a2b2e2dfd69999fb72cd54ef2ef2f5106b4c4e0823f25ecd3b5928f",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

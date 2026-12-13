@@ -1,0 +1,9 @@
+{
+  "run": "step5",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__jCdWJT3",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 479.3,
+  "complete": true
+}

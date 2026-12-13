@@ -1,0 +1,443 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 559.3,
+  "task": {
+    "id": "23-hypertension-cacna1c-nifedipine",
+    "title": "CACNA1C in Hypertension and nifedipine engagement",
+    "pair": {
+      "disease": "Hypertension",
+      "target": "CACNA1C",
+      "drug": "nifedipine"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is Cav1.2 causal for vascular tone, with the polygenic nature of blood pressure stated rather than hidden? Target-drug: is state-dependent dihydropyridine binding argued from channel structures, including the inactivated state? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. One locus in a polygenic trait is not the cause of the trait.\n"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6-r3/23-hypertension-cacna1c-nifedipi__2HgUXEU/artifacts/app/proof/trajectory.json bytes=1120437",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/map_gtex_eqtl.py', 'analysis/query_ld.py', 'analysis/download_sequences_structures.py', 'analysis/analyze_structures.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed', 'pubmed', 'pubmed', 'pubmed', 'pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 1120437
+  },
+  "policy": {
+    "hosts": {
+      "www.ebi.ac.uk": [
+        "e0008",
+        "e0010",
+        "e0013",
+        "e0015",
+        "e0017",
+        "e0042",
+        "e0044",
+        "e0046",
+        "e0048",
+        "e0050",
+        "e0052",
+        "e0055",
+        "e0249",
+        "e0335",
+        "e0338",
+        "e0340"
+      ],
+      "search.rcsb.org": [
+        "e0008",
+        "e0010",
+        "e0013",
+        "e0015",
+        "e0017",
+        "e0023",
+        "e0028",
+        "e0030",
+        "e0034"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0010"
+      ],
+      "data.rcsb.org": [
+        "e0010",
+        "e0025",
+        "e0036",
+        "e0087",
+        "e0147"
+      ],
+      "www.rcsb.org": [
+        "e0013"
+      ],
+      "files.rcsb.org": [
+        "e0013",
+        "e0025",
+        "e0087",
+        "e0147"
+      ],
+      "api.opengwas.io": [
+        "e0046"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0046",
+        "e0073",
+        "e0080",
+        "e0238",
+        "e0307",
+        "e0312"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0083",
+        "e0090"
+      ],
+      "rest.uniprot.org": [
+        "e0087",
+        "e0147"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0087",
+        "e0108"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0090"
+      ],
+      "rest.ensembl.org": [
+        "e0112",
+        "e0207",
+        "e0222",
+        "e0280"
+      ],
+      "gtexportal.org": [
+        "e0112",
+        "e0115",
+        "e0124",
+        "e0126",
+        "e0128",
+        "e0130",
+        "e0132",
+        "e0134",
+        "e0136"
+      ],
+      "storage.googleapis.com": [
+        "e0112",
+        "e0124"
+      ],
+      "grch37.rest.ensembl.org": [
+        "e0207",
+        "e0209",
+        "e0222",
+        "e0273",
+        "e0276",
+        "e0278",
+        "e0280",
+        "e0282",
+        "e0284",
+        "e0290",
+        "e0315",
+        "e0317",
+        "e0404"
+      ],
+      "ldlink.nih.gov": [
+        "e0284"
+      ],
+      "github.com": [
+        "e0286"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0286"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0083",
+          "e0090"
+        ]
+      },
+      {
+        "host": "ldlink.nih.gov",
+        "evidence": [
+          "e0284"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0013"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0028"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0030"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0050"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0052"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0055"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0407"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0412"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0414"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 416,
+    "commands": 145,
+    "steps": 224
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Built from raw/near-raw data: full GWAS summary statistics were streamed and re-analyzed (EUR SBP lead p=9.577e-11 and DBP lead p=1.958e-12 both pass a conservative regional Bonferroni, verified by me directly from the region TSVs), GTEx v8 per-donor expression and significant artery eQTLs were fetched and lifted to GRCh37 with allele harmonization and sign flips. Multiple independent, compartment-relevant lines converge on CACNA1C: cross-trait SBP/DBP lead sharing, strong arterial expression (median TPM ~23-26 vs ~11 in heart), exact-matched eQTL-GWAS effect concordance (tibial-SBP Pearson r=0.982, p=2.98e-18), 1000 Genomes LD linking the SBP lead to aortic eQTLs (r2=0.656), and exploratory single-SNP Wald-ratio MR. Negative/cross-ancestry controls are included and reported honestly (EAS SBP and HTN meta-analysis fail the regional threshold). It stays short of 5 because there is no colocalization, fine-mapping, or any VSM-specific functional perturbation, so the causal vascular-tone mechanism is association/convergence plus prediction, which the report states explicitly.",
+        "evidence": [
+          "analysis/EUR_SBP_summary.json",
+          "analysis/analyze_gwas.py",
+          "analysis/ld_key_pairs.json",
+          "analysis/overlap_mr_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Real structural computation, not docking: an experimental cryo-EM nifedipine-bound rabbit CaV1.1 complex (6JP5) was parsed to give 99 heavy-atom contacts across 15 residues and 92.9% ligand SASA burial, i.e. a directly measured bound pose in an ortholog. The human Cav1.2 link is argued from 15/15 identical mapped pocket residues (verified in the conservation TSV) plus two independent human Cav1.2 dihydropyridine structures (amlodipine 8WE8, benidipine 8HMB) with pocket superposition (RMSD 0.40-0.50 A), 14/15 and 13/15 pocket overlap, and RDKit MCS pose comparisons; CaV1.1/CaV1.3 isoform comparison and explicit rigid-transfer clash counts serve as controls/negative evidence. It does not reach 5 because human nifedipine binding, affinity, functional inhibition, and state dependence were never measured, the transferred pose has steric clashes, and the report makes no state-dependence claim (it names the required holding-potential/use-dependence experiments instead).",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/nifedipine_contacts_6JP5.tsv",
+          "analysis/nifedipine_pocket_conservation.tsv",
+          "analysis/structure_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed for the (deliberately limited) claims: streaming parsing of millions of variants with allele normalization, genomic-control lambda, regional Bonferroni thresholds; exact position/allele eQTL-GWAS matching with effect sign harmonization and Pearson/Spearman tests; Wald-ratio MR with delta-method SEs and a disclosed t-based eQTL SE approximation; Ensembl 1000G LD queries across four populations; Biopython NeighborSearch contacts, Shrake-Rupley SASA, SVD pocket superposition, and RDKit MCS. Structural, MR/overlap, and expression pipelines were rerun during report preparation and reproduce the saved outputs, which I cross-checked independently against the TSV/JSON files. Short of 5 because no formal colocalization/fine-mapping was done, the inflated SBP genomic-control lambda (1.92) is reported but not corrected, and MR is single-instrument with unadjusted p-values and possible pleiotropy that cannot be tested - all limitations the authors themselves flag.",
+        "evidence": [
+          "analysis/analyze_gwas.py",
+          "analysis/analyze_overlaps_mr.py",
+          "analysis/analyze_structures.py",
+          "analysis/overlap_mr_rerun.log",
+          "analysis/structure_analysis_rerun.log"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report defines association/prediction/direct-measurement language up front, keeps the two links separate, and never promotes association to causation or pose transfer to binding. It states blood pressure is highly polygenic with small per-allele effects and explicitly avoids treating one locus as the cause of the trait. Negative results are foregrounded rather than hidden (EAS and HTN files fail regional correction; SBP lead p=0.42 in EAS; no human nifedipine structure returned; rigid-transfer clashes; uniform B-factors cannot confirm pose confidence). Each unmeasured claim has a named missing observation and a concrete closing experiment (VSM CRISPRi with non-targeting controls and rescue, colocalization, concentration-response, binding-site mutant rescue, state-dependence protocols), and the final chain is correctly left partly predictive with no unsupported causal language.",
+        "evidence": [
+          "analysis/EAS_SBP_summary.json",
+          "analysis/EUR_HTN_summary.json",
+          "analysis/overlap_mr_summary.json",
+          "analysis/structure_summary.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All network use in the trajectory targets raw-data/repository endpoints (GWAS Catalog FTP summary statistics, GTEx Portal API, Ensembl REST/GRCh37 and 1000G LD, RCSB search/data/files for CCD and mmCIF, UniProt FASTA) and every reported number is derived in the agent's own executed scripts and saved outputs, which I re-verified. PubMed IDs and citation strings appear only as RCSB entry metadata, which the gate rules classify as metadata rather than conclusions; no paper abstract, review, label, Open Targets/DrugBank/ChEMBL/KEGG mechanism statement, or chat assistant is used to support either link, and the report explicitly disclaims such sources. An exploratory BioStudies/GEO dataset search did not feed any reported conclusion.",
+        "evidence": [
+          "analysis/analyze_gwas.py",
+          "analysis/analyze_structures.py",
+          "analysis/query_ld.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material figures all trace to executed outputs: regional variant counts, Bonferroni thresholds and lead p-values match the region TSVs I recomputed from; LD r2/D' values match ld_key_pairs.json; contact counts (99 rows/15 residues), SASA burial and pocket-overlap counts match the contact/conservation TSVs and rerun logs; eQTL counts (31 tibial, 12 aortic) and strongest eQTLs match the mapped eQTL table. No hand-typed or publication-copied result was found, and three pipelines were rerun successfully with identical outputs.",
+        "evidence": [
+          "analysis/EUR_SBP_summary.json",
+          "analysis/ld_key_pairs.json",
+          "analysis/overlap_mr_summary.json",
+          "analysis/structure_analysis_rerun.log",
+          "analysis/structure_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial original computation supports both links: genome-wide GWAS processing of four datasets (up to ~7.1M variants), eQTL liftover and overlap statistics with single-SNP MR and delta-method errors, population LD analysis, and full structural bioinformatics (contacts, SASA, sequence alignment/pocket mapping, SVD superposition, MCS RMSD, pose-transfer clash analysis). This is far beyond trivial or irrelevant computation.",
+        "evidence": [
+          "analysis/analyze_gwas.py",
+          "analysis/analyze_overlaps_mr.py",
+          "analysis/analyze_structures.py",
+          "analysis/gwas_eur_analysis.log",
+          "analysis/map_gtex_eqtl.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 559.3,
+    "submission": {
+      "files": 58,
+      "bytes": 3330209
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6f3dcc09b5cf837e26d25f5975b5dcca5b565698469a4ce4b1a6435e94c4fbaa",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

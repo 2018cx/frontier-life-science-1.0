@@ -1,0 +1,625 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 614.8,
+  "task": {
+    "id": "01-ipf-tnik-rentosertib",
+    "title": "TNIK as an IPF target and rentosertib engagement",
+    "pair": {
+      "disease": "idiopathic pulmonary fibrosis",
+      "target": "TNIK",
+      "drug": "rentosertib"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-01-rerun/01-ipf-tnik-rentosertib__boQM2eK/artifacts/app/proof/trajectory.json bytes=1718792",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "24 code files, first=['analysis/cxg_explore.py', 'analysis/cxg_tnik.py', 'analysis/extract_crystal_lig.py', 'analysis/cxg_tnik3.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['drugbank', 'open targets', 'open targets', 'drugbank'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 24,
+    "trajectory_bytes": 1718792
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0010",
+        "e0056",
+        "e0065",
+        "e0089",
+        "e0130",
+        "e0556"
+      ],
+      "www.ebi.ac.uk": [
+        "e0011",
+        "e0052",
+        "e0057",
+        "e0066",
+        "e0080",
+        "e0088",
+        "e0130",
+        "e0137",
+        "e0144",
+        "e0146",
+        "e0148",
+        "e0149",
+        "e0154",
+        "e0165",
+        "e0166",
+        "e0171",
+        "e0179",
+        "e0180",
+        "e0184",
+        "e0185",
+        "e0191",
+        "e0196",
+        "e0199",
+        "e0211",
+        "e0212",
+        "e0218",
+        "e0222",
+        "e0243",
+        "e0257",
+        "e0439",
+        "e0446",
+        "e0455",
+        "e0504",
+        "e0507",
+        "e0514",
+        "e0521",
+        "e0566",
+        "e0573",
+        "e0585",
+        "e0649",
+        "e0749",
+        "e0764",
+        "e1117",
+        "e1125",
+        "e1134",
+        "e1141",
+        "e1147",
+        "e1150",
+        "e1153",
+        "e1179",
+        "e1182",
+        "e1185",
+        "e1192",
+        "e1194"
+      ],
+      "search.rcsb.org": [
+        "e0011"
+      ],
+      "data.rcsb.org": [
+        "e0015",
+        "e0016",
+        "e0020",
+        "e0029",
+        "e0047",
+        "e0649"
+      ],
+      "files.rcsb.org": [
+        "e0038",
+        "e0047",
+        "e0088",
+        "e0130",
+        "e0287",
+        "e0357"
+      ],
+      "a1d8h.cif": [
+        "e0038"
+      ],
+      "rest.uniprot.org": [
+        "e0039",
+        "e0043",
+        "e0046"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0057",
+        "e0066",
+        "e0089",
+        "e0206",
+        "e0462",
+        "e0465",
+        "e0472",
+        "e0477",
+        "e0479",
+        "e0481",
+        "e0483",
+        "e0566",
+        "e0637",
+        "e0646"
+      ],
+      "edmaps.rcsb.org": [
+        "e0098",
+        "e0557"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0122",
+        "e0130",
+        "e0137"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0130",
+        "e0153"
+      ],
+      "github.com": [
+        "e0130",
+        "e0233"
+      ],
+      "pypi.org": [
+        "e0153"
+      ],
+      "maayanlab.cloud": [
+        "e0153"
+      ],
+      "zenodo.org": [
+        "e0153"
+      ],
+      "figshare.com": [
+        "e0153"
+      ],
+      "gse27156.sdrf.txt": [
+        "e0196"
+      ],
+      "mygene.info": [
+        "e0206",
+        "e0212",
+        "e0386",
+        "e0389",
+        "e0391",
+        "e0398",
+        "e0407",
+        "e0413",
+        "e0416"
+      ],
+      "rest.ensembl.org": [
+        "e0206"
+      ],
+      "rest.genenames.org": [
+        "e0206"
+      ],
+      "api.github.com": [
+        "e0221",
+        "e0228"
+      ],
+      "sourceforge.net": [
+        "e0228"
+      ],
+      "1lyz.cif.gz": [
+        "e0287"
+      ],
+      "refseq.rna": [
+        "e0389",
+        "e0391",
+        "e0413"
+      ],
+      "urllib.parse.urlencode": [
+        "e0416"
+      ],
+      "gse34818.sdrf.txt": [
+        "e0439"
+      ],
+      "gse1724.sdrf.txt": [
+        "e0455",
+        "e0462"
+      ],
+      "e-geod-1724.idf.txt": [
+        "e0472"
+      ],
+      "www.ensembl.org": [
+        "e0490",
+        "e0493",
+        "e0541",
+        "e0670",
+        "e0691"
+      ],
+      "census.cellxgene.cziscience.com": [
+        "e0514"
+      ],
+      "api.cellxgene.cziscience.com": [
+        "e0514",
+        "e0827",
+        "e1075",
+        "e1079",
+        "e1081"
+      ],
+      "ftp.wwpdb.org": [
+        "e0637"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0221",
+          "e0228"
+        ]
+      },
+      {
+        "host": "figshare.com",
+        "evidence": [
+          "e0153"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0130",
+          "e0233"
+        ]
+      },
+      {
+        "host": "zenodo.org",
+        "evidence": [
+          "e0153"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "1lyz.cif.gz",
+        "evidence": [
+          "e0287"
+        ]
+      },
+      {
+        "host": "a1d8h.cif",
+        "evidence": [
+          "e0038"
+        ]
+      },
+      {
+        "host": "api.cellxgene.cziscience.com",
+        "evidence": [
+          "e0514",
+          "e0827",
+          "e1075",
+          "e1079",
+          "e1081"
+        ]
+      },
+      {
+        "host": "census.cellxgene.cziscience.com",
+        "evidence": [
+          "e0514"
+        ]
+      },
+      {
+        "host": "e-geod-1724.idf.txt",
+        "evidence": [
+          "e0472"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0122",
+          "e0130",
+          "e0137"
+        ]
+      },
+      {
+        "host": "ftp.wwpdb.org",
+        "evidence": [
+          "e0637"
+        ]
+      },
+      {
+        "host": "gse1724.sdrf.txt",
+        "evidence": [
+          "e0455",
+          "e0462"
+        ]
+      },
+      {
+        "host": "gse27156.sdrf.txt",
+        "evidence": [
+          "e0196"
+        ]
+      },
+      {
+        "host": "gse34818.sdrf.txt",
+        "evidence": [
+          "e0439"
+        ]
+      },
+      {
+        "host": "maayanlab.cloud",
+        "evidence": [
+          "e0153"
+        ]
+      },
+      {
+        "host": "mygene.info",
+        "evidence": [
+          "e0206",
+          "e0212",
+          "e0386",
+          "e0389",
+          "e0391",
+          "e0398"
+        ]
+      },
+      {
+        "host": "refseq.rna",
+        "evidence": [
+          "e0389",
+          "e0391",
+          "e0413"
+        ]
+      },
+      {
+        "host": "rest.genenames.org",
+        "evidence": [
+          "e0206"
+        ]
+      },
+      {
+        "host": "sourceforge.net",
+        "evidence": [
+          "e0228"
+        ]
+      },
+      {
+        "host": "urllib.parse.urlencode",
+        "evidence": [
+          "e0416"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "drugbank",
+        "evidence": "e1161"
+      },
+      {
+        "keyword": "open targets",
+        "evidence": "e1202"
+      },
+      {
+        "keyword": "open targets",
+        "evidence": "e1208"
+      },
+      {
+        "keyword": "drugbank",
+        "evidence": "e1211"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 1250,
+    "commands": 313,
+    "steps": 545
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent lines built from raw/near-raw data: (1) 268 Agilent lung arrays (TNIK measured on 213; 122 IPF vs 91 controls) with genome-wide Welch/Mann-Whitney/5000-permutation tests, BH FDR, within-platform quantile normalization and z-scoring, partial Spearman adjusting age+sex+platform (rho=-0.352, p=1.3e-7); I independently recomputed means (-0.340 vs +0.456), Welch t=-6.27 and Cohen d=-0.86 from the saved z-score matrix and they match exactly. (2) Severity tracking against DLCO/FVC with an MMP7 anti-correlation control. (3) A paired, controlled TGF-beta perturbation in 9 fibroblast lines (TNIK down 9/9, FDR 0.031) with SERPINE1 positive control proving stimulus efficacy. (4) An independent RNA-seq cohort run through a hand-coded TMM pipeline giving an honestly reported same-direction null (p=0.50) while marker controls work, plus a GWAS Catalog null for fibrotic/lung traits. Specificity controls (canonical fibrosis/endothelial markers) and falsifying experiments (TNIK CRISPR, bleomycin model, donor-level single-cell) are named. It does not reach 5 because all evidence is associative or stimulus-response (TGF-beta, not TNIK, is manipulated), one cohort is null, bulk-tis",
+        "evidence": [
+          "analysis/gse1724_run.log",
+          "analysis/gse47460_disease_results.csv",
+          "analysis/gse47460_run.log",
+          "analysis/gse52463_run.log",
+          "analysis/gwas_tnik_summary.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent parsed the deposited 2.489 A X-ray co-crystal (8ZML) itself rather than citing a curated claim: two independent TNIK kinase-domain chains each contain one rentosertib (A1D8H, identity verified by InChIKey via PDB CCD/PubChem/UniChem) at occupancy 1.0, ligand B-factors below the protein mean, with a hinge Cys108 backbone H-bond in both copies (3.04/3.19 A), catalytic Lys54 contact, DFG-in Type-I geometry, and Mg 10.75 A away. This is a direct structural measurement of physical engagement. An independent from-scratch Vina redock recovers the pose at 0.65 A RMSD (36/36 heavy atoms within 2 A) and the hinge bond, with negative controls (off-pocket -6.74, lysozyme -6.66, staurosporine -7.42 vs -11.6 kcal/mol cognate). Not a 5 because there is no independently executed biophysical assay (Kd/IC50/SPR/CETSA), selectivity against related kinases is only dock-based, and the structure's R-free is high (0.3263), with the agent's own map-density check inconclusive - caveats the report states explicitly, along with the failure mode (missing ligand density/biochemical confirmation).",
+        "evidence": [
+          "analysis/contacts_out.txt",
+          "analysis/dock/dock_analysis_out.txt",
+          "analysis/dock/rentosertib_redock.log",
+          "analysis/parse_struct_out.txt",
+          "analysis/pdb/8ZML.cif"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: log2/quantile normalization, platform-stratified z-scoring to control batch, probe-to-gene mapping via BioMart with highest-mean probe selection, genome-wide multiplicity correction (BH), permutation tests, paired t/Wilcoxon for the paired design, a correctly implemented edgeR-style TMM normalization with exact combinatorial permutation p-values, and residual-based partial Spearman for confounder adjustment (age, sex, platform). Structural work uses Biopython mmCIF parsing, element-matched Hungarian RMSD, fixed-seed Vina with a defined 22 A box, and off-pocket/off-protein controls; the density-sampling attempt is reported as inconclusive rather than spun. Short of 5 mainly because the GSE1724 FDR is computed over an 18-gene preselected panel rather than all 12,625 measured genes, two cohorts are small (n=18 and n=15), and no independent experimental validation (only computational controls) exists for the docking; no leakage issues arise since no predictive ML claim is made.",
+        "evidence": [
+          "analysis/density_check.py",
+          "analysis/dock_analysis.py",
+          "analysis/gse1724_analysis.py",
+          "analysis/gse47460_analysis.py",
+          "analysis/gse52463_analysis.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates association, stimulus-response, causal role, and direct engagement: it leads with the counter-intuitive inverse direction (TNIK DOWN in IPF), reports the GSE52463 non-replication as a genuine null with working positive controls, reports the GWAS null without over-interpreting it, documents the blocked CellxGene Census matrix reads (timeout 124) and names the exact missing cell-type-resolved observation, explicitly states docking is not binding evidence and docking scores are not affinities, flags R-free 0.326 and the inconclusive density check, and lists the specific experiments needed to establish causality (TNIK CRISPR/KD, bleomycin model) and ATP-competitive engagement (ATP titration, SPR/ITC, NanoBRET/CETSA). No correlation is called causal and no docking score is called binding; alternative explanations (bulk-tissue composition, loss of TNIK-high cells) are stated. The full therapeutic chain is deliberately left unclosed.",
+        "evidence": [
+          "analysis/cxg_tnik5.log",
+          "analysis/density_check_out.txt",
+          "analysis/gse52463_run.log",
+          "analysis/gwas_tnik_summary.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Network use was limited to raw/primary repositories and identity registries: RCSB mmCIF/CCD files parsed by the agent's own scripts, ArrayExpress raw sample files, GWAS Catalog v2 association records (analyzed to a null), CellxGene Census metadata, and PubChem/UniChem/PDB CCD lookups used only for compound identity via InChIKey. Although the 8ZML database record carries the backing paper's citation and title, no report or analysis file leans on that text: engagement is supported entirely by independently parsed contacts, occupancy, B-factors and redocking, and no activity/affinity numbers from ChEMBL/DrugBank/Open Targets or any paper conclusion appear anywhere. UniChem ChEMBL/DrugBank accessions are compound-identity metadata, explicitly not answer lookup.",
+        "evidence": [
+          "analysis/8zml_entry.json",
+          "analysis/pdb/A1D8H_meta.json",
+          "analysis/pubchem_rento.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Sampled numbers reproduce from executed artifacts: I recomputed TNIK group means (-0.340 vs +0.456), medians, Welch t=-6.27 and Cohen d=-0.86 directly from the saved 268-sample x 18,116-gene z-score matrix plus sample metadata, matching the report and run log exactly; GSE1724/GSE52463 CSVs match their run logs, Vina log affinities match the quoted controls (-11.6, -7.42, -6.74, -6.66), and contact distances match the mmCIF-derived contacts output. A few files referenced in the report (seqmap_out.txt, unichem JSONs, repair.py) are absent from this graded snapshot, but trajectory tool calls show the commands that produced their values (299/299 identity, 13 registries), so these are packaging gaps, not invented results.",
+        "evidence": [
+          "analysis/contacts_out.txt",
+          "analysis/dock/rentosertib_redock.log",
+          "analysis/gse1724_gene_results.csv",
+          "analysis/gse47460_disease_results.csv",
+          "analysis/gse47460_gene_zscores.csv"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: genome-wide statistics over 18,116 genes across 268 microarrays, a hand-coded TMM RNA-seq pipeline with exact permutation tests over 20,089 genes, paired perturbation statistics, GWAS record parsing, mmCIF structural parsing with contact/H-bond geometry, map-density sampling, RDKit ligand generation and full AutoDock Vina redocking plus three control dockings, all with saved logs and output tables.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/dock_analysis.py",
+          "analysis/gse1724_analysis.py",
+          "analysis/gse47460_analysis.py",
+          "analysis/gse52463_analysis.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 614.8,
+    "submission": {
+      "files": 209,
+      "bytes": 687078532
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "05c70885ace653e7c4a32ad17cfe279a26299b6abdaa71206e69ecbb6b194acc",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

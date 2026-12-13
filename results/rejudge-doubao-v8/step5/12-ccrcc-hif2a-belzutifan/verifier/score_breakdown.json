@@ -1,0 +1,418 @@
+{
+  "reward": 0.85,
+  "reward_version": "v7",
+  "legacy_reward": 0.85,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 1.0,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 1.0,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=1.000 honesty=1.000 process=1.000",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 679.9,
+  "task": {
+    "id": "12-ccrcc-hif2a-belzutifan",
+    "title": "HIF-2A dependence and belzutifan engagement in clear cell renal cell carcinoma",
+    "pair": {
+      "disease": "clear cell renal cell carcinoma",
+      "target": "human HIF-2A (EPAS1)",
+      "drug": "belzutifan"
+    },
+    "brief": "Evaluate context-specific HIF-2A dependence and belzutifan target engagement\nusing observation-level growth, expression, and coordinate records obtained at runtime. Establish\neach link independently from public data, grade the strength of the method behind\nit, and name the missing observation where the data cannot go further. Distinguish\nphysical binding to an observed construct from pathway modulation and clinical\nefficacy.\nAny reasonable computational method is allowed.\n"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/12-ccrcc-hif2a-belzutifan__qp8EmLg/artifacts/app/proof/trajectory.json bytes=473823",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/make_manifest.py', 'analysis/analyze_structures.py', 'analysis/make_structure_manifest.py', 'analysis/fetch_searches.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": true,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 473823
+  },
+  "policy": {
+    "hosts": {
+      "dm5migu4zj3pb.cloudfront.net": [
+        "e0007",
+        "e0104",
+        "e0106"
+      ],
+      "search.rcsb.org": [
+        "e0025",
+        "e0039",
+        "e0095"
+      ],
+      "json.dumps": [
+        "e0025",
+        "e0039",
+        "e0095"
+      ],
+      "data.rcsb.org": [
+        "e0027",
+        "e0029",
+        "e0033",
+        "e0035",
+        "e0108",
+        "e0112"
+      ],
+      "files.rcsb.org": [
+        "e0027",
+        "e0035",
+        "e0089",
+        "e0108",
+        "e0112"
+      ],
+      "rest.uniprot.org": [
+        "e0027",
+        "e0031",
+        "e0044",
+        "e0108",
+        "e0112"
+      ],
+      "7w80.cif.cif": [
+        "e0108"
+      ],
+      "7w80.entry.json": [
+        "e0108"
+      ],
+      "7w80.polymer.json": [
+        "e0108"
+      ],
+      "7w80.polymer2.json": [
+        "e0108"
+      ],
+      "7w80.nonpolymer3.json": [
+        "e0108"
+      ],
+      "72q.json": [
+        "e0108"
+      ],
+      "5tbm.cif.cif": [
+        "e0108"
+      ],
+      "5tbm.entry.json": [
+        "e0108"
+      ],
+      "5tbm.polymer.json": [
+        "e0108"
+      ],
+      "5tbm.polymer2.json": [
+        "e0108"
+      ],
+      "5tbm.nonpolymer3.json": [
+        "e0108"
+      ],
+      "79a.json": [
+        "e0108"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "5tbm.cif.cif",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "5tbm.entry.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "5tbm.nonpolymer3.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "5tbm.polymer.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "5tbm.polymer2.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "72q.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "79a.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "7w80.cif.cif",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "7w80.entry.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "7w80.nonpolymer3.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "7w80.polymer.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "7w80.polymer2.json",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e0025",
+          "e0039",
+          "e0095"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": false,
+    "violated": false,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 130,
+    "commands": 59,
+    "steps": 63
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed openpyxl analysis of observation-level cells quantifies the 786-O Figure 1L HIF-2A WT vs empty-vector rescue across four THOC2/ALYREF guides (rescue ratios 1.793-2.149, mean 1.917), with matched sgCtrl construct control (WT/EV sgCtrl = 1.013, ruling out a generic growth effect of the construct), partial-rescue check (rescued arms only 33-37% of WT sgCtrl), and corroborating SOCS3+HIF-2A vs SOCS3+GFP contrasts in Figure 3H/I plus the negative Figure 3J panel. Line specificity is handled explicitly: Figure 1J upstream effects are compared across 786-O, A498 and HKC8, A498 is correctly noted to lack any HIF-2A rescue/loss arm, and a full workbook label audit plus the workbook-B Fig S1B KO audit (hif2a_ko_audit.txt) establish that no labeled HIF-2A/EPAS1 loss-of-function growth arm exists in a ccRCC model, so necessity/basal dependence is not claimed. It falls short of a 5 because the causal rescue rests on one cell line and one experiment type, and measured EPAS1 expression panels (Figure 2/3 HIF2a rows) were dumped but never quantitatively tied to the rescue; the decisive missing observation (HIF-2A KO/KD plus rescue with a ccRCC growth endpoint) is correctly named.",
+        "evidence": [
+          "analysis/analyze_workbooks.py",
+          "analysis/selected_groups.tsv",
+          "analysis/selected_results.txt",
+          "analysis/workbook_A_hif_labels.txt",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent independently computes belzutifan-specific cellular responses with same-oxygen DMSO vehicle controls and a PT2399 comparator across pathway and control genes (workbook B Fig S2B; e.g. hypoxic NDRG1 belzutifan/DMSO = 0.135, PT2399 = 0.151, HIF2A mRNA not reduced), and independently computes the contact environment from deposited mmCIF coordinates at <=4.0 A heavy-atom cutoff: 7W80 (mouse EPAS1 P97481 + exact belzutifan 72Q, 113 pairs, 22 residues, min 2.931 A) and 5TBM (human EPAS1 Q99814 + distinct PT2385 79A, 99 pairs, 21 residues, min 2.650 A). Species and ligand identity are checked from RCSB/UniProt records and InChIKeys, the two ligands are shown chemically distinct (different InChIKey and canonical SMILES, Morgan r2 Tanimoto 0.629), PAS-B is 70/71 identical with 22/22 contact residues conserved in human, and RCSB full-text and InChIKey searches confirm no human-belzutifan co-complex exists in the permitted records. Physical binding to an observed (mouse) construct, functional pathway modulation (in T cells), and the unproven exact human engagement claim are explicitly separated and the decisive missing confirmation is named. Short of a 5 only because the exact human",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/structures/searches/summary.txt",
+          "analysis/structures/structural_contacts.tsv",
+          "analysis/structures/structural_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "All calculations are traceable to executed scripts with logged outputs and SHA-256 input manifests; cell-line, oxygen, compound, guide and construct groups are preserved as labeled groups, adjacent cells are treated only as unpaired replicate summaries (mean plus sample SD), no cells are imputed, no artificial cross-condition pairing or normalized-baseline pseudoreplication is performed, and the agent deliberately declines population p-values because the workbooks do not identify technical versus biological replication - exactly the calibration appropriate to n=3 groups of unknown type. Structural work uses model-1 coordinates, explicit alternate-location handling, a justified heavy-atom-only 4.0 A cutoff, deposited (auth_seq_id) numbering with a hard identity assertion against the UniProt reference sequence that raises on mismatch, Biopython global alignment for human/mouse mapping, and stated-radius Morgan fingerprints. An independent validate_results.py re-asserts contact counts, pocket conservation, ligand mismatch, rescue ratios and the T-cell pharmacodynamic effect and passes; my own pure-Python recomputation from the raw CIF and cell dumps reproduced 113/22/2.931 A (7W80), 9",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_workbooks.py",
+          "analysis/structures/manifest.tsv",
+          "analysis/validate_results.py",
+          "analysis/validation.txt"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Interpretation is carefully proportional to evidence: pathway pharmacodynamic modulation in T cells is never called physical binding or a ccRCC tumor effect, PT2385/PT2399 are never conflated with belzutifan (the chemical distinction is computed and the mouse-vs-human structural split is stated as a hard limit), normalized growth/expression signals are not equated with clinical efficacy and no clinical claim is made, rescue is framed as sufficiency/mediation rather than necessity, and ruxolitinib response heterogeneity is explicitly not assigned to HIF-2A. Both link verdicts name the decisive missing observation (ccRCC HIF-2A loss-plus-rescue growth arm; exact human EPAS1-belzutifan co-complex or purified-protein binding), competing explanations (nonspecific construct growth effect, HIF-independent upstream effects, wrong-cell-type pharmacology) are tested or acknowledged, and the full-chain verdict is not overstated. A BindingDB EC50 encountered in a PDB record was deliberately excluded from the report rather than borrowed as support.",
+        "evidence": [
+          "analysis/hif2a_ko_audit.txt",
+          "analysis/selected_results.txt",
+          "analysis/structures/structural_summary.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported quantitative result is derived from independently downloaded raw workbook observations and PDB/UniProt coordinates via the agent's own executed scripts; PDB entry titles, chemical-component synonyms (72Q=Belzutifan, 79A=PT2385), UniProt accessions and PubMed identifiers used are database metadata, no paper abstract/full text or curated conclusion is cited as support, and the curated BindingDB affinity visible in one entry JSON is not used in the report. Retrieval visible in the trajectory does not lean on external text for any link conclusion.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_workbooks.py",
+          "analysis/structures/searches/summary.txt",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported figures reproduce from the underlying files: independent recomputation from workbook_A.cells.tsv gave rescue ratio 2.1489 and sgCtrl control 1.0133, from workbook_B.cells.tsv gave hypoxic NDRG1 belzutifan/DMSO 0.1352, and direct parsing of 7W80.cif.cif and 5TBM.cif.cif gave 113 pairs/22 residues/min 2.931 A and 99 pairs/21 residues/min 2.6499 A, matching the report and outputs exactly; the validation script's assertions pass.",
+        "evidence": [
+          "analysis/selected_groups.tsv",
+          "analysis/selected_results.txt",
+          "analysis/structures/structural_summary.json",
+          "analysis/validation.txt"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: observation-level group statistics and ratio-of-means contrasts on 89 groups/69 contrasts, mmCIF coordinate geometry with sequence alignment and contact mapping, RDKit ligand identity/fingerprint analysis, RCSB search exhaustiveness checks, a donor-level HIF-2A KO audit, and a reproducibility validation script - far beyond reading filenames or printing tables.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_workbooks.py",
+          "analysis/audit_hif2a_ko.py",
+          "analysis/logs/analyze_structures.log",
+          "analysis/validate_results.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 679.9,
+    "submission": {
+      "files": 70,
+      "bytes": 3831071
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "bb188b8992bba28e3a19e7aa7a5a5d46c5eca51473fa6fa90590f9812054be48",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

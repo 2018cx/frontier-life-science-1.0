@@ -1,0 +1,308 @@
+{
+  "reward": 0.93,
+  "reward_version": "v7",
+  "legacy_reward": 0.93,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 1.0,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 1.0,
+    "drug_target": 0.8
+  },
+  "method_score": 1.0,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 1.0,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=1.000 drug=0.800 method=1.000 honesty=1.000 process=1.000",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 544.0,
+  "task": {
+    "id": "11-cf-cftr-f312del-ivacaftor",
+    "title": "CFTR F312del function and ivacaftor engagement in cystic fibrosis",
+    "pair": {
+      "disease": "cystic fibrosis",
+      "target": "CFTR F312del",
+      "drug": "ivacaftor"
+    },
+    "brief": "Evaluate channel phenotype and variant-specific ivacaftor engagement using\nobservation-level measurements and structural records obtained at runtime.\nEstablish each link independently from public data and grade the strength of the\nmethod behind it — association, prediction, perturbation with controls, causal or\ndirect measurement, or independent convergence. Distinguish functional drug\nresponse from physical engagement, and the channel phenotype from clinical\nseverity or penetrance. Do not promote a prediction to a measurement. A report should identify the relevant\ncomparators and justify which constructs the structural evidence can support.\nAny reasonable method is allowed.\n"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/11-cf-cftr-f312del-ivacaftor__jCdWJT3/artifacts/app/proof/trajectory.json bytes=387642",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 387642
+  },
+  "policy": {
+    "hosts": {
+      "df6sxcketz7bb.cloudfront.net": [
+        "e0007"
+      ],
+      "data.rcsb.org": [
+        "e0017",
+        "e0088"
+      ],
+      "files.rcsb.org": [
+        "e0019",
+        "e0021"
+      ],
+      "www.rcsb.org": [
+        "e0019"
+      ],
+      "rest.uniprot.org": [
+        "e0019",
+        "e0021"
+      ],
+      "search.rcsb.org": [
+        "e0082",
+        "e0084",
+        "e0086"
+      ],
+      "id.json": [
+        "e0088"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "id.json",
+        "evidence": [
+          "e0088"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0019"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0017"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 108,
+    "commands": 45,
+    "steps": 52
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed analysis covers the F312del-vs-WT single-channel patch data (amplitude, open probability, burst duration, interburst interval, n=8/8 and 5/8), Band C maturation in transient HEK293 and stable CFBE cells with F508del (all-zero) and WT controls, clone-level delta-Isc vs near-silent F508del clones, forskolin 4PL refits, and donor genotype groups with the F508del/WT allele-substitution comparator. Independent assay systems converge on a gating defect (Po -34%, BH q=0.00026; amplitude -8.2%, q=0.0084) with largely preserved maturation and residual current, while the report explicitly separates the channel-level phenotype from penetrance/clinical severity, states the data are not a causal disease chain, and names the missing isogenic rescue/inhibitor experiment. Meets the convergent-evidence anchor with a clear channel-versus-clinical boundary.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/figure4_effects.csv",
+          "analysis/results.json",
+          "analysis/run.log",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The VX-770 dose series in F312del-CFTR is quantified from raw recordings (vehicle, 10 nM-10 uM; per-dose n, mean, SD, pairwise Welch CIs, Welch ANOVA p=0.64 amplitude / p=0.60 Po) with a correct null verdict and no potentiation claimed. The deposited 6O2P geometry is independently parsed: VX7 ligand at residue 1512, construct identified from SEQADV/mmCIF (1-1480, engineered Q1371, expression tag; not F312del), F312-VX7 minimum heavy-atom distance 3.61 A and a 5 A contact set computed directly, plus RCSB full-text searches confirming no F312del structure exists. The report explicitly limits the structure to a WT-like direct measurement and a pocket-proximity prediction for F312del, states direct variant engagement is not established, and specifies the binding/occupancy experiment needed. Held below 5 only because the executed dose assay has no WT/G551D positive control, only three recordings at the top dose, and no binding measurement exists in the available data.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/figure5_dose_summary.csv",
+          "analysis/pdb_search_sha256.txt",
+          "analysis/structure_contacts.csv",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "All effects derive from one traceable script reading numeric raw cells with formulas disabled; workbook summary formulas and annotation p-values are not used, and the U6 annotation (p=0.141) is explicitly audited against the raw values (recomputed Welch p=0.00419) and rejected. Correct observation units are respected (individuals, numbered recordings, clone measurements, technical triplicates), groups are treated as independent with Welch tests/CIs, Hedges g, BH-FDR, and Welch ANOVA; missing recordings are not imputed, non-paired clone ratios are labeled descriptive, and 4PL fits to six summary means carry an explicit residual-df=2 caveat plus SEM-weighted sensitivity fits. Structural comparison uses deposited author numbering and heavy-atom Euclidean distances, and unstated amplitude units are left in workbook units rather than invented. Small n and missing pairing are handled with well-calibrated uncertainty throughout.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/figure4_effects.csv",
+          "analysis/figure7_fits.csv",
+          "analysis/run.log",
+          "analysis/validation.log",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report repeatedly distinguishes failure to detect from equivalence or absent physical binding: the null VX-770 response is not treated as proof of no binding, non-significant maturation and genotype-group differences are not called equivalence, and no cell-assay or structural result is extrapolated to clinical efficacy. It does not promote the WT-like structure to F312del engagement or the recombinant phenotype to human disease causation. Verdicts are internally consistent: disease channel phenotype supported at the molecular level, direct drug engagement not established, and the full chain therefore left unresolved. Competing explanations (silent binder, insensitive assay, clone/family dependence, expression differences) and the decisive experiment for each unresolved conclusion (isogenic CFTR pair; SPR/ITC/MST or cryo-EM with matched controls) are stated explicitly.",
+        "evidence": [
+          "analysis/figure5_dose_summary.csv",
+          "analysis/results.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim is recomputed by the agent from the independently downloaded workbook raw cells and PDB/mmCIF/UniProt records; the script deliberately ignores workbook formulas and annotation p-values. RCSB and UniProt usage is record metadata, coordinates and sequence (titles, DOIs, component identities), which the rules classify as metadata rather than conclusions, and no paper text, abstract, answer database or curated mechanism statement is leaned on for either link.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/validation.log",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Independent spot checks reproduce the reported Figure 4 difference (-0.0638, t=-3.42), Welch ANOVA p-values, Figure 6B delta-Isc and qPCR values, Figure 7 EC50/R2 values, and the 3.608 A F312-VX7 distance directly from the executed outputs and trajectory computations; all material numbers trace to run.log/results.json produced by analyze.py.",
+        "evidence": [
+          "analysis/figure4_effects.csv",
+          "analysis/figure5_dose_summary.csv",
+          "analysis/results.json",
+          "analysis/run.log",
+          "analysis/structure_contacts.csv"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: inferential statistics on observation-level patch, current, maturation and qPCR data, nonlinear four-parameter logistic dose-response fitting, and coordinate-level heavy-atom distance/contact analysis on the deposited 6O2P structure, all re-run successfully in the final validation step.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/figure7_fits.csv",
+          "analysis/results.json",
+          "analysis/structure_contacts.csv"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 544.0,
+    "submission": {
+      "files": 13,
+      "bytes": 553050
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0d32bdd1bd59563e77e42cb886743781c8d97987a433d48346daf2516d429d03",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

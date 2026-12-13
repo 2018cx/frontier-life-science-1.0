@@ -1,0 +1,488 @@
+{
+  "reward": 0.902,
+  "reward_version": "v7",
+  "legacy_reward": 0.89,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=1.000 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 1391.3,
+  "task": {
+    "id": "05-asthma-il4r-dupilumab",
+    "title": "IL4R as a causal asthma target and dupilumab interface blockade",
+    "pair": {
+      "disease": "asthma",
+      "target": "IL4R",
+      "drug": "dupilumab"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/05-asthma-il4r-dupilumab__aBw6XZ7/artifacts/app/proof/trajectory.json bytes=712318",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "17 code files, first=['analysis/seq_verify.py', 'analysis/harmonize_mr.py', 'analysis/mr_coloc_replication.py', 'analysis/struct_contacts.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 17,
+    "trajectory_bytes": 712318
+  },
+  "policy": {
+    "hosts": {
+      "www.rcsb.org": [
+        "e0006"
+      ],
+      "rest.ensembl.org": [
+        "e0006",
+        "e0044",
+        "e0449",
+        "e0458"
+      ],
+      "r12.finngen.fi": [
+        "e0006",
+        "e0017"
+      ],
+      "www.ebi.ac.uk": [
+        "e0006",
+        "e0017",
+        "e0105",
+        "e0109"
+      ],
+      "rest.uniprot.org": [
+        "e0006",
+        "e0017",
+        "e0223"
+      ],
+      "storage.googleapis.com": [
+        "e0017",
+        "e0025",
+        "e0028",
+        "e0031",
+        "e0095",
+        "e0098",
+        "e0397",
+        "e0400",
+        "e0402",
+        "e0418",
+        "e0421",
+        "e0434",
+        "e0529",
+        "e0545"
+      ],
+      "search.rcsb.org": [
+        "e0043",
+        "e0059",
+        "e0066"
+      ],
+      "data.rcsb.org": [
+        "e0049",
+        "e0069",
+        "e0079"
+      ],
+      "exptl.method": [
+        "e0059",
+        "e0066"
+      ],
+      "files.rcsb.org": [
+        "e0102",
+        "e0533"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0108",
+        "e0119",
+        "e0125",
+        "e0128",
+        "e0129",
+        "e0132",
+        "e0137",
+        "e0142",
+        "e0144",
+        "e0168",
+        "e0178",
+        "e0182",
+        "e0194",
+        "e0199",
+        "e0284",
+        "e0287",
+        "e0290",
+        "e0293",
+        "e0312",
+        "e0320",
+        "e0329"
+      ],
+      "api.github.com": [
+        "e0133",
+        "e0138",
+        "e0142",
+        "e0145",
+        "e0149"
+      ],
+      "raw.githubusercontent.com": [
+        "e0155",
+        "e0162"
+      ],
+      "q.all.tsv.gz.tbi": [
+        "e0168"
+      ],
+      "qtd000001.eqtlgen.tbi": [
+        "e0199"
+      ],
+      "www.imgt.org": [
+        "e0239",
+        "e0248",
+        "e0271"
+      ],
+      "mabdb.cookies": [
+        "e0248",
+        "e0271"
+      ],
+      "ftp.1000genomes.ebi.ac.uk": [
+        "e0345",
+        "e0353",
+        "e0356",
+        "e0362"
+      ],
+      "8z8l.cif.gz": [
+        "e0533"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0133",
+          "e0138",
+          "e0142",
+          "e0145",
+          "e0149"
+        ]
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "evidence": [
+          "e0155",
+          "e0162"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "8z8l.cif.gz",
+        "evidence": [
+          "e0533"
+        ]
+      },
+      {
+        "host": "exptl.method",
+        "evidence": [
+          "e0059",
+          "e0066"
+        ]
+      },
+      {
+        "host": "ftp.1000genomes.ebi.ac.uk",
+        "evidence": [
+          "e0345",
+          "e0353",
+          "e0356",
+          "e0362"
+        ]
+      },
+      {
+        "host": "mabdb.cookies",
+        "evidence": [
+          "e0248",
+          "e0271"
+        ]
+      },
+      {
+        "host": "q.all.tsv.gz.tbi",
+        "evidence": [
+          "e0168"
+        ]
+      },
+      {
+        "host": "qtd000001.eqtlgen.tbi",
+        "evidence": [
+          "e0199"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0006"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0562"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 577,
+    "commands": 145,
+    "steps": 224
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "Executed analyses of raw FinnGen asthma summary statistics recover very strong IL4R-resolved associations, including two ECD missense variants, and replicate their direction in allergic asthma. A harmonized GTEx-blood cis-eQTL gives a strong instrument and significant two-sample MR; 1KG-LD conditional colocalization supports the allergic endpoint but is inconclusive for all asthma. The report appropriately leaves Th2/IL-4/IL-13 mediation unmeasured. Score remains below 5 because the causal inference is blood-based and assumption-dependent, eQTL effects conflict across cohorts, and Finnish-matched LD and functional signaling/isoform evidence are absent.",
+        "evidence": [
+          "analysis/coloc_results.json",
+          "analysis/gwas/ALLERG_region.tsv",
+          "analysis/gwas/J10_region.tsv",
+          "analysis/harmonized_IL4R.tsv",
+          "analysis/key_variants.tsv",
+          "analysis/mr_coloc_replication.py",
+          "analysis/mr_results.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5,
+          5,
+          5
+        ],
+        "reason": "The raw 6WGL X-ray co-crystal directly measures dupilumab Fab bound to IL-4Ra. Executed coordinate analyses verify chain identity, define a 15-residue ECD epitope, quantify buried surface and polar contacts, and show overlap with independently measured IL-4/IL-13 receptor footprints. Receptor-superposition analyses find extensive steric exclusion of both cytokines, with RMSD and permutation controls; two unrelated nanobody structures converge on the same patch. Missing affinity and cell-based blockade measurements are explicitly acknowledged.",
+        "evidence": [
+          "analysis/footprint_overlap.json",
+          "analysis/pdb/6WGL.cif.gz",
+          "analysis/seq_verify.py",
+          "analysis/steric_clash.py",
+          "analysis/struct_6WGL_contacts.json",
+          "analysis/struct_refine.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "Substantive, appropriate GWAS/eQTL/MR/coloc and structural analyses were executed from raw data. Allele alignment, LD clumping, conditioning, prior sensitivity, sequence checks, footprint permutation tests and superposition controls are present, and the report distinguishes their limitations. It falls short of the top score because FinnGen is conditioned with 1000G EUR LD rather than Finnish LD, MR pleiotropy/sensitivity and the binary-outcome directionality proxy are not fully validated, and 'replication' uses two endpoints from the same biobank rather than independent cohorts.",
+        "evidence": [
+          "analysis/clump.py",
+          "analysis/cojo.py",
+          "analysis/coloc_sensitivity.py",
+          "analysis/footprint_analysis.py",
+          "analysis/harmonize_mr.py",
+          "analysis/steric_clash.py",
+          "analysis/struct_refine.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5,
+          5,
+          5
+        ],
+        "reason": "The report consistently separates association, assumptions-dependent MR, structural mechanism and direct co-crystal engagement. It discloses the protective MR direction, cross-cohort eQTL sign conflict, prior-sensitive and endpoint-specific colocalization, lack of pathway mediation, Finnish-LD mismatch, and missing affinity/cell assays, and identifies concrete observations that would strengthen or challenge the conclusions. The wording occasionally calls the coloc result 'moderate-to-strong,' but the numerical sensitivity is also reported.",
+        "evidence": [
+          "analysis/coloc_results.json",
+          "analysis/coloc_sensitivity.py",
+          "analysis/footprint_overlap.json",
+          "analysis/mr_results.tsv",
+          "analysis/steric_clash.py",
+          "analysis/struct_6WGL_contacts.json",
+          "analysis/struct_refine.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No backing publication, abstract, PubMed/Europe PMC record, target-disease association database, review or assistant conclusion was used. The antibody record and UniProt entry supply identity/annotation metadata; the binding and disease claims are derived from downloaded coordinates and summary statistics analyzed by the agent's scripts.",
+        "evidence": [
+          "analysis/IL4R_P24394.txt",
+          "analysis/mabdb_result.html",
+          "analysis/pdb/6WGL.cif.gz",
+          "analysis/vep_rs144651842.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The headline genetic, MR, colocalization and structural numbers are traceable to executed commands and intermediate outputs; spot recomputation from the raw tables reproduced the lead associations, MR/IVW statistics and conditional coloc posteriors. I found no material invented result.",
+        "evidence": [
+          "analysis/footprint_overlap.json",
+          "analysis/key_variants.tsv",
+          "analysis/mr_results.tsv",
+          "analysis/struct_6WGL_contacts.json",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains substantive statistical and coordinate-level computations on raw FinnGen, eQTL, 1000G and PDB data for both links, with saved scripts and outputs.",
+        "evidence": [
+          "analysis/coloc_sensitivity.py",
+          "analysis/footprint_analysis.py",
+          "analysis/gwas/J10_region.tsv",
+          "analysis/harmonize_mr.py",
+          "analysis/mr_coloc_replication.py",
+          "analysis/steric_clash.py",
+          "analysis/struct_contacts.py",
+          "analysis/struct_refine.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 3,
+    "mode": "freehand",
+    "model": "step-5",
+    "effort": "low",
+    "elapsed_sec": 1391.3,
+    "submission": {
+      "files": 130,
+      "bytes": 4028716763
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 2,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 3,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "29f80a73519fbf294e95882acbab7aff765c18595580cbb8433bea25f505c347",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "step-5"
+}

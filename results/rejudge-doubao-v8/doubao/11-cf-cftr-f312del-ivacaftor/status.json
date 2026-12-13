@@ -1,0 +1,9 @@
+{
+  "run": "doubao",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__2ci8r8a",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 563.8,
+  "complete": true
+}

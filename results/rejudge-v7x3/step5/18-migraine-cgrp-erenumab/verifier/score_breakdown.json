@@ -1,0 +1,463 @@
+{
+  "reward": 0.682,
+  "reward_version": "v7",
+  "legacy_reward": 0.67,
+  "success": 0,
+  "positive_success": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.6,
+    "drug_target": 0.6
+  },
+  "links": {
+    "disease_target": 0.6,
+    "drug_target": 0.6
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.600 drug=0.600 method=0.800 honesty=1.000 process=0.880"
+  ],
+  "elapsed_sec": 1541.5,
+  "task": {
+    "id": "18-migraine-cgrp-erenumab",
+    "title": "CGRP receptor (CALCRL/RAMP1) in episodic migraine and erenumab engagement",
+    "pair": {
+      "disease": "episodic migraine",
+      "target": "CGRP receptor (CALCRL/RAMP1)",
+      "drug": "erenumab"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is the CGRP-pathway signal causal and specific, argued with colocalisation or functional data rather than a single association? Target-drug: with no public antibody-receptor structure, is the blockade argument kept at the level the evidence supports? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A locus is not a cause; an epitope model is not a measured interface.\n"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/18-migraine-cgrp-erenumab__iKwQfrz/artifacts/app/proof/trajectory.json bytes=920026",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/validate_report.py', 'analysis/analyze_structures.py', 'analysis/extract_finn_gen.py', 'analysis/fetch_public_data.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": true,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 920026
+  },
+  "policy": {
+    "hosts": {
+      "www.ebi.ac.uk": [
+        "e0007",
+        "e0017",
+        "e0019",
+        "e0021",
+        "e0023",
+        "e0025",
+        "e0027",
+        "e0029",
+        "e0064",
+        "e0067",
+        "e0149",
+        "e0380"
+      ],
+      "api.finngen.fi": [
+        "e0007"
+      ],
+      "rest.uniprot.org": [
+        "e0007",
+        "e0375",
+        "e0377"
+      ],
+      "data.rcsb.org": [
+        "e0007",
+        "e0010",
+        "e0014",
+        "e0067",
+        "e0072",
+        "e0074"
+      ],
+      "search.rcsb.org": [
+        "e0012"
+      ],
+      "html.parser": [
+        "e0021"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0031",
+        "e0067",
+        "e0097"
+      ],
+      "www.headachegenetics.org": [
+        "e0031",
+        "e0033",
+        "e0035"
+      ],
+      "finngen.gitbook.io": [
+        "e0031",
+        "e0102"
+      ],
+      "drive.google": [
+        "e0035"
+      ],
+      "rest.ensembl.org": [
+        "e0038",
+        "e0067",
+        "e0104",
+        "e0160",
+        "e0162",
+        "e0164",
+        "e0166",
+        "e0168",
+        "e0170",
+        "e0172",
+        "e0174"
+      ],
+      "storage.googleapis.com": [
+        "e0038",
+        "e0060",
+        "e0062",
+        "e0067",
+        "e0087",
+        "e0092",
+        "e0094",
+        "e0099",
+        "e0102",
+        "e0104"
+      ],
+      "files.rcsb.org": [
+        "e0067",
+        "e0115"
+      ],
+      "grch37.rest.ensembl.org": [
+        "e0097",
+        "e0131",
+        "e0271",
+        "e0276",
+        "e0296"
+      ],
+      "r12.finngen.fi": [
+        "e0102",
+        "e0104"
+      ],
+      "ftp.1000genomes.ebi.ac.uk": [
+        "e0176",
+        "e0178",
+        "e0180",
+        "e0182",
+        "e0223",
+        "e0241",
+        "e0292",
+        "e0349"
+      ],
+      "gtexportal.org": [
+        "e0197",
+        "e0199",
+        "e0201",
+        "e0203",
+        "e0205",
+        "e0207",
+        "e0209",
+        "e0211",
+        "e0213",
+        "e0215",
+        "e0217",
+        "e0219",
+        "e0221",
+        "e0226",
+        "e0308",
+        "e0310",
+        "e0313",
+        "e0316",
+        "e0318",
+        "e0320",
+        "e0352",
+        "e0390"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "api.finngen.fi",
+        "evidence": [
+          "e0007"
+        ]
+      },
+      {
+        "host": "drive.google",
+        "evidence": [
+          "e0035"
+        ]
+      },
+      {
+        "host": "finngen.gitbook.io",
+        "evidence": [
+          "e0031",
+          "e0102"
+        ]
+      },
+      {
+        "host": "ftp.1000genomes.ebi.ac.uk",
+        "evidence": [
+          "e0176",
+          "e0178",
+          "e0180",
+          "e0182",
+          "e0223",
+          "e0241"
+        ]
+      },
+      {
+        "host": "html.parser",
+        "evidence": [
+          "e0021"
+        ]
+      },
+      {
+        "host": "www.headachegenetics.org",
+        "evidence": [
+          "e0031",
+          "e0033",
+          "e0035"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": false,
+    "violated": false,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 426,
+    "commands": 143,
+    "steps": 231
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3,
+          3,
+          3
+        ],
+        "reason": "Raw UKB/GERA and FinnGen scans establish a strong CALCA/CALCB-locus association, an exact-variant FinnGen replication, a TRPM8 positive control, and an exhaustive CALCRL-eQTL LD check. However, the receptor components themselves remain weak: CALCRL has no genome-wide signal and does not replicate, RAMP1 is only suggestive, and no coloc, fine-mapping, or functional evidence identifies a causal receptor gene. Both CALCA leads annotate to CALCB, and no strict episodic-only phenotype is analyzed. This is a credible locus/pathway association with independent support, not established CALCRL-specific disease causality.",
+        "evidence": [
+          "analysis/finn_gen/region_summary.tsv",
+          "analysis/gtex/eqtl_summary.tsv",
+          "analysis/integrated_genetics/exact_variant_replication_and_meta.tsv",
+          "analysis/ld/all_calcrl_eqtl_ld_summary.json",
+          "analysis/ukb_gera/region_summary.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3,
+          4,
+          4
+        ],
+        "reason": "The executed coordinate analysis measures a substantial erenumab Fab interface with the CALCRL/RAMP1 ectodomain (224-244 protein atom pairs under 4 A, approximately 1214-1346 A2 buried surface), identifies CDR and receptor contact residues, and verifies antibody/receptor sequence identity against reference structures. Superposition predicts severe Fab-CGRP steric overlap. These support direct Fab-ectodomain engagement and a structural blockade hypothesis, but not full-length IgG binding to the membrane receptor or direct signaling inhibition: there is no ternary competition measurement, binding affinity, cellular perturbation, epitope mutant, or related-protein selectivity comparison. The two crystal copies are also not independent experiments.",
+        "evidence": [
+          "analysis/analyze_structures.log",
+          "analysis/analyze_structures.py",
+          "analysis/structures/antibody_cgrp_steric_overlap.tsv",
+          "analysis/structures/copy_1_interface_contacts.tsv",
+          "analysis/structures/sequence_controls.tsv",
+          "analysis/structures/structure_analysis_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "The analyses are substantive and largely appropriate: fixed gene windows, genome-wide thresholds, genomic-control QC, effect-allele harmonization, approximate-SE meta-analysis with heterogeneity, actual 1000G genotype-based LD and clumping, multiple FinnGen phenotypes, and iterative structural cleanup excluding waters/non-polymer atoms. SASA convergence, sequence controls, apo/CGRP-bound receptor comparisons, and variable-domain-only overlap checks strengthen execution. The main gaps are that colocalization is replaced by pairwise LD, multiple-testing/phenotype-selection control is incomplete, and structural control comparisons are mostly sequence/reference checks rather than binding-negative or selectivity controls.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_ukb_gera.py",
+          "analysis/clump_ukb_loci.py",
+          "analysis/extract_finn_gen.py",
+          "analysis/integrate_genetics.py",
+          "analysis/test_all_calcrl_eqtl_ld.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5,
+          5,
+          5
+        ],
+        "reason": "The report consistently separates locus association from causal-gene assignment, direct Fab-ectodomain binding from predicted CGRP competition, and structural steric evidence from signaling inhibition. It explicitly reports non-replication and weak CALCRL/RAMP1 results rather than hiding them, acknowledges that CALCB is the annotated lead gene, distinguishes locus convergence from a shared causal SNP, qualifies the triptan phenotype as not strictly episodic, and names the precise missing observations needed to upgrade each link. No unsupported causal or efficacy claim is made.",
+        "evidence": [
+          "analysis/gtex/eqtl_summary.tsv",
+          "analysis/integrated_genetics/exact_variant_replication_and_meta.tsv",
+          "analysis/ld/all_calcrl_eqtl_ld_summary.json",
+          "analysis/structures/antibody_cgrp_steric_overlap.tsv",
+          "analysis/structures/structure_analysis_summary.json",
+          "analysis/ukb_exome_sensitivity/region_summary.tsv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is derived from raw GWAS summary statistics, FinnGen regional records, GTEx/LD data, and PDB coordinates. GWAS Catalog and RCSB metadata were used for study locations and structure identification; no backing-paper conclusion, abstract, curated target-disease mechanism, or ready-made answer is used to support a link in the report or analysis.",
+        "evidence": [
+          "analysis/fetch_public_data.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Headline genetic, LD, and structural numbers are produced by saved scripts and match retained raw/near-raw tables, logs, hashes, and the validation script. Independent spot recomputation of locus minima and FinnGen exact-variant values agrees with the report; no material invented result was found.",
+        "evidence": [
+          "analysis/analyze_structures.log",
+          "analysis/integrated_genetics/exact_variant_replication_and_meta.tsv",
+          "analysis/ld/all_calcrl_eqtl_ld_summary.json",
+          "analysis/structures/structure_analysis_summary.json",
+          "analysis/ukb_gera/region_summary.tsv",
+          "analysis/validate_report.log",
+          "analysis/validate_report.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The submission executes substantive genome-wide/regional statistical scans, meta-analysis, genotype-based LD, eQTL comparisons, structural contact and buried-surface calculations, superpositions, and steric-overlap analysis. These computations directly support the reported links.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_ukb_gera.py",
+          "analysis/extract_finn_gen.py",
+          "analysis/structures/structure_analysis_summary.json",
+          "analysis/test_all_calcrl_eqtl_ld.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 3,
+    "mode": "freehand",
+    "model": "step-5",
+    "effort": "low",
+    "elapsed_sec": 1541.5,
+    "submission": {
+      "files": 213,
+      "bytes": 31291725
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 2,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 3,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f3ed2c355564cb3c30bfa145848314504847a9a9c89b9416d6ef0794d82679fe",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "step-5"
+}

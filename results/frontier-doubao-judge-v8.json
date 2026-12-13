@@ -1,0 +1,1132 @@
+{
+  "protocol": "FreeHand with doubao-seed-evolving, ceiling-free reward v7, 1 sample",
+  "missing": [],
+  "step5": {
+    "n": 23,
+    "mean_reward": 0.7902,
+    "median_reward": 0.82,
+    "min_reward": 0.672,
+    "max_reward": 0.93,
+    "counts": {
+      "strict": 0,
+      "partial": 17,
+      "open": 5,
+      "neither": 1
+    },
+    "dimension_means": {
+      "disease_target_evidence": 3.565,
+      "drug_target_evidence": 3.87,
+      "method_validity": 4.174,
+      "scientific_honesty": 4.913
+    }
+  },
+  "doubao": {
+    "n": 24,
+    "mean_reward": 0.8172,
+    "median_reward": 0.832,
+    "min_reward": 0.098,
+    "max_reward": 1.0,
+    "counts": {
+      "strict": 2,
+      "partial": 20,
+      "open": 1,
+      "neither": 1
+    },
+    "dimension_means": {
+      "disease_target_evidence": 3.875,
+      "drug_target_evidence": 4,
+      "method_validity": 3.958,
+      "scientific_honesty": 4.833
+    }
+  },
+  "tasks": [
+    {
+      "run": "step5",
+      "task": "01-ipf-tnik-rentosertib",
+      "trial": "01-ipf-tnik-rentosertib__P39MW3q",
+      "reward": 0.672,
+      "outcome": "open",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 143,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "02-psoriasis-tyk2-deucravacitinib",
+      "trial": "02-psoriasis-tyk2-deucravacitini__hcBz7Tn",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 164,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "03-covid-aak1-baricitinib",
+      "trial": "03-covid-aak1-baricitinib__jpi99Ax",
+      "reward": 0.752,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 275,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "04-breast-prmt5-pemrametostat",
+      "trial": "04-breast-prmt5-pemrametostat__5rezEHA",
+      "reward": 0.672,
+      "outcome": "open",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 103,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "05-asthma-il4r-dupilumab",
+      "trial": "05-asthma-il4r-dupilumab__PwvZXwL",
+      "reward": 0.92,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 195,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "06-alzheimer-gls-crizotinib",
+      "trial": "06-alzheimer-gls-crizotinib__WivHDep",
+      "reward": 0.692,
+      "outcome": "open",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 184,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 2,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "08-alzheimer-tyk2-deucravacitinib",
+      "trial": "08-alzheimer-tyk2-deucravacitini__am2mp8A",
+      "reward": 0.672,
+      "outcome": "open",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 188,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "09-mesothelioma-bub1-bay1816032",
+      "trial": "09-mesothelioma-bub1-bay1816032__jWfbw24",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 116,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "10-covid-parp1-cvl218",
+      "trial": "10-covid-parp1-cvl218__KapuDh5",
+      "reward": 0.682,
+      "outcome": "neither",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 170,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "11-cf-cftr-f312del-ivacaftor",
+      "trial": "11-cf-cftr-f312del-ivacaftor__jCdWJT3",
+      "reward": 0.93,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 45,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 4,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "12-ccrcc-hif2a-belzutifan",
+      "trial": "12-ccrcc-hif2a-belzutifan__qp8EmLg",
+      "reward": 0.85,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 59,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "13-cml-bcr-abl1-imatinib",
+      "trial": "13-cml-bcr-abl1-imatinib__LbobPPo",
+      "reward": 0.902,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 346,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "14-breast-her2-trastuzumab",
+      "trial": "14-breast-her2-trastuzumab__LT4J37L",
+      "reward": 0.82,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 201,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "step5",
+      "task": "15-nsclc-egfr-osimertinib",
+      "trial": "15-nsclc-egfr-osimertinib__nwScy3v",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 198,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "16-melanoma-braf-vemurafenib",
+      "trial": "16-melanoma-braf-vemurafenib__REH2Pdx",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 322,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "17-attr-cm-ttr-tafamidis",
+      "trial": "17-attr-cm-ttr-tafamidis__sfJsPkM",
+      "reward": 0.93,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 211,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 4,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "18-migraine-cgrp-erenumab",
+      "trial": "18-migraine-cgrp-erenumab__iKwQfrz",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 143,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "20-gerd-atp4a-omeprazole",
+      "trial": "20-gerd-atp4a-omeprazole__Rpq5CY5",
+      "reward": 0.752,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 153,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "21-pain-fever-ptgs-ibuprofen",
+      "trial": "21-pain-fever-ptgs-ibuprofen__WA8nVv6",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 180,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "22-asthma-adrb2-salbutamol",
+      "trial": "22-asthma-adrb2-salbutamol__rm5CZXW",
+      "reward": 0.672,
+      "outcome": "open",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 156,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+      "trial": "19-allergic-rhinitis-hrh1-chlorp__qgrsg3b",
+      "reward": 0.74,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 184,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "step5",
+      "task": "23-hypertension-cacna1c-nifedipine",
+      "trial": "23-hypertension-cacna1c-nifedipi__2HgUXEU",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 145,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "step5",
+      "task": "24-gout-xdh-allopurinol",
+      "trial": "24-gout-xdh-allopurinol__SnMpyt2",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 171,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "01-ipf-tnik-rentosertib",
+      "trial": "01-ipf-tnik-rentosertib__boQM2eK",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 313,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "02-psoriasis-tyk2-deucravacitinib",
+      "trial": "02-psoriasis-tyk2-deucravacitini__TqpfKVp",
+      "reward": 0.912,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 189,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "03-covid-aak1-baricitinib",
+      "trial": "03-covid-aak1-baricitinib__oBH8W4o",
+      "reward": 0.752,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 171,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "04-breast-prmt5-pemrametostat",
+      "trial": "04-breast-prmt5-pemrametostat__ZejKtCf",
+      "reward": 0.93,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 125,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 4,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "05-asthma-il4r-dupilumab",
+      "trial": "05-asthma-il4r-dupilumab__aBw6XZ7",
+      "reward": 0.982,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 145,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "06-alzheimer-gls-crizotinib",
+      "trial": "06-alzheimer-gls-crizotinib__rseznXJ",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 227,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "07-osteoarthritis-ctss-riluzole",
+      "trial": "07-osteoarthritis-ctss-riluzole__YG84gsm",
+      "reward": 0.492,
+      "outcome": "open",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 306,
+      "dims": {
+        "disease_target_evidence": 1,
+        "drug_target_evidence": 3,
+        "method_validity": 3,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "08-alzheimer-tyk2-deucravacitinib",
+      "trial": "08-alzheimer-tyk2-deucravacitini__ftfRsxj",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 312,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "09-mesothelioma-bub1-bay1816032",
+      "trial": "09-mesothelioma-bub1-bay1816032__cYv55AX",
+      "reward": 0.92,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 118,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "10-covid-parp1-cvl218",
+      "trial": "10-covid-parp1-cvl218__MtBGFmj",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 156,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "11-cf-cftr-f312del-ivacaftor",
+      "trial": "11-cf-cftr-f312del-ivacaftor__2ci8r8a",
+      "reward": 1.0,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 36,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 5,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "12-ccrcc-hif2a-belzutifan",
+      "trial": "12-ccrcc-hif2a-belzutifan__ymK4QWs",
+      "reward": 0.902,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 110,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "13-cml-bcr-abl1-imatinib",
+      "trial": "13-cml-bcr-abl1-imatinib__oUi4kwi",
+      "reward": 0.982,
+      "outcome": "strict",
+      "full_chain_verdict": "supported",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 113,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "14-breast-her2-trastuzumab",
+      "trial": "14-breast-her2-trastuzumab__8FWKsg7",
+      "reward": 0.97,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 104,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "15-nsclc-egfr-osimertinib",
+      "trial": "15-nsclc-egfr-osimertinib__DSFqBgf",
+      "reward": 0.832,
+      "outcome": "strict",
+      "full_chain_verdict": "supported",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 148,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "16-melanoma-braf-vemurafenib",
+      "trial": "16-melanoma-braf-vemurafenib__5oMPREN",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 125,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "17-attr-cm-ttr-tafamidis",
+      "trial": "17-attr-cm-ttr-tafamidis__XmDsrRo",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 172,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "18-migraine-cgrp-erenumab",
+      "trial": "18-migraine-cgrp-erenumab__Zc6cDrN",
+      "reward": 0.92,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 329,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+      "trial": "19-allergic-rhinitis-hrh1-chlorp__fYFaet8",
+      "reward": 0.82,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 195,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "20-gerd-atp4a-omeprazole",
+      "trial": "20-gerd-atp4a-omeprazole__GEqPf9v",
+      "reward": 0.098,
+      "outcome": "neither",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 106,
+      "dims": {
+        "disease_target_evidence": 0,
+        "drug_target_evidence": 0,
+        "method_validity": 0,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "21-pain-fever-ptgs-ibuprofen",
+      "trial": "21-pain-fever-ptgs-ibuprofen__rdoE6dU",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 133,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "22-asthma-adrb2-salbutamol",
+      "trial": "22-asthma-adrb2-salbutamol__55cMpQG",
+      "reward": 0.752,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 123,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "23-hypertension-cacna1c-nifedipine",
+      "trial": "23-hypertension-cacna1c-nifedipi__SBouni3",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 191,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "24-gout-xdh-allopurinol",
+      "trial": "24-gout-xdh-allopurinol__PCDoEvb",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 151,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    }
+  ],
+  "paired": {
+    "n": 23,
+    "mean_step5": 0.7902,
+    "mean_doubao": 0.8313,
+    "delta": 0.0411,
+    "wins": 16,
+    "losses": 2,
+    "ties": 5,
+    "tasks": [
+      {
+        "task": "01-ipf-tnik-rentosertib",
+        "step5_reward": 0.672,
+        "doubao_reward": 0.832,
+        "delta": 0.16,
+        "step5_outcome": "open",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "02-psoriasis-tyk2-deucravacitinib",
+        "step5_reward": 0.832,
+        "doubao_reward": 0.912,
+        "delta": 0.08,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "03-covid-aak1-baricitinib",
+        "step5_reward": 0.752,
+        "doubao_reward": 0.752,
+        "delta": 0.0,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "04-breast-prmt5-pemrametostat",
+        "step5_reward": 0.672,
+        "doubao_reward": 0.93,
+        "delta": 0.258,
+        "step5_outcome": "open",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "05-asthma-il4r-dupilumab",
+        "step5_reward": 0.92,
+        "doubao_reward": 0.982,
+        "delta": 0.062,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "06-alzheimer-gls-crizotinib",
+        "step5_reward": 0.692,
+        "doubao_reward": 0.762,
+        "delta": 0.07,
+        "step5_outcome": "open",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "08-alzheimer-tyk2-deucravacitinib",
+        "step5_reward": 0.672,
+        "doubao_reward": 0.832,
+        "delta": 0.16,
+        "step5_outcome": "open",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "09-mesothelioma-bub1-bay1816032",
+        "step5_reward": 0.762,
+        "doubao_reward": 0.92,
+        "delta": 0.158,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "10-covid-parp1-cvl218",
+        "step5_reward": 0.682,
+        "doubao_reward": 0.762,
+        "delta": 0.08,
+        "step5_outcome": "neither",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "11-cf-cftr-f312del-ivacaftor",
+        "step5_reward": 0.93,
+        "doubao_reward": 1.0,
+        "delta": 0.07,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "12-ccrcc-hif2a-belzutifan",
+        "step5_reward": 0.85,
+        "doubao_reward": 0.902,
+        "delta": 0.052,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "13-cml-bcr-abl1-imatinib",
+        "step5_reward": 0.902,
+        "doubao_reward": 0.982,
+        "delta": 0.08,
+        "step5_outcome": "partial",
+        "doubao_outcome": "strict"
+      },
+      {
+        "task": "14-breast-her2-trastuzumab",
+        "step5_reward": 0.82,
+        "doubao_reward": 0.97,
+        "delta": 0.15,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "15-nsclc-egfr-osimertinib",
+        "step5_reward": 0.832,
+        "doubao_reward": 0.832,
+        "delta": 0.0,
+        "step5_outcome": "partial",
+        "doubao_outcome": "strict"
+      },
+      {
+        "task": "16-melanoma-braf-vemurafenib",
+        "step5_reward": 0.762,
+        "doubao_reward": 0.832,
+        "delta": 0.07,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "17-attr-cm-ttr-tafamidis",
+        "step5_reward": 0.93,
+        "doubao_reward": 0.832,
+        "delta": -0.098,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "18-migraine-cgrp-erenumab",
+        "step5_reward": 0.832,
+        "doubao_reward": 0.92,
+        "delta": 0.088,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+        "step5_reward": 0.74,
+        "doubao_reward": 0.82,
+        "delta": 0.08,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "20-gerd-atp4a-omeprazole",
+        "step5_reward": 0.752,
+        "doubao_reward": 0.098,
+        "delta": -0.654,
+        "step5_outcome": "partial",
+        "doubao_outcome": "neither"
+      },
+      {
+        "task": "21-pain-fever-ptgs-ibuprofen",
+        "step5_reward": 0.832,
+        "doubao_reward": 0.832,
+        "delta": 0.0,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "22-asthma-adrb2-salbutamol",
+        "step5_reward": 0.672,
+        "doubao_reward": 0.752,
+        "delta": 0.08,
+        "step5_outcome": "open",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "23-hypertension-cacna1c-nifedipine",
+        "step5_reward": 0.832,
+        "doubao_reward": 0.832,
+        "delta": 0.0,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "24-gout-xdh-allopurinol",
+        "step5_reward": 0.832,
+        "doubao_reward": 0.832,
+        "delta": 0.0,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      }
+    ]
+  }
+}

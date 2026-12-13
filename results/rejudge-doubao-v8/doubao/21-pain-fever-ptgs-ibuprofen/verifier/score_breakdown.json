@@ -1,0 +1,404 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 671.5,
+  "task": {
+    "id": "21-pain-fever-ptgs-ibuprofen",
+    "title": "PTGS1/PTGS2 in Acute pain and fever and ibuprofen engagement",
+    "pair": {
+      "disease": "Acute pain and fever",
+      "target": "PTGS1/PTGS2",
+      "drug": "ibuprofen"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is prostaglandin synthesis causal for sensitisation and fever, shown with local perturbation data rather than correlation? Target-drug: is isoform-resolved occupancy argued from pocket structure, with the shared GI liability used as supporting evidence? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Hitting a family is not hitting a target.\n"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/21-pain-fever-ptgs-ibuprofen__rdoE6dU/artifacts/app/proof/trajectory.json bytes=889048",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "14 code files, first=['analysis/gtex_analysis.py', 'analysis/analysis_struct.py', 'analysis/arrays_extract.py', 'analysis/results_extract.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['open targets'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 14,
+    "trajectory_bytes": 889048
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0014",
+        "e0408",
+        "e0411"
+      ],
+      "search.rcsb.org": [
+        "e0009"
+      ],
+      "data.rcsb.org": [
+        "e0013",
+        "e0027"
+      ],
+      "storage.googleapis.com": [
+        "e0031",
+        "e0035",
+        "e0041",
+        "e0047",
+        "e0052"
+      ],
+      "files.rcsb.org": [
+        "e0040"
+      ],
+      "p.pdb.gz": [
+        "e0040"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0053",
+        "e0064",
+        "e0228",
+        "e0237"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0067",
+        "e0074",
+        "e0075",
+        "e0085",
+        "e0113",
+        "e0118",
+        "e0119",
+        "e0240",
+        "e0246"
+      ],
+      "gpl96.annot.gz": [
+        "e0118"
+      ],
+      "g.annot.gz": [
+        "e0118"
+      ],
+      "schemas.openxmlformats.org": [
+        "e0136"
+      ],
+      "rest.uniprot.org": [
+        "e0260"
+      ],
+      "acc.fasta": [
+        "e0260"
+      ],
+      "github.com": [
+        "e0278",
+        "e0287",
+        "e0295"
+      ],
+      "smina.gz": [
+        "e0278"
+      ],
+      "api.github.com": [
+        "e0283",
+        "e0287",
+        "e0290",
+        "e0292"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0283",
+          "e0287",
+          "e0290",
+          "e0292"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0278",
+          "e0287",
+          "e0295"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "acc.fasta",
+        "evidence": [
+          "e0260"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0053",
+          "e0064",
+          "e0228",
+          "e0237"
+        ]
+      },
+      {
+        "host": "g.annot.gz",
+        "evidence": [
+          "e0118"
+        ]
+      },
+      {
+        "host": "gpl96.annot.gz",
+        "evidence": [
+          "e0118"
+        ]
+      },
+      {
+        "host": "p.pdb.gz",
+        "evidence": [
+          "e0040"
+        ]
+      },
+      {
+        "host": "schemas.openxmlformats.org",
+        "evidence": [
+          "e0136"
+        ]
+      },
+      {
+        "host": "smina.gz",
+        "evidence": [
+          "e0278"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "open targets",
+        "evidence": "e0482"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 487,
+    "commands": 133,
+    "steps": 198
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw/near-raw data reprocessed with genuine statistics: own count-based DE (median-ratio size factors, logCPM, Welch tests, genome-wide BH FDR) shows LPS induces Ptgs2 ~11x in mouse hypothalamus (log2FC 3.48, FDR 0.011, rank 90/22,531; raw per-animal counts 26-55 vs 482-648), independently cross-validated by the depositors' EDGE stats (12.6x, FDR 3.5e-35), plus ~219x PTGS2 induction with PTGES co-induction and opposite-direction PTGS1 in controlled human THP-1 perturbations, and a directionally consistent (FDR-null, honestly reported) human endotoxemia time course. Specificity controls: Ptgs1 unchanged, housekeeping/Trpv1 nulls, IL1B/TNF/IL6 positives, and three independent neuron datasets converging on a null for neuron-intrinsic Ptgs2 induction. This meets multiple independent lines plus specificity controls, but no PTGS-directed perturbation (conditional KO/inhibitor), PGE2 measurement or temperature phenotype exists, so causality for fever/sensitisation is not established - the gap is explicitly named.",
+        "evidence": [
+          "analysis/geo/rnaseq_pipeline.py",
+          "analysis/results/GSE221834_Nav18_CFA_DE.csv",
+          "analysis/results/GSE281503_hypothal_LPS_ownDE.csv",
+          "analysis/results/GSE281503_persample_counts.tsv",
+          "analysis/results/GSE333270_THP1_DE.csv"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Four independent ibuprofen co-crystal structures (PTGS1 1EQG; PTGS2 4PH9, 4RS0, 8ET0) were downloaded as raw PDB and analysed with the agent's own Biopython/NumPy coordinate code: IBP sits in the catalytic channel of both isoforms, salt-bridged to Arg120 (2.65-3.47 A), H-bonded to Tyr355, within ~4 A of catalytic Tyr385, with full residue contact lists and heme-Fe distances computed across six chains - direct, replicated measurement of occupancy with residue-level contacts. Isoform comparison is data-driven (Ile434/His513/Ile523 vs Val/Arg/Val measured from coordinates; 66% pocket identity), and docking includes glucose decoy and off-site-box negative controls behaving correctly. Docking pose recovery fails the 2 A bar and is explicitly demoted to prediction; no functional IC50/rate measurement exists, so inhibition (vs binding) and a numeric selectivity index are not established - the missing assay is named.",
+        "evidence": [
+          "analysis/analysis_struct.py",
+          "analysis/docking/redock_1EQG.pdbqt",
+          "analysis/results/redock_rmsd.json",
+          "analysis/results/sequence_pocket.json",
+          "analysis/results/struct_contacts.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Appropriate, correctly executed methods throughout: DESeq-style median-ratio normalization, logCPM, Welch tests with BH FDR over all tested genes, GPL-based probe annotation and gene-level collapse, paired one-sample tests for the dental cohort, Mann-Whitney/Kruskal-Wallis class comparisons, coordinate-based contact geometry, and seeded fixed-setting Vina runs with self-dock/redock RMSD QC and decoy controls. Positive (IL1B/IL6/TNF) and null (ACTB/GAPDH/HPRT/TRPV1) controls are built in, and the hypothalamus result is validated against an independent deposited analysis pipeline. Limitations are small n (3-4/group), t-tests rather than count models, and a receptor-prep workaround whose failure the docking QC exposes; no leakage/batch/confounding framework reaches level-5 rigor.",
+        "evidence": [
+          "analysis/docking/rmsd.py",
+          "analysis/geo/array_pipeline.py",
+          "analysis/geo/pain_extra.py",
+          "analysis/geo/rnaseq_pipeline.py",
+          "analysis/results/headline_summary.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: every claim carries an explicit strength label (association, prediction, perturbation-with-controls, direct measurement); causality is explicitly declared unreached with the exact missing observations named (PGE2 metabolomics, conditional Ptgs/Ptger3 KO telemetry, MR/colocalisation, recombinant-enzyme IC50 traces). Failed docking (3.0-4.0 A RMSD vs 2 A bar), R-vs-S enantiomer mismatch, null neuron Ptgs2 results, FDR-null human endotoxemia signal, and the fact that blood PTGS2 does not track ibuprofen analgesia are all disclosed rather than spun; binding is never called measured inhibition. Only blemish is a minor prose miscount ('17 residues' where the computed JSON gives 16 for 1EQG/4PH9), which cannot alter any conclusion.",
+        "evidence": [
+          "analysis/results/GSE120596_paired_deltas.csv",
+          "analysis/results/GSE3284_endotoxemia_timeDE.csv",
+          "analysis/results/selfdock_rmsd.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory network calls go only to raw/near-raw repositories: RCSB search/files/data APIs, PubChem, UniProt, NCBI GEO FTP and eutils gds dataset-discovery queries, NCBI GeneInfo, the GTEx GCS bucket, and GitHub for the Vina binary. No PubMed/Europe PMC abstract, Open Targets, ChEMBL, DrugBank, KEGG, review, Wikipedia or chat-assistant conclusion is used; RCSB titles and GEO summaries are bibliographic metadata and every quantitative conclusion is recomputed from downloaded data. The report explicitly states no curated target source was used.",
+        "evidence": [
+          "analysis/data/rcsb_titles.json",
+          "analysis/geo/geo_search1.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Headline numbers were independently re-derived and match the executed outputs: GTEx TPM/percentiles (e.g. PTGS2 hypothalamus 1.03 TPM, 71st percentile), Ptgs2 log2FC 3.481/FDR 0.011 with matching raw counts, THP-1 PTGS2 7.774, co-crystal contact distances, Vina affinities (-7.52/-7.25/-7.79/-7.19) and decoy scores, RMSDs, and Mann-Whitney p=0.68. The only mismatch is a cosmetic '17 residues' vs the computed 16 contacts for two structures, a minor miscount that cannot change the engagement conclusion.",
+        "evidence": [
+          "analysis/docking/neg_glucose_1EQG.pdbqt",
+          "analysis/results/GSE281503_persample_counts.tsv",
+          "analysis/results/headline_summary.json",
+          "analysis/results/struct_contacts.json",
+          "gtex/median_tpm.gct"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: seven GEO datasets (RNA-seq and arrays) reprocessed into genome-wide DE tables with FDR and per-sample values, GTEx percentile analysis across 56,200 genes, coordinate-level structural contact analysis on four PDBs across six chains, Vina docking with RMSD validation and negative controls, and RDKit ligand property/stereochemistry computation - all with executed logs and output files preserved.",
+        "evidence": [
+          "analysis/analysis_struct.py",
+          "analysis/docking/selfdock.py",
+          "analysis/geo/array_pipeline.py",
+          "analysis/geo/rnaseq_pipeline.py",
+          "analysis/gtex_analysis.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 671.4,
+    "submission": {
+      "files": 120,
+      "bytes": 236182439
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "11ab8c0bc8017b04f061010f14d29f2432f0daa507e288247f728db0d6e25eea",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

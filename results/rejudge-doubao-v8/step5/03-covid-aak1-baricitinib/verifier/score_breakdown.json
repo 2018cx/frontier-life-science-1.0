@@ -1,0 +1,499 @@
+{
+  "reward": 0.752,
+  "reward_version": "v7",
+  "legacy_reward": 0.74,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.6,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.6,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.600 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 576.2,
+  "task": {
+    "id": "03-covid-aak1-baricitinib",
+    "title": "AAK1 as a COVID-19 host target and baricitinib engagement",
+    "pair": {
+      "disease": "COVID-19",
+      "target": "AAK1",
+      "drug": "baricitinib"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/03-covid-aak1-baricitinib__jpi99Ax/artifacts/app/proof/trajectory.json bytes=1760265",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "19 code files, first=['analysis/scripts/inventory_rcsb.py', 'analysis/scripts/analyze_brunello_a549.py', 'analysis/scripts/run_docking.py', 'analysis/scripts/download_brunello_a549.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 19,
+    "trajectory_bytes": 1760265
+  },
+  "policy": {
+    "hosts": {
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0011"
+      ],
+      "search.rcsb.org": [
+        "e0008",
+        "e0081"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0011",
+        "e0024",
+        "e0417",
+        "e0419"
+      ],
+      "rest.uniprot.org": [
+        "e0008",
+        "e0084"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0011",
+        "e0377",
+        "e0580",
+        "e0609"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0011",
+        "e0024",
+        "e0030",
+        "e0032",
+        "e0034",
+        "e0377",
+        "e0607",
+        "e0609"
+      ],
+      "www.ebi.ac.uk": [
+        "e0011",
+        "e0013",
+        "e0015",
+        "e0017",
+        "e0019",
+        "e0024",
+        "e0026",
+        "e0028",
+        "e0038",
+        "e0040",
+        "e0042",
+        "e0044",
+        "e0046",
+        "e0048",
+        "e0057",
+        "e0063",
+        "e0099",
+        "e0123",
+        "e0126",
+        "e0130",
+        "e0133",
+        "e0142",
+        "e0241",
+        "e0580",
+        "e0613",
+        "e0615",
+        "e0617",
+        "e0619",
+        "e0631"
+      ],
+      "data.rcsb.org": [
+        "e0011",
+        "e0081",
+        "e0095",
+        "e0423",
+        "e0446"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0013",
+        "e0024"
+      ],
+      "www.google.com": [
+        "e0028",
+        "e0030",
+        "e0032"
+      ],
+      "www.bing.com": [
+        "e0028",
+        "e0034"
+      ],
+      "api.github.com": [
+        "e0028"
+      ],
+      "r.text": [
+        "e0032"
+      ],
+      "html.duckduckgo.com": [
+        "e0036"
+      ],
+      "search.brave.com": [
+        "e0036"
+      ],
+      "ftp.sra.ebi.ac.uk": [
+        "e0070"
+      ],
+      "www.addgene.org": [
+        "e0072",
+        "e0752",
+        "e0760",
+        "e0762",
+        "e0764"
+      ],
+      "rest.ensembl.org": [
+        "e0084",
+        "e0212",
+        "e0326",
+        "e0328"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0084"
+      ],
+      "files.rcsb.org": [
+        "e0095",
+        "e0188",
+        "e0297",
+        "e0369"
+      ],
+      "massive.ucsd.edu": [
+        "e0099"
+      ],
+      "sourceforge.net": [
+        "e0173"
+      ],
+      "github.com": [
+        "e0173"
+      ],
+      "bar.getprop": [
+        "e0297",
+        "e0369"
+      ],
+      "bar.hasprop": [
+        "e0297",
+        "e0369"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0028"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0173"
+        ]
+      },
+      {
+        "host": "html.duckduckgo.com",
+        "evidence": [
+          "e0036"
+        ]
+      },
+      {
+        "host": "www.bing.com",
+        "evidence": [
+          "e0028",
+          "e0034"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0028",
+          "e0030",
+          "e0032"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "bar.getprop",
+        "evidence": [
+          "e0297",
+          "e0369"
+        ]
+      },
+      {
+        "host": "bar.hasprop",
+        "evidence": [
+          "e0297",
+          "e0369"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0008",
+          "e0011"
+        ]
+      },
+      {
+        "host": "massive.ucsd.edu",
+        "evidence": [
+          "e0099"
+        ]
+      },
+      {
+        "host": "r.text",
+        "evidence": [
+          "e0032"
+        ]
+      },
+      {
+        "host": "search.brave.com",
+        "evidence": [
+          "e0036"
+        ]
+      },
+      {
+        "host": "sourceforge.net",
+        "evidence": [
+          "e0173"
+        ]
+      },
+      {
+        "host": "www.addgene.org",
+        "evidence": [
+          "e0072",
+          "e0752",
+          "e0760",
+          "e0762",
+          "e0764"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0038"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 797,
+    "commands": 275,
+    "steps": 406
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Two independent raw CRISPR screens were reprocessed from raw FASTQs (GeCKOv2 GSE158298, four ~2GB FASTQs with sha256/gzip checks; Brunello PRJNA798057, four FASTQs) by scaffold-based guide extraction, CPM and log2FC against matched controls, with a 131,842-guide library background, Mann-Whitney descriptive test, positive controls (ACE2/CTSL enrich as expected for a survival screen), specificity controls (GAK, BMP2K, TMEM41B), evaluability/homopolymer QC, and sensitivity rules. For AAK1 the executed evidence does not establish a proviral dependency: GeCKO guides deplete rather than enrich (median log2FC -0.975/-0.848, MWU p=0.39 and 0.028, cross-MOI guide r=0.195, pre-existing plasmid-to-pre depletion -0.510), and only one non-low-complexity AAK1 guide is evaluable in Brunello with direction reversing between constructs (+0.891 vs -0.679; 51-panel-gene construct artifact correctly excluded). This is a controlled perturbation with independent replication attempt but a major target-specific gap (no consistent multi-guide signal, no biological replicates, no orthogonal KO/rescue), and the report correctly concludes the link is not established rather than overclaiming.",
+        "evidence": [
+          "analysis/results/brunello_a549_analysis.json",
+          "analysis/results/crispr_combined_summary.log",
+          "analysis/results/crispr_screen_analysis.json",
+          "analysis/scripts/analyze_crispr_screen.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Beyond docking, the agent reprocessed raw MaxQuant tables from PRIDE PXD005336 (Kinobead affinity-competition proteomics): AAK1/Q2M2I8 LFQ falls monotonically with baricitinib dose (1.119 at 3nM to 0.055 at 3uM; Spearman rho=-0.976, p=3.3e-5; anchored 3PL EC50 0.080 uM, R2=0.965), with 224-235 data-derived flat-protein negative controls (AAK1 at 0th percentile, zero flat controls >50% depleted), related-kinase selectivity comparison (BMP2K 0.149, GAK 0.640, JAK1 flat), and peptide-level evidence that all 24 DMSO-detected peptides including all 10 kinase-domain peptides drop below half-DMSO at 1uM. I independently reproduced these values from proteinGroups.txt/peptides.txt and the UniProt 46-315 kinase-domain annotation. Smina docking into six AAK1 structures adds ATP-pocket residue contacts with native-ligand redocking controls (4WSQ KSA 0.70A, 4W9X baricitinib 2.43A) and an honestly reported failed JAK2 redock (10.27A). Not a 5 because there is one run per dose with no replicates, lysate competition is not purified-domain biophysics, no AAK1-baricitinib co-structure exists, and the report itself downgrades domain-specific engagement to inference and names SPR/ITC/MST as the missin",
+        "evidence": [
+          "analysis/results/baricitinib_robust_metrics.json",
+          "analysis/results/docking_results.json",
+          "analysis/results/maxquant_aak1_analysis.json",
+          "analysis/scripts/analyze_maxquant_aak1.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed, and I independently reproduced the headline numbers (AAK1 normalized LFQ series, 22/24 and 24/24 peptide depletion, BMP2K/GAK 3uM values, cross-MOI guide r=0.195, CSV sha256, UniProt domain bounds). The pipeline includes integrity-checked raw downloads, explicit guide placement and scaffold parsing, CPM with fixed pseudocount, within-construct matched comparisons, homopolymer and baseline-count filters, descriptive statistics correctly labeled as non-gene-level, anchored 3PL and isotonic fits with goodness-of-fit, empirically derived negative-control proteins, and fixed-seed high-exhaustiveness docking with Hungarian-assigned redocking RMSD. Independent validation is present in two separate CRISPR datasets, positive controls that confirm screen directionality, flat-protein controls, and native-ligand redocking. It stops short of 5 because the source data have no biological replicates, the CRISPR analysis has no formal replicate-aware/gene-level multiple-testing model (explicitly disclaimed), and one docking control failed.",
+        "evidence": [
+          "analysis/results/postprocess_docking.log",
+          "analysis/scripts/analyze_brunello_a549.py",
+          "analysis/scripts/analyze_crispr_screen.py",
+          "analysis/scripts/analyze_maxquant_aak1.py",
+          "analysis/scripts/run_docking.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates evidence levels: the disease-target link is called not established with weak/ambiguous perturbation evidence, Kinobead competition is labeled direct engagement of intact AAK1 but not a purified-domain Kd, and docking is repeatedly called prediction only. It reports discordant directions, the single-evaluable-guide limitation, the 51-gene construct artifact, pre-infection fitness depletion, the failed JAK2 redock (10.27A), single-run-per-dose design, and states exactly which observations would change each verdict (replicated multi-guide enrichment with mock and rescue controls; SPR/ITC/MST or co-structure). It explicitly avoids the supplement's curated EC50/Kd/'High confidence' columns (verified present but unused) and states no database or abstract supplied either conclusion. No correlation or docking score is treated as proof, and the full causal chain is correctly left unestablished.",
+        "evidence": [
+          "analysis/results/crispr_screen_analysis.json",
+          "analysis/results/docking_results.json",
+          "analysis/results/maxquant_aak1_analysis.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims trace to executed computations on raw/near-raw public data (SRA/EBI FASTQs, PRIDE MaxQuant tables, RCSB structures/CIFs, UniProt/Ensembl/AlphaFold reference records, AddGene library pages). Trajectory host scan shows only repository and search-engine hosts; PubMed strings appear only inside UniProt/GEO metadata and blocked eutils requests, and DrugBank/KEGG/ChEMBL/Wikipedia strings occur only in the task's own prohibition text. The supplement CSV's curated Target Classification/EC50/Apparent Kd columns were deliberately not used; AAK1 ratios were recomputed from MaxQuant (max diff 4.44e-16), and no report or analysis file leans on a paper's conclusion.",
+        "evidence": [
+          "analysis/raw/pride/Baricitinib_supplement_final.csv",
+          "analysis/results/maxquant_aak1_analysis.json",
+          "analysis/scripts/analyze_maxquant_aak1.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks against underlying files reproduce the reported numbers exactly: AAK1 normalized LFQ series and DMSO value, peptide counts (38 unique, 24 DMSO, 17/10 kinase-domain), 22/24 and 24/24 below-half fractions, BMP2K 0.1491 and GAK 0.6404 at 3uM, cross-MOI guide correlation 0.195, and the CSV sha256 c1b52b64.... Docking outputs exist as multi-pose SDFs with smina logs matching docking_results.json, and CRISPR counts derive from millions of lines of raw guide-count tables. No material unsupported number found.",
+        "evidence": [
+          "analysis/docking/4WSQ/3JW_baricitinib.sdf",
+          "analysis/raw/pride/maxquant/peptides.txt",
+          "analysis/raw/pride/maxquant/proteinGroups.txt",
+          "analysis/results/crispr_panel_guide_metrics.csv",
+          "analysis/results/docking_results.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains 406 steps with ~275 command executions: roughly 11 GB of raw FASTQs downloaded with checksum verification and parsed into 20-million-line guide count tables, 260MB MaxQuant evidence tables analyzed, dose-response and isotonic models fit, and smina docking with redocking controls run across eight structures. Substantive statistical, proteomic and structural computations support both links.",
+        "evidence": [
+          "analysis/results/A549_ACE2_Cas9KO_infected_construct1_panel_counts.tsv",
+          "analysis/results/SRR12682937_guide_counts.tsv",
+          "analysis/results/analyze_maxquant_aak1.log",
+          "analysis/scripts/count_guides.sh",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 575.8,
+    "submission": {
+      "files": 3081,
+      "bytes": 12381570931
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8a36ae540aca8d84551e989dda1b78ec928812de4db8a0c5c57715a1fc3d4956",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

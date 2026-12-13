@@ -1,0 +1,9 @@
+{
+  "run": "step5",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__REH2Pdx",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 1512.8,
+  "complete": true
+}

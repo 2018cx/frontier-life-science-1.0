@@ -1,0 +1,9 @@
+{
+  "run": "doubao",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__oBH8W4o",
+  "status": "incomplete",
+  "returncode": 1,
+  "elapsed_sec": 2345.0,
+  "complete": false
+}

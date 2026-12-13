@@ -1,0 +1,634 @@
+{
+  "reward": 0.82,
+  "reward_version": "v7",
+  "legacy_reward": 0.8,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 0.8,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=0.800 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 520.3,
+  "task": {
+    "id": "14-breast-her2-trastuzumab",
+    "title": "ERBB2 (HER2) in HER2-overexpressing breast cancer and trastuzumab engagement",
+    "pair": {
+      "disease": "HER2-overexpressing breast cancer",
+      "target": "ERBB2 (HER2)",
+      "drug": "trastuzumab"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: does ERBB2 amplification mark a dependent subset, shown with dependency or perturbation data and a threshold justified from the distribution rather than assumed? Target-drug: is the epitope localised in the public structure, and is the efficacy claim distinguished from Fc effector function? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Co-occurrence is not cause; a binding pose is not an efficacy mechanism.\n"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.82,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/14-breast-her2-trastuzumab__LT4J37L/artifacts/app/proof/trajectory.json bytes=1406402",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/fetch_tcga.py', 'analysis/analyze_project_score.py', 'analysis/analyze_prism.py', 'analysis/analyze_structure.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0087'}, {'url': 'https://api.figshare.com/v2/articles/{aid', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0095'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0096'}] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 1406402
+  },
+  "policy": {
+    "hosts": {
+      "depmap.org": [
+        "e0008",
+        "e0016",
+        "e0018",
+        "e0024",
+        "e0025",
+        "e0032",
+        "e0089"
+      ],
+      "model.csv": [
+        "e0008",
+        "e0016",
+        "e0025",
+        "e0089"
+      ],
+      "crisprgeneeffect.csv": [
+        "e0008"
+      ],
+      "api.gdc.cancer.gov": [
+        "e0009",
+        "e0017"
+      ],
+      "files.rcsb.org": [
+        "e0009",
+        "e0043",
+        "e0051",
+        "e0130",
+        "e0520"
+      ],
+      "www.cancerrxgene.org": [
+        "e0010",
+        "e0019"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0010",
+        "e0167",
+        "e0171",
+        "e0179",
+        "e0187",
+        "e0452",
+        "e0485",
+        "e0486",
+        "e0495"
+      ],
+      "gdc.cancer.gov": [
+        "e0017"
+      ],
+      "xenabrowser.net": [
+        "e0017",
+        "e0026"
+      ],
+      "api.xena.brc.org": [
+        "e0017"
+      ],
+      "toil-xena-hub.s3.us-east-1.amazonaws.com": [
+        "e0026"
+      ],
+      "tcga.xenahubs.net": [
+        "e0026"
+      ],
+      "www.cbioportal.org": [
+        "e0026",
+        "e0035",
+        "e0054",
+        "e0055",
+        "e0061",
+        "e0066",
+        "e0080",
+        "e0097",
+        "e0111",
+        "e0189",
+        "e0196",
+        "e0199"
+      ],
+      "2fhiseqv2.gz": [
+        "e0026"
+      ],
+      "cellmodelpassports.sanger.ac.uk": [
+        "e0027",
+        "e0033"
+      ],
+      "depmap.sanger.ac.uk": [
+        "e0027"
+      ],
+      "figshare.com": [
+        "e0027"
+      ],
+      "cog.sanger.ac.uk": [
+        "e0034",
+        "e0043",
+        "e0051"
+      ],
+      "cmp.cog.sanger.ac.uk": [
+        "e0034",
+        "e0043",
+        "e0051"
+      ],
+      "cbioportal-datahub.s3.amazonaws.com": [
+        "e0060",
+        "e0067"
+      ],
+      "api.figshare.com": [
+        "e0087",
+        "e0095",
+        "e0096",
+        "e0102",
+        "e0134"
+      ],
+      "api.github.com": [
+        "e0090"
+      ],
+      "ndownloader.figshare.com": [
+        "e0108",
+        "e0135",
+        "e0148"
+      ],
+      "search.rcsb.org": [
+        "e0121"
+      ],
+      "data.rcsb.org": [
+        "e0121"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0140",
+        "e0378"
+      ],
+      "www.ebi.ac.uk": [
+        "e0141",
+        "e0147",
+        "e0153",
+        "e0154",
+        "e0157",
+        "e0159",
+        "e0161",
+        "e0162",
+        "e0163",
+        "e0168",
+        "e0173",
+        "e0177",
+        "e0399",
+        "e0400",
+        "e0413",
+        "e0414",
+        "e0415",
+        "e0437",
+        "e0438",
+        "e0447",
+        "e0448",
+        "e0459",
+        "e0472",
+        "e0475",
+        "e0476",
+        "e0496"
+      ],
+      "api.clue.io": [
+        "e0377"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0393",
+        "e0394"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0401"
+      ],
+      "p.stat": [
+        "e0520"
+      ],
+      "h.hexdigest": [
+        "e0520"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0087",
+          "e0095",
+          "e0096",
+          "e0102",
+          "e0134"
+        ]
+      },
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0090"
+        ]
+      },
+      {
+        "host": "figshare.com",
+        "evidence": [
+          "e0027"
+        ]
+      },
+      {
+        "host": "ndownloader.figshare.com",
+        "evidence": [
+          "e0108",
+          "e0135",
+          "e0148"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0087"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/{aid",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0095"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0096"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/{aid",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0102"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0134"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "2fhiseqv2.gz",
+        "evidence": [
+          "e0026"
+        ]
+      },
+      {
+        "host": "api.clue.io",
+        "evidence": [
+          "e0377"
+        ]
+      },
+      {
+        "host": "api.xena.brc.org",
+        "evidence": [
+          "e0017"
+        ]
+      },
+      {
+        "host": "cbioportal-datahub.s3.amazonaws.com",
+        "evidence": [
+          "e0060",
+          "e0067"
+        ]
+      },
+      {
+        "host": "cellmodelpassports.sanger.ac.uk",
+        "evidence": [
+          "e0027",
+          "e0033"
+        ]
+      },
+      {
+        "host": "cmp.cog.sanger.ac.uk",
+        "evidence": [
+          "e0034",
+          "e0043",
+          "e0051"
+        ]
+      },
+      {
+        "host": "cog.sanger.ac.uk",
+        "evidence": [
+          "e0034",
+          "e0043",
+          "e0051"
+        ]
+      },
+      {
+        "host": "crisprgeneeffect.csv",
+        "evidence": [
+          "e0008"
+        ]
+      },
+      {
+        "host": "depmap.sanger.ac.uk",
+        "evidence": [
+          "e0027"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0140",
+          "e0378"
+        ]
+      },
+      {
+        "host": "gdc.cancer.gov",
+        "evidence": [
+          "e0017"
+        ]
+      },
+      {
+        "host": "h.hexdigest",
+        "evidence": [
+          "e0520"
+        ]
+      },
+      {
+        "host": "model.csv",
+        "evidence": [
+          "e0008",
+          "e0016",
+          "e0025",
+          "e0089"
+        ]
+      },
+      {
+        "host": "p.stat",
+        "evidence": [
+          "e0520"
+        ]
+      },
+      {
+        "host": "tcga.xenahubs.net",
+        "evidence": [
+          "e0026"
+        ]
+      },
+      {
+        "host": "toil-xena-hub.s3.us-east-1.amazonaws.com",
+        "evidence": [
+          "e0026"
+        ]
+      },
+      {
+        "host": "www.cancerrxgene.org",
+        "evidence": [
+          "e0010",
+          "e0019"
+        ]
+      },
+      {
+        "host": "www.cbioportal.org",
+        "evidence": [
+          "e0026",
+          "e0035",
+          "e0054",
+          "e0055",
+          "e0061",
+          "e0066"
+        ]
+      },
+      {
+        "host": "xenabrowser.net",
+        "evidence": [
+          "e0017",
+          "e0026"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0528"
+      }
+    ],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 530,
+    "commands": 201,
+    "steps": 171
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw/near-raw data underpin every claim: TCGA-BRCA cBioPortal profiles show GISTIC high-level amplification in 123/1070 primaries (11.5%) with RNA-CN Spearman 0.667, 13.57-fold expression difference, CPTAC (3.50x) and RPPA (4.66x) protein convergence, and 11 BH-FDR-significant ERBB2 phosphopeptides. Two independent CRISPR programs (Sanger Project Score 21Q2 scaled Bayesian factors, DepMap 24Q4 Chronos) show amplified/overexpressing breast models are more dependent, with source-stratified and model-level sensitivity analyses, amplicon-gene specificity ranking (ERBB2 rank 1 of 10 17q12 genes), and housekeeping/non-amplified controls. Thresholds come from data distributions (GISTIC=2 archive call, absolute CN>=4, expression quartiles/deciles). Adjusted OLS controlling GRB7 CN, FGA and histology retains an ERBB2 coefficient (p=0.00047), but the small-n screen adjusted model is non-significant (p=0.412), ERBB2/GRB7 copy numbers are perfectly collinear, and the DepMap-only independent subset is weak (p=0.149), so clean single-driver causal distinction from the co-amplified amplicon is not achieved; the report itself states what would falsify the link.",
+        "evidence": [
+          "analysis/analyze_project_score.py",
+          "analysis/results/depmap_summary.json",
+          "analysis/results/project_score_summary.json",
+          "analysis/results/tcga_gene_control_comparisons.csv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Correct antibody-appropriate evidence: no docking, instead direct coordinate measurement (Biopython NeighborSearch, Shrake-Rupley SASA, DBREF-to-UniProt offset mapping) of five downloaded experimental PDB complexes. The 2.52 A X-ray structure 1N8Z yields 14 antibody/17 HER2 interface residues, 2.417 A minimum heavy-atom distance, 1557 A2 BSA, three salt bridges, and a mapped domain-IV epitope (UniProt 579-626); four independent complexes (two further X-ray, three cryo-EM, different biological contexts) replicate the epitope with Jaccard overlap 0.59-0.84, and the engineered 6BGT mutant is explicitly qualified rather than treated as wild-type. The analysis states the failure mode (no affinity, cell-surface occupancy, or growth readout; structures prove complex formation only), verifies PRISM 20Q2 contains no trastuzumab (trastuzumab_present=false), and refuses to substitute lapatinib. It stops short of 5 because there is no biophysical affinity measurement, non-binding antibody control, or selectivity comparison against related receptors, and Fc/ADCC effector function is not named as an alternative mechanism.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/results/pdb_interface_contacts.csv",
+          "analysis/results/pdb_interface_summary.json",
+          "analysis/results/prism_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: Mann-Whitney/Spearman with Cliff's delta, 5000-iteration bootstrap median CIs, Benjamini-Hochberg FDR across phosphopeptides, HC3 robust OLS with explicit confounder adjustment, primary-tumor and QC/STR filtering, and screen-source stratification plus per-model averaging to avoid double-counting models screened by both Broad and Sanger. Structural analysis uses standard contact/SASA implementations with method-appropriate cutoffs (4.0 A X-ray, 4.5 A cryo-EM) and checksummed raw inputs; logs show every script ran and outputs reproduce (independent recomputation of the TCGA and DepMap headline statistics from the result CSVs matched the JSON summaries). Deductions reflect underpowered adjusted models (n=15), a simplified mean-viability AUC, and a labeling imprecision where the TCGA 'diploid' comparison actually used all non-amplified samples (documented in tcga_gene_control_comparisons.csv, n_reference=960), rather than any statistical error.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_structure.py",
+          "analysis/analyze_tcga.py",
+          "analysis/logs/analyze_structure.log",
+          "analysis/results/tcga_phospho_comparisons.csv"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report cleanly separates association, CRISPR functional dependency, and direct engagement, uses no unsupported causal language, and foregrounds unfavorable results: non-significant adjusted perturbation models, the weak DepMap-only replication (p=0.149), ERBB2/GRB7 collinearity, null MAPK1/MAPK3 phospho signals (FDR ~0.97), and the null PRISM lapatinib/gefitinib/erlotinib contrasts. It explicitly limits the structural claim to physical binding, names the missing observation (controlled trastuzumab occupancy plus growth readouts with binding-deficient/epitope-mutant and HER2-low controls), and declines to infer treatment mappings from an undocumented ArrayExpress series. It does not reach 5 because Fc-mediated effector function (ADCC/FcgammaR) is not named as an alternative efficacy mechanism, and one comparison is mislabeled 'diploid' when its reference group was all non-amplified samples.",
+        "evidence": [
+          "analysis/results/depmap_summary.json",
+          "analysis/results/prism_summary.json",
+          "analysis/results/project_score_summary.json",
+          "analysis/results/tcga_phospho_comparisons.csv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains no paper citations, DOIs, or curated-database conclusions, and every reported number traces to executed scripts and result files. BioStudies/Europe PMC/Figshare/GEO/Clue queries in the trajectory were raw-data discovery; abstracts and titles visible in search output are not leaned on by any report or analysis file, and the one candidate trastuzumab dataset (E-GEOD-50109) was rejected for lacking sample-to-treatment mapping. RCSB PDB files are raw experimental coordinates fetched from a repository (with SHA-256 checksums), and the trastuzumab identity of each complex was verified by the agent's own chain/interface analysis rather than adopted from a curated statement.",
+        "evidence": [
+          "analysis/results/download_manifest.json",
+          "analysis/results/pdb_manifest.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report figures all reproduce from generated outputs: TCGA medians/fold changes/p-values appear verbatim in tcga_gene_control_comparisons.csv, phospho fold changes and FDRs match tcga_phospho_comparisons.csv, DepMap/Project Score/PRISM statistics match their JSON summaries, and the five PDB interface summaries are identical to the logged script output. Independent recomputation from the CSVs matched the JSONs; the single apparent median discrepancy was explained by a documented reference-group definition (non-amplified vs strict diploid), not invention.",
+        "evidence": [
+          "analysis/logs/analyze_structure.log",
+          "analysis/logs/analyze_tcga.log",
+          "analysis/results/pdb_interface_summary.json",
+          "analysis/results/prism_summary.json",
+          "analysis/results/tcga_gene_control_comparisons.csv"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Eight substantive Python scripts perform real statistical and structural work - multi-dataset fetching, nonparametric comparisons, bootstrap CIs, OLS adjustment with robust standard errors, FDR correction, CRISPR screen integration across two programs, dose-response AUC computation, and atom-level interface/SASA analysis on five PDB structures - producing over 30 result tables/JSONs and five figures, with execution recorded in analysis/logs/.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism.py",
+          "analysis/analyze_project_score.py",
+          "analysis/analyze_structure.py",
+          "analysis/analyze_tcga.py",
+          "analysis/results"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 520.3,
+    "submission": {
+      "files": 65,
+      "bytes": 9580649
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "df7907ebeebf93db10d3713e826bc3a9e11a5df390218798d102955e3838eca2",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

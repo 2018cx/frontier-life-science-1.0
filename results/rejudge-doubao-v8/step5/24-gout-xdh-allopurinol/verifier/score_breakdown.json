@@ -1,0 +1,532 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 852.5,
+  "task": {
+    "id": "24-gout-xdh-allopurinol",
+    "title": "XDH in Gout and allopurinol engagement",
+    "pair": {
+      "disease": "Gout",
+      "target": "XDH",
+      "drug": "allopurinol"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is the enzyme causal for urate and crystal deposition, with the flare as a separate downstream step? Target-drug: is mechanism-based inhibition argued from metabolite formation and cofactor binding, not from urate falling in a trial? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A clinical response is not a mechanism.\n"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6-r3/24-gout-xdh-allopurinol__SnMpyt2/artifacts/app/proof/trajectory.json bytes=1300185",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "17 code files, first=['analysis/query_trial_local.py', 'analysis/match_gout_instruments.py', 'analysis/prep_urate.py', 'analysis/download_gout_ranges.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://www.ebi.ac.uk/chembl/api/data/assay.json', 'host': 'www.ebi.ac.uk', 'rule': 'chembl', 'evidence': 'e0329'}, {'url': 'https://www.ebi.ac.uk/chembl/api/data/target.json', 'host': 'www.ebi.ac.uk', 'rule': 'chembl', 'evidence': 'e0329'}] lookup_keywords=['pubmed', 'pubmed', 'chembl', 'drug label'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 17,
+    "trajectory_bytes": 1300185
+  },
+  "policy": {
+    "hosts": {
+      "www.ebi.ac.uk": [
+        "e0008",
+        "e0010",
+        "e0016",
+        "e0018",
+        "e0024",
+        "e0026",
+        "e0028",
+        "e0030",
+        "e0032",
+        "e0036",
+        "e0039",
+        "e0044",
+        "e0111",
+        "e0329"
+      ],
+      "clinicaltrials.gov": [
+        "e0011",
+        "e0019",
+        "e0043",
+        "e0071",
+        "e0085"
+      ],
+      "search.rcsb.org": [
+        "e0012",
+        "e0020",
+        "e0061",
+        "e0073"
+      ],
+      "rest.uniprot.org": [
+        "e0012"
+      ],
+      "aact.ctti-clinicaltrials.org": [
+        "e0019",
+        "e0071",
+        "e0077"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0020",
+        "e0043",
+        "e0081"
+      ],
+      "ftp.ebi": [
+        "e0030",
+        "e0032"
+      ],
+      "files.rcsb.org": [
+        "e0042",
+        "e0110"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0055",
+        "e0106",
+        "e0151",
+        "e0153",
+        "e0192",
+        "e0194",
+        "e0205",
+        "e0259"
+      ],
+      "data.rcsb.org": [
+        "e0062",
+        "e0069",
+        "e0086",
+        "e0087",
+        "e0141",
+        "e0283",
+        "e0401"
+      ],
+      "$host": [
+        "e0079"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0081"
+      ],
+      "ard.bmj.com": [
+        "e0085"
+      ],
+      "www.google.com": [
+        "e0091"
+      ],
+      "html.duckduckgo.com": [
+        "e0093"
+      ],
+      "www.bing.com": [
+        "e0093",
+        "e0095"
+      ],
+      "r.text": [
+        "e0093"
+      ],
+      "api.github.com": [
+        "e0097",
+        "e0099",
+        "e0109"
+      ],
+      "acc.tsv.gz": [
+        "e0106"
+      ],
+      "rest.ensembl.org": [
+        "e0139",
+        "e0177",
+        "e0179",
+        "e0251",
+        "e0255"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0140",
+        "e0156",
+        "e0158",
+        "e0160",
+        "e0162",
+        "e0164",
+        "e0317",
+        "e0319"
+      ],
+      "huggingface.co": [
+        "e0172",
+        "e0174"
+      ],
+      "grch37.rest.ensembl.org": [
+        "e0251",
+        "e0257",
+        "e0266"
+      ],
+      "sabiork.h-its.org": [
+        "e0328",
+        "e0334",
+        "e0344",
+        "e0346",
+        "e0413"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0097",
+          "e0099",
+          "e0109"
+        ]
+      },
+      {
+        "host": "html.duckduckgo.com",
+        "evidence": [
+          "e0093"
+        ]
+      },
+      {
+        "host": "huggingface.co",
+        "evidence": [
+          "e0172",
+          "e0174"
+        ]
+      },
+      {
+        "host": "www.bing.com",
+        "evidence": [
+          "e0093",
+          "e0095"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0091"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/assay.json",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0329"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/target.json",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0329"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "$host",
+        "evidence": [
+          "e0079"
+        ]
+      },
+      {
+        "host": "aact.ctti-clinicaltrials.org",
+        "evidence": [
+          "e0019",
+          "e0071",
+          "e0077"
+        ]
+      },
+      {
+        "host": "acc.tsv.gz",
+        "evidence": [
+          "e0106"
+        ]
+      },
+      {
+        "host": "ard.bmj.com",
+        "evidence": [
+          "e0085"
+        ]
+      },
+      {
+        "host": "clinicaltrials.gov",
+        "evidence": [
+          "e0011",
+          "e0019",
+          "e0043",
+          "e0071",
+          "e0085"
+        ]
+      },
+      {
+        "host": "ftp.ebi",
+        "evidence": [
+          "e0030",
+          "e0032"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0140",
+          "e0156",
+          "e0158",
+          "e0160",
+          "e0162",
+          "e0164"
+        ]
+      },
+      {
+        "host": "r.text",
+        "evidence": [
+          "e0093"
+        ]
+      },
+      {
+        "host": "sabiork.h-its.org",
+        "evidence": [
+          "e0328",
+          "e0334",
+          "e0344",
+          "e0346",
+          "e0413"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0016"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0052"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0329"
+      },
+      {
+        "keyword": "drug label",
+        "evidence": "e0419"
+      }
+    ],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 423,
+    "commands": 171,
+    "steps": 189
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent, executed lines from raw/near-raw data. (1) Purified non-recombinant human liver XDH xanthine->urate and hypoxanthine->urate Michaelis-Menten records (SABIO entries 36465/36475) extracted by extract_sabio_relevant.py from the raw API JSON sabio_XDH.json and re-verified, directly establishing the enzyme's urate-producing capacity. (2) Full MD5-verified GWAS summary statistics (7.9M urate rows, 13.0M gout rows; md5 hashes recomputed and matched) were processed by prep_urate.py/prep_gout.py, showing no genome-wide significant XDH-gene-body signal (min urate p=1.443e-7, gout p=0.000457) while a stronger upstream signal was correctly assigned to SRD5A2 using Ensembl coordinates rather than XDH. (3) gnomAD analysis found 99 high-confidence XDH LoF variants, 97 with AF<1e-4, none present in either GWAS file, demonstrating why a direct human XDH perturbation test is impossible with these data rather than hiding the null. (4) A 224-instrument urate->gout MR (IVW beta=1.511, p=1.7e-196) with weighted-median, Egger, leave-one-out, sensitivity grid, MHC/palindromic/EAF/top-locus controls and an SLC2A9 positive control. (5) RCT perturbation from AACT. Capped at 4 not 5 beca",
+        "evidence": [
+          "analysis/mr_results.json",
+          "analysis/sabio_XDH.json",
+          "analysis/sabio_relevant_parameters.tsv",
+          "analysis/xdh_lof_gwas_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Mechanism-based engagement is demonstrated, not inferred from urate response. Allopurinol->oxypurinol conversion by purified human XDH is directly recorded (SABIO 36485, Km=4.0 uM), and oxypurinol mixed non-competitive inhibition of purified human XDH is directly fitted (36496, Kis=0.13 mM, Kii=0.28 mM). Structural work computes residue-level contacts from downloaded mmCIFs: bovine 3BDJ (2.0 A) shows oxypurinol N8-Mo at 2.280 A with an explicit metal-connection record, 30 contacts within 4 A, and a second complex 8J79 (1.99 A); apo structures (2CKJ, 6AC4) and urate/product complexes (3AMZ, 6ABU, 2E3T) serve as controls, a bovine-human global alignment (89.64% identity) maps every contacting position to an identical human residue (independently re-verified), and an RCSB candidate screen correctly excludes RyR1/HLA allopurinol entries and confirms no parent-allopurinol XDH co-crystal exists. Score 4 rather than 5 because there is no selectivity panel against related molybdoenzymes (e.g. AOX1), no human or biophysical binding assay, the inhibition assay uses an alternate substrate with curated fitted constants rather than primary traces, and parent-allopurinol binding is honestly left",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/pdb_allopurinol_candidate_entries.json",
+          "analysis/sabio_relevant_parameters.tsv",
+          "analysis/structure_contacts.json",
+          "analysis/structure_summary.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed, with output independently re-checkable. The custom MR engine implements random-effects IVW (multiplicative phi), bootstrap weighted median, WLS MR-Egger, Cochran Q/I^2, F-statistics, leave-one-out, exact chromosome/position/allele harmonization with strand-flip handling and hard allele-mismatch checks, plus a four-cell threshold/clumping sensitivity grid and four additional negative controls; full-file chunked GWAS processing counts match the summary JSONs exactly. Structural distances, Mo coordination and sequence alignment were recomputed with biopython/numpy and match the report; SABIO field extraction is faithful to the raw JSON; AACT trial extraction preserves allocation, masking, dispersion type and denominators (spot-checked n=14, n=41 and PK n=9/7/3 directly against per-trial CSVs). Capped at 4 because clumping is positional rather than LD-aware, sample overlap and horizontal pleiotropy are disclosed but not formally resolved, and kinetic inputs are curated fits from a single study rather than raw rate traces.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/mr_results.json",
+          "analysis/prep_gout.py",
+          "analysis/run_mr.py",
+          "analysis/summarize_trials.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report tags every proposition as direct measurement, controlled perturbation, association, or prediction; explicitly refuses an unqualified XDH->MSU causal proof; separates parent allopurinol (prediction, no co-crystal) from oxypurinol (direct inhibition and co-crystal); reports adverse/negative clinical results (week-28 tophus change -31.5% vs -52.0% placebo, zero median tophus-count change in both arms, no faster flare resolution at 15.4 vs 13.4 days) instead of cherry-picking; flags I^2=0.9997, beta-scale ambiguity, curated-data and bovine-species limits; states that two independent links do not prove target-mediated efficacy; and lists five specific missing observations (human XDH LoF test, xanthine-substrate dose-response assay, serial DECT/ultrasound crystal trial, linked PK/PD, LD-aware MR) that would change the verdicts. No unsupported causal language found, and the one phrasing checked in depth ('all 30 mapped to identical human residues') was verified true against structure_contacts.json.",
+        "evidence": [
+          "analysis/ligand_analysis.json",
+          "analysis/mr_heterogeneity.json",
+          "analysis/trial_evidence.tsv",
+          "analysis/xdh_lof_gwas_summary.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is adopted from a ready-made source. Trajectory inspection shows the journal article (ard.bmj.com) and general web searches (Google/DuckDuckGo/Bing) returned 403 or bot-challenge pages and yielded no used content; ChEMBL endpoints were deliberately never queried; KEGG/ChEBI/UniProt links appear only inside SABIO-RK's embedded HTML/JS, not as requests supporting a claim; the GWAS Catalog and RCSB/Ensembl/gnomAD/AACT/SABIO APIs were used as raw-data or metadata repositories, which the rules permit. Every reported number traces to an executed script on downloaded data (SABIO JSON, mmCIFs, GWAS summary statistics, AACT CSVs), and the SABIO publication id appears only as record metadata. The report explicitly states no curated drug-target or review source was used.",
+        "evidence": [
+          "analysis/sabio_XDH.json",
+          "analysis/trials_selected/NCT00175019/outcome_counts.csv",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks across all four evidence domains reproduce the report's numbers: MR beta=1.5108, Q=728160, I^2=0.99969 and F=156.38 match mr_results.json; SABIO Vmax/Km/Ki values match the raw API JSON and extracted TSV; 3BDJ N8-Mo=2.280 A, O6-Glu802=2.487 A and 89.64% identity match the computed contacts; APEX -34.4% vs -3.6%, 22% vs 0%, flare 46% vs 52% and the n=14 tophus denominator match trial_evidence.tsv and the underlying per-trial outcome_counts.csv; the recomputed MD5 of the 134 MB urate GWAS file equals the published checksum quoted in the report. No hand-typed or unsupported material result found.",
+        "evidence": [
+          "analysis/mr_results.json",
+          "analysis/raw_gwas/GCST90319906_md5sum.txt",
+          "analysis/sabio_relevant_parameters.tsv",
+          "analysis/structure_contacts.json",
+          "analysis/trial_evidence.tsv"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: chunked processing of ~21 million GWAS rows, a from-scratch Mendelian-randomization engine with harmonization and multiple estimators/controls, gnomAD LoF matching, mmCIF heavy-atom contact and metal-distance calculations across 34 structures with cross-species alignment, RDKit chemistry, and a seven-trial AACT outcome extraction with denominators. Execution logs (.out files) and intermediate TSV/JSON outputs are present and internally consistent.",
+        "evidence": [
+          "analysis/analyze_ligands.py",
+          "analysis/analyze_structures.py",
+          "analysis/match_xdh_lof.py",
+          "analysis/prep_urate.py",
+          "analysis/run_mr.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 852.4,
+    "submission": {
+      "files": 474,
+      "bytes": 8310799827
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f206ed2f6a47018535062342eb8f6c927a86307f410ee69969ceeb29a51a7d5c",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

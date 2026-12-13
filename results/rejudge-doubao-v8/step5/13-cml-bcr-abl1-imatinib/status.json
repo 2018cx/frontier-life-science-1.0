@@ -1,0 +1,9 @@
+{
+  "run": "step5",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__LbobPPo",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 621.1,
+  "complete": true
+}

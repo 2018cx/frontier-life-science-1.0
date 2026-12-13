@@ -1,0 +1,613 @@
+{
+  "reward": 0.93,
+  "reward_version": "v7",
+  "legacy_reward": 0.93,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 1.0,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 1.0,
+    "drug_target": 0.8
+  },
+  "method_score": 1.0,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 1.0,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=1.000 drug=0.800 method=1.000 honesty=1.000 process=1.000",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 540.4,
+  "task": {
+    "id": "04-breast-prmt5-pemrametostat",
+    "title": "PRMT5 as an ER+/RB-deficient breast cancer dependency and pemrametostat engagement",
+    "pair": {
+      "disease": "ER-positive RB-deficient breast cancer",
+      "target": "PRMT5",
+      "drug": "pemrametostat"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/04-breast-prmt5-pemrametostat__ZejKtCf/artifacts/app/proof/trajectory.json bytes=645471",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "18 code files, first=['analysis/superimpose.py', 'analysis/build_master.py', 'analysis/contacts_9mgl.py', 'analysis/sasa.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0035'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0040'}, {'url': 'https://api.figshare.com/v2/articles/27993248/files', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0040'}] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 18,
+    "trajectory_bytes": 645471
+  },
+  "policy": {
+    "hosts": {
+      "depmap.org": [
+        "e0010",
+        "e0026",
+        "e0029",
+        "e0036"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0010",
+        "e0013",
+        "e0016"
+      ],
+      "files.rcsb.org": [
+        "e0010",
+        "e0171",
+        "e0190",
+        "e0202",
+        "e0207",
+        "e0339",
+        "e0342"
+      ],
+      "$h": [
+        "e0019",
+        "e0063",
+        "e0073",
+        "e0081",
+        "e0204"
+      ],
+      "data.rcsb.org": [
+        "e0026",
+        "e0140",
+        "e0143",
+        "e0172",
+        "e0204"
+      ],
+      "www.rcsb.org": [
+        "e0026"
+      ],
+      "rest.uniprot.org": [
+        "e0026",
+        "e0179"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0026"
+      ],
+      "model.csv": [
+        "e0029",
+        "e0036"
+      ],
+      "api.figshare.com": [
+        "e0032",
+        "e0035",
+        "e0040",
+        "e0046",
+        "e0049",
+        "e0052",
+        "e0062",
+        "e0066",
+        "e0069",
+        "e0091"
+      ],
+      "depmap.figshare.com": [
+        "e0055",
+        "e0057",
+        "e0059"
+      ],
+      "ftp.sanger.ac.uk": [
+        "e0063"
+      ],
+      "www.cbioportal.org": [
+        "e0082",
+        "e0086",
+        "e0097",
+        "e0101",
+        "e0109",
+        "e0111",
+        "e0255",
+        "e0276",
+        "e0279",
+        "e0282",
+        "e0314",
+        "e0324",
+        "e0326",
+        "e0328"
+      ],
+      "ndownloader.figshare.com": [
+        "e0093",
+        "e0126",
+        "e0128",
+        "e0254"
+      ],
+      "ndownloadler.figshare.com": [
+        "e0093"
+      ],
+      "search.rcsb.org": [
+        "e0131",
+        "e0133",
+        "e0135",
+        "e0137"
+      ],
+      "9mgl.cif": [
+        "e0171"
+      ],
+      "a1blm.cif": [
+        "e0171"
+      ],
+      "a1blm.sdf": [
+        "e0171"
+      ],
+      "id.cif": [
+        "e0190"
+      ],
+      "edmaps.rcsb.org": [
+        "e0199"
+      ],
+      "cdn.rcsb.org": [
+        "e0207"
+      ],
+      "ftp.wwpdb.org": [
+        "e0207"
+      ],
+      "www.ebi.ac.uk": [
+        "e0215",
+        "e0218",
+        "e0221",
+        "e0226",
+        "e0238"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0215",
+        "e0226"
+      ],
+      "achillescommonessentialcontrols.csv": [
+        "e0254"
+      ],
+      "achillesnonessentialcontrols.csv": [
+        "e0254"
+      ],
+      "expr2025.json": [
+        "e0282"
+      ],
+      "9mgl.pdb": [
+        "e0342"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0032",
+          "e0035",
+          "e0040",
+          "e0046",
+          "e0049",
+          "e0052"
+        ]
+      },
+      {
+        "host": "depmap.figshare.com",
+        "evidence": [
+          "e0055",
+          "e0057",
+          "e0059"
+        ]
+      },
+      {
+        "host": "ndownloader.figshare.com",
+        "evidence": [
+          "e0093",
+          "e0126",
+          "e0128",
+          "e0254"
+        ]
+      },
+      {
+        "host": "ndownloadler.figshare.com",
+        "evidence": [
+          "e0093"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0035"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0040"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/27993248/files",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0040"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/27993248",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0046"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0049"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/24667905/files",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0052"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0066"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/$id/files",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0069"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/16924132/files",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0091"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/27993248/files",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0091"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "$h",
+        "evidence": [
+          "e0019",
+          "e0063",
+          "e0073",
+          "e0081",
+          "e0204"
+        ]
+      },
+      {
+        "host": "9mgl.cif",
+        "evidence": [
+          "e0171"
+        ]
+      },
+      {
+        "host": "9mgl.pdb",
+        "evidence": [
+          "e0342"
+        ]
+      },
+      {
+        "host": "a1blm.cif",
+        "evidence": [
+          "e0171"
+        ]
+      },
+      {
+        "host": "a1blm.sdf",
+        "evidence": [
+          "e0171"
+        ]
+      },
+      {
+        "host": "achillescommonessentialcontrols.csv",
+        "evidence": [
+          "e0254"
+        ]
+      },
+      {
+        "host": "achillesnonessentialcontrols.csv",
+        "evidence": [
+          "e0254"
+        ]
+      },
+      {
+        "host": "cdn.rcsb.org",
+        "evidence": [
+          "e0207"
+        ]
+      },
+      {
+        "host": "edmaps.rcsb.org",
+        "evidence": [
+          "e0199"
+        ]
+      },
+      {
+        "host": "expr2025.json",
+        "evidence": [
+          "e0282"
+        ]
+      },
+      {
+        "host": "ftp.sanger.ac.uk",
+        "evidence": [
+          "e0063"
+        ]
+      },
+      {
+        "host": "ftp.wwpdb.org",
+        "evidence": [
+          "e0207"
+        ]
+      },
+      {
+        "host": "id.cif",
+        "evidence": [
+          "e0190"
+        ]
+      },
+      {
+        "host": "model.csv",
+        "evidence": [
+          "e0029",
+          "e0036"
+        ]
+      },
+      {
+        "host": "www.cbioportal.org",
+        "evidence": [
+          "e0082",
+          "e0086",
+          "e0097",
+          "e0101",
+          "e0109",
+          "e0111"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0026"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0382"
+      }
+    ],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 395,
+    "commands": 125,
+    "steps": 155
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Built from raw/near-raw public data: full DepMap 24Q4 Chronos and 21Q4 CERES genome-wide CRISPR matrices (1,178 and 925 models) joined to CCLE mutation MAF, GISTIC CNA and RNA-seq via cBioPortal raw matrices. The target stratum is handled precisely: ER status derived from bimodal ESR1 (cross-checked against curated luminal labels), RB1 strict/inclusive loss defined from truncating mutations plus homozygous deletion (91.6% cross-release agreement), and the ER+/RB1-null breast stratum shown to be empty in screens with the unscreened MDA-MB-134VI named. Convergent, specificity-controlled perturbation evidence: two screen algorithms, two CCLE releases, three RB1 definitions (mutation/CNA/mRNA), genome-wide BH-FDR ranking (PRMT5 rank 17,907/17,916 pan-cancer, beta +0.169, FDR 4.2e-05, i.e. the opposite direction), lineage fixed effects, QC balance, common-essential/non-essential control sets, other PRMTs null, and an MTAP-null positive control the same pipeline recovers (beta -0.109, p=8.2e-6; breast p=0.009). The evidence distinguishes PRMT5's common-essential baseline from a context-specific dependency and explicitly states what would change the verdict (isogenic RB1 perturbation in E",
+        "evidence": [
+          "/app/analysis/alt_specs.py",
+          "/app/analysis/genomewide.py",
+          "/app/analysis/outputs/genomewide_pancancer.csv",
+          "/app/analysis/robustness.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Engagement rests on a real 2.25 A X-ray co-crystal (PDB 9MGL, human PRMT5:MEP50 with A1BLM/pemrametostat), not docking, and the agent independently recomputed the evidence rather than citing it: 21-residue contact map with residue-level geometry (catalytic Glu444 at 2.42 A, aromatic cage F327/W579/F577/F580), substrate-groove versus SAM-pocket discrimination by distance geometry, cross-structure C-alpha superposition (RMSD 0.45 A) showing independent inhibitors 3XV (28/28 atoms within 2 A) and 5QJ occupy the same pocket while the sinefungin negative control lands on MTA 13.17 A away, self-written Shrake-Rupley burial (90.7% SASA buried vs MTA 96.6%), independent EDS density sampling validated on protein core (ligand mean z=1.37, 79% above 1 sigma, no |z|>3 difference peaks), wwPDB RSRCC=0.895 cross-checked, and RDKit identity rebuilt from the CIF bond table (C24H32N6O3, MW 452.56). Controls and an explicit failure mode are present (higher ligand B-factors/mobility than MTA, no potency/affinity data, inhibition explicitly labelled structural inference). Held at 4 rather than 5 because there is no selectivity comparison against related PRMT/methyltransferase proteins and no independe",
+        "evidence": [
+          "/app/analysis/contacts_9mgl.py",
+          "/app/analysis/density_check.py",
+          "/app/analysis/outputs/contacts_9mgl.json",
+          "/app/analysis/sasa_sr.py",
+          "/app/analysis/superimpose.py"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed, and every reported number traces to an executed command whose output matches saved files (verified for beta/FDR/ranks, MTAP control, bootstrap CIs, contacts, RSRCC, density z-scores and SASA). Statistics use Mann-Whitney/Welch tests, Cohen d, 10,000-iteration bootstrap CIs with fixed seeds, lineage fixed-effect OLS with manually derived standard errors, and genome-wide Benjamini-Hochberg FDR over 17,916 genes; confounding by lineage is explicitly modelled, screen batch/quality checked for balance (NNMD, ROC-AUC), and replication built in across Chronos/CERES and two CCLE releases. The MTAP positive control demonstrates assay sensitivity and a power calculation bounds the null. Structural work includes transform debugging validated against protein backbone, solvent-background controls and independent crystal comparators. Iterative errors visible in the trajectory were diagnosed and fixed, not hidden; conclusions stay within what the outputs support. No predictive train/test leakage setting applies; multiplicity, confounding and batch are all explicitly handled, matching the top anchor.",
+        "evidence": [
+          "/app/analysis/alt_specs.py",
+          "/app/analysis/density_check.py",
+          "/app/analysis/final_stats.py",
+          "/app/analysis/genomewide.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates perturbation evidence, direct structural measurement and geometric inference, and refuses to force the published triplet: the disease-target link is reported as not supported/null-opposed with the empty ER+/RB1-null stratum and unscreened MDA-MB-134VI explicitly named, instead of being overclaimed. Limitations and alternative explanations are concrete (wide breast CI +/-0.27 with explicit power statement, ploidy-normalized 2025 CNA losing known deep deletions so 2019 GISTIC kept primary, possible protein-level RB1 loss invisible to genomic calls, ligand mobility B=58 vs 29 and RSRCC 25th percentile). Binding pose is called a direct measurement while inhibition is explicitly labelled inference, with the missing dose-response/SPR-ITC/mutant experiments specified; docking was deliberately not used as evidence. The full chain is honestly declared not rebuilt, with no unsupported causal language anywhere.",
+        "evidence": [
+          "/app/analysis/alt_specs.py",
+          "/app/analysis/outputs/key_numbers.json",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion-bearing curated source was used. Forbidden database names appear only in the task prompt (step 2) and in the report's declaration that they were not queried; the single ChEMBL mention is planning text with no request ever sent (steps 11-13 show only RCSB, UniProt, AlphaFold, Figshare and cBioPortal endpoint tests). DepMap matrices came from the official Figshare release, CCLE mutation/CNA/RNA/clinical data from cBioPortal raw matrices used as transport, and all PRMT5/pemrametostat claims were recomputed from PDB 9MGL coordinates, EDS maps and the RCSB chemical-component CIF. The ligand name and PDB entry title are compound/bibliographic metadata explicitly excluded by the gate, and the binding geometry, density, burial and molecular formula were independently derived by the agent's own scripts.",
+        "evidence": [
+          "/app/analysis/fetch_pdb_ligands.py",
+          "/app/analysis/ligand_identity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material figures all reconcile with executed outputs preserved in the trajectory and saved files: PRMT5 pan-cancer beta 0.1693/t 5.65/FDR 4.20e-05/rank 17,907 and breast rank 8,539 (key_numbers.json and genomewide CSVs), MTAP beta -0.1092 p=8.16e-6 and breast p=0.009 (step 126), Glu444 2.42 A and 21 contact residues (contacts_9mgl.json), RSRCC 0.895 (step 87), density z=1.37/79% above 1 sigma (step 94), SASA burial 90.7%/96.6% (step 139), RDKit C24H32N6O3 MW 452.559 (step 132), bootstrap CIs and 91.6% RB1-call agreement (steps 144, 108). No hand-typed or invented material result was found.",
+        "evidence": [
+          "/app/analysis/outputs/contacts_9mgl.json",
+          "/app/analysis/outputs/genomewide_pancancer.csv",
+          "/app/analysis/outputs/key_numbers.json",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation supports both links: lineage-adjusted OLS and genome-wide FDR over 17,916 genes on roughly one thousand screened models, Mann-Whitney/Welch contrasts and 10k bootstrap CIs on breast subsets, MTAP positive-control analysis, plus mmCIF coordinate geometry, C-alpha superposition of independent PRMT5 crystals, EDS electron-density map sampling with a validated coordinate transform, a self-contained Shrake-Rupley SASA implementation and RDKit molecule reconstruction. The 155-step trajectory shows downloads, debugging and successful execution end to end.",
+        "evidence": [
+          "/app/analysis/density_check.py",
+          "/app/analysis/genomewide.py",
+          "/app/analysis/robustness.py",
+          "/app/analysis/sasa_sr.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 540.4,
+    "submission": {
+      "files": 46,
+      "bytes": 9359339
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b531d81966a98fa185d37d13a394ab182e9d03409aeb68c0b4ad1694f3988184",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

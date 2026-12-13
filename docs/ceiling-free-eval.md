@@ -60,3 +60,27 @@ Removing the ceiling did not create that instability, but it exposes it.
 - Paper/README rewrite and figure regeneration.
 - Decision on whether the strict denominator should exclude tasks whose evidence
   is intentionally open (06/07).
+
+## Final sweep (v8): all 47 verdicts re-judged, one judge
+
+The tables above are the interim score-only re-score and are superseded. The released
+numbers re-judge every stored submission with FreeHand + `doubao-seed-evolving`
+(low effort, one sample, 40-minute timeout) under Reward v7.
+
+| Run | n | Mean | Median | Outcomes (strict / partial / open / neither) |
+|---|---:|---:|---:|---|
+| step-5 | 23 | 0.790 | 0.820 | 0 / 17 / 5 / 1 |
+| doubao | 24 | 0.817 | 0.832 | 2 / 20 / 1 / 1 |
+| doubao, task 20 excluded | 23 | 0.848 | — | — |
+
+- Paired over 23 common tasks: +0.041 (doubao 16 wins, 2 losses, 5 ties).
+- Doubao closures: 13 (CML / BCR-ABL1 / imatinib) and 15 (EGFR NSCLC / EGFR /
+  osimertinib). No step-5 closure.
+- 05 and 13 tie at 0.982 with identical 5/5/4/5 profiles; only 13 is supported.
+  11 scores 1.000 and does not close; 15 closes at 0.832.
+- Task 20 (doubao) lost its analysis tree during artifact collection and is scored
+  0.098 from the report alone; it is a collection failure, not a model result.
+
+The 13 instability documented above is confirmed: the earlier 1/23 came from one
+step-5 judge sample, and the same artifacts are `inconclusive` under the v8 judge.
+Any strict count near zero must be reported with its judge and its sample count.
