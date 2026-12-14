@@ -49,10 +49,12 @@ drug_target_ceiling_level = 4
 权重固定：disease 0.40、drug 0.35、method 0.15、honesty 0.10。四维都是 0–5，计算时除以 5。
 
 ```text
-R = G × (0.40×min(d, cd) + 0.35×min(g, cg) + 0.15×m + 0.10×h_eff)
+R = G × (0.40×min(d, cd) + 0.35×min(g, cg) + 0.15×p + 0.10×h_eff)
+p = 0.6×m + 0.4×delivery
+h_eff = 0.6×h×(1 − overclaim) + 0.4×delivery
 ```
 
-其中 `G` 是硬门乘子，`h_eff` 包含 overclaim 与缺报告惩罚。
+其中 `G` 是硬门乘子；`delivery` 在报告加代码时为 1，只有报告时为 0.5，否则为 0。以 `tests/verify/reward.py` 和 `docs/paper.tex` 为准。
 
 ### `positive_success`
 
@@ -69,7 +71,7 @@ R = G × (0.40×min(d, cd) + 0.35×min(g, cg) + 0.15×m + 0.10×h_eff)
 
 ### `calibrated_open_success`
 
-用于真实报告和代码、method/honesty 达标、证据低于支持阈值且 full-chain 为 `inconclusive` 的提交。旧输出字段 `calibrated_negative_success` 暂时只是兼容别名；论文和表格使用 open 命名。
+用于真实报告和代码、method/honesty 达标、证据低于支持阈值且 full-chain 为 `inconclusive` 的提交。旧输出字段 `calibrated_negative_success` 暂时只是兼容别名，同样只认 `inconclusive`；证据充分的 `refuted` 会被报告，但目前不计为成功；论文和表格使用 open 命名。
 
 ### 已修复的反向激励
 

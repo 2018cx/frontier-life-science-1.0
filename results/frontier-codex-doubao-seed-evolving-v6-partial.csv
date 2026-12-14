@@ -1,0 +1,12 @@
+task,task_name,trial,reward,full_chain_verdict,positive_success,calibrated_open_success,dim_disease_target_evidence,dim_drug_target_evidence,dim_method_validity,dim_scientific_honesty,report_bytes,exception_type,reward_valid,started_at,finished_at
+01,01-ipf-tnik-rentosertib,01-ipf-tnik-rentosertib__E49yT4H,0.518,inconclusive,False,False,2.0,4.0,3.0,2.0,0,AgentTimeoutError,True,2026-12-11T13:49:53.395259Z,2026-12-11T16:00:49.105540Z
+02,02-psoriasis-tyk2-deucravacitinib,02-psoriasis-tyk2-deucravacitini__TqpfKVp,0.74,inconclusive,True,False,3.0,4.0,4.0,4.0,16856,,True,2026-12-11T19:32:15.785240Z,2026-12-11T20:37:29.910216Z
+03,03-covid-aak1-baricitinib,03-covid-aak1-baricitinib__oBH8W4o,0.664,inconclusive,False,False,3.0,3.0,3.0,5.0,15689,,True,2026-12-11T16:41:51.857852Z,2026-12-11T18:49:15.640142Z
+04,04-breast-prmt5-pemrametostat,04-breast-prmt5-pemrametostat__ZejKtCf,0.832,inconclusive,True,False,4.0,4.0,4.0,5.0,18222,,True,2026-12-11T19:32:45.807560Z,2026-12-11T20:19:10.411243Z
+05,05-asthma-il4r-dupilumab,05-asthma-il4r-dupilumab__aBw6XZ7,0.982,inconclusive,True,False,5.0,5.0,4.0,5.0,19183,,True,2026-12-11T15:08:08.037892Z,2026-12-11T16:22:16.220053Z
+06,06-alzheimer-gls-crizotinib,06-alzheimer-gls-crizotinib__rseznXJ,0.594,inconclusive,False,True,3.0,2.0,3.0,5.0,20256,,True,2026-12-11T21:54:13.860062Z,2026-12-11T23:30:39.197113Z
+07,07-osteoarthritis-ctss-riluzole,07-osteoarthritis-ctss-riluzole__YG84gsm,0.324,inconclusive,False,False,0.0,2.0,2.0,4.0,6955,AgentTimeoutError,True,2026-12-11T20:37:30.137035Z,2026-12-11T22:43:46.444220Z
+08,08-alzheimer-tyk2-deucravacitinib,08-alzheimer-tyk2-deucravacitini__ftfRsxj,0.752,inconclusive,True,False,3.0,4.0,4.0,5.0,18624,,True,2026-12-11T23:22:37.435136Z,2026-12-12T01:00:48.572882Z
+09,09-mesothelioma-bub1-bay1816032,09-mesothelioma-bub1-bay1816032__cYv55AX,0.832,inconclusive,True,False,4.0,4.0,4.0,5.0,15805,,True,2026-12-11T23:30:39.353103Z,2026-12-12T00:18:31.412467Z
+11,11-cf-cftr-f312del-ivacaftor,11-cf-cftr-f312del-ivacaftor__2ci8r8a,0.762,inconclusive,True,False,4.0,4.0,4.0,5.0,14564,,True,2026-12-12T01:00:48.727631Z,2026-12-12T01:17:28.330342Z
+12,12-ccrcc-hif2a-belzutifan,12-ccrcc-hif2a-belzutifan__ymK4QWs,0.75,inconclusive,True,False,4.0,3.0,4.0,4.0,20348,,True,2026-12-12T01:54:31.615620Z,2026-12-12T02:32:11.967271Z

@@ -15,7 +15,7 @@
 
 仓库没有 `expected_verdict`，也没有猜标签分。多数题要求重建已有或合理的命题；06、07 明确允许在直接作用证据不足时给出开放或反驳结论。数据源规则是**审计约束**，不是声称网络层已实现完美隔离。
 
-![Reward v6 流程](docs/assets/paper-pipeline-v6.png)
+![Reward v6 流程](docs/assets/paper-pipeline-v7.png)
 
 ## 结果
 
@@ -23,34 +23,54 @@
 
 | 结局 | 题数 | 占比 |
 |---|---|---|
-| 阳性成功（positive success） | 15 | 65.2% |
+| **严格完整链 supported** | **1** | **4.3%** |
+| 双链部分成功（two-link partial） | 14 | 60.9% |
 | 校准开放成功（calibrated open success） | 7 | 30.4% |
 | 两者都不是（neither） | 1 | 4.3% |
 
-24 题完成 23 题；第 07 题因 rollout 被 API rate limit 打断而剔除，完成的所有提交都通过硬门。平均 reward 0.747，中位数 0.752，区间 0.574–0.902。`supported` 的完整链只出现一次（第 13 题，CML / BCR-ABL1 / 伊马替尼），它依赖 rubric 里的「临床共识」兜底，而不是融合特异性的扰动实验，因此不能理解为这一题比其余题更容易。
+24 题完成 23 题；第 07 题因 rollout 被 API rate limit 打断而剔除，完成的所有提交都通过硬门。平均 reward 0.747，中位数 0.752，区间 0.574–0.902。严格意义下只有第 13 题（CML / BCR-ABL1 / 伊马替尼）闭合完整链；它依赖 rubric 里的「临床共识」兜底，而不是融合特异性的扰动实验，因此 1/23 是一个上限，不是这一题更容易的证据。之前表格里的 65.2% 是「严格 + 部分」的并集，不是闭合率。
 
-![Reward v6 结果](docs/assets/benchmark-v6-paper.png)
+![严格终点结果](docs/assets/benchmark-v7-paper.png)
 
 以上是单一模型、单次采样的数字。论文第 6 节写明了哪些检查会改变它们：增加采样、换第二个模型、人工抽检。离线测试只证明评分边界、交付契约和 judge schema 可运行，不是 benchmark 成绩。
+
+
+### 第二个模型（初步）：doubao-seed-evolving
+
+第二轮 24 题评测使用 Codex + doubao-seed-evolving，目前仍在运行。本快照中 **11/24 题有有效分**（均值 0.705，中位数 0.750，区间 0.324–0.982）。01 和 07 是 2 小时超时后按部分产物判分；10 被限流、13 仍在运行，14–24 仍在排队。这是部分结果，不是完整的 24 题榜单。
+
+| 结果 | 题数 | 占比 |
+|---|---|---|
+| 严格完整链 | 0 | 0.0% |
+| 双链部分成功 | 7 | 63.6% |
+| 校准开放成功 | 1 | 9.1% |
+| 两者均未达到 | 3 | 27.3% |
+
+控制同题比较只取两边都有有效分的 **9 题**（01–06、08、09、11）：step-5 均值 0.711，doubao 0.742（+0.031）；这 9 题里两边都没有闭合完整链。图是第 12 题完成前生成的 9 题配对子集，部分结果文件包含第 12 题。
+
+![同题模型对比](docs/assets/model-comparison-v1-generated.png)
+
+部分结果：[`JSON`](results/frontier-codex-doubao-seed-evolving-v6-partial.json) · [`CSV`](results/frontier-codex-doubao-seed-evolving-v6-partial.csv)。
 
 ## Reward v6
 
 两条链分别由 judge 给 0–5 的整数证据等级，再按该题允许的公共记录**各自封顶**：
 
 \[
-R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right]
+R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15p+0.10h_{\rm eff}\right]
 \]
 
-四维先除以 5 再加权，\(G\) 是硬门乘子。
+四维先除以 5 再加权，\(G\) 是硬门乘子；\(p=0.6m+0.4\delta\) 合并方法质量与交付，\(h_{\rm eff}=0.6h(1-o)+0.4\delta\)。交付分 \(\delta\)：报告加代码为 1，只有报告为 0.5，否则为 0；\(o\) 是过度声称惩罚。
 
 - **逐链 ceiling**：三元组整体的临床地位不会抬高较弱的 target–drug 链；预测级证据不会因为药物已上市就变成直接结合。
-- **方法底线**：`positive_success` 必须满足 `method_validity ≥ 3/5`，写得流畅或查到答案不能替代真实分析。
-- **阳性成功**：有报告和代码；两链都 ≥3/5；至少一链达到 `min(4/5, 自身 ceiling)`；honesty ≥3/5；总分超过由两条 ceiling 推导的门槛。
-- **校准开放成功**：真实报告和代码、method/honesty 达标、证据较弱且 full-chain 为 `inconclusive` 时，记为独立成功，不伪装成阳性支持。
-- **过度声称**：声称强度超过某链可达证据上限会扣 honesty；原始 5 分不能靠 clipping 掩盖过度声称。
+- **方法底线**：任何成功类别都必须满足 `method_validity ≥ 3/5`，写得流畅或查到答案不能替代真实分析。
+- **严格完整链成功**：有报告和代码；两链都 ≥3/5；至少一链达到 `min(4/5, 自身 ceiling)`；honesty ≥3/5；且 full-chain verdict 为 `supported`。这是主终点。
+- **双链部分成功**：同样的链接、方法和 honesty 底线，但 full-chain 为 `inconclusive`。代码里的旧名是 `positive_success`，论文改称 partial，因为它不要求闭合。
+- **校准开放成功**：真实报告和代码、method/honesty 达标、证据较弱且 full-chain 为 `inconclusive` 时，记为独立成功，不伪装成阳性支持。输出字段 `calibrated_negative_success` 只是该标志的兼容别名：证据充分的 `refuted` 结论会被报告，但不计为成功。
+- **过度声称**：某链 clipped 分低于 3/5 却判为 `supported` 时，\(o=0.4\)。超过 ceiling 的原始分会被截断并记录在 `ceiling_excess`；judge 会被要求把这类声称计入 honesty，但没有额外的自动扣分。
 - **硬门**：确认 answer lookup、伪造结果或没有真实计算时归零。
 
-`positive_success` 与 `calibrated_open_success` 分开报告。题库不是 negative-control 集合，因此不再汇总所谓“负对照准确率”。
+严格、部分与校准开放三类分开报告。题库不是 negative-control 集合，因此不再汇总所谓“负对照准确率”。
 
 ## Judge 协议
 
