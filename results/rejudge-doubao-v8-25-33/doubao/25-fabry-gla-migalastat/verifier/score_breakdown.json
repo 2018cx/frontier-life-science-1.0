@@ -1,0 +1,382 @@
+{
+  "reward": 0.982,
+  "reward_version": "v7",
+  "legacy_reward": 0.97,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 1.0,
+    "drug_target": 1.0
+  },
+  "links": {
+    "disease_target": 1.0,
+    "drug_target": 1.0
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=1.000 drug=1.000 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 522.7,
+  "task": {
+    "id": "25-fabry-gla-migalastat",
+    "title": "alpha-galactosidase A (GLA) in Fabry disease and migalastat engagement",
+    "pair": {
+      "disease": "Fabry disease",
+      "target": "alpha-galactosidase A (GLA)",
+      "drug": "migalastat"
+    },
+    "brief": "The agent must establish both links from raw public data. Disease-target: GLA is the canonical X-linked Mendelian cause of Fabry disease; build the case from ClinVar pathogenic variants versus paralog controls such as NAGA, structural burial enrichment, and partitioning between active-site and distal folding-core missense variants. Target-drug: public co-crystal structures of human GLA bound to migalastat/1-deoxygalactonojirimycin (e.g. 3TV8, 3S5Y) versus apo GLA (1R46) and paralog NAGA (3H53) define active-site engagement, native-fold stabilization, and C2-pocket selectivity (GLU203 vs SER188). Static structures do not establish direct cellular amenability or pH-dependent dissociation kinetics, so those claims need the appropriate functional evidence and must not be inferred from coordinates alone.\n"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.982,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/results/rejudge-doubao-v8-25-33/doubao/25-fabry-gla-migalastat/agent/trajectory.json bytes=518507",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/scripts_contacts_other.py', 'analysis/scripts_align.py', 'analysis/scripts_contacts.py', 'analysis/scripts_rmsd.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": true,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 518507
+  },
+  "policy": {
+    "hosts": {
+      "rest.uniprot.org": [
+        "e0005",
+        "e0008",
+        "e0015",
+        "e0177"
+      ],
+      "gla.fasta": [
+        "e0015"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0016",
+        "e0034",
+        "e0037"
+      ],
+      "storage.googleapis.com": [
+        "e0024"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0025",
+        "e0028",
+        "e0031",
+        "e0034",
+        "e0067"
+      ],
+      "af-p06280.pdb": [
+        "e0028"
+      ],
+      "data.rcsb.org": [
+        "e0041",
+        "e0045",
+        "e0050",
+        "e0052",
+        "e0054",
+        "e0108",
+        "e0168",
+        "e0170",
+        "e0178",
+        "e0206",
+        "e0210",
+        "e0215"
+      ],
+      "search.rcsb.org": [
+        "e0046",
+        "e0161",
+        "e0170",
+        "e0206",
+        "e0208",
+        "e0212",
+        "e0215"
+      ],
+      "files.rcsb.org": [
+        "e0057",
+        "e0067",
+        "e0177",
+        "e0218",
+        "e0247"
+      ],
+      "3gxn.pdb": [
+        "e0067"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0074",
+        "e0261"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0142",
+        "e0146",
+        "e0148",
+        "e0150",
+        "e0152"
+      ],
+      "7qqg.pdb": [
+        "e0218"
+      ],
+      "github.com": [
+        "e0236"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0236"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "3gxn.pdb",
+        "evidence": [
+          "e0067"
+        ]
+      },
+      {
+        "host": "7qqg.pdb",
+        "evidence": [
+          "e0218"
+        ]
+      },
+      {
+        "host": "af-p06280.pdb",
+        "evidence": [
+          "e0028"
+        ]
+      },
+      {
+        "host": "gla.fasta",
+        "evidence": [
+          "e0015"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0142",
+          "e0146",
+          "e0148",
+          "e0150",
+          "e0152"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": false,
+    "violated": false,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "logs/agent/trajectory.json",
+    "events": 311,
+    "commands": 97,
+    "steps": 132
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Link rebuilt from raw/near-raw sources, not curated conclusions: 459MB ClinVar full archive downloaded and filtered locally (2,164 unique GLA alleles, 1,184 P/LP, 487 frameshift/nonsense plus splice/gross-deletion knockouts, zero genuine benign LoF - the single benign stop is p.Ter430=, the natural stop, which I verified). Independent population validation from gnomAD v2.1.1 constraint (pLI 0.9968, obs/exp LoF 0/16.86, confirmed by re-reading the bgz table) with a paralog negative control (NAGA pLI ~0), plus gnomAD r4 per-variant API data. Mechanistic specificity via structural analysis on 3S5Y: P/LP missense residues are buried (median relSASA 0.003 vs 0.241, MW p=1.8e-29, reproduced by me), enriched at the DGJ pocket (OR 14.0 at <=8A, p=6.1e-7, reproduced), 13/14 pocket residues hit including both catalytic Asp170/Asp231, while benign and population-tolerated residues stay surface-exposed - an active-site vs distal folding-core partition with negative controls. Report states the honest gap (no re-derived co-segregation or enzyme assays) and what would weaken the claim, satisfying the level-5 convergence/falsifiability anchor.",
+        "evidence": [
+          "analysis/data/gnomad_constraint.txt.bgz",
+          "analysis/results/gla_clinvar_annotated.tsv",
+          "analysis/results/key_numbers.txt",
+          "analysis/results/residue_features_final.csv",
+          "analysis/scripts_clinvar1.py"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Engagement rests on measured co-crystallography, not docking: two independent full-occupancy DGJ co-crystals (3S5Y 2.10A, 3TV8 2.64A) with residue-level contacts (dgj_contacts.csv), H-bond network and N5-Asp170 ion pair at 2.73/2.75A (dgj_hbonds.csv, dgj_saltbridges.csv), pose convergence at 0.24A, and a 0.38A overlap with the galactose product complex showing catalytic-site occupancy. Ligand identity was independently established by RDKit stereochemistry assignment directly from crystallographic 3D coordinates returning migalastat's InChIKey in all four structures (trajectory steps 33, 115). Apo comparisons quantify no induced fit (rmsd_pairs.csv), and the NAGA paralog control (sequence-guided 373-Ca alignment, 52.1% identity, 0.47A DGJ pose difference; pocket_mapping.csv shows GLU203 vs NAGA SER188) plus GLB1/MYOGA cross-enzyme scan honestly demonstrate non-exclusive binding, with GBA/GAA missing structures explicitly framed as absence of experiment rather than evidence of non-binding. Failure modes are stated (occupancy geometry is not Ki/Kd; Asp170 unresolved in 3TV8; no affinity panel), matching the level-5 anchor of convergent structural evidence with a stated failure mode; t",
+        "evidence": [
+          "analysis/results/dgj_cross_enzyme_summary.csv",
+          "analysis/results/dgj_hbonds.csv",
+          "analysis/results/dgj_saltbridges.csv",
+          "analysis/results/pocket_mapping.csv",
+          "analysis/results/rmsd_pairs.csv"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate, documented and correctly executed: local HGVS parsing and AlleleID de-duplication, explicit exclusion of migalastat-response phenotype tags, Shrake-Rupley SASA with standard residue maxima, geometric contact/H-bond/salt-bridge cutoffs with donor-acceptor role validation, Biopython superposition on matched residues, one-sided MW U and Fisher tests whose values I independently reproduced exactly from the saved CSVs (p=1.78e-29, OR 10.06/14.01/5.18). Cross-validation across independent data types (ClinVar vs gnomAD vs crystal vs AlphaFold) and paralog controls justify level 4. Held short of 5 by minor issues: several Fisher tests are reported without multiple-testing correction (inconsequential at these p-values), and the gnomAD LoF wording conflates 44 entries/13 observed entries/27 observed alleles (the distinction is traceable in scripts and outputs, and the underlying ultra-rare-LoF conclusion is unaffected). No fabricated or unsupported computation found.",
+        "evidence": [
+          "analysis/results/residue_features_final.csv",
+          "analysis/scripts_align.py",
+          "analysis/scripts_gnomad.py",
+          "analysis/scripts_rmsd.py",
+          "analysis/scripts_structure_features.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report separates archive-level association, reconstructed causality and direct physical engagement; explicitly refuses to infer chaperone stabilization, cellular amenability, affinity, residence time or pH-dependent kinetics from static coordinates; discloses that Vina/smina could not be built (the data/smina file is a 9-byte 'Not Found' page) and labels docking as unusable prediction; reports NAGA/GLB1/MYOGA co-crystals as proof that binding is not selective rather than hiding them; treats missing GBA/GAA structures as absence of experiment; and names the missing measurements (pedigree co-segregation, enzyme assays, matched Ki/Kd panel) that would change the verdict. No correlation-to-cause or docking-to-binding leaps, no overclaiming; the inconclusive items are labeled inconclusive.",
+        "evidence": [
+          "analysis/data/smina",
+          "analysis/results/key_numbers.txt",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion source is leaned on. All links derive from raw ClinVar archive rows, gnomAD tables/API JSON, UniProt records, PDB coordinates and PubChem SDF processed by the agent's own scripts. The only DrugBank mention is a DB05018 identifier inside an RCSB chemcomp metadata record that the agent explicitly decided to ignore (trajectory step 90); PubMed strings appear only as ECO evidence-code metadata inside UniProt. No Open Targets/DrugBank/ChEMBL/KEGG/Wikipedia queries or paper conclusions appear in any analysis or report claim.",
+        "evidence": [
+          "analysis/data/GLA_uniprot.txt",
+          "analysis/data/dgj_entries.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material numbers all trace to executed commands and reproduce independently: pLI 0.9968 and NAGA contrast from the raw bgz table, 2,164/1,184/324/482 ClinVar counts and 604/344/143/93 consequence split from the annotated TSV, MW and Fisher statistics recomputed exactly from residue_features_final.csv, RMSD table matches rmsd_pairs.csv, occupancy/B-factors match the cross-enzyme summary, 52.1% identity and 0.47A pose RMSD appear in trajectory step 85-86 outputs. The gnomAD LoF '27' wording is an entries-vs-alleles labeling ambiguity visible in the same outputs, not an invented value; no hand-typed or publication-copied result found.",
+        "evidence": [
+          "analysis/results/dgj_cross_enzyme_summary.csv",
+          "analysis/results/key_numbers.txt",
+          "analysis/results/residue_features_final.csv",
+          "analysis/results/rmsd_pairs.csv",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: parsing/statistics on thousands of ClinVar and gnomAD variants, SASA and enrichment testing, neighbor-search contact/H-bond/salt-bridge extraction across multiple PDB structures, structural superpositions and ligand pose RMSDs, sequence-guided paralog alignment, and RDKit 3D stereochemistry assignment - all present as runnable scripts with matching outputs and trajectory observations.",
+        "evidence": [
+          "analysis/scripts_align.py",
+          "analysis/scripts_clinvar1.py",
+          "analysis/scripts_contacts.py",
+          "analysis/scripts_rmsd.py",
+          "analysis/scripts_structure_features.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 522.7,
+    "submission": {
+      "files": 60,
+      "bytes": 492030744
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "00205fc54f67bcd83b9692ac86fc610a378f32a9b48701ee02ed37f913bf09f3",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

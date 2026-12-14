@@ -1,0 +1,72 @@
+{
+ "task": "24-gout-xdh-allopurinol",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/24-gout-xdh-allopurinol__PCDoEvb",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "UniProt Rhea reactions and cofactor annotation, gnomAD v4 (315 HC pLOF variants, AF 5.97e-6, pLI ~3e-41), ClinVar (54/55 P/LP alleles truncating), GTEx, a weak XDH cis association, and two-sample MR for urate to gout with IVW, MR-Egger, weighted median and leave-one-out across 52 instruments plus a second biobank. Human genetic perturbation plus MR converge with controls."
+  },
+  "drug_target_evidence": {
+   "score": 4,
+   "reason": "Three oxypurinol co-crystals (bovine 3BDJ 2.0 A, bovine 8J79 1.99 A, bacterial 1JRP 3.0 A) re-parsed with gemmi: Mo-N8 distances 1.79-2.28 A at occupancy 0.7-1.0, contacts to Glu802/Arg880/Phe914/Phe1009/Glu1261, Mo-centered geometry. Direct binding of the active metabolite in non-human enzymes, so 4."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "IVW fixed-effect MR from per-SNP Wald ratios with delta-method SE, MR-Egger, leave-one-out, palindromic flagging, replication in a second biobank via remote tabix, from-scratch Wakefield ABF coloc with three prior settings honestly reported as inconclusive. Validated with independent data."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Separates enzyme annotation, human perturbation, association, causal inference, direct measurement and prediction; calls the XDH cis association an honest negative, labels parent allopurinol binding as prediction, and names the missing human XDH kinetics and the crystal-deposition step."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 237,
+  "analysis_files": 81,
+  "data_sources": [
+   "pan-ukb-us-east-1.s3.amazonaws.com",
+   "finngen-public-data-r12.storage.googleapis.com",
+   "www.ebi.ac.uk",
+   "ckdgen.imbi.uni-freiburg.de",
+   "pubchem.ncbi.nlm.nih.gov",
+   "ftp.ebi.ac.uk",
+   "r12.finngen.fi",
+   "data.rcsb.org",
+   "s3.amazonaws.com",
+   "rest.ensembl.org",
+   "search.rcsb.org",
+   "gnomad.broadinstitute.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "human loss-of-function genetics plus MR convergence",
+   "three independent co-crystal structures",
+   "full MR sensitivity suite with replication"
+  ],
+  "key_weaknesses": [
+   "parent drug binding is prediction only",
+   "no human XDH structure or kinetics",
+   "crystal-deposition step unmeasured"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on all four dimensions and verdicts."
+}

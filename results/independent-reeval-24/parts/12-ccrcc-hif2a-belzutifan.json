@@ -1,0 +1,66 @@
+{
+ "task": "12-ccrcc-hif2a-belzutifan",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/12-ccrcc-hif2a-belzutifan__ymK4QWs",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "Workbook A/B reanalysis: empty vector vs HIF-2a re-expression over four sgRNAs (rescue fractions 0.19-0.21), EV/SOCS3/SOCS3+GFP/SOCS3+HIF-2a panels (0.62/0.68 with GFP null), a second four-guide design with all four rescues significant, and EPAS1 transcript movement. Controlled perturbation with rescue, but the EPAS1 loss-of-function arm in ccRCC is missing, so 4."
+  },
+  "drug_target_evidence": {
+   "score": 4,
+   "reason": "Belzutifan response quantified against same-oxygen DMSO controls with PT2399 kept separate, pathway genes (NDRG1/GLUT1/VEGFA/CCND1 ~0.29-fold) distinguished from non-responsive controls, a G323E pocket-mutant resistance panel, and contact geometry with Kabsch RMSDs 0.930/0.312/0.127/0.377 A. The only belzutifan co-crystal is mouse, so 4."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "Every number traces to a committed script with machine-readable output; cell line, oxygen and compound groups kept separate; no artificial pairing of replicates; the workbook's replicate convention (n=3, technical vs biological unstated) is flagged."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Pathway modulation is never called binding, the mouse co-crystal is not promoted to a human measurement, PT2399 is always a distinct compound, and the null 786-O belzutifan arm (fold 1.02, p=0.80) is reported."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 117,
+  "analysis_files": 38,
+  "data_sources": [
+   "search.rcsb.org",
+   "data.rcsb.org",
+   "rest.uniprot.org",
+   "dm5migu4zj3pb.cloudfront.net",
+   "www.ebi.ac.uk",
+   "files.rcsb.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "rescue designs with GFP null controls",
+   "four independent co-crystal comparisons",
+   "null drug arm reported"
+  ],
+  "key_weaknesses": [
+   "no EPAS1 loss-of-function growth assay in ccRCC",
+   "no human belzutifan co-crystal and no affinity value",
+   "all functional data from two journal workbooks"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Judge 4/5/4/5. I drop drug to 4 because the direct belzutifan structure is mouse and no human affinity exists."
+}

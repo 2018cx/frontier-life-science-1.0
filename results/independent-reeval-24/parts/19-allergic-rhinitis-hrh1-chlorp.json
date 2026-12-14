@@ -1,0 +1,72 @@
+{
+ "task": "19-allergic-rhinitis-hrh1-chlorp",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-rollout-rest/19-allergic-rhinitis-hrh1-chlorp__fYFaet8",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "HRH1 mRNA measured in human DRG neurons (587/1,837 nuclei, all six donors positive) and macro-vascular endothelium (25-38%, PECAM1 compartment control 95.3% vs 4.9%), cross-species mouse trigeminal restriction, histamine-bound HRH1 structure, and a GSE5385 HUVEC histamine perturbation. Multiple independent lines with specificity controls, but the nasal epithelium is honestly HRH1-negative and the GWAS is null."
+  },
+  "drug_target_evidence": {
+   "score": 5,
+   "reason": "Eight independent HRH1 binding AIDs (radioligand displacement, human CHO IC50 66 nM, human filtration AC50 33 nM) plus a human recombinant FLIPR antagonist AC50 of 56 nM ranked 1/168 with the matched agonist-mode screen at 170/170 as an internal negative control, tissue pA2, and an off-target panel starting near 20 uM. Direct binding and functional antagonism converge with a mode control."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "A 40.3 GB bioactivity table scanned in 202 range chunks with 16 workers and a 12-chunk random re-fetch audit that matched exactly; single-cell quantification over four h5ad atlases; the GSE43523 Welch test independently recomputed (t=0.10, p=0.9211)."
+  },
+  "scientific_honesty": {
+   "score": 4,
+   "reason": "Downgrades the chlorpheniramine structural argument to prediction, refuses docking as evidence, presents honest negatives (nasal epithelium at array floor, GWAS null, LoF-tolerant genetics) and names the missing nasal provocation study and the missing exposure data."
+  }
+ },
+ "verdicts": {
+  "disease_target": "inconclusive",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 235,
+  "analysis_files": 187,
+  "data_sources": [
+   "storage.googleapis.com",
+   "www.ebi.ac.uk",
+   "gtexportal.org",
+   "huggingface.co",
+   "api.cellxgene.cziscience.com",
+   "data.rcsb.org",
+   "datasets.cellxgene.cziscience.com",
+   "files.rcsb.org",
+   "pubchem.ncbi.nlm.nih.gov",
+   "maayanlab.cloud",
+   "search.rcsb.org",
+   "cellxgene.cziscience.com"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "40 GB bioactivity scan with an audit re-fetch",
+   "agonist-mode screen as an internal negative control",
+   "four single-cell atlases with compartment controls"
+  ],
+  "key_weaknesses": [
+   "nasal epithelium is HRH1-negative",
+   "no chlorpheniramine co-crystal",
+   "only three analysis scripts, so the code footprint is thin"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Judge 4/4/4/4. I raise drug to 5: radioligand binding plus functional antagonism with a matched mode control is convergent direct evidence with a stated failure mode."
+}

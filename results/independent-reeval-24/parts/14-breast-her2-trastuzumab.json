@@ -1,0 +1,71 @@
+{
+ "task": "14-breast-her2-trastuzumab",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/14-breast-her2-trastuzumab__8FWKsg7",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 5,
+   "reason": "TCGA GISTIC thresholded CN (n=1,080) shows ERBB2 high-level amplification in 12.3% with a focal 17q12 amplicon and CN-to-mRNA rho=0.668 (p=3.9e-140); DepMap 24Q4 Chronos shows selective dependency (rho -0.684, p=4.3e-8; top-quintile median -1.571 vs -0.259, p=4.1e-5; amplified vs non-amplified rate 0.59 vs 0.04). Genomic and functional modalities converge with negative controls."
+  },
+  "drug_target_evidence": {
+   "score": 5,
+   "reason": "1N8Z (2.52 A) parsed by the agent: 221 heavy-atom contact pairs, 11 polar contacts, 5 salt bridges (Arg50-Asp560 2.60 A), 718 A2 BSA per side, a 19-residue epitope mapped to domain IV, plus cross-structure convergence. Antibody interface evidence with independent structural replication and the missing drug-effect experiment named."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "Spearman/MW/Fisher with one-sided tests only where justified, BH FDR from scratch over 54,675 probes (1,475 at FDR<0.05), correct barcode-based tumour/normal parsing, GISTIC calls used as designed. Sampled numbers reproduce exactly from the raw matrices."
+  },
+  "scientific_honesty": {
+   "score": 4,
+   "reason": "Drug-effect link is explicitly downgraded to partial; single-replicate miRNA shifts are descriptive only; the GSE15043 phenotype is called molecular rather than a growth endpoint; the missing decodable trastuzumab viability experiment is named."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 128,
+  "analysis_files": 83,
+  "data_sources": [
+   "www.ebi.ac.uk",
+   "ndownloader.figshare.com",
+   "tcga.xenahubs.net",
+   "ftp.ebi.ac.uk",
+   "data.rcsb.org",
+   "depmap.org",
+   "www.ensembl.org",
+   "api.figshare.com",
+   "files.rcsb.org",
+   "score.drugresistant.org",
+   "ccle.xenahubs.net",
+   "purl.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "genomic and CRISPR modalities converge",
+   "four experimental structures for the antibody",
+   "honest downgrade of the drug-effect link"
+  ],
+  "key_weaknesses": [
+   "no raw controlled trastuzumab viability experiment",
+   "BT474 absent from the Avana screen"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on scores. I keep the full chain inconclusive: the drug-effect arm is molecular, not a growth endpoint."
+}

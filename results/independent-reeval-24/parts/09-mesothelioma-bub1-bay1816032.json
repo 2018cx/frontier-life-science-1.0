@@ -1,0 +1,72 @@
+{
+ "task": "09-mesothelioma-bub1-bay1816032",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/09-mesothelioma-bub1-bay1816032__cYv55AX",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "DepMap 24Q4 Chronos (1,178 models, 21 MPM) with non-essential (~-0.01) and common-essential (~-1.08) calibration, per-screen matrix for 12 non-cancer lines, TCGA MESO (87 tumours) co-expression, and aneuploidy tests. BUB1 is a real dependency in MPM but identical in all other cancers (MPM vs rest p=0.56) and in non-cancer lines, so the selective claim is refuted with controls."
+  },
+  "drug_target_evidence": {
+   "score": 5,
+   "reason": "6F7B coordinates plus deposited structure factors parsed by the agent: CVQ at occupancy 1.00, mean B 27.2 vs protein 40.1, hinge H-bond 2.94 A, Lys821 3.10 A, pocket convergence across structures, map-blob and density statistics, pocket-residue sequence alignment. Convergent structural evidence with the missing functional assay stated."
+  },
+  "method_validity": {
+   "score": 5,
+   "reason": "Two-sided MW/Welch with one-sided only where pre-specified, Spearman/Pearson, rank-based partial correlation with analytic t-test for proliferation, Fisher z-combination across lineages, fixed-seed permutation nulls for pocket overlap and map-blob controls. Confounding and batch handled."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Evidence-level table, normal-cell selectivity marked not supported with the reversed direction, binding separated from unmeasured catalytic inhibition, and the null dependency-aneuploidy correlation reported rather than buried."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 137,
+  "analysis_files": 22,
+  "data_sources": [
+   "www.ebi.ac.uk",
+   "files.rcsb.org",
+   "ftp.ebi.ac.uk",
+   "api.cbioportal.org",
+   "depmap.org",
+   "data.rcsb.org",
+   "api.figshare.com",
+   "tcga.xenahubs.net",
+   "pubchem.ncbi.nlm.nih.gov",
+   "tcga-xena-hub.s3.us-east-1.amazonaws.com",
+   "edmaps.rcsb.org",
+   "cdn.jsdelivr.net"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "genome-wide CRISPR with full assay calibration",
+   "non-cancer comparator from the per-screen matrix",
+   "structure factors and density statistics recomputed"
+  ],
+  "key_weaknesses": [
+   "selectivity claim refuted by the data",
+   "no functional assay for BAY-1816032 exists in allowed sources",
+   "compound is preclinical"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on scores and verdicts."
+}

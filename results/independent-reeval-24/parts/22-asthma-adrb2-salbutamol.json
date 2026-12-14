@@ -1,0 +1,72 @@
+{
+ "task": "22-asthma-adrb2-salbutamol",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/22-asthma-adrb2-salbutamol__55cMpQG",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 3,
+   "reason": "Two independent primary human airway smooth-muscle FPKM series show ADRB2 as essentially the only beta-adrenergic transcript (0.412/0.318 FPKM vs ADRB1 ~0, ADRB3 ~0) with smooth-muscle identity markers and the full adrenoceptor family as comparators; GTEx adds tissue context; FinnGen and gnomAD are null. Expression presence plus a measured genetic null is association with one independent line, so 3."
+  },
+  "drug_target_evidence": {
+   "score": 4,
+   "reason": "7DHI salbutamol-bound active Gs-coupled ADRB2 parsed by the agent: all six UniProt-annotated binding residues within 4.5 A, the Asp113 ionic anchor at 2.86 A, Ser203/Ser207/Asn312 polar contacts, numbering validated, plus a fixed-seed Vina beta1/beta2 comparison. Direct structural measurement with a selectivity prediction, so 4."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "Paired donor log2(FPKM+1) t-tests with BH FDR, expression filters, two-series cross-checks with Wilcoxon backup, remote tabix FinnGen queries with correctly interpreted locus nulls, Biopython mmCIF contacts with cutoff and numbering validation. Independent series and controls present."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Grades every claim against its own data, reports the genetic null, names the missing receptor-null organ-bath physiology, the missing isogenic ADRB1/ADRB2 EC50/Emax and Ki assays, and the missing in-vivo bronchodilation link."
+  }
+ },
+ "verdicts": {
+  "disease_target": "inconclusive",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 155,
+  "analysis_files": 52,
+  "data_sources": [
+   "ftp.ncbi.nlm.nih.gov",
+   "storage.googleapis.com",
+   "github.com",
+   "data.rcsb.org",
+   "rest.uniprot.org",
+   "pubchem.ncbi.nlm.nih.gov",
+   "eutils.ncbi.nlm.nih.gov",
+   "rest.ensembl.org",
+   "search.rcsb.org",
+   "files.rcsb.org",
+   "www.ncbi.nlm.nih.gov",
+   "gnomad.broadinstitute.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "two independent donor series for the expression claim",
+   "cryo-EM structure parsed with numbering validation",
+   "honest genetic null"
+  ],
+  "key_weaknesses": [
+   "no airway-tone or relaxation measurement",
+   "beta2-vs-beta1 selectivity is docking only",
+   "no in-vivo bronchodilation link"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on all four dimensions and verdicts."
+}

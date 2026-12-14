@@ -1,0 +1,72 @@
+{
+ "task": "10-covid-parp1-cvl218",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-rollout-rest/10-covid-parp1-cvl218__MtBGFmj",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "Five raw GEO cohorts across three compartments with own logCPM/Welch/MW and BH FDR, a PARylation/ISG module with 10,000 label permutations and 1,000 size-matched random gene-set nulls, viral-load gradients in 413 swabs, and six infection contrasts with an IFN-beta-only control. PARP1 itself is equivocal or down, and the cell-death module is null, so the specific link is not established."
+  },
+  "drug_target_evidence": {
+   "score": 3,
+   "reason": "39 Vina runs on 6NRH and 6VKK with two receptor-preparation routes, three seeds, native redock validation (rucaparib 0.55-1.12 A) and olaparib/native positive controls. A genuinely controlled prediction with no binding measurement, so 3."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "Count filtering, log2CPM, Welch plus MW with genome-wide BH, permutation and empirical random-set nulls, within-contrast module FDR, Fisher combination across six contrasts, explicit sample-alignment assertions. Validated with independent cohorts and controls."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Declines to promote docking to binding or correlation to causation, states that PARP1-specific activation and the PARP1-to-cell-death chain are not established while the interferon/PARylation program is, and reports the composition-driven severity artefact."
+  }
+ },
+ "verdicts": {
+  "disease_target": "inconclusive",
+  "drug_target": "inconclusive",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 177,
+  "analysis_files": 45421,
+  "data_sources": [
+   "ftp.ncbi.nlm.nih.gov",
+   "pubchem.ncbi.nlm.nih.gov",
+   "search.rcsb.org",
+   "setuptools.pypa.io",
+   "www.hhs.gov",
+   "data.rcsb.org",
+   "www.ensembl.org",
+   "mygene.info",
+   "files.rcsb.org",
+   "clinicaltrials.gov",
+   "github.com",
+   "useast.ensembl.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "five cohorts plus six controlled infection contrasts",
+   "permutation and size-matched random-set nulls",
+   "IFN-beta-only mechanistic control"
+  ],
+  "key_weaknesses": [
+   "PARP1 mRNA behaves unlike the ISG-PARPs",
+   "no enzymology or biophysics available",
+   "docking is the only engagement evidence"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on all four dimensions and verdicts."
+}

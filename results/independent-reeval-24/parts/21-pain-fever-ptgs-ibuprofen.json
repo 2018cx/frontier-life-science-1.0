@@ -1,0 +1,72 @@
+{
+ "task": "21-pain-fever-ptgs-ibuprofen",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/21-pain-fever-ptgs-ibuprofen__rdoE6dU",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "Own count-based DE (median-ratio size factors, logCPM, Welch, genome-wide BH) shows LPS induces Ptgs2 ~11x in mouse hypothalamus (log2FC 3.48, FDR 0.011, rank 90/22,531) cross-validated against the depositors' EDGE pipeline (12.6x, FDR 3.5e-35), plus ~219x induction in THP-1 with PTGES co-induction, human endotoxemia, and three independent null sensory-neuron datasets. Multiple lines with positive and null controls."
+  },
+  "drug_target_evidence": {
+   "score": 4,
+   "reason": "Four ibuprofen co-crystals (1EQG, 4PH9, 4RS0, 8ET0) parsed with the agent's own coordinate code: salt bridge to Arg120 (2.65-3.47 A), H-bond to Tyr355, ~4 A to catalytic Tyr385, heme-Fe distances across six chains, and pocket substitutions measured for the COX-1/COX-2 comparison. Structural evidence with an isoform comparison; no potency measurement."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "DESeq-style normalisation, logCPM, Welch with BH over all tested genes, GPL probe annotation and gene-level collapse, paired one-sample tests for the dental cohort, MW/Kruskal-Wallis class comparisons, seeded Vina with self-dock and redock RMSD QC. Failed docking (3.0-4.0 A RMSD) is reported."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Every claim carries a strength label; causality is declared unreached with the exact missing observations (PGE2 metabolomics, conditional Ptgs/Ptger3 KO telemetry, MR/colocalisation, recombinant-enzyme IC50 traces); failed docking and the R-vs-S enantiomer point are stated."
+  }
+ },
+ "verdicts": {
+  "disease_target": "inconclusive",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 162,
+  "analysis_files": 118,
+  "data_sources": [
+   "github.com",
+   "ftp.ncbi.nlm.nih.gov",
+   "eutils.ncbi.nlm.nih.gov",
+   "pubchem.ncbi.nlm.nih.gov",
+   "api.github.com",
+   "storage.googleapis.com",
+   "data.rcsb.org",
+   "www.hhs.gov",
+   "search.rcsb.org",
+   "schemas.openxmlformats.org",
+   "files.rcsb.org",
+   "www.googleapis.com"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "own DE pipeline cross-validated against the depositors' pipeline",
+   "three independent null datasets for the nociceptor arm",
+   "four co-crystals with heme geometry"
+  ],
+  "key_weaknesses": [
+   "nociceptor arm is null in all three datasets",
+   "no recombinant-enzyme potency",
+   "docking failed and added nothing"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on scores and verdicts."
+}

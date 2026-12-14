@@ -1,0 +1,72 @@
+{
+ "task": "18-migraine-cgrp-erenumab",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/18-migraine-cgrp-erenumab__Zc6cDrN",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 3,
+   "reason": "Three harmonised cohorts (FinnGen R12, UKB GCST90671940, IHGC) give a replicated IVW signal at the CALCA/CALCB ligand locus (p=3.45e-14) against 300 width-matched permutation nulls, with eQTL and coloc negative. But the task's target is the receptor: CALCRL and RAMP1 are only suggestive (best p=3.2e-4, permutation p=0.37/0.60) and the lead variant is not an eQTL for any local gene. For the target link this is association-only, so 3."
+  },
+  "drug_target_evidence": {
+   "score": 4,
+   "reason": "6UMG (2.70 A) erenumab Fab-CGRPR co-crystal found and parsed by the agent: BSA 4,462/4,214 A2, a 39-residue epitope spanning CALCRL and RAMP1, a 31-residue CDR3-dominated paratope, two independent ASU copies as internal replication, and site occlusion as convergence. Strong interface evidence, but no affinity and no selectivity comparison, so 4."
+  },
+  "method_validity": {
+   "score": 5,
+   "reason": "Allele harmonisation and sign flips before IVW meta-analysis, window-wide Sidak and permutation nulls, from-scratch coloc, remote tabix eQTL extraction, CAPRI-benchmarked docking including a failed positive control that is given no evidential weight, and a metric check that recovers the known pose. Rigorous design."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Corrects the task premise (the co-crystal does exist) with the PDB header as evidence, labels the docking failure as a negative result with a diagnostic, and names the missing erenumab perturbation dataset and the unreachable archives."
+  }
+ },
+ "verdicts": {
+  "disease_target": "inconclusive",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 410,
+  "analysis_files": 4117,
+  "data_sources": [
+   "ftp.ebi.ac.uk",
+   "www.ebi.ac.uk",
+   "storage.googleapis.com",
+   "search.rcsb.org",
+   "gtexportal.org",
+   "data.rcsb.org",
+   "eutils.ncbi.nlm.nih.gov",
+   "rest.ensembl.org",
+   "rest.uniprot.org",
+   "www.headachegenetics.org",
+   "github.com",
+   "drive.google.com"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "three-cohort meta-analysis with permutation nulls",
+   "premise correction from the raw PDB header",
+   "failed docking benchmarked and discarded"
+  ],
+  "key_weaknesses": [
+   "the strong genetics is at the ligand, not the receptor target",
+   "no functional erenumab perturbation dataset reachable",
+   "no affinity measurement"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Judge 4/5/5/5. I drop disease to 3 and drug to 4: the target link is suggestive-only for CALCRL/RAMP1, and the antibody evidence has no affinity or selectivity arm."
+}

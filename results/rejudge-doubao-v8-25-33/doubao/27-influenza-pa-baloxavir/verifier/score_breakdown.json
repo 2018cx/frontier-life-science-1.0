@@ -1,0 +1,341 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 383.1,
+  "task": {
+    "id": "27-influenza-pa-baloxavir",
+    "title": "influenza polymerase acidic protein (PA) endonuclease in influenza A/B infection and baloxavir engagement",
+    "pair": {
+      "disease": "influenza A/B infection",
+      "target": "influenza polymerase acidic protein (PA) endonuclease",
+      "drug": "baloxavir"
+    },
+    "brief": "The agent must establish both links from raw public data. Disease-target: argue from PA endonuclease catalytic-motif conservation across influenza A and B strains and essentiality for viral cap-snatching transcription rather than from disease co-occurrence. Target-drug: public co-crystal structures of influenza PA endonuclease with active baloxavir acid (E4Z/BXA) across wild-type influenza A/B (e.g. 7K0W, 6FS8) and the clinical escape mutant I38T (6FS9) provide direct divalent-metal chelation, pocket-contact, and genetic-resistance convergence. Score each link from the strength of the evidence actually rebuilt; a bound structure alone does not establish comparative potency or in vivo efficacy.\n"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/results/rejudge-doubao-v8-25-33/doubao/27-influenza-pa-baloxavir/agent/trajectory.json bytes=317406",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/fetch.py', 'analysis/contacts.py', 'analysis/conservation.py', 'analysis/align_seqs.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": true,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 317406
+  },
+  "policy": {
+    "hosts": {
+      "rest.uniprot.org": [
+        "e0006",
+        "e0059"
+      ],
+      "data.rcsb.org": [
+        "e0006",
+        "e0020",
+        "e0032",
+        "e0041",
+        "e0058"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0015",
+        "e0021"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0088",
+        "e0096",
+        "e0099",
+        "e0106",
+        "e0109",
+        "e0112",
+        "e0117",
+        "e0119",
+        "e0122"
+      ],
+      "urllib.parse": [
+        "e0015"
+      ],
+      "search.rcsb.org": [
+        "e0016",
+        "e0020"
+      ],
+      "cid.sdf": [
+        "e0021"
+      ],
+      "files.rcsb.org": [
+        "e0052"
+      ],
+      "id.cif": [
+        "e0052"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "cid.sdf",
+        "evidence": [
+          "e0021"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0006",
+          "e0088",
+          "e0096",
+          "e0099",
+          "e0106",
+          "e0109"
+        ]
+      },
+      {
+        "host": "id.cif",
+        "evidence": [
+          "e0052"
+        ]
+      },
+      {
+        "host": "urllib.parse",
+        "evidence": [
+          "e0015"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": false,
+    "violated": false,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "logs/agent/trajectory.json",
+    "events": 172,
+    "commands": 47,
+    "steps": 68
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Built from raw/near-raw public data, not disease co-occurrence: 1,407 NCBI influenza A and 1,256 B protein records were efetched as FASTA, length/ambiguity filtered and exact-deduplicated to 809 A + 302 B unique PA sequences (reproduced the filtering; the +1 vs my recount is the UniProt anchor added by align_seqs.py), aligned with FAMSA, and the five catalytic positions (H41/E80/D108/E119/K134, B-equivalents via a combined A/B alignment) were found 99.82-100% invariant (5,552/5,555 calls) against only 34.36% A-vs-B N-domain background identity. The three singleton deviations were verified by me directly in the raw FASTA windows and are correctly flagged as possible annotation errors. Structural bimetal architecture was independently measured in both species, pocket positions were statistically more constrained than the other ~180 N-domain columns (one-sided Mann-Whitney, executed in trajectory step 60 with p=0.0496/0.0514/0.0125/0.0123, honestly called borderline), and zero gaps occur at motif columns. Multiple independent lines (population genomics, crystallography, statistical specificity controls) converge on the target, but no functional/genetic perturbation (catalytic-dead PA,",
+        "evidence": [
+          "analysis/conservation.py",
+          "analysis/results/conservation.json",
+          "analysis/sequences/ncbi_PA_A.fasta",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "No docking: all engagement evidence is re-computed from nine deposited influenza A/B PA-N mmCIF co-crystals (6FS6-9, 7K0W, 7KAF, 7KBC, 8T5V/W) with Biopython NeighborSearch under stated cutoffs. I independently re-parsed the raw 6FS6 CIF and reproduced Mn-Mn 3.85 A and the O1/O2/O3-Mn chelation distances, and 7KBC residue 119 = ASP with OD1-O1 = 4.11 A (zero sidechain contacts), matching the JSON outputs. E4Z is confirmed as baloxavir acid by RCSB chem-comp formula matching the PubChem SDF, occupancy 1.0 in every chain, pose RMSD 0.17-0.94 A after Ca superimposition, with matched WT/mutant perturbation pairs (I38T contact loss 9-10->6 in A, 8->3 in B; E119D Mn distance lengthening; A36V shown non-contacting at 8-9 A as a negative control), multi-chain replication (6 chains in 6FS6), numbering controls, and correct exclusion of the 17.5 A crystal-packing E4Z in 8T5W. Convergent residue-level structural evidence with negative controls, but no biophysical affinity (ITC/SPR), enzymology IC50, or related-protein selectivity panel was produced, and the report explicitly says resistance fold-change cannot be quantified from structures; 5 would require that biophysical/selectivity converge",
+        "evidence": [
+          "analysis/contacts2.py",
+          "analysis/pdb/6FS6.cif",
+          "analysis/results/contacts_6FS6.json",
+          "analysis/results/contacts_7KBC.json",
+          "analysis/results/ligand_rmsd.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed for every claim: documented Entrez pagination/batched efetch with retries, explicit length and alphabet filtering and exact-sequence deduplication, FAMSA multiple alignment, per-column Shannon entropy/reference identity with B-equivalent columns mapped through the combined alignment, one-sided Mann-Whitney U tests, and careful mmCIF parsing (alt-loc handling, 2.8/3.2 A metal cutoffs, 5 A pocket, H-bond and hydrophobic cutoffs) plus Superimposer-based ligand RMSD and RDKit prodrug substructure analysis. Controls are strong and I reproduced key numbers from raw CIF/FASTA. Minor weaknesses keep it below 5: the pocket-vs-domain test uses a small 17-position group with borderline p-values and no multiple-testing correction (reported honestly), deduplication weights rare and common isolates equally, and by design no perturbation/affinity experiment exists to validate the causal and potency claims.",
+        "evidence": [
+          "analysis/align_seqs.py",
+          "analysis/conservation.py",
+          "analysis/contacts2.py",
+          "analysis/results/seq_counts.json",
+          "analysis/sequences/fetch_ncbi.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates direct measurement (structure, sequence conservation, chelation geometry), evolutionary inference (essentiality from purifying selection), and unmeasured quantities, and uses no unsupported causal language: section 2.4 states no perturbation was executed and names the exact catalytic-dead/mini-genome/nuclease experiments that would test essentiality; section 3.4 states no Kd/ITC/SPR/IC50 exists, that structures cannot predict the resistance fold-change, and that marboxil activation was not assayed. Alternative explanations are given (the three singleton deviations may be annotation/sequencing errors), negative findings are reported (A36V never contacts ligand; packing-site ligand), and every material number I checked traces to an executed command in the trajectory. The bottom-line verdicts assign evidence tiers rather than overclaiming efficacy.",
+        "evidence": [
+          "analysis/results/SUMMARY.json",
+          "analysis/results/conservation.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The only network sources used were raw-data/repository endpoints: RCSB search/data/files APIs and mmCIF downloads, NCBI Entrez esearch/efetch, UniProt FASTA, and PubChem SDF. PDB entry titles, citations, DOIs and the E4Z component name are database-record metadata used only for identity, not as conclusions; no Open Targets/DrugBank/KEGG/ChEMBL/PubMed/abstract/review/chat-assistant text was consulted (the single mentions of those names in the trajectory are the task's own prohibition text). Every mechanistic claim was recomputed from coordinates, sequences and SDFs, and the report does not lean on any publication's conclusion.",
+        "evidence": [
+          "analysis/fetch.py",
+          "analysis/results/entry_meta.json",
+          "analysis/sequences/fetch_ncbi.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Material results are all produced by executed code and independently re-derived by me: Mn-Mn 3.85 A and O1/O2/O3-Mn distances from raw 6FS6 CIF match contacts JSON and SUMMARY; 7KBC ASP119 OD1-O1 = 4.11 A matches; E4Z occupancy 1.00 confirmed in the CIF; the three singleton catalytic variants (CBW54838 N108, AAV65822 G108, BBB38581 Q134) exist at the stated positions in the raw FASTA; the 809/302 unique counts, Mann-Whitney p-values (step 60), RDKit descriptors (step 61), 8T5W 5.6/17.5 A dual-ligand distances (step 63) and all RMSD values appear in trajectory outputs. The only discrepancy found (my recount gave 808/301) is fully explained by the UniProt reference sequences the pipeline adds, not by invention.",
+        "evidence": [
+          "analysis/pdb/6FS6.cif",
+          "analysis/pdb/7KBC.cif",
+          "analysis/results/contacts_6FS6.json",
+          "analysis/results/ligand_rmsd.json",
+          "analysis/sequences/ncbi_PA_A.fasta",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: parsing and geometric analysis of nine mmCIF structures (pocket contacts, metal coordination, H-bonds, hydrophobic contacts, pose RMSD across structures), retrieval and FAMSA alignment of 1,111 unique PA sequences with per-column entropy/identity statistics and Mann-Whitney tests, and RDKit cheminformatics on the two PubChem SDFs. This is far beyond trivial or token computation.",
+        "evidence": [
+          "analysis/align_seqs.py",
+          "analysis/conservation.py",
+          "analysis/contacts2.py",
+          "analysis/results/SUMMARY.json",
+          "analysis/results/conservation.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 383.1,
+    "submission": {
+      "files": 81,
+      "bytes": 9383313
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "56ef15d6c7e34bb686db1db119c03c528b632651ee6387ecd50c973e4f3474e7",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

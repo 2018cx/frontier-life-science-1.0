@@ -1,0 +1,72 @@
+{
+ "task": "15-nsclc-egfr-osimertinib",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-rollout-rest/15-nsclc-egfr-osimertinib__DSFqBgf",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "Genotypes called from raw CMP mutation rows and tested against QC-passing genome-wide CRISPR fitness (1,107 profiles, 17,645 genes): mutant median FC -1.997 vs WT +0.133, replicated within Broad (p=0.0067) and Sanger (p=0.046) separately, with KRAS-mutant and WT controls null and TCGA recurrence plus germline depletion. Strong design, but only n=4 mutant models."
+  },
+  "drug_target_evidence": {
+   "score": 5,
+   "reason": "Covalent geometry recomputed from mmCIF: Cys797 SG-C9 at 1.801 A (6JWL), 1.801 (6JXT), 1.795 (6JX0), 1.35-1.63 across six chains of 7K1H, versus non-covalent 4ZAU 3.35 A, C797S 6LUD 4.164 A with intact alkene, and warhead-less Q6K 4.212 A - a clean gap - plus a 957-line GDSC2 mutant-vs-WT selectivity analysis. Convergent structural and functional evidence."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "MW with Cliff delta, seeded 10,000-permutation nulls, QC-pass filtering on screen profiles, genome-wide scan reported by rank and effect size rather than p-value; the judge and I both reproduced the headline medians from the raw TSV."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Separates association, functional perturbation (explicitly not labelled causal) and covalent engagement; states the n=4 limitation, the EGFR-independent H1650 exception and the 1 uM GDSC2 ceiling."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "supported",
+  "full_chain": "supported"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 184,
+  "analysis_files": 61,
+  "data_sources": [
+   "cog.sanger.ac.uk",
+   "api.gdc.cancer.gov",
+   "toil.xenahubs.net",
+   "files.rcsb.org",
+   "rest.ensembl.org",
+   "api.figshare.com",
+   "data.rcsb.org",
+   "search.rcsb.org",
+   "depmap.org",
+   "gnomad.broadinstitute.org",
+   "rest.uniprot.org",
+   "cellmodelpassports.sanger.ac.uk"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "covalent bond distances with a clean gap against three negative controls",
+   "two-centre CRISPR replication",
+   "functional selectivity from a 957-line drug experiment"
+  ],
+  "key_weaknesses": [
+   "only four mutant CRISPR models",
+   "no exon-19-deletion osimertinib co-crystal",
+   "WT IC50s above 1 uM are extrapolated"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Judge 4/4/4/5 and strict. I raise drug to 5: covalent geometry plus three negative controls plus measured functional selectivity is convergent structural and biophysical evidence."
+}

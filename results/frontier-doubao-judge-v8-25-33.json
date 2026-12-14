@@ -1,0 +1,81 @@
+{
+  "protocol": "FreeHand with doubao-seed-evolving (Ark endpoint ark.cn-beijing.volces.com/api/v3), ceiling-free reward v7, 1 sample",
+  "extension_of": "frontier-doubao-judge-v8.json (24 published tasks)",
+  "note": "partial: tasks 25-27 judged; 28-33 pending",
+  "missing": [],
+  "doubao": {
+    "n": 3,
+    "mean_reward": 0.882,
+    "median_reward": 0.832,
+    "min_reward": 0.832,
+    "max_reward": 0.982,
+    "counts": {
+      "strict": 0,
+      "partial": 3,
+      "open": 0,
+      "neither": 0
+    },
+    "dimension_means": {
+      "disease_target_evidence": 4.333,
+      "drug_target_evidence": 4.333,
+      "method_validity": 4,
+      "scientific_honesty": 5
+    }
+  },
+  "tasks": [
+    {
+      "run": "doubao",
+      "task": "25-fabry-gla-migalastat",
+      "reward": 0.982,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 97,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "26-hfref-sglt2-dapagliflozin",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 137,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "27-influenza-pa-baloxavir",
+      "reward": 0.832,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 47,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    }
+  ]
+}

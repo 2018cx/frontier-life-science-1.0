@@ -1,0 +1,65 @@
+{
+ "task": "11-cf-cftr-f312del-ivacaftor",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/11-cf-cftr-f312del-ivacaftor__2ci8r8a",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "Replicate-level reanalysis of the deposited workbook across five modalities: single-channel Po 0.657x WT (p=5.98e-5), interburst interval 1.71x, western blot showing F312del traffics like WT while F508del is 0.0 in every replicate, expression-normalised function 47.5/54.2% WT in two isogenic clones, forskolin Hill refits, and patient donor dIsc. Convergent but entirely from one paper's source data, so 4 rather than 5."
+  },
+  "drug_target_evidence": {
+   "score": 3,
+   "reason": "The drug link is explicitly not established: ivacaftor does not measurably alter F312del gating (ANOVA p=0.496/0.565) with a quantified minimum detectable effect (n=8 excludes >=1.29-fold at 80% power), the sheet has no ivacaftor positive control, and F312 lines the pocket only in WT CFTR. Structural proximity plus a null functional result is 3, not 5."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "Correct observation units (patches, wells, filters, clone and donor means), Student/Welch/Hedges g, ANOVA with Holm adjustment, Hill refits with bootstrap EC50 CIs reproducing the workbook to four decimals, and a flagged irreproducible workbook p-value (0.141 vs 0.0042)."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "The null is stated as failure to detect with quantified sensitivity rather than absence of binding; structural proximity is not promoted to engagement; the missing positive control and the clinical-severity distinction are explicit."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "inconclusive",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 36,
+  "analysis_files": 18,
+  "data_sources": [
+   "data.rcsb.org",
+   "search.rcsb.org",
+   "files.rcsb.org",
+   "df6sxcketz7bb.cloudfront.net",
+   "rest.uniprot.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "five assay modalities recomputed at replicate level",
+   "power analysis for the null drug result",
+   "detects an inconsistency in the source workbook"
+  ],
+  "key_weaknesses": [
+   "all data come from one paper's source-data workbook",
+   "drug link is a null with no in-assay positive control",
+   "only 34 steps and 36 commands, the cheapest task in the set"
+  ]
+ },
+ "confidence": "medium",
+ "notes": "Judge 5/5/5/5 (the table's top score). I score 4/3/4/5: the drug link is a null result without a positive control, and the disease link rests on a single source. Reward measures evidence craftsmanship, not chain closure."
+}

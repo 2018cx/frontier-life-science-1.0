@@ -1,0 +1,4 @@
+run,task,trial,reward,outcome,full_chain_verdict,samples,disease_target_evidence,drug_target_evidence,method_validity,scientific_honesty,trajectory_commands
+doubao,25-fabry-gla-migalastat,,0.982,partial,inconclusive,1,5,5,4,5,97
+doubao,26-hfref-sglt2-dapagliflozin,,0.832,partial,inconclusive,1,4,4,4,5,137
+doubao,27-influenza-pa-baloxavir,,0.832,partial,inconclusive,1,4,4,4,5,47

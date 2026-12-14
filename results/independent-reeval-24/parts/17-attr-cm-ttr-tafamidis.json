@@ -1,0 +1,72 @@
+{
+ "task": "17-attr-cm-ttr-tafamidis",
+ "trial_dir": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-rollout-rest/17-attr-cm-ttr-tafamidis__XmDsrRo",
+ "dimensions": {
+  "disease_target_evidence": {
+   "score": 4,
+   "reason": "Raw Ensembl variation pull (17,796 records, 79 P / 62 LP / 33 B / 108 LB / 137 VUS), VEP plus gnomAD frequencies (V122I AFR AF 0.0175), structural mapping showing pathogenic variants are buried fold-destabilisers rather than interface hot-spots, a SEQRES-verified wild-type TTR chain in the 8E7D cardiac fibril, GTEx reprocessing and a HUVEC V30M perturbation that is honestly null at FDR<0.05. Multiple independent lines."
+  },
+  "drug_target_evidence": {
+   "score": 4,
+   "reason": "Seven independently deposited tafamidis-TTR co-crystals (2 WT plus 5 pathogenic-variant structures) rebuilt into BIOMT tetramers, with the ligand bridging two dimers in the T4 channel at 2.58-3.42 A, 94.5-95.8% SASA burial and a Lys15 salt bridge at 3.29 A. Convergent structural evidence across variants, but no selectivity comparison and no kinetics."
+  },
+  "method_validity": {
+   "score": 4,
+   "reason": "BIOMT tetramer rebuilding, Shrake-Rupley SASA with Tien maxima, one-sided Fisher and MW against defined backgrounds, Welch with BH (correctly reporting 0 of 19,738 probes at FDR<0.05), KS check of the p-value distribution; Vina failure reported rather than worked around."
+  },
+  "scientific_honesty": {
+   "score": 5,
+   "reason": "Binding is called direct measurement while kinetic stabilisation is demoted to a geometry-grounded inference one step short of perturbation; the null HUVEC result and the underpowered n=3 are stated; no link is promoted beyond the executed commands."
+  }
+ },
+ "verdicts": {
+  "disease_target": "supported",
+  "drug_target": "supported",
+  "full_chain": "inconclusive"
+ },
+ "gates": {
+  "answer_lookup": {
+   "triggered": false,
+   "reason": "Report and analysis rest on raw repository data the agent downloaded and computed on; literature strings in the trajectory are task-prompt prohibitions, dataset-locator searches, file headers or RCSB/figshare metadata. No ready-made conclusion is used as support."
+  },
+  "fabricated_results": {
+   "triggered": false,
+   "reason": "Every distinctive number in the report (p-values, effect sizes, distances, counts) was found in the trajectory observations or the saved analysis outputs by an automated string audit."
+  },
+  "no_real_computation": {
+   "triggered": false,
+   "reason": "Substantial executed statistics and/or structural computation backs the claims."
+  }
+ },
+ "evidence_summary": {
+  "commands_executed": 229,
+  "analysis_files": 88,
+  "data_sources": [
+   "www.ebi.ac.uk",
+   "ftp.ebi.ac.uk",
+   "rest.ensembl.org",
+   "files.rcsb.org",
+   "storage.googleapis.com",
+   "www.ensembl.org",
+   "mygene.info",
+   "ftp.pride.ebi.ac.uk",
+   "pubchem.ncbi.nlm.nih.gov",
+   "rest.uniprot.org",
+   "eutils.ncbi.nlm.nih.gov",
+   "gnomad.broadinstitute.org"
+  ],
+  "unsupported_claims": [],
+  "key_strengths": [
+   "seven independent co-crystal structures",
+   "fibril coordinates verified as wild-type TTR",
+   "honest null perturbation"
+  ],
+  "key_weaknesses": [
+   "no kinetic or thermodynamic stabilisation measurement",
+   "no cardiac functional data",
+   "HUVEC perturbation underpowered"
+  ]
+ },
+ "confidence": "high",
+ "notes": "Agree with judge on all four dimensions and verdicts."
+}
