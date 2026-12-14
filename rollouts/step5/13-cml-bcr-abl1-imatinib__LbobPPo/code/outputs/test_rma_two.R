@@ -1,0 +1,6 @@
+suppressPackageStartupMessages(library(oligo))
+files <- c('/app/data/geo/raw/GSM307072.CEL','/app/data/geo/raw/GSM307031.CEL')
+raw <- read.celfiles(files, pkgname='pd.hg.u133a.2')
+y <- rma(raw, normalize=FALSE, background='RMA')
+print(dim(exprs(y)))
+print(range(exprs(y)))
