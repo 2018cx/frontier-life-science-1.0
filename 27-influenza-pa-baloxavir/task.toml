@@ -1,0 +1,60 @@
+version = "1.0"
+
+# Files carried from the agent container into the verifier container.
+# /logs/agent is a protected path: Harbor's lint rejects artifacts that overlap
+# the agent or verifier log dirs. The trajectory is therefore snapshotted into
+# the submission tree by the collect hook below, before collection runs.
+artifacts = [
+  "/app/proof",
+  "/app/analysis",
+]
+
+[metadata]
+author_name = "rsi-bio"
+author_email = "rsi@example.com"
+difficulty = "hard"
+category = "computational-biology"
+tags = ["harbor", "structural-biology", "virology", "endonuclease", "proof", "rubric", "raw-data", "influenza"]
+expert_time_estimate_min = 360
+
+[agent]
+timeout_sec = 7200.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 6144
+storage_mb = 20480
+gpus = 0
+network_mode = "public"
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+
+# Judge credentials come from the host at run time and are resolved by Harbor;
+# they are never written into the repo or the image. Without a key the verifier
+# refuses to grade instead of silently scoring every submission zero.
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://co.air-outer.com/v1}"
+JUDGE_MODEL = "${JUDGE_MODEL:-step-5}"
+
+[verifier.environment]
+# Exactly one host: the judge endpoint. Everything else, including any code the
+# agent wrote, has no egress while it is being graded.
+network_mode = "allowlist"
+allowed_hosts = ["co.air-outer.com"]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+
+# The artifact above already carries the real snapshot. This hook only mirrors it
+# into the submission tree for readers that inspect /app/proof after the fact; it
+# is written to fail visibly (no trailing `true`) so a missing trajectory shows
+# up in the trial log instead of silently grading nothing.
+[[verifier.collect]]
+command = "mkdir -p /app/proof /app/analysis; test -s /logs/agent/trajectory.json; cp -f /logs/agent/trajectory.json /app/proof/trajectory.json"
+timeout_sec = 30

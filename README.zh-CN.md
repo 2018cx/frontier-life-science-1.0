@@ -6,7 +6,7 @@
 
 ## 测什么
 
-24 道 Harbor 任务，每题只给疾病、候选靶点和药物。Agent 要分别判断：
+29 道 Harbor 任务，每题只给疾病、候选靶点和药物。Agent 要分别判断：
 
 1. **疾病 → 靶点**：靶点真正参与机制，还是只在疾病组织里相关；
 2. **靶点 → 药物**：药物真正结合或调控靶点，还是只逆转了下游表型。
@@ -108,6 +108,11 @@ Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里�
 | 22 | 哮喘 | ADRB2 | salbutamol | 4 / 4 |
 | 23 | 高血压 | CACNA1C | nifedipine | 3 / 4 |
 | 24 | 痛风 | XDH | allopurinol | 4 / 5 |
+| 25 | 法布里病 | GLA | migalastat | 5 / 4 |
+| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 2 / 4 |
+| 27 | 甲型流感 | PA 核酸内切酶 | baloxavir marboxil | 5 / 5 |
+| 28 | 遗传性血管性水肿 | KLKB1 | lanadelumab | 4 / 4 |
+| 29 | ASCVD | ACLY | bempedoic acid | 5 / 3 |
 
 ## 运行
 

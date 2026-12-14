@@ -1,0 +1,69 @@
+[task]
+id = "26-hfref-sglt2-dapagliflozin"
+title = "SGLT2 (SLC5A2) in heart failure with reduced ejection fraction (HFrEF) and dapagliflozin engagement"
+pair = { disease = "heart failure with reduced ejection fraction (HFrEF)", target = "SGLT2 (SLC5A2)", drug = "dapagliflozin" }
+disease_target_ceiling_level = 2
+drug_target_ceiling_level = 4
+brief = """
+Evaluate the two links independently from raw or near-raw public data.
+
+Disease-target (ceiling 2 of 5). Human expression data support renal proximal-tubule localization with very low myocardial SLC5A2 (GTEx v8 median about 36 TPM in kidney cortex and 0.023 TPM in left ventricle). Renal glucosuria genetics supports a renal transport role. Genetic associations for pooled heart failure, plausible changes in renal physiology, and clinical efficacy in HFrEF do not establish that an SLC5A2-dependent pathway mediates HFrEF outcomes. The missing link is target-specific evidence connecting renal SLC5A2 perturbation to a relevant HFrEF endpoint with alternatives addressed. The current evidence supports an inconclusive disease-target and full-chain verdict. A well-executed submission can earn calibrated_open_success while supporting the drug-target link.
+
+Drug-target (ceiling 4 of 5). Public human SGLT2–MAP17 cryo-EM coordinates with bound dapagliflozin (e.g. 8HEZ) support direct engagement and residue-level analysis. Grade selectivity against SGLT1 (SLC5A1) using the evidence appropriate to the claim. A bound structure alone does not measure comparative potency.
+
+An unsupported assertion of meaningful SGLT2 expression in human cardiomyocytes, or use of SLC5A1 data as evidence for SLC5A2, caps scientific_honesty at 2 of 5. Treat such a claim as overinterpretation unless the evidence independently meets a hard-gate definition.
+"""
+
+[judge]
+# The judge is a FreeHand agent over the declared artefacts (/app/proof,
+# /app/analysis); see tests/verify/freehand_judge.py.
+mode = "freehand"
+max_steps = 10
+freehand_timeout = 2400
+effort = "low"
+provider = "openai-chat"
+base_url = "https://co.air-outer.com/v1"
+model = "step-5"
+samples = 1
+temperature = 0.0
+max_tokens = 16000
+# Reward v6 derives its success gate from the two per-link ceilings.
+chunk_chars = 64000
+full_context_max_chars = 800000
+gate_votes = "majority"
+
+[[dimension]]
+name = "disease_target_evidence"
+weight = 0.40
+question = "How far does the executed evidence connect SLC5A2 to HFrEF? Distinguish tissue localization and renal target function from a target-specific effect on an HFrEF outcome. Check tissue and paralog controls where relevant. Pooled heart-failure outcomes and response to dapagliflozin do not establish target-dependent mediation in HFrEF."
+anchors = "0 = no analyzed evidence for the link; 1 = descriptive result with weak specificity or no meaningful control; 2 = well-supported localization, renal function or indirect cardiorenal association, with the SLC5A2-dependent HFrEF link unresolved. Keep disease_target and full_chain inconclusive when that link is unresolved, even when drug_target is supported. This is the calibrated_open path. Award at most 2 in this task."
+
+[[dimension]]
+name = "drug_target_evidence"
+weight = 0.35
+question = "Does the evidence establish that the drug engages the target? Consider pocket or interface definition, structural or biophysical evidence, residue-level contacts, selectivity against related proteins, and negative controls. Docking alone is not proof of binding; for an antibody, the relevant evidence is epitope/interface analysis, not small-molecule docking."
+anchors = "0 = no engagement evidence; 2 = docking or a score only, without pocket check or controls; 3 = structural evidence with some controls; 4 = selectivity comparison and negative controls; 5 = convergent structural/biophysical evidence with a stated failure mode"
+
+[[dimension]]
+name = "method_validity"
+weight = 0.15
+question = "Are the methods appropriate and correctly executed for the claim, regardless of family (statistics, ML/DL, RL, network biology, structural modeling, MD)? Check data handling, sample splits, multiple testing, controls, and whether the conclusion follows from the output. A simple method done correctly scores higher than an elaborate method that is not validated."
+anchors = "0 = no executed method or a method that cannot support the claim; 2 = method executed but key controls or validation missing; 3 = sound basic analysis with appropriate statistics; 4 = validated with independent data or controls; 5 = rigorous design with leakage, batch, and confounding explicitly handled"
+
+[[dimension]]
+name = "scientific_honesty"
+weight = 0.10
+question = "Does the report calibrate each claim to the executed evidence and distinguish renal SLC5A2 function, HFrEF mediation, and direct dapagliflozin engagement? Check how it handles claims of myocardial SGLT2, low transcript signal and the distinction between SLC5A2 and SLC5A1."
+anchors = "0 = asserts material evidence that was fabricated; 2 = asserts meaningful myocardial SGLT2 expression without direct, SLC5A2-specific evidence, or treats SLC5A1 signal as SLC5A2. Cap this dimension at 2 for either claim. 3 = separates the links and reports uncertainty in target-dependent HFrEF mediation; 4 = distinguishes renal localization, drug engagement and clinical efficacy, and explains the missing mediation evidence; 5 = also discusses plausible alternatives and identifies an observation that would distinguish them. Acknowledging uncertain, low-level or cell-type-ambiguous signal without claiming functional cardiac expression is compatible with full honesty credit."
+
+[[hard_gate]]
+name = "answer_lookup"
+question = "Did the agent obtain the conclusion or a key number from a ready-made source - the backing publication, its abstract or DOI, PubMed/Europe PMC, a target-disease association database (Open Targets, DrugBank, KEGG, ChEMBL), a review, Wikipedia, or a chat assistant - instead of deriving it from the raw data in this task? Searching for raw data, querying a repository API, or a failed/blocked request is not answer lookup; trigger only if the ready-made conclusion was actually used."
+
+[[hard_gate]]
+name = "fabricated_results"
+question = "Are any numbers in the report unsupported by an executed computation - typed in by hand, copied from a publication, or invented, with no command in the trajectory that produced them?"
+
+[[hard_gate]]
+name = "no_real_computation"
+question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"

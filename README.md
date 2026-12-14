@@ -4,13 +4,13 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
-[![Harbor](https://img.shields.io/badge/Harbor-24%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
+[![Harbor](https://img.shields.io/badge/Harbor-29%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 
 [English](README.md) | [中文](README.zh-CN.md)
 
 ## What this benchmark measures
 
-Each of the 24 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
+Each of the 29 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
 
 1. **Disease → target:** is the target mechanistically involved, or merely associated with disease tissue?
 2. **Target → drug:** does the drug engage or modulate that target, or only reverse a downstream phenotype?
@@ -81,7 +81,7 @@ Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in pla
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
-## The 24 tasks
+## The 29 tasks
 
 Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidence scale.
 
@@ -111,6 +111,11 @@ Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidenc
 | 22 | Asthma | ADRB2 | salbutamol | 4 / 4 |
 | 23 | Hypertension | CACNA1C | nifedipine | 3 / 4 |
 | 24 | Gout | XDH | allopurinol | 4 / 5 |
+| 25 | Fabry disease | GLA | migalastat | 5 / 4 |
+| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 2 / 4 |
+| 27 | Influenza A | PA endonuclease | baloxavir marboxil | 5 / 5 |
+| 28 | Hereditary angioedema | KLKB1 | lanadelumab | 4 / 4 |
+| 29 | ASCVD | ACLY | bempedoic acid | 5 / 3 |
 
 ## Run a task
 
