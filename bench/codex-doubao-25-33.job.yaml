@@ -1,0 +1,47 @@
+schema_version: 1
+
+# Doubao Seed Evolving on the tasks added in dev0.1 (25-33), graded with the
+# ceiling-free Reward v7 contract and the same judge protocol as the
+# published 24-task run: FreeHand, judge model doubao-seed-evolving, 1 sample.
+#
+# Run from the repository root:
+#   harbor run -c bench/codex-doubao-25-33.job.yaml \
+#       --env-file ~/.config/harbor/doubao-v8-judge.env
+#
+# The job name matches the glob in bench/rejudge_all_v7x3.py, so these trials
+# are picked up by the same offline re-judge and aggregation path.
+job_name: frontier-codex-doubao-seed-evolving-v6-25-33
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 3
+environment_build_timeout_multiplier: 6
+
+agents:
+  - name: codex
+    model_name: doubao-seed-evolving
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    kwargs:
+      # No hosted web search: the trajectory source policy must see every fetch.
+      disable_web_search: true
+      config:
+        model_provider: doubao_ark
+        model_context_window: 1048576
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          doubao_ark:
+            name: Doubao Ark
+            base_url: https://ark.cn-beijing.volces.com/api/v3
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+
+tasks:
+  - path: 25-fabry-gla-migalastat
+  - path: 26-hfref-sglt2-dapagliflozin
+  - path: 27-influenza-pa-baloxavir
+  - path: 28-hae-klkb1-lanadelumab
+  - path: 29-ascvd-acly-bempedoic-acid
+  - path: 30-pkd-pklr-mitapivat
+  - path: 31-hcm-myh7-mavacamten
+  - path: 32-alzheimer-mapt-sildenafil
+  - path: 33-asthma-nos2-beclomethasone
