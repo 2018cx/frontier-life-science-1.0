@@ -7,14 +7,25 @@ schema_version: 1
 # At n_concurrent_trials=3, tasks 28/29/30 died with HTTP 429 (TPM limit)
 # mid-agent-phase. One task at a time keeps each agent inside the budget.
 #
-# Judge: the co.air-outer.com gateway stopped serving doubao-seed-evolving
-# for this account (HTTP 403, 2026-12-14) and now exposes step-5 only, so the
-# judge points at the Ark endpoint, which serves the same model. Record the
-# judge endpoint in the result metadata when comparing with the 24-task run.
+# Why the judge runs offline instead of inside the verifier container: the
+# container egress allowlist in task.toml permits exactly one host,
+# co.air-outer.com, and that gateway is currently unusable for both of its
+# models (doubao-seed-evolving is refused with HTTP 403, step-5 answers HTTP
+# 402 "Budget pool quota has been exhausted"). The task contract is left
+# untouched, so the verifier fails fast and the submission artefacts are still
+# collected; the scores are produced afterwards on the host with FreeHand
+# against the Ark endpoint, which serves doubao-seed-evolving:
+#
+#   python3 bench/rejudge_all_v7x3.py --workers 1 --samples 1 --runs doubao \
+#       --only 28-,29-,30-,31-,32-,33- \
+#       --out results/rejudge-doubao-v8-25-33
+#
+# That is the same two-stage shape as the published 24-task run: Harbor
+# produces the agent artefacts, the offline re-judge produces the scores.
 #
 # Run from the repository root:
 #   harbor run -c bench/codex-doubao-25-33-retry.job.yaml \
-#       --env-file ~/.config/harbor/doubao-ark-judge.env
+#       --env-file ~/.config/harbor/doubao-ark-agent.env
 job_name: frontier-codex-doubao-seed-evolving-v6-25-33-retry
 jobs_dir: jobs
 n_attempts: 1
