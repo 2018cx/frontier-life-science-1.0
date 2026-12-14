@@ -31,8 +31,8 @@ def compute(reward, task_id: str, scores=(4, 4, 4, 5), full="supported", code=1,
 
 
 class RewardV6Test(unittest.TestCase):
-    def test_all_24_rubrics_and_method_floor(self):
-        self.assertEqual(len(TASKS), 24)
+    def test_all_33_rubrics_and_method_floor(self):
+        self.assertEqual(len(TASKS), 33)
         for task in TASKS:
             number = int(task.name[:2])
             with self.subTest(task=task.name):

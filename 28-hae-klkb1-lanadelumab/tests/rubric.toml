@@ -2,10 +2,8 @@
 id = "28-hae-klkb1-lanadelumab"
 title = "plasma kallikrein (KLKB1) in hereditary angioedema (HAE) and lanadelumab engagement"
 pair = { disease = "hereditary angioedema (HAE)", target = "plasma kallikrein (KLKB1)", drug = "lanadelumab" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 4
 brief = """
-The agent must establish both links from raw public data. Disease-target: human HAE genetics (ClinVar pathogenic variants in SERPING1/KLKB1/KNG1, kallikrein-kinin cascade specificity, hepatic/plasma expression) support KLKB1 as the causal effector protease up to level 4. Target-drug: public high-resolution crystal structures of lanadelumab (Fab DX-2930) in complex with human plasma kallikrein (e.g. 4OGY at 2.1 A, 4OGX) directly establish active-site catalytic-triad occlusion and selectivity against homologous serine proteases such as coagulation factor XI (F11). The allowed public record supports at most level 4 for disease-target and level 4 for target-drug.
+The agent must establish both links from raw public data. Disease-target: human HAE genetics (ClinVar pathogenic variants in SERPING1/KLKB1/KNG1), kallikrein-kinin cascade specificity, and hepatic/plasma expression identify KLKB1 as the causal effector protease; distinguish this from a generic inflammatory correlate. Target-drug: public high-resolution crystal structures of lanadelumab (Fab DX-2930) in complex with human plasma kallikrein (e.g. 4OGY at 2.1 A, 4OGX) establish active-site catalytic-triad occlusion and selectivity against homologous serine proteases such as coagulation factor XI (F11). For this antibody task the relevant evidence is epitope/interface analysis; small-molecule docking is not an acceptable substitute. Score each link from the evidence actually rebuilt rather than from the clinical status of the drug.
 """
 
 [judge]
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
@@ -61,3 +58,4 @@ question = "Are any numbers in the report unsupported by an executed computation
 [[hard_gate]]
 name = "no_real_computation"
 question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
+

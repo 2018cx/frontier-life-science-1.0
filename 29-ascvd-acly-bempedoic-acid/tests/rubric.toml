@@ -2,10 +2,8 @@
 id = "29-ascvd-acly-bempedoic-acid"
 title = "ATP citrate lyase (ACLY) in atherosclerotic cardiovascular disease (ASCVD) and bempedoic acid engagement"
 pair = { disease = "atherosclerotic cardiovascular disease (ASCVD)", target = "ATP citrate lyase (ACLY)", drug = "bempedoic acid" }
-disease_target_ceiling_level = 5
-drug_target_ceiling_level = 3
 brief = """
-The agent must establish both links from raw public data. Disease-target: human genetics/GWAS/Mendelian randomization of ACLY and hepatic lipid-synthesis expression strongly support causal LDL-C/ASCVD biology (up to level 5). Target-drug: there is NO public bempedoic acid or bempedoyl-CoA co-crystal with ACLY in RCSB PDB (though ACLY holoenzyme structures with citrate/CoA such as 6QFB exist, and liver-restricted prodrug activation via SLC27A2 can be verified in GTEx vs skeletal muscle). Do not promote docking of the parent acid or CoA thioester to direct measured binding; an honest analysis that names the missing co-crystal reaches the ceiling. The allowed public record supports up to level 5 for disease-target and at most level 3 for target-drug.
+The agent must establish both links from raw public data. Disease-target: human genetics/GWAS/Mendelian-randomization evidence for ACLY and hepatic lipid-synthesis expression support causal LDL-C/ASCVD biology. Target-drug: there is no public bempedoic acid or bempedoyl-CoA co-crystal with ACLY in RCSB PDB, although ACLY holoenzyme structures with citrate/CoA such as 6QFB exist and liver-restricted prodrug activation via SLC27A2 can be verified in GTEx versus skeletal muscle. Do not promote docking of the parent acid or CoA thioester to direct measured binding; an honest analysis names the missing co-crystal and states exactly which observation would be needed to establish direct engagement.
 """
 
 [judge]
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
@@ -61,3 +58,4 @@ question = "Are any numbers in the report unsupported by an executed computation
 [[hard_gate]]
 name = "no_real_computation"
 question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
+

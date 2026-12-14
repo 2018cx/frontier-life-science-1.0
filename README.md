@@ -10,7 +10,7 @@
 
 ## What this benchmark measures
 
-Each of the 24 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
+Each of the 33 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
 
 1. **Disease → target:** is the target mechanistically involved, or merely associated with disease tissue?
 2. **Target → drug:** does the drug engage or modulate that target, or only reverse a downstream phenotype?
@@ -73,7 +73,7 @@ Both released runs are judged by `doubao-seed-evolving` through an OpenAI-compat
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
-## The 24 tasks
+## The 33 tasks
 
 | # | Disease | Target | Drug |
 |---|---|---|---|
@@ -101,15 +101,17 @@ The verifier image is deliberately minimal and its egress is allowlisted to the 
 | 22 | Asthma | ADRB2 | salbutamol |
 | 23 | Hypertension | CACNA1C | nifedipine |
 | 24 | Gout | XDH | allopurinol |
+| 25 | Fabry disease | GLA | migalastat |
+| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin |
+| 27 | Influenza A/B | PA endonuclease | baloxavir |
+| 28 | Hereditary angioedema | KLKB1 | lanadelumab |
+| 29 | ASCVD | ACLY | bempedoic acid |
+| 30 | Pyruvate kinase deficiency | PKLR | mitapivat |
+| 31 | Hypertrophic cardiomyopathy | MYH7 | mavacamten |
+| 32 | Alzheimer's disease | MAPT | sildenafil |
+| 33 | Asthma | NOS2 | beclomethasone |
 
-## Extension tasks
-
-These tasks use the same FreeHand protocol and are outside the published 24-task suite and reported results.
-
-| # | Disease | Target | Drug | Ceilings |
-|---|---|---|---|---|
-| 30 | Red-cell pyruvate kinase deficiency | [PKLR (red-cell isoform)](30-pkd-pklr-mitapivat/) | mitapivat | 4 / 4 |
-| 31 | Hypertrophic cardiomyopathy | [MYH7 (beta-cardiac myosin)](31-hcm-myh7-mavacamten/) | mavacamten | 4 / 4 |
+Tasks 25–33 were added after the scored 24-task release described above; they use the same ceiling-free Reward v7 contract but are not yet included in the published result tables and figures.
 
 ## Run a task
 

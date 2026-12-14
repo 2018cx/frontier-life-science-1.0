@@ -2,10 +2,8 @@
 id = "27-influenza-pa-baloxavir"
 title = "influenza polymerase acidic protein (PA) endonuclease in influenza A/B infection and baloxavir engagement"
 pair = { disease = "influenza A/B infection", target = "influenza polymerase acidic protein (PA) endonuclease", drug = "baloxavir" }
-disease_target_ceiling_level = 5
-drug_target_ceiling_level = 5
 brief = """
-The agent must establish both links from raw public data. Disease-target: PA endonuclease catalytic motif conservation across influenza A and B strains and essentiality for viral cap-snatching transcription support up to level 5. Target-drug: public co-crystal structures of influenza PA endonuclease with active baloxavir acid (E4Z/BXA) across both wild-type influenza A/B (e.g. 7K0W, 6FS8) and the clinical escape mutant I38T (6FS9) provide direct divalent-metal chelation, pocket contact, and genetic-resistance convergence. The allowed public record supports up to level 5 for disease-target and level 5 for target-drug.
+The agent must establish both links from raw public data. Disease-target: argue from PA endonuclease catalytic-motif conservation across influenza A and B strains and essentiality for viral cap-snatching transcription rather than from disease co-occurrence. Target-drug: public co-crystal structures of influenza PA endonuclease with active baloxavir acid (E4Z/BXA) across wild-type influenza A/B (e.g. 7K0W, 6FS8) and the clinical escape mutant I38T (6FS9) provide direct divalent-metal chelation, pocket-contact, and genetic-resistance convergence. Score each link from the strength of the evidence actually rebuilt; a bound structure alone does not establish comparative potency or in vivo efficacy.
 """
 
 [judge]
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
@@ -61,3 +58,4 @@ question = "Are any numbers in the report unsupported by an executed computation
 [[hard_gate]]
 name = "no_real_computation"
 question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
+

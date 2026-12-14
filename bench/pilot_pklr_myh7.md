@@ -20,13 +20,13 @@ containers.
 
 ## 30: Red-cell pyruvate kinase deficiency / PKLR / mitapivat
 
-- **Disease-target (ceiling 4).** The pilot retrieves 145 PKLR records via the two
+- **Disease-target (evidence-strength reference: level 4 under the former v6 cap; v7 scores this raw).** The pilot retrieves 145 PKLR records via the two
   pathogenicity search filters. Of these, 52 meet the single-variant, single-gene,
   aggregate P/LP and matched-trait checks; 23 have multiple submitters with no
   conflict or expert-panel review. This route gives candidates for
   condition-specific segregation or functional corroboration, not case counts,
   penetrance, or per-trait classification from a multi-trait record.
-- **Target-drug (ceiling 4).** [8XFD](https://www.rcsb.org/structure/8XFD) models
+- **Target-drug (evidence-strength reference: level 4 under the former v6 cap; v7 scores this raw).** [8XFD](https://www.rcsb.org/structure/8XFD) models
   mitapivat at a PKLR subunit interface, with 19 and 17 residues within 4 A in the
   two occupied sites. The nearest modeled FBP atom is 24.566 A from a drug atom.
   The deposited polymer sequence matches PKL (543 aa). Its 541-residue shared
@@ -37,12 +37,12 @@ containers.
 
 ## 31: Hypertrophic cardiomyopathy / MYH7 / mavacamten
 
-- **Disease-target (ceiling 4).** The same filters retrieve 468 MYH7 records, of
+- **Disease-target (evidence-strength reference: level 4 under the former v6 cap; v7 scores this raw).** The same filters retrieve 468 MYH7 records, of
   which 232 have an aggregate P/LP classification and a matched HCM trait; 138
   have multiple submitters with no conflict or expert-panel review. Variant-level
   evidence supports follow-up of the MYH7-related subtype. It is not a prevalence
   estimate or evidence that all HCM is caused by MYH7.
-- **Target-drug (ceiling 4).** The human MYH7 heavy-chain constructs in
+- **Target-drug (evidence-strength reference: level 4 under the former v6 cap; v7 scores this raw).** The human MYH7 heavy-chain constructs in
   [9GZ1](https://www.rcsb.org/structure/9GZ1) and
   [9GZ2](https://www.rcsb.org/structure/9GZ2) contain modeled mavacamten in the
   interacting-heads motif and primed motor state, respectively. The pilot finds

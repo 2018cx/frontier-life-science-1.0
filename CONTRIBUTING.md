@@ -5,7 +5,7 @@ A contribution is ready only when another researcher can run it from a clean clo
 ## Contribution types
 
 1. **New scientific task:** a defensible disease–target–drug question with a public-data evidence route.
-2. **Task correction:** a scientific premise, source policy, deliverable or per-link ceiling fix.
+2. **Task correction:** a scientific premise, source policy, deliverable or rubric-brief fix.
 3. **Verifier/reward change:** a contract change with boundary tests and a synchronization plan for all affected tasks.
 4. **Evaluation:** new rollouts tied to an exact commit and one explicitly named judge protocol. Do not resurrect withdrawn scores.
 
@@ -20,11 +20,12 @@ A contribution is ready only when another researcher can run it from a clean clo
 - [ ] If the public record is genuinely open, the instruction permits `inconclusive` or contradiction instead of presuming support.
 - [ ] At least one achievable evidence route has been piloted, or the open-evidence limitation is documented explicitly.
 
-### Rubric and ceilings
+### Rubric (ceiling-free Reward v7)
 
-- [ ] `tests/rubric.toml` has the correct task id, pair, four dimensions and judge configuration.
-- [ ] `disease_target_ceiling_level` and `drug_target_ceiling_level` are integers 1–5, justified separately.
-- [ ] Ceilings describe evidence achievable from allowed public data, not clinical status or task difficulty.
+- [ ] `tests/rubric.toml` has the correct task id, pair, four dimensions and a `[judge] mode = "freehand"` block matching the canonical tasks.
+- [ ] There are no `disease_target_ceiling_level` / `drug_target_ceiling_level` fields; per-task ceilings were removed in `bf79ee7`.
+- [ ] The `brief` states, in plain language, which observations are missing and which claims would be overinterpretation, instead of encoding a numeric cap.
+- [ ] The seven `tests/verify/*` files are byte-identical to a canonical task (e.g. `13-cml-bcr-abl1-imatinib`).
 - [ ] The rubric gives behavioral anchors without requiring one preferred analysis.
 - [ ] There is no `expected`, `expected_verdicts`, label-guessing score or fixed `success_threshold`.
 
@@ -45,14 +46,14 @@ A contribution is ready only when another researcher can run it from a clean clo
 
 ## Verifier and reward changes
 
-Use the current v6 implementation as the base. Keep reward self-contained inside each task and update all affected copies deliberately. Shared implementation tests must cover generic tasks 01–10/13–24 separately from custom tasks 11/12.
+Use the current ceiling-free v7 implementation as the base. The seven `tests/verify/*` files are byte-identical across every task; change them deliberately in all tasks at once. Shared implementation tests cover the generic tasks separately from the custom tasks 11/12.
 
 Required boundary cases:
 
 - no report, short report, report in the wrong location;
 - report with code and report without code;
 - method 0 with otherwise strong dimensions;
-- unequal per-link ceilings and raw scores above those ceilings;
+- a weak link (below the 0.6 floor) honestly reported as inconclusive versus the same link overclaimed as supported;
 - honest `inconclusive` open success versus unsupported positive success;
 - each hard gate on and off;
 - bool, float, NaN, infinity and out-of-range judge scores;
@@ -81,7 +82,7 @@ python3 bench/build_paper_tables.py
 python3 bench/plot_paper_pipeline.py
 ```
 
-Also run every task's `tests/verify/run.py --no-judge` against a minimal valid workspace and confirm v6 output. Parse all TOML/YAML files, check shared-file consistency and inspect the diff for credentials. Offline success is not a model score.
+Also run every task's `tests/verify/run.py --no-judge` against a minimal valid workspace and confirm v7 ceiling-free output (`reward_version == "v7"`, `scoring_mode == "ceiling_free"`). Parse all TOML/YAML files, check shared-file consistency and inspect the diff for credentials. Offline success is not a model score.
 
 If the paper changes, compile `docs/paper.tex` from a clean state and verify that its table, figure, formulas and status section match the current rubrics. Do not commit model results without raw rollouts and complete judge metadata.
 
@@ -92,7 +93,7 @@ Include:
 - the scientific or engineering problem being fixed;
 - affected task ids and whether shared verifier copies changed;
 - exact tests run and their outcomes;
-- any ceiling, instruction or scoring migration;
+- any instruction, rubric-brief or scoring migration;
 - explicit confirmation that no API key or private credential is included;
 - for evaluations, the commit, agent model, judge protocol, sample count and result artifact paths.
 

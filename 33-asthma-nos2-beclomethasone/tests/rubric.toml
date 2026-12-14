@@ -1,11 +1,9 @@
 [task]
-id = "25-alzheimer-mapt-sildenafil"
-title = "MAPT/tau pathology in Alzheimer's disease and sildenafil engagement"
-pair = { disease = "Alzheimer's disease", target = "MAPT", drug = "sildenafil" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 2
+id = "33-asthma-nos2-beclomethasone"
+title = "NOS2 in asthma and beclomethasone engagement"
+pair = { disease = "asthma", target = "NOS2", drug = "beclomethasone" }
 brief = """
-The agent must evaluate both links independently from raw data. Disease-target: MAPT/tau abundance or pathology, disease-stage association and causal or functional evidence must be separated from generic neuronal injury. Target-drug: downstream tau-related phenotypes and indirect pathway modulation are not direct sildenafil-MAPT/tau engagement. A supported, inconclusive or contradicted conclusion may be valid, depending on the executed evidence. Docking is not binding. The allowed public record supports at most level 4 for disease-target and level 2 for target-drug.
+The agent must evaluate both links independently from raw data. Disease-target: NOS2 expression or activity, asthma association, and causal or functional evidence must be separated from a biomarker relationship. Target-drug: transcriptional or inflammatory-pathway modulation is not direct beclomethasone-NOS2 engagement. A supported, inconclusive, or contradicted conclusion can be valid depending on the executed evidence; co-nomination and docking are not binding. Where direct engagement cannot be established, state the specific observation that would be needed and keep the weak link weak rather than promoting anti-inflammatory efficacy to direct target engagement.
 """
 
 [judge]
@@ -21,8 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-reasoning_effort = "low"
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

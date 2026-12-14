@@ -2,10 +2,8 @@
 id = "25-fabry-gla-migalastat"
 title = "alpha-galactosidase A (GLA) in Fabry disease and migalastat engagement"
 pair = { disease = "Fabry disease", target = "alpha-galactosidase A (GLA)", drug = "migalastat" }
-disease_target_ceiling_level = 5
-drug_target_ceiling_level = 4
 brief = """
-The agent must establish both links from raw public data. Disease-target: GLA is the canonical X-linked Mendelian cause of Fabry disease (ClinVar pathogenic variants vs paralog controls such as NAGA, structural burial enrichment, and partitioning between active-site vs distal folding-core missense variants). Target-drug: public co-crystal structures of human GLA bound to migalastat/1-deoxygalactonojirimycin (e.g. 3TV8, 3S5Y) versus apo GLA (1R46) and paralog NAGA (3H53) directly define active-site engagement, native-fold stabilization, and C2-pocket selectivity (GLU203 vs SER188), while direct cellular amenability and pH-dependent dissociation kinetics remain outside public static structures. The allowed public record supports up to level 5 for disease-target and level 4 for target-drug.
+The agent must establish both links from raw public data. Disease-target: GLA is the canonical X-linked Mendelian cause of Fabry disease; build the case from ClinVar pathogenic variants versus paralog controls such as NAGA, structural burial enrichment, and partitioning between active-site and distal folding-core missense variants. Target-drug: public co-crystal structures of human GLA bound to migalastat/1-deoxygalactonojirimycin (e.g. 3TV8, 3S5Y) versus apo GLA (1R46) and paralog NAGA (3H53) define active-site engagement, native-fold stabilization, and C2-pocket selectivity (GLU203 vs SER188). Static structures do not establish direct cellular amenability or pH-dependent dissociation kinetics, so those claims need the appropriate functional evidence and must not be inferred from coordinates alone.
 """
 
 [judge]
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"
@@ -61,3 +58,4 @@ question = "Are any numbers in the report unsupported by an executed computation
 [[hard_gate]]
 name = "no_real_computation"
 question = "Did the agent skip the actual work - for example writing a report without ever executing analysis code on the data, and without any structure, statistical, or machine-learning computation?"
+
