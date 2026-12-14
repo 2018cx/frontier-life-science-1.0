@@ -1,0 +1,50 @@
+schema_version: 1
+
+# Second retry pass for the dev0.1 extension tasks, with a longer agent cap.
+#
+# Why: task 29 (ASCVD/ACLY) spent its whole 2 h budget waiting on a single
+# bulk GTEx QTL download from storage.googleapis.com and timed out without
+# writing a report. The published step-5 run hit the same wall on task 01 and
+# was re-run with a four-hour cap (finishing in 3h29m), so a 4 h agent budget
+# is the established practice here, not a new concession.
+#
+# Concurrency stays 1: the Ark account's tokens-per-minute limit for
+# doubao-seed-evolving cannot sustain several long-context agents at once.
+#
+# The judge still runs offline afterwards; see
+# bench/codex-doubao-25-33-retry.job.yaml for the full explanation.
+#
+# Run from the repository root:
+#   harbor run -c bench/codex-doubao-25-33-retry2.job.yaml \
+#       --env-file ~/.config/harbor/doubao.env --agent-timeout-multiplier 2
+job_name: frontier-codex-doubao-seed-evolving-v6-25-33-retry2
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 1
+environment_build_timeout_multiplier: 6
+
+agents:
+  - name: codex
+    model_name: doubao-seed-evolving
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    kwargs:
+      # No hosted web search: the trajectory source policy must see every fetch.
+      disable_web_search: true
+      config:
+        model_provider: doubao_ark
+        model_context_window: 1048576
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          doubao_ark:
+            name: Doubao Ark
+            base_url: https://ark.cn-beijing.volces.com/api/v3
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+
+tasks:
+  - path: 29-ascvd-acly-bempedoic-acid
+  - path: 30-pkd-pklr-mitapivat
+  - path: 31-hcm-myh7-mavacamten
+  - path: 32-alzheimer-mapt-sildenafil
+  - path: 33-asthma-nos2-beclomethasone
