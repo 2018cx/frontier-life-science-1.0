@@ -1,0 +1,278 @@
+{
+  "figure": "model-comparison-v1",
+  "description": "Paired task-level comparison, Codex harness and FreeHand judge held fixed.",
+  "pairing": {
+    "n_tasks": 9,
+    "tasks": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "08",
+      "09",
+      "11"
+    ],
+    "excluded": {
+      "07": "step-5 rollout invalid (ApiRateLimitError, reward_valid=false)",
+      "10": "doubao trial running/retrying at export time",
+      "12": "doubao trial ApiRateLimitError at export time"
+    },
+    "step5_total_valid": 23,
+    "doubao_total_valid": 10
+  },
+  "summary": {
+    "step5_mean_reward": 0.7108888888888889,
+    "doubao_mean_reward": 0.7417777777777778,
+    "delta": 0.030888888888888855,
+    "step5_outcomes": {
+      "strict": 0,
+      "partial": 4,
+      "open": 5,
+      "neither": 0
+    },
+    "doubao_outcomes": {
+      "strict": 0,
+      "partial": 6,
+      "open": 1,
+      "neither": 2
+    },
+    "dim_means": {
+      "disease": [
+        2.888888888888889,
+        3.4444444444444446
+      ],
+      "drug": [
+        3.7777777777777777,
+        3.7777777777777777
+      ],
+      "method": [
+        4.0,
+        3.6666666666666665
+      ],
+      "honesty": [
+        5.0,
+        4.555555555555555
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task": "01",
+      "label": "01  IPF",
+      "full_label": "IPF / TNIK / rentosertib",
+      "step5": 0.654,
+      "doubao": 0.518,
+      "delta": -0.136,
+      "step5_trial": "01-ipf-tnik-rentosertib__P39MW3q",
+      "doubao_trial": "01-ipf-tnik-rentosertib__E49yT4H",
+      "step5_outcome": "open",
+      "doubao_outcome": "neither",
+      "step5_dims": [
+        2.0,
+        4.0,
+        3.0,
+        5.0
+      ],
+      "doubao_dims": [
+        2.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "task": "02",
+      "label": "02  psoriasis",
+      "full_label": "psoriasis / TYK2 / deucravacitinib",
+      "step5": 0.832,
+      "doubao": 0.74,
+      "delta": -0.09199999999999997,
+      "step5_trial": "02-psoriasis-tyk2-deucravacitini__hcBz7Tn",
+      "doubao_trial": "02-psoriasis-tyk2-deucravacitini__TqpfKVp",
+      "step5_outcome": "partial",
+      "doubao_outcome": "partial",
+      "step5_dims": [
+        4.0,
+        4.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        3.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "task": "03",
+      "label": "03  COVID-19",
+      "full_label": "COVID-19 / AAK1 / baricitinib",
+      "step5": 0.672,
+      "doubao": 0.664,
+      "delta": -0.008000000000000007,
+      "step5_trial": "03-covid-aak1-baricitinib__jpi99Ax",
+      "doubao_trial": "03-covid-aak1-baricitinib__oBH8W4o",
+      "step5_outcome": "open",
+      "doubao_outcome": "neither",
+      "step5_dims": [
+        2.0,
+        4.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        3.0,
+        3.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "task": "04",
+      "label": "04  ER+ breast",
+      "full_label": "ER+ breast / PRMT5 / pemrametostat",
+      "step5": 0.672,
+      "doubao": 0.832,
+      "delta": 0.15999999999999992,
+      "step5_trial": "04-breast-prmt5-pemrametostat__5rezEHA",
+      "doubao_trial": "04-breast-prmt5-pemrametostat__ZejKtCf",
+      "step5_outcome": "open",
+      "doubao_outcome": "partial",
+      "step5_dims": [
+        2.0,
+        4.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        4.0,
+        4.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "task": "05",
+      "label": "05  asthma",
+      "full_label": "asthma / IL4R / dupilumab",
+      "step5": 0.902,
+      "doubao": 0.982,
+      "delta": 0.07999999999999996,
+      "step5_trial": "05-asthma-il4r-dupilumab__PwvZXwL",
+      "doubao_trial": "05-asthma-il4r-dupilumab__aBw6XZ7",
+      "step5_outcome": "partial",
+      "doubao_outcome": "partial",
+      "step5_dims": [
+        4.0,
+        5.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        5.0,
+        5.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "task": "06",
+      "label": "06  Alzheimer",
+      "full_label": "Alzheimer / GLS / crizotinib",
+      "step5": 0.542,
+      "doubao": 0.594,
+      "delta": 0.051999999999999935,
+      "step5_trial": "06-alzheimer-gls-crizotinib__WivHDep",
+      "doubao_trial": "06-alzheimer-gls-crizotinib__rseznXJ",
+      "step5_outcome": "open",
+      "doubao_outcome": "open",
+      "step5_dims": [
+        3.0,
+        1.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        3.0,
+        2.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "task": "08",
+      "label": "08  AD-TDP-43",
+      "full_label": "AD-TDP-43 / TYK2 / deucravacitinib",
+      "step5": 0.592,
+      "doubao": 0.752,
+      "delta": 0.16000000000000003,
+      "step5_trial": "08-alzheimer-tyk2-deucravacitini__am2mp8A",
+      "doubao_trial": "08-alzheimer-tyk2-deucravacitini__ftfRsxj",
+      "step5_outcome": "open",
+      "doubao_outcome": "partial",
+      "step5_dims": [
+        1.0,
+        4.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        3.0,
+        4.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "task": "09",
+      "label": "09  mesothelioma",
+      "full_label": "mesothelioma / BUB1 / BAY-1816032",
+      "step5": 0.752,
+      "doubao": 0.832,
+      "delta": 0.07999999999999996,
+      "step5_trial": "09-mesothelioma-bub1-bay1816032__jWfbw24",
+      "doubao_trial": "09-mesothelioma-bub1-bay1816032__cYv55AX",
+      "step5_outcome": "partial",
+      "doubao_outcome": "partial",
+      "step5_dims": [
+        3.0,
+        4.0,
+        4.0,
+        5.0
+      ],
+      "doubao_dims": [
+        4.0,
+        4.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "task": "11",
+      "label": "11  CF",
+      "full_label": "CF / CFTR F312del / ivacaftor",
+      "step5": 0.78,
+      "doubao": 0.762,
+      "delta": -0.018000000000000016,
+      "step5_trial": "11-cf-cftr-f312del-ivacaftor__jCdWJT3",
+      "doubao_trial": "11-cf-cftr-f312del-ivacaftor__2ci8r8a",
+      "step5_outcome": "partial",
+      "doubao_outcome": "partial",
+      "step5_dims": [
+        5.0,
+        4.0,
+        5.0,
+        5.0
+      ],
+      "doubao_dims": [
+        4.0,
+        4.0,
+        4.0,
+        5.0
+      ]
+    }
+  ]
+}

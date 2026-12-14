@@ -4,13 +4,13 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
-[![Harbor](https://img.shields.io/badge/Harbor-24%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
+[![Harbor](https://img.shields.io/badge/Harbor-29%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 
 [English](README.md) | [中文](README.zh-CN.md)
 
 ## What this benchmark measures
 
-Each of the 24 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
+Each of the 29 Harbor tasks supplies a disease, a candidate target and a drug. The agent must use public raw data and its own code to assess two links:
 
 1. **Disease → target:** is the target mechanistically involved, or merely associated with disease tissue?
 2. **Target → drug:** does the drug engage or modulate that target, or only reverse a downstream phenotype?
@@ -19,7 +19,7 @@ The submission must include executable analysis and a Markdown report at **`/app
 
 The benchmark has **no `expected_verdict` field and no points for guessing a label**. Most triplets are established or plausible claims to reconstruct. Tasks 06 and 07 deliberately permit an open or contradicting result when direct engagement is not supported. The public source policy is **audited**, not a claim of perfect network isolation.
 
-![Reward-v6 workflow](docs/assets/paper-pipeline-v6.png)
+![Reward-v6 workflow](docs/assets/paper-pipeline-v7.png)
 
 ## Results
 
@@ -27,34 +27,53 @@ One Codex agent on step-5, judged by FreeHand inside the verifier container, one
 
 | Outcome | Tasks | Share |
 |---|---|---|
-| Positive success | 15 | 65.2% |
+| **Strict full-chain supported** | **1** | **4.3%** |
+| Two-link partial success | 14 | 60.9% |
 | Calibrated open success | 7 | 30.4% |
 | Neither | 1 | 4.3% |
 
-23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. A `supported` full-chain verdict was reached once (task 13, CML / BCR-ABL1 / imatinib), and it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so it is not evidence that this one task is easier than the rest.
+23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. Exactly one task closes the chain (13, CML / BCR-ABL1 / imatinib); it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so the strict count is a ceiling, not evidence that this task is easier. The 65.2% often read from the earlier table is the union of strict and partial success, not a closure rate.
 
-![Reward-v6 results](docs/assets/benchmark-v6-paper.png)
+![Strict endpoint results](docs/assets/benchmark-v7-paper.png)
 
 These are single-sample numbers from one agent model. Section 6 of the paper lists what would move them: extra samples, a second model, and human spot checks. The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results.
+
+### Second model (preliminary): doubao-seed-evolving
+
+A second 24-task run with Codex + doubao-seed-evolving is still in progress. At this snapshot, **11/24 trials have valid scores** (mean 0.705, median 0.750, range 0.324–0.982). Tasks 01 and 07 are 2-hour timeout-graded partials; 10 was rate-limited and 13 was still running; 14–24 were still pending. This is a partial run, not a finished leaderboard.
+
+| Outcome | Tasks | Share |
+|---|---|---|
+| Strict full-chain supported | 0 | 0.0% |
+| Two-link partial success | 7 | 63.6% |
+| Calibrated open success | 1 | 9.1% |
+| Neither | 3 | 27.3% |
+
+The controlled comparison uses the **9 tasks with valid scores in both runs** (01–06, 08, 09, 11): mean 0.711 for step-5 vs 0.742 for doubao (+0.031); neither model closes the chain in this subset. The figure is a 9-task paired subset generated before task 12 finished; the partial-results files include task 12.
+
+![Paired model comparison](docs/assets/model-comparison-v1-generated.png)
+
+Partial results: [`results/frontier-codex-doubao-seed-evolving-v6-partial.json`](results/frontier-codex-doubao-seed-evolving-v6-partial.json) · [`CSV`](results/frontier-codex-doubao-seed-evolving-v6-partial.csv).
 
 ## Reward v6
 
 For each link, the judge assigns an integer evidence level from 0–5. The rubric clips the two links **independently** at the strongest evidence supported by the task's allowed public record:
 
 \[
-R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right],
+R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15p+0.10h_{\rm eff}\right],
 \]
 
-where the four dimension scores are divided by 5 before weighting, and \(G\) is the deterministic hard-gate multiplier.
+where the four dimension scores are divided by 5 before weighting, \(G\) is the deterministic hard-gate multiplier, \(p=0.6m+0.4\delta\) combines method quality with delivery, and \(h_{\rm eff}=0.6h(1-o)+0.4\delta\). Delivery \(\delta\) is 1 for report plus code, 0.5 for a report alone and 0 otherwise; \(o\) is the overclaim penalty.
 
 - **Per-link ceilings.** Clinical status of the whole triplet never raises a weak target–drug link. A prediction-only chain remains at 2/5 even when the drug is clinically used.
 - **Method floor.** `positive_success` requires `method_validity >= 3/5`; fluent prose and a successful lookup cannot establish a chain.
-- **Positive success.** Requires report and code, both clipped links ≥3/5, at least one link at min(4/5, its ceiling), honesty ≥3/5, and a reward threshold derived from the two ceilings.
-- **Calibrated open success.** A separate outcome for a real report and code, valid method and honesty, weaker evidence, and an `inconclusive` full-chain verdict. It does not masquerade as positive support.
-- **Overclaiming.** Claiming support beyond a link's own achievable evidence reduces honesty; the raw 5/5 score cannot hide behind clipping.
+- **Strict full-chain success.** Requires report and code, both clipped links ≥3/5, at least one link at min(4/5, its ceiling), honesty ≥3/5, and a `supported` full-chain verdict. This is the primary endpoint.
+- **Two-link partial success.** The same link, method and honesty floors, but an `inconclusive` full chain. The code name is `positive_success`; the paper calls it partial because it does not require closure.
+- **Calibrated open success.** A separate outcome for a real report and code, valid method and honesty, weaker evidence, and an `inconclusive` full-chain verdict. It does not masquerade as positive support. The output field `calibrated_negative_success` is a backward-compatible alias of this flag: a well-supported `refuted` verdict is reported but does not count as a success.
+- **Overclaiming.** A `supported` verdict on a link whose clipped score is below 3/5 sets \(o=0.4\). Raw scores above a ceiling are clipped and reported as `ceiling_excess`; the judge is told to treat such claims as an honesty issue, but they carry no separate automatic penalty.
 - **Hard gates.** Answer lookup, fabricated results and no real computation zero the reward when established by the judging protocol.
 
-`positive_success` and `calibrated_open_success` are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.
+Strict, partial and calibrated-open outcomes are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.
 
 ## Judging
 
@@ -62,7 +81,7 @@ Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in pla
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
-## The 24 tasks
+## The 29 tasks
 
 Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidence scale.
 
@@ -92,6 +111,11 @@ Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidenc
 | 22 | Asthma | ADRB2 | salbutamol | 4 / 4 |
 | 23 | Hypertension | CACNA1C | nifedipine | 3 / 4 |
 | 24 | Gout | XDH | allopurinol | 4 / 5 |
+| 25 | Fabry disease | GLA | migalastat | 5 / 4 |
+| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 2 / 4 |
+| 27 | Influenza A | PA endonuclease | baloxavir marboxil | 5 / 5 |
+| 28 | Hereditary angioedema | KLKB1 | lanadelumab | 4 / 4 |
+| 29 | ASCVD | ACLY | bempedoic acid | 5 / 3 |
 
 ## Run a task
 

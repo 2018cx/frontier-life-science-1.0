@@ -60,3 +60,8 @@ tasks:
   - path: 22-asthma-adrb2-salbutamol
   - path: 23-hypertension-cacna1c-nifedipine
   - path: 24-gout-xdh-allopurinol
+  - path: 25-fabry-gla-migalastat
+  - path: 26-hfref-sglt2-dapagliflozin
+  - path: 27-influenza-pa-baloxavir
+  - path: 28-hae-klkb1-lanadelumab
+  - path: 29-ascvd-acly-bempedoic-acid

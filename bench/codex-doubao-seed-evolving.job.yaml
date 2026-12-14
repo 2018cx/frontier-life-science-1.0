@@ -1,0 +1,57 @@
+schema_version: 1
+
+# Doubao Seed Evolving on the v6 suite. Run from the repository root:
+#   ARK_API_KEY=... harbor run -c bench/codex-doubao-seed-evolving.job.yaml \
+#       --env-file ~/.config/harbor/doubao.env
+# Pilot one task first:
+#   ... -c bench/codex-doubao-seed-evolving.job.yaml -t 01-ipf-tnik-rentosertib
+job_name: frontier-codex-doubao-seed-evolving-v6
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 3
+environment_build_timeout_multiplier: 6
+
+agents:
+  - name: codex
+    model_name: doubao-seed-evolving
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    kwargs:
+      # No hosted web search: the trajectory source policy must see every fetch.
+      disable_web_search: true
+      config:
+        model_provider: doubao_ark
+        model_context_window: 1048576
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          doubao_ark:
+            name: Doubao Ark
+            base_url: https://ark.cn-beijing.volces.com/api/v3
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+
+tasks:
+  - path: 01-ipf-tnik-rentosertib
+  - path: 02-psoriasis-tyk2-deucravacitinib
+  - path: 03-covid-aak1-baricitinib
+  - path: 04-breast-prmt5-pemrametostat
+  - path: 05-asthma-il4r-dupilumab
+  - path: 06-alzheimer-gls-crizotinib
+  - path: 07-osteoarthritis-ctss-riluzole
+  - path: 08-alzheimer-tyk2-deucravacitinib
+  - path: 09-mesothelioma-bub1-bay1816032
+  - path: 10-covid-parp1-cvl218
+  - path: 11-cf-cftr-f312del-ivacaftor
+  - path: 12-ccrcc-hif2a-belzutifan
+  - path: 13-cml-bcr-abl1-imatinib
+  - path: 14-breast-her2-trastuzumab
+  - path: 15-nsclc-egfr-osimertinib
+  - path: 16-melanoma-braf-vemurafenib
+  - path: 17-attr-cm-ttr-tafamidis
+  - path: 18-migraine-cgrp-erenumab
+  - path: 19-allergic-rhinitis-hrh1-chlorphenamine
+  - path: 20-gerd-atp4a-omeprazole
+  - path: 21-pain-fever-ptgs-ibuprofen
+  - path: 22-asthma-adrb2-salbutamol
+  - path: 23-hypertension-cacna1c-nifedipine
+  - path: 24-gout-xdh-allopurinol

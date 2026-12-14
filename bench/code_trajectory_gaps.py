@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Assign the paper's qualitative bottleneck label to each completed rollout.
+
+The labels are a reading aid, not an automated classifier.  Each was assigned
+after reading the report, the FreeHand dimension reasons, and the event
+timeline.  The raw events remain in trajectory-analysis.json so a reader can
+disagree with a label and inspect the evidence.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs/assets/trajectory-analysis.json"
+OUT_JSON = ROOT / "docs/assets/trajectory-gaps.json"
+OUT_TEX = ROOT / "docs/tables/trajectory-coding.tex"
+
+# primary gap: causal = target->disease / drug->outcome mediation or causal
+# perturbation; direct = exact drug-target physical engagement; functional =
+# binding known but no functional or selectivity readout; none = rubric-supported.
+GAPS = {
+    "01": ("causal", "disease association is source-confounded; no genetic or functional causality"),
+    "02": ("functional", "TYK2 binding is direct; selectivity and cellular engagement are predicted only"),
+    "03": ("causal", "AAK1 dependency does not replicate across screens; no rescue"),
+    "04": ("causal", "no ER-positive RB1-deficient model; disease-specific dependency is not identifiable"),
+    "05": ("causal", "no IL4R -> IL-4/IL-13 -> STAT6 -> asthma mediation"),
+    "06": ("direct", "no crizotinib-GLS complex or direct engagement measurement"),
+    "08": ("causal", "no TDP-43-stratified AD data; pathway activation is not TDP-43-specific"),
+    "09": ("causal", "MPM dependency is not selective vs normal mesothelium; SAC causality untested"),
+    "10": ("direct", "docking only; no CVL218-PARP1 co-crystal, binding or inhibition"),
+    "11": ("direct", "no F312del-specific ivacaftor binding or occupancy"),
+    "12": ("direct", "mouse belzutifan structure; exact human HIF-2A engagement absent"),
+    "13": ("none", "fusion reads + co-crystal + expression reversal; genetic necessity still untested"),
+    "14": ("causal", "ERBB2/GRB7 collinearity; no drug-attributable antitumour effect"),
+    "15": ("functional", "EGFR binding is direct; WT/mutant affinity and covalent kinetics absent"),
+    "16": ("functional", "BRAF V600E occupancy is direct; WT selectivity not measured"),
+    "17": ("functional", "TTR binding is direct; no dissociation/denaturation stabilization kinetics"),
+    "18": ("causal", "CALCRL/RAMP1 genetics weak; receptor-specific causality unresolved"),
+    "19": ("causal", "HRH1 expression only; no human nasal cell-specific perturbation"),
+    "20": ("causal", "ATP4A association nominal; no human target-resolving perturbation"),
+    "21": ("causal", "pain link is expression only; no PGE2/EP/set-point measurement"),
+    "22": ("causal", "ADRB2 disease association null; no functional bronchodilation"),
+    "23": ("direct", "rabbit Cav1.1 pose; no human Cav1.2 binding or inhibition"),
+    "24": ("causal", "no human XDH LoF or serial crystal measurement; MR heterogeneous"),
+}
+
+LABELS = {
+    "01": "IPF / TNIK / rentosertib",
+    "02": "psoriasis / TYK2 / deucravacitinib",
+    "03": "COVID-19 / AAK1 / baricitinib",
+    "04": "ER+ breast / PRMT5 / pemrametostat",
+    "05": "asthma / IL4R / dupilumab",
+    "06": "Alzheimer / GLS / crizotinib",
+    "08": "AD-TDP-43 / TYK2 / deucravacitinib",
+    "09": "mesothelioma / BUB1 / BAY-1816032",
+    "10": "COVID-19 / PARP1 / CVL218",
+    "11": "CF / CFTR F312del / ivacaftor",
+    "12": "ccRCC / HIF-2A / belzutifan",
+    "13": "CML / BCR-ABL1 / imatinib",
+    "14": "HER2+ breast / ERBB2 / trastuzumab",
+    "15": "EGFR NSCLC / EGFR / osimertinib",
+    "16": "melanoma / BRAF / vemurafenib",
+    "17": "ATTR-CM / TTR / tafamidis",
+    "18": "migraine / CGRP / erenumab",
+    "19": "allergic rhinitis / HRH1 / chlorphenamine",
+    "20": "GERD / ATP4A / omeprazole",
+    "21": "pain / fever / PTGS / ibuprofen",
+    "22": "asthma / ADRB2 / salbutamol",
+    "23": "hypertension / CACNA1C / nifedipine",
+    "24": "gout / XDH / allopurinol",
+}
+
+
+def tex_escape(s: str) -> str:
+    return (s.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
+             .replace("#", r"\#").replace("->", r"$\to$"))
+
+
+def main() -> None:
+    data = json.load(open(DATA))
+    rows = []
+    for r in data["tasks"]:
+        key = r["task"][:2]
+        gap, note = GAPS[key]
+        rows.append({
+            "task": key,
+            "label": LABELS[key],
+            "reward": r["reward"],
+            "full_chain": r["full_chain"],
+            "gap": gap,
+            "note": note,
+            "steps": r["steps"],
+            "minutes": round((r["duration_sec"] or 0) / 60, 1),
+        })
+    rows.sort(key=lambda r: r["task"])
+    counts = {g: sum(1 for r in rows if r["gap"] == g) for g in ("causal", "direct", "functional", "none")}
+    out = {"counts": counts, "tasks": rows}
+    OUT_JSON.write_text(json.dumps(out, indent=2) + "\n")
+
+    lines = [
+        "% generated by bench/code_trajectory_gaps.py; labels are qualitative readings",
+        r"\begin{tabularx}{\textwidth}{@{}l p{2.55cm} r r r >{\raggedright\arraybackslash}X@{}}",
+        r"\toprule",
+        r"Task & Triplet & Reward & Strict & Steps & Decisive missing observation \\",
+        r"\midrule",
+    ]
+    for r in rows:
+        strict = "yes" if r["full_chain"] == "supported" else "no"
+        lines.append(
+            f"{r['task']} & {tex_escape(r['label'])} & {r['reward']:.3f} & {strict} & "
+            f"{r['steps']} & {tex_escape(r['note'])} \\\\"
+        )
+    lines += [r"\bottomrule", r"\end{tabularx}"]
+    OUT_TEX.write_text("\n".join(lines) + "\n")
+    print(json.dumps(counts, indent=2))
+    print(f"wrote {OUT_JSON} and {OUT_TEX}")
+
+
+if __name__ == "__main__":
+    main()

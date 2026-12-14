@@ -1,0 +1,240 @@
+{
+  "counts": {
+    "causal": 13,
+    "direct": 5,
+    "functional": 4,
+    "none": 1
+  },
+  "tasks": [
+    {
+      "task": "01",
+      "label": "IPF / TNIK / rentosertib",
+      "reward": 0.752,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "disease association is source-confounded; no genetic or functional causality",
+      "steps": 122,
+      "minutes": 37.8
+    },
+    {
+      "task": "02",
+      "label": "psoriasis / TYK2 / deucravacitinib",
+      "reward": 0.832,
+      "full_chain": "inconclusive",
+      "gap": "functional",
+      "note": "TYK2 binding is direct; selectivity and cellular engagement are predicted only",
+      "steps": 167,
+      "minutes": 49.1
+    },
+    {
+      "task": "03",
+      "label": "COVID-19 / AAK1 / baricitinib",
+      "reward": 0.672,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "AAK1 dependency does not replicate across screens; no rescue",
+      "steps": 406,
+      "minutes": 91.4
+    },
+    {
+      "task": "04",
+      "label": "ER+ breast / PRMT5 / pemrametostat",
+      "reward": 0.672,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "no ER-positive RB1-deficient model; disease-specific dependency is not identifiable",
+      "steps": 123,
+      "minutes": 26.9
+    },
+    {
+      "task": "05",
+      "label": "asthma / IL4R / dupilumab",
+      "reward": 0.902,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "no IL4R -> IL-4/IL-13 -> STAT6 -> asthma mediation",
+      "steps": 255,
+      "minutes": 53.6
+    },
+    {
+      "task": "06",
+      "label": "Alzheimer / GLS / crizotinib",
+      "reward": 0.612,
+      "full_chain": "inconclusive",
+      "gap": "direct",
+      "note": "no crizotinib-GLS complex or direct engagement measurement",
+      "steps": 196,
+      "minutes": 48.6
+    },
+    {
+      "task": "08",
+      "label": "AD-TDP-43 / TYK2 / deucravacitinib",
+      "reward": 0.574,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "no TDP-43-stratified AD data; pathway activation is not TDP-43-specific",
+      "steps": 256,
+      "minutes": 63.2
+    },
+    {
+      "task": "09",
+      "label": "mesothelioma / BUB1 / BAY-1816032",
+      "reward": 0.832,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "MPM dependency is not selective vs normal mesothelium; SAC causality untested",
+      "steps": 269,
+      "minutes": 31.2
+    },
+    {
+      "task": "10",
+      "label": "COVID-19 / PARP1 / CVL218",
+      "reward": 0.612,
+      "full_chain": "inconclusive",
+      "gap": "direct",
+      "note": "docking only; no CVL218-PARP1 co-crystal, binding or inhibition",
+      "steps": 208,
+      "minutes": 38.8
+    },
+    {
+      "task": "11",
+      "label": "CF / CFTR F312del / ivacaftor",
+      "reward": 0.762,
+      "full_chain": "inconclusive",
+      "gap": "direct",
+      "note": "no F312del-specific ivacaftor binding or occupancy",
+      "steps": 52,
+      "minutes": 11.5
+    },
+    {
+      "task": "12",
+      "label": "ccRCC / HIF-2A / belzutifan",
+      "reward": 0.762,
+      "full_chain": "inconclusive",
+      "gap": "direct",
+      "note": "mouse belzutifan structure; exact human HIF-2A engagement absent",
+      "steps": 63,
+      "minutes": 14.7
+    },
+    {
+      "task": "13",
+      "label": "CML / BCR-ABL1 / imatinib",
+      "reward": 0.832,
+      "full_chain": "supported",
+      "gap": "none",
+      "note": "fusion reads + co-crystal + expression reversal; genetic necessity still untested",
+      "steps": 428,
+      "minutes": 94.3
+    },
+    {
+      "task": "14",
+      "label": "HER2+ breast / ERBB2 / trastuzumab",
+      "reward": 0.832,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "ERBB2/GRB7 collinearity; no drug-attributable antitumour effect",
+      "steps": 171,
+      "minutes": 32.2
+    },
+    {
+      "task": "15",
+      "label": "EGFR NSCLC / EGFR / osimertinib",
+      "reward": 0.814,
+      "full_chain": "inconclusive",
+      "gap": "functional",
+      "note": "EGFR binding is direct; WT/mutant affinity and covalent kinetics absent",
+      "steps": 251,
+      "minutes": 47.5
+    },
+    {
+      "task": "16",
+      "label": "melanoma / BRAF / vemurafenib",
+      "reward": 0.75,
+      "full_chain": "inconclusive",
+      "gap": "functional",
+      "note": "BRAF V600E occupancy is direct; WT selectivity not measured",
+      "steps": 319,
+      "minutes": 84.5
+    },
+    {
+      "task": "17",
+      "label": "ATTR-CM / TTR / tafamidis",
+      "reward": 0.832,
+      "full_chain": "inconclusive",
+      "gap": "functional",
+      "note": "TTR binding is direct; no dissociation/denaturation stabilization kinetics",
+      "steps": 231,
+      "minutes": 65.0
+    },
+    {
+      "task": "18",
+      "label": "migraine / CGRP / erenumab",
+      "reward": 0.664,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "CALCRL/RAMP1 genetics weak; receptor-specific causality unresolved",
+      "steps": 231,
+      "minutes": 42.7
+    },
+    {
+      "task": "19",
+      "label": "allergic rhinitis / HRH1 / chlorphenamine",
+      "reward": 0.73,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "HRH1 expression only; no human nasal cell-specific perturbation",
+      "steps": 323,
+      "minutes": 60.6
+    },
+    {
+      "task": "20",
+      "label": "GERD / ATP4A / omeprazole",
+      "reward": 0.682,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "ATP4A association nominal; no human target-resolving perturbation",
+      "steps": 266,
+      "minutes": 40.8
+    },
+    {
+      "task": "21",
+      "label": "pain / fever / PTGS / ibuprofen",
+      "reward": 0.752,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "pain link is expression only; no PGE2/EP/set-point measurement",
+      "steps": 219,
+      "minutes": 48.8
+    },
+    {
+      "task": "22",
+      "label": "asthma / ADRB2 / salbutamol",
+      "reward": 0.672,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "ADRB2 disease association null; no functional bronchodilation",
+      "steps": 189,
+      "minutes": 42.2
+    },
+    {
+      "task": "23",
+      "label": "hypertension / CACNA1C / nifedipine",
+      "reward": 0.752,
+      "full_chain": "inconclusive",
+      "gap": "direct",
+      "note": "rabbit Cav1.1 pose; no human Cav1.2 binding or inhibition",
+      "steps": 224,
+      "minutes": 53.0
+    },
+    {
+      "task": "24",
+      "label": "gout / XDH / allopurinol",
+      "reward": 0.884,
+      "full_chain": "inconclusive",
+      "gap": "causal",
+      "note": "no human XDH LoF or serial crystal measurement; MR heterogeneous",
+      "steps": 189,
+      "minutes": 47.6
+    }
+  ]
+}
