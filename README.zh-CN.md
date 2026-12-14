@@ -89,6 +89,15 @@ Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里�
 | 23 | 高血压 | CACNA1C | nifedipine | 3 / 4 |
 | 24 | 痛风 | XDH | allopurinol | 4 / 5 |
 
+## 扩展任务
+
+这两题沿用 FreeHand 协议，单独列出，不计入论文原有 24 题及已发表结果。
+
+| # | 疾病 | 靶点 | 药物 | Ceiling |
+|---|---|---|---|---|
+| 30 | 红细胞丙酮酸激酶缺乏症 | [PKLR（红细胞亚型）](30-pkd-pklr-mitapivat/) | mitapivat | 4 / 4 |
+| 31 | 肥厚型心肌病 | [MYH7（β 心肌肌球蛋白）](31-hcm-myh7-mavacamten/) | mavacamten | 4 / 4 |
+
 ## 运行
 
 需要 Harbor 0.26+、Docker、agent 端点和 judge 端点。Agent 镜像含 RDKit、Biopython、pandas、SciPy、openpyxl；minimal verifier 不含这些科学计算包。

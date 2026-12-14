@@ -93,6 +93,15 @@ Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidenc
 | 23 | Hypertension | CACNA1C | nifedipine | 3 / 4 |
 | 24 | Gout | XDH | allopurinol | 4 / 5 |
 
+## Extension tasks
+
+These tasks use the same FreeHand protocol and are outside the published 24-task suite and reported results.
+
+| # | Disease | Target | Drug | Ceilings |
+|---|---|---|---|---|
+| 30 | Red-cell pyruvate kinase deficiency | [PKLR (red-cell isoform)](30-pkd-pklr-mitapivat/) | mitapivat | 4 / 4 |
+| 31 | Hypertrophic cardiomyopathy | [MYH7 (beta-cardiac myosin)](31-hcm-myh7-mavacamten/) | mavacamten | 4 / 4 |
+
 ## Run a task
 
 Requirements: Harbor 0.26+, Docker, an agent endpoint and a judge endpoint. The agent image includes RDKit, Biopython, pandas, SciPy and openpyxl; the minimal verifier does not.

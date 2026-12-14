@@ -24,7 +24,7 @@ tags:
 
 [GitHub](https://github.com/scalingx666-ai/frontier-life-science-1.0) · [Paper PDF](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [LaTeX](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex)
 
-This dataset contains **24 self-contained Harbor tasks**. Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06 and 07 explicitly allow an open or contradicting result when direct engagement is unsupported.
+The published suite contains **24 self-contained Harbor tasks**. Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06 and 07 explicitly allow an open or contradicting result when direct engagement is unsupported. The repository's extension tasks 30 and 31 are not included in the results below.
 
 ![Reward-v6 workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/paper-pipeline-v6.png)
 
@@ -65,7 +65,7 @@ The suite is not a negative-control set; positive and calibrated-open outcomes a
 
 Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted. The judge walks whatever formats the agent produced, reads `proof/trajectory.json`, and returns per-angle rubric scores and per-link levels as strict JSON — no file list is handed to it.
 
-Fallbacks exist but were not used here: `agent` scores a copied submission when FreeHand is unavailable, and `text` reads only the report and a bounded inventory. The verifier image is minimal and its egress is allowlisted to the judge endpoint, so a submission cannot fetch an answer while being graded. Numbers from different modes are not comparable.
+FreeHand is the only judge. If its binary is missing, the verifier fails rather than grading with a different protocol. The verifier image is minimal and its egress is allowlisted to the judge endpoint, so a submission cannot fetch an answer while being graded.
 
 ## Use
 
