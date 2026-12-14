@@ -2,8 +2,6 @@
 id = "21-pain-fever-ptgs-ibuprofen"
 title = "PTGS1/PTGS2 in Acute pain and fever and ibuprofen engagement"
 pair = { disease = "Acute pain and fever", target = "PTGS1/PTGS2", drug = "ibuprofen" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 5
 brief = """
 The agent must establish both links from raw data. Disease-target: is prostaglandin synthesis causal for sensitisation and fever, shown with local perturbation data rather than correlation? Target-drug: is isoform-resolved occupancy argued from pocket structure, with the shared GI liability used as supporting evidence? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Hitting a family is not hitting a target.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

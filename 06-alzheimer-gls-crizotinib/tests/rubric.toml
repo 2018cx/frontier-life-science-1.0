@@ -2,10 +2,8 @@
 id = "06-alzheimer-gls-crizotinib"
 title = "GLS as an Alzheimer's target and crizotinib engagement"
 pair = { disease = "Alzheimer's disease", target = "GLS", drug = "crizotinib" }
-disease_target_ceiling_level = 3
-drug_target_ceiling_level = 2
 brief = """
-The agent must evaluate both links independently from raw data. Disease-target: GLS expression, pathological association and any causal perturbation evidence must be separated. Target-drug: signature reversal and indirect network modulation are not direct GLS binding; brain exposure is a separate limitation. A supported, inconclusive or contradicted conclusion may be valid, depending on the executed evidence. Docking is not binding. The allowed public record supports at most level 3 for disease-target and level 2 for target-drug.
+The agent must evaluate both links independently from raw data. Disease-target: GLS expression, pathological association and any causal perturbation evidence must be separated. Target-drug: signature reversal and indirect network modulation are not direct GLS binding; brain exposure is a separate limitation. A supported, inconclusive or contradicted conclusion may be valid, depending on the executed evidence. Docking is not binding.
 """
 
 [judge]
@@ -22,7 +20,6 @@ samples = 1
 temperature = 0.0
 max_tokens = 16000
 reasoning_effort = "low"
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

@@ -10,10 +10,10 @@ Contract with Harbor:
     error instead of silently scoring the agent 0
 
 Two success signals are reported separately:
-  * success / positive_success: both clipped links at level 3 or above, at least
-    one link at its own cap (min(4, c_i)), method and raw honesty floors met,
-    and reward at the ceiling-aware gate -- a supported full-chain verdict is
-    not required, and an inconclusive one is not counted here
+  * success / positive_success: both links at level 3 or above, at least one
+    link at level 4 or above, method and raw honesty floors met -- a supported
+    full-chain verdict is not required, and an inconclusive one is not counted
+    here
   * calibrated_negative_success: a well-supported refuted or inconclusive
     full-chain verdict with high honesty and a non-trivial evidence reward
 """
@@ -118,10 +118,6 @@ def main() -> int:
             (tests / "task_brief.md").read_text(encoding="utf-8")
             if (tests / "task_brief.md").is_file() else ""
         ))
-        ceiling_text = (
-            f"disease-target={spec['task']['disease_target_ceiling_level']}/5; "
-            f"target-drug={spec['task']['drug_target_ceiling_level']}/5"
-        )
         try:
             # The declared artefacts (/app/proof, /app/analysis) are copied
             # into the verifier container. FreeHand gets a writable copy of
@@ -145,7 +141,6 @@ def main() -> int:
             judge_result = client.evaluate(
                 brief=brief_text,
                 task_id=str(spec.get("task", {}).get("id", "")),
-                ceiling_text=ceiling_text,
                 dimensions=spec.get("dimension", []),
                 gates=hard_gates,
             )
@@ -197,7 +192,7 @@ def main() -> int:
     success = positive_success
     reasons.append(f"full_chain_verdict={full_chain}")
     reasons.append(
-        "reward_v6="
+        "reward_v7="
         f"disease={reward_result['links']['disease_target']:.3f} "
         f"drug={reward_result['links']['drug_target']:.3f} "
         f"method={reward_result['method_score']:.3f} "
@@ -211,7 +206,7 @@ def main() -> int:
 
     payload: dict[str, float | int | str | bool | dict] = {
         "reward": float(reward),
-        "reward_version": "v6",
+        "reward_version": "v7",
         "legacy_reward": float(legacy_reward),
         "success": success,
         "positive_success": positive_success,
@@ -220,8 +215,7 @@ def main() -> int:
         "full_chain_verdict": full_chain,
         "task_type": reward_result["task_type"],
         "scientific_truth": reward_result["scientific_truth"],
-        "evidence_ceiling": reward_result["evidence_ceiling"],
-        "ceiling_levels": reward_result["ceiling_levels"],
+        "scoring_mode": reward_result["scoring_mode"],
         "raw_links": reward_result["raw_links"],
         "links": reward_result["links"],
         "method_score": reward_result["method_score"],

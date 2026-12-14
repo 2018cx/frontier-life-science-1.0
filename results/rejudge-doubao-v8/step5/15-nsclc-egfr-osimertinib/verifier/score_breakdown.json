@@ -1,0 +1,629 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 547.6,
+  "task": {
+    "id": "15-nsclc-egfr-osimertinib",
+    "title": "EGFR in EGFR-mutant non-small-cell lung cancer and osimertinib engagement",
+    "pair": {
+      "disease": "EGFR-mutant non-small-cell lung cancer",
+      "target": "EGFR",
+      "drug": "osimertinib"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: does the activating mutation create dependency, shown with perturbation or drug-response data against wild-type controls? Target-drug: is the covalent engagement and mutant selectivity argued from structure and modelling, given that the public co-crystal is wild type? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Docking is not binding; a wild-type structure is not a mutant mechanism.\n"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/15-nsclc-egfr-osimertinib__nwScy3v/artifacts/app/proof/trajectory.json bytes=1401710",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "19 code files, first=['analysis/download_prism19q4_data.py', 'analysis/analyze_structures.py', 'analysis/download_prism19q4_meta.py', 'analysis/analyze_avana_guides.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0085'}, {'url': 'https://api.figshare.com/v2/articles/27993248', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0090'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0098'}] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 19,
+    "trajectory_bytes": 1401710
+  },
+  "policy": {
+    "hosts": {
+      "www.rcsb.org": [
+        "e0009"
+      ],
+      "depmap.org": [
+        "e0010",
+        "e0022",
+        "e0044",
+        "e0049",
+        "e0082"
+      ],
+      "model.csv": [
+        "e0010",
+        "e0049"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0011",
+        "e0017",
+        "e0023",
+        "e0042",
+        "e0097",
+        "e0502"
+      ],
+      "depmap-external-24q4.s3.amazonaws.com": [
+        "e0015"
+      ],
+      "depmap-external-25q2.s3.amazonaws.com": [
+        "e0015"
+      ],
+      "depmap-external-24q4.s3.us-east-1.amazonaws.com": [
+        "e0015"
+      ],
+      "depmap-external.s3.amazonaws.com": [
+        "e0015"
+      ],
+      "search.rcsb.org": [
+        "e0016",
+        "e0021",
+        "e0109",
+        "e0115"
+      ],
+      "www.ebi.ac.uk": [
+        "e0017",
+        "e0030"
+      ],
+      "crisprgeneeffect.csv": [
+        "e0022",
+        "e0043",
+        "e0044",
+        "e0049"
+      ],
+      "html.duckduckgo.com": [
+        "e0028"
+      ],
+      "22crisprgeneeffect.csv": [
+        "e0028",
+        "e0043"
+      ],
+      "data.rcsb.org": [
+        "e0029",
+        "e0034",
+        "e0166"
+      ],
+      "files.rcsb.org": [
+        "e0030",
+        "e0034",
+        "e0165"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0042",
+        "e0097"
+      ],
+      "api.github.com": [
+        "e0043",
+        "e0050",
+        "e0060",
+        "e0068",
+        "e0073",
+        "e0074",
+        "e0080",
+        "e0086"
+      ],
+      "www.google.com": [
+        "e0043"
+      ],
+      "r.jina.ai": [
+        "e0044"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0048"
+      ],
+      "raw.githubusercontent.com": [
+        "e0054",
+        "e0055",
+        "e0056",
+        "e0067",
+        "e0073",
+        "e0080"
+      ],
+      "registry.opendata.aws": [
+        "e0061",
+        "e0097"
+      ],
+      "depmap-omics-ccle.s3.amazonaws.com": [
+        "e0062"
+      ],
+      "api.grep.app": [
+        "e0066"
+      ],
+      "cds.taiga.ai": [
+        "e0072",
+        "e0078"
+      ],
+      "zenodo.org": [
+        "e0084"
+      ],
+      "api.figshare.com": [
+        "e0085",
+        "e0090",
+        "e0098",
+        "e0102",
+        "e0182",
+        "e0248",
+        "e0250",
+        "e0252",
+        "e0272",
+        "e0274",
+        "e0303"
+      ],
+      "cactus.nci.nih.gov": [
+        "e0096"
+      ],
+      "rest.uniprot.org": [
+        "e0108"
+      ],
+      "id.json": [
+        "e0248",
+        "e0252",
+        "e0272"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0085",
+          "e0090",
+          "e0098",
+          "e0102",
+          "e0182",
+          "e0248"
+        ]
+      },
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0043",
+          "e0050",
+          "e0060",
+          "e0068",
+          "e0073",
+          "e0074"
+        ]
+      },
+      {
+        "host": "html.duckduckgo.com",
+        "evidence": [
+          "e0028"
+        ]
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "evidence": [
+          "e0054",
+          "e0055",
+          "e0056",
+          "e0067",
+          "e0073",
+          "e0080"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0043"
+        ]
+      },
+      {
+        "host": "zenodo.org",
+        "evidence": [
+          "e0084"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0085"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/27993248",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0090"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0098"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/25917643",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0102"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/24667905",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0182"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/$id",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0248"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0250"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/$id",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0252"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/$id",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0272"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/6025238",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0274"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/9393293",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0303"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "22crisprgeneeffect.csv",
+        "evidence": [
+          "e0028",
+          "e0043"
+        ]
+      },
+      {
+        "host": "api.grep.app",
+        "evidence": [
+          "e0066"
+        ]
+      },
+      {
+        "host": "cactus.nci.nih.gov",
+        "evidence": [
+          "e0096"
+        ]
+      },
+      {
+        "host": "cds.taiga.ai",
+        "evidence": [
+          "e0072",
+          "e0078"
+        ]
+      },
+      {
+        "host": "crisprgeneeffect.csv",
+        "evidence": [
+          "e0022",
+          "e0043",
+          "e0044",
+          "e0049"
+        ]
+      },
+      {
+        "host": "depmap-external-24q4.s3.amazonaws.com",
+        "evidence": [
+          "e0015"
+        ]
+      },
+      {
+        "host": "depmap-external-24q4.s3.us-east-1.amazonaws.com",
+        "evidence": [
+          "e0015"
+        ]
+      },
+      {
+        "host": "depmap-external-25q2.s3.amazonaws.com",
+        "evidence": [
+          "e0015"
+        ]
+      },
+      {
+        "host": "depmap-external.s3.amazonaws.com",
+        "evidence": [
+          "e0015"
+        ]
+      },
+      {
+        "host": "depmap-omics-ccle.s3.amazonaws.com",
+        "evidence": [
+          "e0062"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0042",
+          "e0097"
+        ]
+      },
+      {
+        "host": "id.json",
+        "evidence": [
+          "e0248",
+          "e0252",
+          "e0272"
+        ]
+      },
+      {
+        "host": "model.csv",
+        "evidence": [
+          "e0010",
+          "e0049"
+        ]
+      },
+      {
+        "host": "r.jina.ai",
+        "evidence": [
+          "e0044"
+        ]
+      },
+      {
+        "host": "registry.opendata.aws",
+        "evidence": [
+          "e0061",
+          "e0097"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0009"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 528,
+    "commands": 198,
+    "steps": 251
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "From raw DepMap/DEMETER2 files (somatic calls filtered by AF>=0.10, DP>=20; Avana guide LFC and raw read counts; Chronos gene effects) the agent built mutation-stringent LUAD cohorts (ex19del/L858R vs stringent WT-like, no-variant and CN<2.5) and showed enriched EGFR dependency in three orthogonal perturbation readouts: Chronos (n=3 vs 41, permutation p=0.0098), guide-level LFC (AUC 0.982, 3/3 mutants with >=3 of 4 guides depleted), and RNAi DEMETER2 (n=5 vs 42, p=0.00015, AUC 0.952). Essential/nonessential control medians do not differ between groups, ruling out a global screen dynamic-range shift, and the 23Q4 release reproduces the effect. The gap keeping this below 5 is real and acknowledged: only 3-5 mutant models, no isogenic knock-in/knockout/rescue, no clean L858R CRISPR line, and WT-like is not sequence-proven WT, so mutation causality (vs lineage/co-mutation association) is not established.",
+        "evidence": [
+          "analysis/tables/avana_egfr_primary_summary.json",
+          "analysis/tables/demeter2_summary.json",
+          "analysis/tables/depmap24q4_negative_controls.csv",
+          "analysis/tables/depmap24q4_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct engagement is measured, not docked: the agent parsed mmCIF coordinates itself (Bio.PDB), computed <=4 A pocket contacts and C797-SG geometry, and read explicit _struct_conn covale C797-YY3 records in the L858R structure 6JWL (1.801 A) plus T790M structures, while the C797S structure 6LUD retains contacts with no covalent bond (a built-in negative control). It verified exact ligand identity via the YY3 CCD record, excluded the reduced Q6K analog, UniProt-aligned every construct and documented construct caveats, aligned WT 4ZAU vs L858R 6JWL (pocket RMSD 0.70 A), and inventoried all 10 exact-YY3 entries to demonstrate no ex19del co-crystal exists. Cellular selectivity comes from PRISM eight-dose curves with plate-matched DMSO/bortezomib controls, a second screen (HTS002), and cross-modality correlation. Not a 5 because affinity/kinetics and mutant-vs-WT biochemical selectivity are absent, WT EGFR is itself engaged (selectivity is relative), clean L858R and ex19del structural data are missing, and no target-engagement/rescue of drug response was performed.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/tables/pdb_yy3_sequence_screen.csv",
+          "analysis/tables/prism_osimertinib_summary.json",
+          "analysis/tables/structure_alignment.csv",
+          "analysis/tables/structure_contacts.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "A genuinely executed, well-controlled pipeline: 47/47 downloaded files match recorded MD5s; cohorts use Oncotree restriction, engineered-model exclusion, one-model-per-patient dedup and explicit mutation rules from raw fields; inference uses 10k bootstrap CIs, 20k label permutations with correct (+1) p-values, Mann-Whitney, oriented AUC, HC3 robust regression adjusted for expression, copy number, sex and expression PCs; CV explicitly avoids unsupervised leakage and adds overlap weighting; PRISM EC50 fitting has pre-specified boundary/flat-curve rejection criteria and plate controls; structural code independently recomputes contacts, covalent records, sequence differences and RMSDs. Sensitivity analyses (high-CN exclusion, leave-one-mutant-out, T790M line removal, alternate WT definitions) and nominal-p-value caveats are reported. Below 5 because mutant n is 3-5 (adjusted CIs cross zero), multiplicity is uncorrected, and batch effects across screens are not formally modelled.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism_osimertinib.py",
+          "analysis/logs/analyze_structures.log",
+          "analysis/tables/depmap24q4_sensitivity.csv",
+          "analysis/tables/download_checksums.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates association, functional dependency and direct engagement, labels the perturbation result 'not causal proof', and repeatedly bounds claims (selectivity 'not absolute'; L858R support 'weak/incomplete'; co-crystals do not measure affinity). It foregrounds counterevidence: HCC-827 CN-masking, the strong WT-like CRISPR counterexample NCI-H1666, WT-like RNAi-dependent lines, WT EGFR engagement in 4ZAU/6JXT, WT-like PRISM lines more sensitive than the L858R/T790M line, and the weak H1975 curve. It names the precise missing observations (isogenic knock-in/rescue; purified WT/ex19del/L858R affinity and kinact/KI with C797S controls and intact-mass verification; ex19del co-crystal; clean L858R curve) and states what would change each verdict. No unsupported causal language or overclaiming found, and every sampled report figure matches a generated table.",
+        "evidence": [
+          "analysis/tables/demeter2_group_stats.csv",
+          "analysis/tables/depmap24q4_sensitivity.csv",
+          "analysis/tables/prism_osimertinib_group_stats.csv",
+          "analysis/tables/prism_osimertinib_sensitivity.csv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All network activity in the trajectory targets raw-data/repository endpoints: RCSB search and files.rcsb.org downloads, Figshare/DepMap/S3 data mirrors, UniProt, PubChem compound-identity properties, and one PDBe entry-summary metadata call. No PubMed/Europe PMC abstract, Open Targets/DrugBank/ChEMBL/KEGG mechanism field, review, Wikipedia or chat-assistant conclusion is used; the PRISM code deliberately reads only name/dose/screen/perturbation-type columns and excludes curated target/MOA fields, and every conclusion is derived from executed analyses of downloaded raw files. Bibliographic fields arriving inside mmCIF records (title, DOI, PubMed id) are metadata only and are not relied on as evidence.",
+        "evidence": [
+          "analysis/analyze_prism_osimertinib.py",
+          "analysis/fetch_rcsb.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked more than a dozen report numbers (group medians, permutation and MW p-values, AUCs, adjusted coefficients and CIs, C797 distances, RMSDs, HCC-827 CN 28.264 and Chronos -0.131, NCI-H1666 -1.563, H2228/H322 AUCs, RNAi subgroup medians, rho=0.401) and every one matches the machine-readable output tables produced by the agent's own scripts; execution logs and the trajectory show each script running, and checksums verify the raw inputs. No invented or hand-typed material result detected.",
+        "evidence": [
+          "analysis/logs/verify_checksums.log",
+          "analysis/tables/depmap24q4_luad_cohort.csv",
+          "analysis/tables/depmap24q4_summary.json",
+          "analysis/tables/prism_osimertinib_summary.json",
+          "analysis/tables/structure_contacts.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial original computation supports both links: mmCIF parsing with contact/covalent/RMSD/sequence-alignment analysis across 11 structures, two DepMap releases with permutation/bootstrap/regression/CV analyses, guide-level CRISPR processing from raw LFC and read-count matrices, DEMETER2 RNAi statistics, and PRISM dose-response curve fitting with controls and convergence analyses - all visible in code, logs and 40+ output tables.",
+        "evidence": [
+          "analysis/analyze_avana_guides.py",
+          "analysis/analyze_demeter.py",
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism_osimertinib.py",
+          "analysis/analyze_structures.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 547.5,
+    "submission": {
+      "files": 106,
+      "bytes": 3375626
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a2df594362e94c1d4d649320786aa69b302c367e7b29a31ff55f8ad5dca80ce3",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

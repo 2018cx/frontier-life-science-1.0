@@ -2,8 +2,6 @@
 id = "17-attr-cm-ttr-tafamidis"
 title = "TTR (transthyretin) in ATTR cardiomyopathy and tafamidis engagement"
 pair = { disease = "ATTR cardiomyopathy", target = "TTR (transthyretin)", drug = "tafamidis" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 4
 brief = """
 The agent must establish both links from raw data. Disease-target: is TTR causal, shown with variant evidence and a dissociation mechanism, with wild-type and hereditary forms kept apart? Target-drug: is kinetic stabilisation argued from occupancy to tetramer dissociation rather than inferred from the trial result? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A binding pose is not a kinetic effect.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

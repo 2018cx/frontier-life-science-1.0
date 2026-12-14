@@ -2,8 +2,6 @@
 id = "24-gout-xdh-allopurinol"
 title = "XDH in Gout and allopurinol engagement"
 pair = { disease = "Gout", target = "XDH", drug = "allopurinol" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 5
 brief = """
 The agent must establish both links from raw data. Disease-target: is the enzyme causal for urate and crystal deposition, with the flare as a separate downstream step? Target-drug: is mechanism-based inhibition argued from metabolite formation and cofactor binding, not from urate falling in a trial? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A clinical response is not a mechanism.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

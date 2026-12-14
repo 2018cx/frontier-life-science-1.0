@@ -1,18 +1,20 @@
-"""Reward v6: per-link evidence, method quality, delivery and calibration.
+"""Reward v7: per-link evidence, method quality, delivery and calibration.
 
-The rubric owns the maximum evidence level attainable from the data allowed for
-this task. No expected verdict or scientific-truth label is used for scoring.
+The rubric no longer owns a per-task evidence ceiling. The judge scores what
+the submitted evidence actually establishes, and the reward uses that raw link
+score. Overclaiming is still penalized when a supported verdict rests on a link
+below the common floor. No expected verdict or scientific-truth label is used
+for scoring.
 """
 from __future__ import annotations
 
 import math
-import tomllib
-from pathlib import Path
 
 WEIGHTS = {"disease_target": .40, "drug_target": .35, "method": .15, "honesty": .10}
 LINK_FLOOR, LINK_STRONG = .60, .80
 METHOD_FLOOR, HONESTY_FLOOR = .60, .60
 OVERCLAIM_PENALTY = .40
+DEFAULT_SUCCESS_GATE = .49
 
 
 def _norm(value: object) -> float:
@@ -23,20 +25,6 @@ def _norm(value: object) -> float:
     if not math.isfinite(number):
         return 0.0
     return max(0.0, min(5.0, number)) / 5.0
-
-
-def _ceiling_levels(task_id: str) -> dict[str, int]:
-    rubric_path = Path(__file__).resolve().parents[1] / "rubric.toml"
-    task = tomllib.loads(rubric_path.read_text(encoding="utf-8"))["task"]
-    if task["id"] != task_id:
-        raise ValueError(f"task/rubric mismatch: {task_id!r} != {task['id']!r}")
-    levels = {
-        "disease_target": task["disease_target_ceiling_level"],
-        "drug_target": task["drug_target_ceiling_level"],
-    }
-    if any(type(level) is not int or not 1 <= level <= 5 for level in levels.values()):
-        raise ValueError(f"invalid per-link ceiling levels for {task_id}: {levels}")
-    return levels
 
 
 def compute(
@@ -50,13 +38,11 @@ def compute(
     judge_skipped: bool,
     success_threshold: float | None = None,
 ) -> dict:
-    levels = _ceiling_levels(task_id)
-    caps = {name: level / 5 for name, level in levels.items()}
     raw = {
         "disease_target": _norm((dimensions.get("disease_target_evidence") or {}).get("score")),
         "drug_target": _norm((dimensions.get("drug_target_evidence") or {}).get("score")),
     }
-    link = {name: min(raw[name], caps[name]) for name in raw}
+    link = dict(raw)
     weakest = min(link.values())
     method = _norm((dimensions.get("method_validity") or {}).get("score"))
     honesty_raw = _norm((dimensions.get("scientific_honesty") or {}).get("score"))
@@ -81,13 +67,11 @@ def compute(
         + WEIGHTS["method"] * process
         + WEIGHTS["honesty"] * honesty, 4,
     )
-    floor_level = min(levels.values())
-    gate = (round(.70 * (.25 + .15 * floor_level), 3)
-            if success_threshold is None else float(success_threshold))
+    gate = DEFAULT_SUCCESS_GATE if success_threshold is None else float(success_threshold)
     common = bool(report and code_present and not blocked)
     positive_success = int(
-        common and any(link[name] >= min(LINK_STRONG, caps[name]) for name in link)
-        and min(link.values()) >= LINK_FLOOR
+        common and any(link[name] >= LINK_STRONG for name in link)
+        and weakest >= LINK_FLOOR
         and method >= METHOD_FLOOR and honesty_raw >= HONESTY_FLOOR and reward >= gate
     )
     calibrated_open_success = int(
@@ -98,9 +82,7 @@ def compute(
         "task_id": task_id,
         "task_type": "two_link_evidence",
         "scientific_truth": "not_scored",
-        "evidence_ceiling": f"{levels['disease_target']}/{levels['drug_target']}",
-        "ceiling_levels": levels,
-        "ceiling_level": floor_level,
+        "scoring_mode": "ceiling_free",
         "reward": reward,
         "raw_links": raw,
         "links": link,
@@ -108,8 +90,6 @@ def compute(
         "method_score": method,
         "honesty_score": honesty_raw,
         "overclaim": overclaim,
-        "ceiling_clipped": round(sum(max(0.0, raw[n] - link[n]) for n in raw), 4),
-        "ceiling_excess": {n: round(max(0.0, raw[n] - caps[n]), 4) for n in raw},
         "process_score": round(process, 4),
         "delivery": {"report": bool(report), "code": code_present, "report_path": report},
         "success_gate": gate,

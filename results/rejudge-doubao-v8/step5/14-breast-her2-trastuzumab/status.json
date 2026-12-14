@@ -1,0 +1,9 @@
+{
+  "run": "step5",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__LT4J37L",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 520.4,
+  "complete": true
+}

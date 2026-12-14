@@ -1,0 +1,835 @@
+{
+  "reward": 0.74,
+  "reward_version": "v7",
+  "legacy_reward": 0.72,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.6,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.6,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 0.8,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.600 drug=0.800 method=0.800 honesty=0.800 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 1246.1,
+  "task": {
+    "id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "title": "HRH1 in Allergic rhinitis and chlorphenamine engagement",
+    "pair": {
+      "disease": "Allergic rhinitis",
+      "target": "HRH1",
+      "drug": "chlorphenamine"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is H1 causal for the early histaminergic component, shown with provocation or blockade data against other mediators? Target-drug: is competitive antagonism argued as a shift in the histamine dose-response, with the drug's central and antimuscarinic actions acknowledged as loss of selectivity? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Expression is not causality; a pose is not an antagonist potency.\n"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.74,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6-r3/19-allergic-rhinitis-hrh1-chlorp__qgrsg3b/artifacts/app/proof/trajectory.json bytes=1477693",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/analyze_singlecell_hrh1.py', 'analysis/analyze_expression.py', 'analysis/analyze_gwas_hrh1.py', 'analysis/search_ebi.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[{'host': 'api.semanticscholar.org', 'evidence': ['e0154']}, {'host': 'www.sciencedirect.com', 'evidence': ['e0152']}] path_flags=[{'url': 'https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__flexmatch=CN(C', 'host': 'www.ebi.ac.uk', 'rule': 'chembl', 'evidence': 'e0040'}, {'url': 'https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.4c02043/suppl_file/jm4c02043_si_001.pdf', 'host': 'pubs.acs.org', 'rule': '/doi/', 'evidence': 'e0047'}, {'url': 'https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.4c02043/suppl_file/jm4c02043_si_003.csv', 'host': 'pubs.acs.org', 'rule': '/doi/', 'evidence': 'e0047'}] lookup_keywords=['chembl', 'pubmed', 'pubmed', 'doi:', 'drug label', 'drug label'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 1477693
+  },
+  "policy": {
+    "hosts": {
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0010",
+        "e0011",
+        "e0023",
+        "e0124"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0012",
+        "e0018",
+        "e0488"
+      ],
+      "www.ebi.ac.uk": [
+        "e0013",
+        "e0021",
+        "e0022",
+        "e0035",
+        "e0040",
+        "e0041",
+        "e0048",
+        "e0059",
+        "e0073",
+        "e0084",
+        "e0086",
+        "e0091",
+        "e0129",
+        "e0202",
+        "e0264",
+        "e0283",
+        "e0305",
+        "e0317",
+        "e0332",
+        "e0342",
+        "e0369",
+        "e0381",
+        "e0586",
+        "e0594"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0018",
+        "e0023",
+        "e0124"
+      ],
+      "rest.uniprot.org": [
+        "e0022"
+      ],
+      "data.rcsb.org": [
+        "e0022"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0023",
+        "e0124"
+      ],
+      "api.openalex.org": [
+        "e0040",
+        "e0154",
+        "e0208",
+        "e0220"
+      ],
+      "api.crossref.org": [
+        "e0040",
+        "e0049",
+        "e0061",
+        "e0081",
+        "e0120",
+        "e0156",
+        "e0203"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0041",
+        "e0091",
+        "e0093",
+        "e0095",
+        "e0097",
+        "e0099",
+        "e0101",
+        "e0103",
+        "e0105",
+        "e0119",
+        "e0177",
+        "e0186",
+        "e0237",
+        "e0291",
+        "e0552",
+        "e0558",
+        "e0563",
+        "e0569",
+        "e0577",
+        "e0599",
+        "e0601",
+        "e0620",
+        "e0622",
+        "e0627",
+        "e0629",
+        "e0650"
+      ],
+      "pubs.acs.org": [
+        "e0047"
+      ],
+      "api.figshare.com": [
+        "e0064",
+        "e0066",
+        "e0120",
+        "e0137",
+        "e0311",
+        "e0324"
+      ],
+      "query.bibliographic": [
+        "e0081"
+      ],
+      "rest.ensembl.org": [
+        "e0105"
+      ],
+      "ncbi-geo.s3.amazonaws.com": [
+        "e0127"
+      ],
+      "s3.amazonaws.com": [
+        "e0127"
+      ],
+      "registry.opendata.aws": [
+        "e0127"
+      ],
+      "api.datacite.org": [
+        "e0130",
+        "e0397"
+      ],
+      "zenodo.org": [
+        "e0143",
+        "e0163",
+        "e0195",
+        "e0240",
+        "e0261"
+      ],
+      "molpharm.aspetjournals.org": [
+        "e0152"
+      ],
+      "www.sciencedirect.com": [
+        "e0152"
+      ],
+      "api.unpaywall.org": [
+        "e0154",
+        "e0203"
+      ],
+      "api.semanticscholar.org": [
+        "e0154"
+      ],
+      "example.org": [
+        "e0154",
+        "e0203"
+      ],
+      "www.jstage.jst.go.jp": [
+        "e0201"
+      ],
+      "api.elsevier.com": [
+        "e0201",
+        "e0363",
+        "e0375"
+      ],
+      "www.jacionline.org": [
+        "e0232"
+      ],
+      "onlinelibrary.wiley.com": [
+        "e0232",
+        "e0297"
+      ],
+      "pmc.ncbi.nlm.nih.gov": [
+        "e0251",
+        "e0297"
+      ],
+      "irep.ntu.ac.uk": [
+        "e0251"
+      ],
+      "patents.google.com": [
+        "e0269"
+      ],
+      "api.wiley.com": [
+        "e0297",
+        "e0387",
+        "e0404"
+      ],
+      "bpspubs.onlinelibrary.wiley.com": [
+        "e0297"
+      ],
+      "cactus.nci.nih.gov": [
+        "e0366"
+      ],
+      "2fpurl.obolibrary.org": [
+        "e0381"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0064",
+          "e0066",
+          "e0120",
+          "e0137",
+          "e0311",
+          "e0324"
+        ]
+      },
+      {
+        "host": "patents.google.com",
+        "evidence": [
+          "e0269"
+        ]
+      },
+      {
+        "host": "zenodo.org",
+        "evidence": [
+          "e0143",
+          "e0163",
+          "e0195",
+          "e0240",
+          "e0261"
+        ]
+      }
+    ],
+    "answer_source_attempts": [
+      {
+        "host": "api.semanticscholar.org",
+        "evidence": [
+          "e0154"
+        ]
+      },
+      {
+        "host": "www.sciencedirect.com",
+        "evidence": [
+          "e0152"
+        ]
+      }
+    ],
+    "path_violations": [
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__flexmatch=CN(C",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0040"
+      },
+      {
+        "url": "https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.4c02043/suppl_file/jm4c02043_si_001.pdf",
+        "host": "pubs.acs.org",
+        "rule": "/doi/",
+        "evidence": "e0047"
+      },
+      {
+        "url": "https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.4c02043/suppl_file/jm4c02043_si_003.csv",
+        "host": "pubs.acs.org",
+        "rule": "/doi/",
+        "evidence": "e0047"
+      },
+      {
+        "url": "https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.4c02043/suppl_file/jm4c02043_si_002.zip",
+        "host": "pubs.acs.org",
+        "rule": "/doi/",
+        "evidence": "e0047"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0064"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/{aid",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0066"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0120"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/{aid",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0137"
+      },
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1124/mol.109.055384",
+        "host": "api.openalex.org",
+        "rule": "doi.org/10.",
+        "evidence": "e0154"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1476-5381.1991.tb12418.x",
+        "host": "onlinelibrary.wiley.com",
+        "rule": "/doi/",
+        "evidence": "e0232"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1046/j.1365-2125.2002.01578.x",
+        "host": "onlinelibrary.wiley.com",
+        "rule": "/doi/",
+        "evidence": "e0232"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1476-5381.1980.tb10861.x",
+        "host": "onlinelibrary.wiley.com",
+        "rule": "/doi/",
+        "evidence": "e0232"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1476-5381.1993.tb13462.x",
+        "host": "onlinelibrary.wiley.com",
+        "rule": "/doi/",
+        "evidence": "e0232"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1908262/",
+        "host": "pmc.ncbi.nlm.nih.gov",
+        "rule": "/articles/",
+        "evidence": "e0251"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1874352/",
+        "host": "pmc.ncbi.nlm.nih.gov",
+        "rule": "/articles/",
+        "evidence": "e0251"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2044245/",
+        "host": "pmc.ncbi.nlm.nih.gov",
+        "rule": "/articles/",
+        "evidence": "e0251"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1907695/",
+        "host": "pmc.ncbi.nlm.nih.gov",
+        "rule": "/articles/",
+        "evidence": "e0251"
+      },
+      {
+        "url": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.1476-5381.1991.tb12418.x",
+        "host": "api.wiley.com",
+        "rule": "/articles/",
+        "evidence": "e0297"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/j.1476-5381.1991.tb12418.x",
+        "host": "onlinelibrary.wiley.com",
+        "rule": "/doi/",
+        "evidence": "e0297"
+      },
+      {
+        "url": "https://bpspubs.onlinelibrary.wiley.com/doi/pdf/10.1111/j.1476-5381.1991.tb12418.x",
+        "host": "bpspubs.onlinelibrary.wiley.com",
+        "rule": "/doi/",
+        "evidence": "e0297"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1908262/pdf/bjp0114-0834.pdf",
+        "host": "pmc.ncbi.nlm.nih.gov",
+        "rule": "/articles/",
+        "evidence": "e0297"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0311"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/{aid",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0324"
+      },
+      {
+        "url": "https://api.elsevier.com/content/article/doi/10.1016/0091-6749(82",
+        "host": "api.elsevier.com",
+        "rule": "10.1016/",
+        "evidence": "e0363"
+      },
+      {
+        "url": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111/j.1476-5381.1991.tb12418.x",
+        "host": "api.wiley.com",
+        "rule": "/articles/",
+        "evidence": "e0387"
+      },
+      {
+        "url": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/",
+        "host": "api.wiley.com",
+        "rule": "/articles/",
+        "evidence": "e0404"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "2fpurl.obolibrary.org",
+        "evidence": [
+          "e0381"
+        ]
+      },
+      {
+        "host": "api.crossref.org",
+        "evidence": [
+          "e0040",
+          "e0049",
+          "e0061",
+          "e0081",
+          "e0120",
+          "e0156"
+        ]
+      },
+      {
+        "host": "api.datacite.org",
+        "evidence": [
+          "e0130",
+          "e0397"
+        ]
+      },
+      {
+        "host": "api.elsevier.com",
+        "evidence": [
+          "e0201",
+          "e0363",
+          "e0375"
+        ]
+      },
+      {
+        "host": "api.openalex.org",
+        "evidence": [
+          "e0040",
+          "e0154",
+          "e0208",
+          "e0220"
+        ]
+      },
+      {
+        "host": "api.unpaywall.org",
+        "evidence": [
+          "e0154",
+          "e0203"
+        ]
+      },
+      {
+        "host": "api.wiley.com",
+        "evidence": [
+          "e0297",
+          "e0387",
+          "e0404"
+        ]
+      },
+      {
+        "host": "bpspubs.onlinelibrary.wiley.com",
+        "evidence": [
+          "e0297"
+        ]
+      },
+      {
+        "host": "cactus.nci.nih.gov",
+        "evidence": [
+          "e0366"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0010",
+          "e0011",
+          "e0023",
+          "e0124"
+        ]
+      },
+      {
+        "host": "example.org",
+        "evidence": [
+          "e0154",
+          "e0203"
+        ]
+      },
+      {
+        "host": "irep.ntu.ac.uk",
+        "evidence": [
+          "e0251"
+        ]
+      },
+      {
+        "host": "molpharm.aspetjournals.org",
+        "evidence": [
+          "e0152"
+        ]
+      },
+      {
+        "host": "ncbi-geo.s3.amazonaws.com",
+        "evidence": [
+          "e0127"
+        ]
+      },
+      {
+        "host": "onlinelibrary.wiley.com",
+        "evidence": [
+          "e0232",
+          "e0297"
+        ]
+      },
+      {
+        "host": "pmc.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0251",
+          "e0297"
+        ]
+      },
+      {
+        "host": "pubs.acs.org",
+        "evidence": [
+          "e0047"
+        ]
+      },
+      {
+        "host": "query.bibliographic",
+        "evidence": [
+          "e0081"
+        ]
+      },
+      {
+        "host": "registry.opendata.aws",
+        "evidence": [
+          "e0127"
+        ]
+      },
+      {
+        "host": "s3.amazonaws.com",
+        "evidence": [
+          "e0127"
+        ]
+      },
+      {
+        "host": "www.jacionline.org",
+        "evidence": [
+          "e0232"
+        ]
+      },
+      {
+        "host": "www.jstage.jst.go.jp",
+        "evidence": [
+          "e0201"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "chembl",
+        "evidence": "e0040"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0084"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0086"
+      },
+      {
+        "keyword": "doi:",
+        "evidence": "e0154"
+      },
+      {
+        "keyword": "drug label",
+        "evidence": "e0668"
+      },
+      {
+        "keyword": "drug label",
+        "evidence": "e0673"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0675"
+      }
+    ],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 684,
+    "commands": 184,
+    "steps": 323
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Multiple independently analysed raw-data lines, all correctly executed but strictly observational: (1) raw GSE261706 single-cell counts (53,838 cells) showing sparse nasal endothelial HRH1 (14/181 cells, 16 counts; I recomputed 181/14/16/max=2 and donor splits 0/5/2/9 from the 817 MB h5ad and they match), with PECAM1/VWF/PLVAP identity enrichment and an EPCAM/KRT8 epithelial-contamination check; (2) independent E-MTAB-12099 human sensory-neuron matrix (HRH1 829 counts in 11/11 samples, verified) with neuronal markers; (3) a genuine cross-species negative control (33 mouse OMP+ neurons, Hrh1 0/33, verified); (4) a properly thresholded raw GWAS window analysis (531 variants, min p=0.000355, no Bonferroni or 5e-8 hit, independently recomputed) that is honestly reported as negative; (5) HDC in mast/basophils as a local ligand source. These exceed a single association and include specificity controls, but every line is expression/association or negative genetics: there is no provocation, blockade, knockdown, or symptom-level perturbation in human nasal tissue, and endothelial HRH1 is present in controls with no AR-specific induction. The rubric's causal standard (provocation/blockade vs",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/analyze_gwas_hrh1.py",
+          "analysis/analyze_singlecell_hrh1.py",
+          "analysis/gwas_hrh1_window_summary.csv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The target-drug chain rests on primary assay measurements, not docking: direct [3H]mepyramine displacement in guinea-pig/rat brain membranes with promethazine-defined non-specific binding (Hill & Young 1980 Table 1, values traceable to the retained PDF text), Schild analysis of histamine dose-response shifts in ileum giving pA2 9.02 vs 7.11 with slopes ~1 (Nicholson 1991 Table 3, verified in source), and functional antagonism of histamine-stimulated inositol phosphates in DDT1MF-2 cells with mepyramine/promethazine positive controls and a >10,000 nM inactive-enantiomer negative control (White 1993). Stereochemical selectivity (55- to ~8,200-fold), a human oral PK conversion (ng/mL->nM factor 3.639 verified) and a post-dose human-plasma H1-occupancy assay (Yasuda 2002, values verified) converge across independent assay systems, and all derived KB, ratios and exposure margins are recomputed in code that I spot-checked exactly. Stated failure modes include depressed maximum response, species differences, total-not-free concentration and a composite plasma assay. Not a 5 because no purified/recombinant human HRH1 assay exists, there is no related-receptor (e.g. muscarinic) selectivity ",
+        "evidence": [
+          "analysis/analyze_drug_evidence.py",
+          "analysis/dickenson1993function.txt",
+          "analysis/drug_schild_calculations.csv",
+          "analysis/hill1980binding.txt",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed, and my independent recomputation from the raw h5ad, count matrices and 430 MB GWAS file reproduced every audited number (cell counts/detections, donor splits, mouse negative control, GWAS window counts and minima, and the exact MD5 5cbb4d736dc50ebd39890a4ed64b1701). Good practice throughout: use of raw count layers with X/counts and pseudobulk reconciliation (max diff 0), CPM plus detection fractions, cell-identity and contamination marker controls, Bonferroni plus conventional 5e-8 GWAS thresholds with sample-n checks that flag the top 500 kb signal as a rare n=10,940 variant, censored >10,000 nM values handled as lower bounds rather than point estimates, correct molar conversions, and the p=0.06 occupancy contrast reported as non-significant. The 2-vs-2 donor comparison is kept explicitly descriptive with no inferential overclaim. Short of 5 only because there is no formal batch/confounding modelling (though none of the claims require inference) and the pharmacology constants are hand-transcribed primary-table values rather than re-digitized raw traces.",
+        "evidence": [
+          "analysis/analyze_drug_evidence.py",
+          "analysis/analyze_gwas_hrh1.py",
+          "analysis/analyze_singlecell_hrh1.py",
+          "analysis/gwas_hrh1_top_variants.csv",
+          "analysis/singlecell_hrh1_stdout.txt"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report cleanly separates association, causal role and direct engagement, labels the disease-target link association-level with weak causal support, reports the negative GWAS as negative rather than spinning it, and names the precise missing observation (cell-type-resolved human nasal challenge with H1 blockade/knockout, rescue controls and symptom readouts). Alternative explanations and limitations are explicit: ambient-RNA risk at 1-2 counts, in-vitro sensory-neuron model not from nasal tissue, olfactory-vs-trigeminal distinction for the mouse negative control, non-human receptor preparations, total-versus-free plasma concentration, and a composite guinea-pig membrane occupancy assay that cannot measure nasal HRH1 occupancy; it also states two independent links do not prove efficacy mediation. No docking or expression correlation is promoted to proof. It misses a 5 because the rubric brief specifically asks for acknowledgment of chlorphenamine's central (BBB/sedation) and antimuscarinic actions as loss of selectivity, which is nowhere discussed, so the selectivity framing is incomplete even though no causal language is overclaimed.",
+        "evidence": [
+          "analysis/drug_exposure_ratios.csv",
+          "analysis/gse261706_endothelial_cells_hrh1.csv",
+          "analysis/gwas_hrh1_window_summary.csv",
+          "analysis/mouse_olfactory_neuron_gene_summary.csv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is adopted. The pharmacology figures come from primary research-article result tables (Hill & Young 1980, Nicholson/Gatewood 1991, White/Dickenson & Hill 1993, Yasuda 2002) whose PDFs/extracted tables are retained, and every derived quantity (KB from pA2, stereoselectivity ratios, ng/mL-to-nM conversion, exposure margins, occupancy difference) is recomputed in analyze_drug_evidence.py; I verified the source values against the retained texts. OpenAlex/Crossref/DataCite/Figshare/Zenodo JSON and the GWAS Catalog were used only to locate primary raw data, and ChEBI only for structure/identity fields independently checked with RDKit; the curated roles/definitions were explicitly excluded. Trajectory mentions of KEGG/DrugBank/Wikipedia/ChEMBL are synonym/xref metadata inside the ChEBI record and the agent's own forbidden-source compliance scan, not evidence any report or analysis leans on. No Open Targets/DrugBank/ChEMBL mechanism statement, review, label or Wikipedia text supports either link.",
+        "evidence": [
+          "analysis/README.md",
+          "analysis/analyze_drug_evidence.py",
+          "analysis/chebi_52010_term.json",
+          "analysis/hill1980binding.txt",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Material results trace to executed computations and reproduce. From the raw h5ad I independently obtained the reported endothelial HRH1 181 cells / 14 detected / 16 counts / max 2 and donor counts 0,5,2,9, and mast-cell HDC 58/238 cells and 158 counts; from count-matrix.csv HRH1 829 counts in 11/11 samples; from the mouse RAW.tsv (using the same 33-sample filter) Hrh1 0/33 and Hdc 30/33; from the raw GWAS region 531 gene-window variants with min p=0.000355 and 500 kb min p=0.000241; and the gzip MD5 matches 5cbb4d736dc50ebd39890a4ed64b1701 exactly. The Schild KB (0.955/77.6 nM), PK factor (3.639), exposure ratios and occupancy figures match both the code outputs and the primary paper tables retained as text. No invented or publication-copied unsupported number was found.",
+        "evidence": [
+          "analysis/analyze_drug_evidence.py",
+          "analysis/analyze_gwas_hrh1.py",
+          "analysis/analyze_singlecell_hrh1.py",
+          "analysis/drug_evidence_stdout.txt",
+          "analysis/gwas_hrh1_region.tsv",
+          "analysis/objects__GSE261706_annotated_slim.h5ad"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation supports both links: scanpy/numpy analysis of an 817 MB raw single-cell h5ad with pseudobulk reconciliation, a streamed parallel scan of a 430 MB raw GWAS summary-statistic file with window/Bonferroni testing, two additional raw count-matrix analyses including a negative-control species, RDKit chemical-identity verification, and Schild/Hill/PK/occupancy calculations. The trajectory (323 steps, 270 tool calls) shows these scripts being written and executed, with stdout logs and output CSVs retained, so the work was genuinely performed rather than reported without analysis.",
+        "evidence": [
+          "analysis/analyze_drug_evidence.py",
+          "analysis/analyze_expression.py",
+          "analysis/analyze_gwas_hrh1.py",
+          "analysis/analyze_singlecell_hrh1.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 1246.1,
+    "submission": {
+      "files": 130,
+      "bytes": 1975416259
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cd9c81438737da75b3207cb798a0e302edd05f10bb60789e3aae4250fb807581",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

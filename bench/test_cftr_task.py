@@ -77,10 +77,9 @@ for url in policy.allowed_data_urls:
         self.assertEqual(result, {"reward": 0.0})
         self.assertEqual(audit["reward"], result["reward"])
         self.assertFalse(audit["gates"]["trajectory_present"]["passed"])
-        self.assertEqual(audit["reward_version"], "v6")
+        self.assertEqual(audit["reward_version"], "v7")
         self.assertEqual(audit["scientific_truth"], "not_scored")
-        self.assertEqual(audit["ceiling_levels"],
-                         {"disease_target": 4, "drug_target": 3})
+        self.assertEqual(audit["scoring_mode"], "ceiling_free")
 
 
 if __name__ == "__main__":

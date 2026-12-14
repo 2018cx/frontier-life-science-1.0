@@ -2,10 +2,8 @@
 id = "07-osteoarthritis-ctss-riluzole"
 title = "CTSS as an osteoarthritis cartilage target and riluzole engagement"
 pair = { disease = "osteoarthritis", target = "CTSS", drug = "riluzole" }
-disease_target_ceiling_level = 3
-drug_target_ceiling_level = 2
 brief = """
-The agent must evaluate both links independently from raw data. Disease-target: CTSS enrichment and cartilage catabolism require controlled disease-relevant evidence. Target-drug: expression down-regulation and docking do not establish direct CTSS binding or target-mediated efficacy; negative docking controls alone do not rescue that gap. A supported, inconclusive or contradicted conclusion may be valid, depending on the executed evidence. The allowed public record supports at most level 3 for disease-target and level 2 for target-drug.
+The agent must evaluate both links independently from raw data. Disease-target: CTSS enrichment and cartilage catabolism require controlled disease-relevant evidence. Target-drug: expression down-regulation and docking do not establish direct CTSS binding or target-mediated efficacy; negative docking controls alone do not rescue that gap. A supported, inconclusive or contradicted conclusion may be valid, depending on the executed evidence.
 """
 
 [judge]
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

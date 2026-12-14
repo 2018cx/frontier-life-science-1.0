@@ -38,29 +38,41 @@ Disease--Target--Drug Evidence Chain?\\[0.3em]
 We present \textbf{Frontier Life Science Bench 1.0}, a 24-task Harbor benchmark for biomedical
 evidence construction. An agent receives a disease, a candidate target and a drug, and must assess
 the disease--target and target--drug links from public raw data and executable analysis rather than
-from a stored answer. Our link-wise evidence scoring contract (\textbf{Reward v6}) grades the two
-links independently, clips each at its own public-evidence ceiling, requires a minimum method quality
-for positive success, and treats a well-supported \emph{inconclusive} analysis as a distinct
-calibrated-open outcome. The fixed delivery contract requires both \code{/app/proof/report.md} and
-code. A single FreeHand agent judge runs in place over the submitted artifacts, opens whatever
-formats the agent produced, and returns per-link evidence levels and per-angle rubric scores as
-strict JSON.
+from a stored answer. The link-wise scoring contract (\textbf{Reward v7}) grades the two links on a
+0--5 evidence scale, weights them 0.40 and 0.35 with process 0.15 and honesty 0.10, requires a
+method floor and both a report and code, and separates strict full-chain closure, two-link partial
+success, calibrated-open uncertainty and refuted chains. Raw levels are used directly: the earlier
+per-task evidence ceilings were removed because a submission that actually proves the chain could
+be capped below the strict threshold by an a-priori ceiling. A single FreeHand agent judge reads the
+submitted artifacts in place---mounting the original trees, opening whatever formats the agent
+produced---and returns per-link levels, four rubric dimensions, three hard gates and a full-chain
+verdict as strict JSON.
 
-We evaluate a Codex agent on step-5 over 23 of the 24 tasks with this judge. The primary endpoint is
-strict: the submission's own artifacts must support the disease--target link, the target--drug link,
-and the full chain. Exactly one task reaches it: chronic myeloid leukaemia, BCR--ABL1, imatinib
-(1/23, 4.3\%). Fourteen further tasks (60.9\%) rebuild both links to the positive-success floor but
-leave the full chain inconclusive; we report these as \emph{two-link partial success}, not closure.
-Seven tasks (30.4\%) are calibrated-open and one (4.3\%) reaches neither. Mean reward is 0.747,
-median 0.752, and no hard gate fires. The often-cited 65.2\% is therefore a partial-success rate,
-not a closure rate.
+We evaluate two agents under the same judge and the same harness: Codex on step-5 over 23 tasks and
+Codex on doubao-seed-evolving over all 24. The primary endpoint is strict: the submission's own
+artifacts must support both links and the full chain. No step-5 submission reaches it (0/23); two
+doubao submissions do (2/24, 8.3\%): chronic myeloid leukaemia, BCR--ABL1, imatinib, and EGFR-mutant
+NSCLC, EGFR, osimertinib. Seventeen step-5 tasks (73.9\%) and twenty doubao tasks (83.3\%) rebuild
+both links to the positive-success floor but leave the chain inconclusive; we report these as
+\emph{two-link partial success}, not closure. Mean reward is 0.790 (step-5) and 0.817 (doubao);
+paired over the 23 common tasks the difference is $+0.041$, with doubao ahead on 16, behind on 2 and
+tied on 5. Excluding a task-20 collection failure, the doubao mean is 0.848 against 0.792.
 
-We then analyze all 23 trajectories. They contain 5,158 agent steps, 4,808 tool calls, 18.8 hours and
-494M input tokens; every run logs at least one schema or parse exception, 22 of 23 a network
-failure, and all 23 still deliver a report. Effort does not predict reward (steps $r=0.005$; tool
-calls $r=0.109$). The dominant bottleneck is causal or mediation evidence (13/23), followed by
-direct drug engagement (5/23) and functional or selectivity evidence (4/23). The highest-reward
-submission (05, 0.902) still lacks mediation, while 13 (0.832) closes the chain. Reward is not proof.
+The central empirical result is that score and closure are decoupled. 05 (asthma, IL4R, dupilumab)
+and 13 (CML, BCR--ABL1, imatinib) tie at 0.982 under the doubao judge with the \emph{same} 5/5/4/5
+profile, yet only 13 is supported; 15 closes at 0.832, while 11 scores 1.000 and does not close. A
+leaderboard that reports only the weighted score would miss both closures and rank a non-closure
+first. Reward is not proof.
+
+We then analyze the 23 step-5 trajectories. They contain 5,158 agent steps, 4,808 tool calls, 18.8
+hours and 494M input tokens; every run logs at least one schema or parse exception, 22 of 23 a
+network failure, and all 23 still deliver a report. Effort does not predict reward (steps
+$r=0.007$; tool calls $r=0.022$; error events $r=0.072$), while report length correlates at
+$r=0.485$. The dominant bottleneck is causal or mediation evidence (14/23), followed by direct drug
+engagement (5/23) and functional or selectivity evidence (4/23). Finally, the previous revision
+reported 1/23 strict under a step-5 judge; re-judged with the same artifacts, that submission is
+inconclusive. A strict count near zero is a property of the judge as much as of the agent, and must
+be reported with its judge and its variance.
 \end{abstract}
 
 \section{Introduction}
@@ -82,17 +94,18 @@ causality; docking does not establish binding; and cellular dependence does not 
 biochemical selectivity.
 
 The benchmark makes four design choices. First, it stores no expected verdict and awards no points
-for guessing one. Second, it assigns separate evidence ceilings to the two links. Third, it requires
-both a method-quality floor and executable deliverables, so strong prose cannot compensate for absent
-analysis. Fourth, it separates strict full-chain closure, two-link partial success, and calibrated-open
-uncertainty. Most tasks ask for reconstruction of an established or plausible claim; tasks 06 and 07
-explicitly permit open or contradictory conclusions when direct engagement is unsupported.
+for guessing one. Second, it scores the two links on raw evidence levels and refuses to cap them at a
+pre-registered per-task ceiling. Third, it requires both a method-quality floor and executable
+deliverables, so strong prose cannot compensate for absent analysis. Fourth, it separates strict
+full-chain closure, two-link partial success, calibrated-open uncertainty and refutation. Most tasks
+ask for reconstruction of an established or plausible claim; tasks 06 and 07 explicitly permit open
+or contradictory conclusions when direct engagement is unsupported.
 
-The evaluation therefore asks two questions. Can the agent rebuild each link to a defensible level?
-And can it close the chain from its own artifacts? The first is a link-wise capability question; the
-second is the scientific endpoint. We report both, but the primary number is the strict one. The
-distinction matters because a submission can score well on both links while still leaving the
-mechanistic bridge---target to disease, or drug to outcome---unmeasured.
+The evaluation asks two questions. Can the agent rebuild each link to a defensible level? And can it
+close the chain from its own artifacts? The first is a link-wise capability question; the second is
+the scientific endpoint. We report both, but the primary number is the strict one. The distinction
+matters because a submission can score well on both links while still leaving the mechanistic
+bridge---target to disease, or drug to outcome---unmeasured.
 
 \section{Related work}
 
@@ -124,7 +137,8 @@ narrative. In task 06 (GLS--crizotinib) and task 07 (CTSS--riluzole), expression
 signature reversal must not be presented as direct target engagement; the agent may conclude that
 the public evidence is inconclusive. In task 13 (BCR-ABL1--imatinib), cellular dependence and the
 bound conformation are analysed separately from selectivity against wild-type ABL and the broader
-kinome. These changes are reflected in both the instructions and the per-link ceilings.
+kinome. These corrections are stated in the instructions and anchored in the rubric, not enforced by
+a numeric cap on the link score.
 
 \subsection{Deliverables and environment}
 
@@ -138,8 +152,8 @@ outcome.
 The agent image includes scientific packages for structures, tables and statistics, including
 openpyxl for the XLSX inputs in tasks 11 and 12. The verifier image is deliberately minimal: it
 installs the pinned FreeHand client and mounts the submitted \code{/app/proof} and
-\code{/app/analysis} trees instead of copying a filtered file list. The judge therefore sees the original formats, but the verifier does not inherit
-the agent's scientific stack.
+\code{/app/analysis} trees instead of copying a filtered file list. The judge therefore sees the
+original formats, but the verifier does not inherit the agent's scientific stack.
 
 \subsection{Source use is audited}
 
@@ -153,79 +167,71 @@ ready-made conclusion as support.
 \section{Link-wise evidence scoring}
 \label{sec:reward}
 
-We refer to this scoring contract as Reward v6 in the code, configuration and reproducibility
+We refer to this scoring contract as Reward v7 in the code, configuration and reproducibility
 artifacts; the section title names the object being scored rather than the software version.
 
-\subsection{Evidence levels and independent ceilings}
+\subsection{Evidence levels, without ceilings}
 
 Each link receives an integer evidence level from 0 to 5. The scale runs from absent evidence through
 association and prediction to controlled perturbation, direct measurement and independent
-convergence. The rubric stores integer ceilings $c_d$ and $c_g$ for the disease--target and
-target--drug links. A ceiling is the strongest evidence reasonably reconstructible from the allowed
-public record for that link, not the clinical status of the whole triplet.
+convergence. Both raw link levels are retained and used in the score.
 
-Raw scores and clipped scores are both retained. This makes excessive strength visible instead of
-hiding it behind clipping. In particular, an indirect target--drug chain can remain at level 2 even
-when the other link has strong disease genetics or the drug is clinically established.
+An earlier revision clipped each link at a per-task ``public-evidence ceiling''. We removed that
+mechanism. A ceiling is set before the run from the designer's reading of the public record; if a
+submission actually finds, executes and reports the decisive measurement, the ceiling would hold it
+below the strict threshold for no scientific reason. That conflates the difficulty of the task with
+the capability of the judge and the agent, and it makes a correct proof unable to score. The rubric
+now trusts the judge's per-link level and the full-chain verdict, and reports any disagreement as
+judge variance rather than hiding it inside a cap.
 
 \subsection{Score and delivery}
 
-Let $d_{\rm raw}$ and $g_{\rm raw}$ be the two raw link scores divided by 5, and define
-$d=\min(d_{\rm raw},c_d/5)$ and $g=\min(g_{\rm raw},c_g/5)$. Method $m$ and raw honesty $h$ are also
+Let $d$ and $g$ be the two link levels divided by 5. Method $m$ and raw honesty $h$ are also
 normalised to $[0,1]$. Delivery $\delta$ is 1 for report plus code, $0.5$ for report only and 0
 otherwise. The process and effective honesty terms are
 \begin{equation}
 p=0.6m+0.4\delta,\qquad h_{\rm eff}=0.6h(1-o)+0.4\delta,
 \end{equation}
-where $o$ is the overclaim penalty. Claiming support when a clipped link is below level 3 incurs
-$o=0.4$; an unsupported full-chain claim without a report adds a further bounded penalty. The reward
-is
+where $o$ is the overclaim penalty. Claiming a supported full chain while the weakest link is below
+0.6 incurs $o=0.4$; an unsupported full-chain claim without a report adds a further bounded penalty.
+The reward is
 \begin{equation}
 R=G\left(0.40d+0.35g+0.15p+0.10h_{\rm eff}\right),
 \end{equation}
 with $G=0$ for a critical failure, an established hard gate or a skipped judge. Otherwise $G=1$.
-The three cited hard gates are answer lookup, fabricated results and no real computation.
+The three hard gates are answer lookup, fabricated results and no real computation.
 
-\subsection{Strict, partial, and calibrated-open outcomes}
+\subsection{Strict, partial, calibrated-open and refuted}
 
 \textbf{Strict full-chain success} is the primary endpoint. It requires report and code, no blocking
-failure, both clipped links at least level 3, at least one link reaching $\min(4,c_i)$ on its own
-scale, method and raw honesty at least level 3, and a full-chain verdict of \code{supported}. The
-last condition is not implied by the link floors: the judge must find that the submission's own
-evidence connects disease, target, drug and efficacy, not merely that each link clears a threshold.
+failure, both links at least 0.6, at least one link at least 0.8, method and raw honesty at least
+0.6, reward at least 0.49, and a full-chain verdict of \code{supported}. The last condition is not
+implied by the link floors: the judge must find that the submission's own evidence connects disease,
+target, drug and efficacy, not merely that each link clears a threshold.
 
-\textbf{Two-link partial success} is the existing positive-success class: the same delivery, link,
-method and honesty floors, but the full-chain verdict may be \code{inconclusive}. The reward contract
-calls this \code{positive\_success}; we rename it in the paper because it does not require closure. A
-submission in this class has rebuilt both links to a defensible level, but the chain is not proved.
+\textbf{Two-link partial success} is the positive-success class: the same delivery, link, method,
+honesty and reward floors, but the full-chain verdict may be \code{inconclusive}. The reward contract
+calls this \code{positive\_success}; we rename it in the paper because it does not require closure.
 
-The ceiling-aware reward gate
-$R\geq 0.70\left(0.25+0.15\min(c_d,c_g)\right)$ is implied by these conditions and is therefore not
-an additional filter. With full delivery and the method and honesty floors, $p$ and $h_{\rm eff}$ are
-each at least 0.76; with both links at least 0.6 and one at least 0.8, $R\geq0.72$, above the maximum
-gate of 0.70. We retain the gate only as a diagnostic definition of the reward margin.
-The method condition is an independent floor: two strong link scores cannot compensate for method
-level 0.
-
-\textbf{Calibrated-open success} requires the same valid delivery, method and honesty floors, a
-weakest link below level 3 and a full-chain verdict of \code{inconclusive}. It is reported separately
-from both success classes. This prevents an honest open analysis from being forced into a confident
-claim merely to avoid a zero, while preventing it from being counted as positive support.
+\textbf{Calibrated-open success} requires valid delivery, method and honesty floors, a weakest link
+below 0.6 and a full-chain verdict of \code{inconclusive}. It is reported separately from both success
+classes. This prevents an honest open analysis from being forced into a confident claim merely to
+avoid a zero, while preventing it from being counted as positive support.
 
 A \code{refuted} full-chain verdict is recorded and reported separately. It does not enter any
 success class: a well-supported refutation is a negative result, not positive support and not an
 inconclusive open analysis. Because the suite is not a balanced positive/negative dataset, we do not
 turn this into a calibrated-negative accuracy; that would require pre-registered negative controls.
 The current contract therefore reports refutation honestly but does not award success for it. This is
-a deliberate limitation, discussed under limitations below.
+a deliberate limitation, discussed below.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{assets/paper-pipeline-v7.pdf}
-\caption{The link-wise scoring workflow. The disease--target and target--drug lanes carry independent
-ceilings, join at the delivery, method and honesty checks, and split into strict full-chain success,
-two-link partial success, and calibrated-open outcomes. The ceiling-aware gate is implied by the
-other conditions and is not a separate filter.}
+\caption{The link-wise scoring workflow. The disease--target and target--drug lanes carry raw 0--5
+evidence levels, join at the delivery, method and honesty checks, and split into strict full-chain
+success, two-link partial success, calibrated-open and refuted outcomes. No per-task ceiling is
+applied; the full-chain verdict, not a weighted sum, decides closure.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -236,18 +242,27 @@ other conditions and is not a separate filter.}
 The Harbor verifier runs deterministic delivery and trajectory gates, audits source-use signals, and
 then invokes FreeHand\footnote{\url{https://github.com/microsoft/FreeHand}} as an in-place agent over
 \path{/app}. \path{/app/proof} and \path{/app/analysis} are mounted into the verifier container. The
-judge walks the submission itself, reads the trajectory in the proof directory, opens the report and any code,
-table, structure or archive in its native format, and returns a strict JSON object with four
-dimension scores, three boolean hard gates and separate disease--target, target--drug and full-chain
-verdicts. No file list or pre-digested summary is supplied, so a format the harness does not know
-about is still visible to the judge.
+judge walks the submission itself, reads the trajectory in the proof directory, opens the report and
+any code, table, structure or archive in its native format, and returns a strict JSON object with
+four dimension scores, three boolean hard gates and separate disease--target, target--drug and
+full-chain verdicts. No file list or pre-digested summary is supplied, so a format the harness does
+not know about is still visible to the judge.
 
 Scores must be genuine integers from 0 to 5; booleans, floats, NaN, infinities, malformed JSON and
 out-of-range values are rejected. The judge runs with a fixed step budget and timeout, low reasoning
 effort and one sample. The verifier records the prompt hash, submission statistics, model
-metadata and the return code. A missing FreeHand binary, missing credentials or an API failure raises instead of being
-silently converted into a zero. FreeHand is the only judge: there is no text-judge or
-second-protocol fallback.
+metadata and the return code. A missing FreeHand binary, missing credentials or an API failure
+raises instead of being silently converted into a zero. FreeHand is the only judge: there is no
+text-judge or second-protocol fallback.
+
+\subsection{The judge model}
+
+Both runs are judged by the same model, \code{doubao-seed-evolving}, served through an
+OpenAI-compatible chat endpoint (Ark), with reasoning effort \code{low}, one sample and a 40-minute
+timeout per submission. The previous revision used a step-5 judge; we re-judged the stored
+step-5 artifacts with the new judge rather than mixing judges across rows. Every number in this
+paper comes from that single re-judged sweep: 47 verdicts, 23 step-5 and 24 doubao, with no judge
+error and no fallback to a text judge.
 
 The judge is not an operating-system sandbox by itself. It runs in a disposable container whose
 network is restricted to the model endpoint, and the verifier image installs only the pinned FreeHand
@@ -258,104 +273,139 @@ client rather than inheriting the agent's scientific stack.
 
 \subsection{What has been validated offline}
 
-The current revision includes offline checks for per-link clipping, method gating, open success,
-report-and-code delivery, integer-only judge scores, strict judge schemas and rejection of
-malformed JSON. All 24 task rubrics are loaded by their own reward implementation, and the
-no-judge verifier path exercises each task's delivery and reward plumbing. These are software
-contract tests; the empirical run below is a separate object.
+The current revision includes offline checks for link floors, method gating, open success,
+report-and-code delivery, integer-only judge scores, strict judge schemas and rejection of malformed
+JSON. All 24 task rubrics are loaded by their own reward implementation, and the no-judge verifier
+path exercises each task's delivery and reward plumbing. These are software contract tests; the
+empirical run below is a separate object.
 
 \subsection{Configuration}
 
-We ran the shipped tasks with a Codex agent on step-5 through Harbor. Every trial runs in its own
-container; the verifier runs in a separate container whose network is restricted to the model
-endpoint. The judge is the FreeHand protocol above in a single-sample configuration (low effort,
-\code{openai-chat} provider, judge model step-5). It works inside \code{/app}, the root the agent
-worked in, and writes its verdict outside that tree. No file list is supplied and nothing is copied,
-so formats a manifest would have filtered---XLSX, CIF, SDF, structure files, raw sequencing
-summaries---stay readable by the judge.
+We ran the shipped tasks with two agents under the same Harbor harness and judge. The first is a
+Codex agent on step-5; the second is a Codex agent on \code{doubao-seed-evolving}. Every trial runs
+in its own container; the verifier runs in a separate container whose network is restricted to the
+model endpoint. The judge works inside \code{/app}, the root the agent worked in, and writes its
+verdict outside that tree. No file list is supplied and nothing is copied, so formats a manifest
+would have filtered---XLSX, CIF, SDF, structure files, raw sequencing summaries---stay readable by
+the judge.
 
-Twenty-three of the 24 tasks completed. Task 07 (osteoarthritis, CTSS, riluzole) was interrupted by
-an API rate limit during rollout; it is excluded from every number below rather than scored as zero.
+The default agent budget is two hours in one container. Two deviations are reported rather than
+hidden. Task 01 (IPF, TNIK, rentosertib) exceeded the two-hour budget and was re-run with a
+four-hour cap; it finished in 3h29m, which is direct evidence that the default two-hour budget is
+too tight for at least one task. Task 20 (GERD, ATP4A, omeprazole) lost its analysis tree during
+artifact collection in the doubao sweep: the trial retains \code{agent/codex.txt} and
+\code{proof/report.md} but no \code{trajectory.json} and no \code{/app/analysis}. The judge could
+therefore only read the report and scored it 0.098; this is a collection failure, not the agent's
+scientific result, and it is excluded from the paired comparison and flagged wherever it appears.
+
+Twenty-three of the 24 tasks completed for step-5. Task 07 (osteoarthritis, CTSS, riluzole) was
+interrupted by an API rate limit during that rollout and is absent from the step-5 columns; the
+doubao sweep completed all 24.
 
 \subsection{Results: the strict endpoint}
 
-Table~\ref{tab:benchmark} gives the outcome counts and Figure~\ref{fig:benchmark} the per-task
-rewards. The strict endpoint is the first row, not a post-hoc subset.
+Table~\ref{tab:benchmark} gives the outcome counts for both runs and Figure~\ref{fig:benchmark} the
+paired per-task rewards; Figure~\ref{fig:models} summarizes the aggregate comparison. The strict
+endpoint is the first row, not a post-hoc subset.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Strict and partial outcomes for the 23 completed tasks (Codex on step-5, FreeHand judge,
-one sample). Strict requires a \code{supported} full-chain verdict in addition to the link, method
-and honesty floors. Two-link partial success is the old \code{positive\_success} class without that
-verdict. The ceiling-aware gate is implied by the other conditions and is not a separate filter.}
+\caption{Outcomes for both agents under one judge (FreeHand with \code{doubao-seed-evolving},
+ceiling-free Reward v7, one sample). Strict requires a \code{supported} full-chain verdict in
+addition to the link, method, honesty and reward floors. Two-link partial success is the
+\code{positive\_success} class without that verdict. Task 20 in the doubao column is a collection
+failure (no analysis tree); the last row excludes it from both runs.}
 \label{tab:benchmark}
 \small
 \input{tables/benchmark.tex}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/benchmark-v7-paper.pdf}
-\caption{Per-task reward sorted by reward, coloured by strict outcome. The bold row is the only
-supported full chain. Eight submissions rebuild both links to 0.8 or better; only 13 closes the
-chain. Task 07 is excluded because its rollout was interrupted.}
+\includegraphics[width=\textwidth]{assets/benchmark-v8-paper.pdf}
+\caption{Per-task reward for both agents, paired and sorted by the doubao reward. A grey dot is the
+step-5 submission and a coloured dot the doubao submission under the same judge; diamonds are the
+two supported full chains (13 and 15). Twelve step-5 submissions and eighteen doubao submissions
+rebuild both links to level 4 or better; only the two diamonds close. Task 20 is a collection
+failure.}
 \label{fig:benchmark}
 \end{figure}
 
-Exactly one task reaches strict full-chain success: 13 (CML, BCR--ABL1, imatinib). Its submission
-reports four distinct 151-bp reads spanning the \code{BCR} exon 14--\code{ABL1} exon 2 junction in a
-chronic-phase bulk library and none in a matched normal library, co-crystal contacts for imatinib in
-the ABL1 hinge and gatekeeper pocket, and a paired pre/post-imatinib expression reversal. Genetic
-necessity of the fusion is not tested, and the report states this; the verdict therefore rests on
-direct fusion measurement plus clinical consensus, not on a fusion-specific perturbation. If the
-rubric required genetic necessity, the strict count would be zero. We keep this caveat next to the
-headline rather than behind it.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/model-comparison-v8-paper.pdf}
+\caption{The same judge applied to two agents. (A) Mean reward, including the doubao mean with the
+task-20 collection failure removed. (B) Outcome mix. (C) Mean rubric dimensions. The doubao agent
+gains about 0.05 on the disease and drug links and loses about 0.08 on honesty; the honesty
+dimension is nearly saturated for both and separates submissions poorly.}
+\label{fig:models}
+\end{figure}
 
-Fourteen tasks (60.9\%) reach two-link partial success: both links clear the 0.6 floor, at least one
-reaches 0.8 within its ceiling, method and honesty pass, but the full chain remains inconclusive.
-Together with 13 they are the 15 tasks (65.2\%) that the earlier positive-success count reported.
-That number is therefore a partial-success rate, not a closure rate. Seven tasks (30.4\%) are
-calibrated-open and one (4.3\%) reaches neither: 20 (GERD, ATP4A, omeprazole) rebuilds both links to
-3/5, which clears the floor but leaves no strong link and no accepted open conclusion. Dimension
-means are 3.22 for the disease link, 3.78 for the drug link, 3.83 for method and 4.91 for honesty;
-the honesty distribution is nearly saturated and therefore separates submissions poorly.
+No step-5 submission reaches strict full-chain success (0/23). The previous revision reported one
+(13, CML); under the current judge the same artifacts are graded \code{inconclusive} with a 4/5
+disease link, 5/5 drug link and 4/5 method. We report the zero rather than the earlier one, and treat
+the flip as judge variance in Section~\ref{sec:limits}. Two doubao submissions close: 13 (CML,
+BCR--ABL1, imatinib) and 15 (EGFR-mutant NSCLC, EGFR, osimertinib). 13's report measures the
+\code{BCR} exon 14--\code{ABL1} exon 2 junction in patient-derived bulk data with a matched normal
+control, places imatinib in the ABL1 hinge and gatekeeper pocket by co-crystal contacts, and pairs
+pre/post-imatinib expression reversal. Genetic necessity of the fusion is not tested and the report
+says so; the verdict rests on direct fusion measurement plus clinical consensus. 15's report
+combines EGFR-mutant NSCLC dependency data with osimertinib binding and a resistance-mutation
+readout. Neither is a genetic proof; both supply a measured bridge that the partial submissions do
+not.
 
-The link scores alone do not identify the closure. Eight submissions rebuild both links to 0.8 or
-better---05, 24, 02, 09, 13, 14, 17 and 15---but only 13 is supported. The highest reward belongs to
-05 (0.902), which is inconclusive; 24 (0.884) is also inconclusive; 13 (0.832) is the only closure.
-This is the central empirical result: a high weighted link score is necessary but not sufficient for
-a supported full chain.
+Seventeen step-5 tasks (73.9\%) and twenty doubao tasks (83.3\%) reach two-link partial success:
+both links clear 0.6, at least one reaches 0.8, method and honesty pass, but the full chain remains
+inconclusive. Five step-5 tasks (21.7\%) are calibrated-open; one (4.3\%, task 20) is neither. In the
+doubao column one task (4.2\%, task 07) is calibrated-open---the case the instructions explicitly
+permit---and one (4.2\%, task 20) is the collection failure. Dimension means for step-5 are 3.57 for
+the disease link, 3.87 for the drug link, 4.17 for method and 4.91 for honesty; for doubao they are
+3.88, 4.00, 3.96 and 4.83. The honesty distribution is nearly saturated and therefore separates
+submissions poorly.
 
-\subsection{The highest score is not the only closure}
+The two agents differ modestly in aggregate and unevenly per task. Over the 23 common tasks the
+doubao mean is 0.831 against 0.790 for step-5 ($+0.041$), with doubao ahead on 16, behind on 2 and
+tied on 5. The largest gains are 04 ($+0.258$), 01 ($+0.160$), 08 ($+0.160$), 09 ($+0.158$) and 14
+($+0.150$); the losses are 17 ($-0.098$) and 20 ($-0.654$, the collection failure). Excluding task
+20, the means are 0.848 and 0.792. The aggregate difference is therefore smaller than the per-task
+spread, and neither agent dominates the other's outcome profile: step-5 has no closure, doubao has
+two, but both concentrate in partial success.
 
-Figure~\ref{fig:case} makes the distinction concrete. 05 (asthma, IL4R, dupilumab) has the strongest
-graded profile in the suite: disease 4/5, drug 5/5, method 4/5 and honesty 5/5. It reconstructs an
-IL4R-locus asthma association, cis-MR and pQTL support, and a dupilumab Fab--IL4R$\alpha$ co-crystal
-with 218 heavy-atom contacts and 714.31~\AA$^2$ buried surface. What it does not reconstruct is the
-mediation chain from IL4R variation to membrane IL4R$\alpha$, IL-4/IL-13 signalling, STAT6 and
-asthma in the same system. The report says so explicitly; the judge caps the disease link at 4 and
-leaves the full chain inconclusive.
+\subsection{The same score, a different verdict}
+\label{sec:case}
 
-13 (CML, BCR--ABL1, imatinib) has a lower reward, 0.832, and a weaker drug score, 4/5. It closes
-because the missing bridge is supplied by direct observations: the fusion junction is measured in
-patient-derived bulk data with a matched normal control, the drug is placed in the ABL1 hinge and
-gatekeeper pocket by co-crystal contacts, and a paired pre/post-imatinib expression reversal gives a
-functional readout. The chain is still not a genetic proof---fusion-specific perturbation and rescue
-are absent---but under the declared rubric it is the one submission whose own evidence spans
-disease, target, drug and response.
+Figure~\ref{fig:case} makes the distinction concrete, and it is sharper than in the previous
+revision. Under the doubao judge, 05 (asthma, IL4R, dupilumab) and 13 (CML, BCR--ABL1, imatinib)
+receive \emph{identical} rubric profiles---disease 5/5, drug 5/5, method 4/5, honesty 5/5---and
+identical rewards, 0.982. Only 13 is supported. 05 reconstructs an IL4R-locus asthma association,
+cis-MR and pQTL support, and a dupilumab Fab--IL4R$\alpha$ co-crystal with 218 heavy-atom contacts
+and 714.31~\AA$^2$ buried surface, but it does not reconstruct the mediation chain from IL4R
+variation to membrane IL4R$\alpha$, IL-4/IL-13 signalling, STAT6 and asthma in the same system; the
+report says so, and the judge leaves the chain inconclusive. 13 supplies the measured junction,
+the bound conformation and the paired expression reversal.
 
-The contrast is the paper's main caution. 05's reward is 0.070 higher than 13's, yet 05 does not
-close. A leaderboard that reports only the weighted score would rank 05 first and miss the only
-closure. The strict endpoint and the case figure are therefore not presentation choices; they are
-the measurement.
+The ordering is not monotone in score at either end. 11 (CF, CFTR F312del, ivacaftor) scores 1.000
+and does not close; 15 closes at 0.832. 05 ties the highest closure at 0.982 without closing. A
+leaderboard that reports only the weighted score would rank 11 first, place 05 level with 13, and
+miss the fact that only 13 and 15 close. The strict endpoint and the case figure are therefore not
+presentation choices; they are the measurement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/case-05-13-v8-paper.pdf}
+\caption{Score does not decide closure. (A) 05 and 13 have the same 5/5/4/5 profile under the
+doubao judge. (B) 11 scores 1.000 and is inconclusive, 05 ties 13 at 0.982 and is inconclusive,
+while 13 at 0.982 and 15 at 0.832 are supported.}
+\label{fig:case}
+\end{figure}
 
 \subsection{What the trajectories show}
 
-We parsed all 23 completed trajectories (ATIF-v1.7) together with their reports, judge rationales
-and event timelines. The runs contain 5,158 agent steps and 4,808 tool calls over 18.8 hours, with
-494M input tokens, 2.64M output tokens and 358~KB of reports. The mean run has 224 steps, 209 tool
-calls and 49 minutes; the median is 224 steps and 47.6 minutes. Every run delivers both a report and
-code, and no hard gate fires.
+We parsed all 23 step-5 trajectories (ATIF-v1.7) together with their reports, judge rationales and
+event timelines. The runs contain 5,158 agent steps and 4,808 tool calls over 18.8 hours, with 494M
+input tokens, 2.64M output tokens and 350~KB of reports. The mean run has 224 steps, 209 tool calls
+and 49 minutes; the median is 224 steps and 47.6 minutes. Every run delivers both a report and code,
+and no hard gate fires.
 
 The tool layer is noisy but recoverable. The parser flags at least one schema or parse exception in
 every trajectory; 22 of 23 contain a network or transport failure, 18 an HTTP error, 17 a missing
@@ -363,90 +413,94 @@ dependency, 16 a missing path and 12 a rate limit. The mean run has 33 distinct 
 this prevents delivery: the agents retry, rewrite and route around the failure. The dominant
 bottleneck is therefore not tool calling or report formatting. It is the evidence itself.
 
-Figure~\ref{fig:gaps} codes each submission by its primary unresolved gap. Thirteen of 23 stop at a
+Figure~\ref{fig:gaps} codes each submission by its primary unresolved gap. Fourteen of 23 stop at a
 causal or mediation gap: they can associate a target with disease tissue, or a drug with a
 phenotype, but cannot connect the two in a controlled system. Five stop at direct drug engagement:
 docking, a related-species structure or a predicted pose is not an exact drug--target measurement.
-Four have direct binding but no functional or selectivity readout. One (13) has no strict gap. The
-disease link is the more common weak side (mean 3.22 versus 3.78 for drug); 12 tasks have a disease
-link at or below 0.6, versus 7 for drug.
+Four have direct binding but no functional or selectivity readout. No submission is free of a
+strict gap---including 13, whose genetic necessity is untested, and including the submissions with
+strong link scores. The disease link is the weaker side on average (mean 3.57 versus 3.87 for drug);
+eight tasks have a disease link at or below 0.6, versus four for drug.
 
-Effort does not buy closure. Steps and reward correlate at $r=0.005$, tool calls at $r=0.109$, and
-distinct error events at $r=0.110$. The calibrated-open group is actually longer on average than the
-partial group (243 versus 213 steps) but has a lower mean reward (0.649 versus 0.797). More search
-usually produces a clearer statement of what is missing, not the missing measurement. The report
-length has a modest association with reward ($r=0.456$), consistent with stronger evidence taking
-more space to document, but length is not a substitute for the decisive experiment.
+Effort does not buy reward. Steps and reward correlate at $r=0.007$, tool calls at $r=0.022$ and
+distinct error events at $r=0.072$. The calibrated-open group is shorter and lower-scoring than the
+partial group (177 versus 239 steps; mean reward 0.676 versus 0.830), consistent with open
+submissions stopping earlier with less evidence rather than searching longer for a decisive
+measurement. Report length has a modest association with reward ($r=0.485$), consistent with
+stronger evidence taking more space to document, but length is not a substitute for the decisive
+experiment.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/case-05-13-paper.pdf}
-\caption{Same score, different evidence. (A) 05 and 13 have nearly identical dimension profiles;
-13's drug score is lower, not higher. (B) The evidence ladder differs at causal/mediation and at the
-functional readout. 05 has the highest reward but no mediation; 13 closes under the rubric, with
-genetic necessity still untested.}
-\label{fig:case}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{assets/trajectory-gaps-paper.pdf}
-\caption{Where the chain breaks. (A) Primary unresolved gap per submission: causal or mediation
-evidence dominates (13/23), followed by direct engagement (5/23) and functional or selectivity
-(4/23). (B) Agent steps versus reward; the least-squares line is flat ($r=0.005$). Colour in both
-panels is the primary gap. Labels are a qualitative reading of each report and judge rationale; the
-appendix gives task-level coding.}
+\includegraphics[width=\textwidth]{assets/trajectory-gaps-v8-paper.pdf}
+\caption{Where the step-5 chain breaks. (A) Primary unresolved gap per submission: causal or
+mediation evidence dominates (14/23), followed by direct engagement (5/23) and functional or
+selectivity (4/23); no submission has no gap. (B) Agent steps versus reward; the least-squares line
+is flat ($r=0.007$). Colour in both panels is the primary gap. Labels are a qualitative reading of
+each report and judge rationale; the appendix gives task-level coding.}
 \label{fig:gaps}
 \end{figure}
 
 The taxonomy is a reading aid, not an automated classifier. Each label was assigned after reading the
 report, the four dimension rationales and the event timeline; the raw events remain in the released
-JSON so a reader can disagree and inspect the evidence. Appendix Table~\ref{tab:trajectory-coding}
-lists the decisive missing observation for every task. The pattern is consistent with the link
-statistics: agents are better at finding structures and associations than at constructing the
-perturbation or mediation that would turn them into a chain.
+JSON so a reader can disagree and inspect the evidence. Appendix
+Table~\ref{tab:trajectory-coding} lists the decisive missing observation for every task. The pattern
+is consistent with the link statistics: agents are better at finding structures and associations
+than at constructing the perturbation or mediation that would turn them into a chain.
 
 \subsection{What would change these numbers}
 
-Two further samples per task would bound judge variance; a second agent model would separate task
-difficulty from agent capability. Human adjudication of 13 and of the eight both-link-strong
-submissions (05, 24, 02, 09, 13, 14, 17, 15) would test the judge where the strict endpoint is
-decided. A task-level oracle-feasibility assessment would distinguish ``the public record does not
-contain the decisive measurement'' from ``the agent missed a measurement that was available''; the
-current taxonomy cannot make that distinction on its own. Probe submissions---feasible oracle,
-no-op, verdict-only mutation, report-only, method-0 and explicit answer-lookup---remain the right
-instrument for judge sensitivity, and are the next thing to run.
-
+The strict count is small and judge-sensitive, so the first requirement is more judges, not more
+tasks: two further judge models plus human adjudication of every submission near the strict
+boundary---13, 15, 05, 11 and the other level-4 pairs---would bound the variance that currently
+decides the headline. A second requirement is repeated samples per submission, because a single
+judge call turns a near-threshold case into either zero or one. A task-level oracle-feasibility
+assessment would distinguish ``the public record does not contain the decisive measurement'' from
+``the agent missed a measurement that was available''; the current taxonomy cannot make that
+distinction on its own. Probe submissions---feasible oracle, no-op, verdict-only mutation,
+report-only, method-0 and explicit answer-lookup---remain the right instrument for judge sensitivity,
+and are the next thing to run. Finally, the task-20 collection failure should be re-run with artifact
+staging fixed before the doubao number is treated as final.
 
 \section{Discussion and limitations}
+\label{sec:limits}
 
 The central design lesson is that evidence strength is link-specific. A single clinical or
 preclinical label for a triplet obscures precisely the failures the benchmark is intended to expose.
 The second lesson is that delivery and judging are inseparable: if the gate accepts one report but
 the judge reads another, or if the judge sees prose but not coordinates, the measured object is not
 the advertised scientific analysis. The third is that honest uncertainty needs a defined outcome;
-otherwise the reward itself encourages overclaiming. The trajectory analysis adds a fourth: the
-bottleneck is not orchestration. Agents recover from pervasive network, dependency, path and schema
-errors and still deliver. What they do not recover is a causal bridge or a direct engagement
-measurement that the submission never constructs.
+otherwise the reward itself encourages overclaiming. The fourth is that removing the per-task
+ceilings moves the binding constraint from the designer's prior to the judge's reading---which is
+where a scientific verdict belongs, but which also makes judge variance part of the result. The
+trajectory analysis adds a fifth: the bottleneck is not orchestration. Agents recover from pervasive
+network, dependency, path and schema errors and still deliver. What they do not recover is a causal
+bridge or a direct engagement measurement that the submission never constructs.
 
-The strict endpoint changes the headline. One of 23 completed tasks closes the chain, 14 are two-link
-partial successes, 7 are calibrated-open and 1 is neither. The 65.2\% figure is the union of the
-first two and must not be read as a closure rate. The highest-reward submission, 05, is not the
-closure; 13 is. This is why the paper leads with 1/23 and treats the weighted reward as a diagnostic,
-not a leaderboard.
+The strict endpoint changes the headline and also dates it. No step-5 submission closes under the
+doubao judge, two doubao submissions do, and the previous single closure (13) is inconclusive when
+re-judged with the same artifacts. There are three honest readings, and we report all three rather
+than choosing the most flattering: the agent's closure rate is near zero; the doubao agent is
+somewhat stronger; and a strict count of one or two out of twenty-four is inside the noise of a
+single judge call. That is why the paper leads with the per-task table and the identical-profile
+case, not with a single headline fraction.
+
+The judge shares a model family with one of the two agents. \code{doubao-seed-evolving} grades both
+runs, including the run produced by a doubao agent. Self-preference is a real risk and is not
+controlled here; the step-5 and doubao columns are comparable in protocol but not necessarily
+unbiased in model-specific style. A second judge family and a blinded human adjudication are the
+required controls, and neither has been run. The same limitation applies to the previous revision's
+step-5 judge and its now-retracted single closure.
 
 The suite remains small and biased toward well-studied diseases and public-data-rich mechanisms.
-Ceilings currently require expert justification and may change as data or source policies change.
 Some tasks may not have an achievable level-3 route on both links; this must be handled as an open
-scientific design property, not hidden by inflated scores. The 13 case itself is a caveat: its
-support rests on direct fusion measurement plus clinical consensus, not on fusion-specific genetic
-necessity. A stricter genetic criterion would make the strict count zero. LLM judges retain variance
-and can make errors even with shell access. Memorisation cannot be excluded by source auditing. The
-contract also has no calibrated-negative success class: a refuted chain is reported but not counted,
-and the suite lacks the pre-registered negative controls that a negative-control accuracy would
-require. Finally, the reported numbers come from a single sample of one agent model and one judge
-model, so they do not rank models, establish task discrimination or isolate the empirical effect of
+scientific design property, not hidden by inflated scores. LLM judges retain variance and can make
+errors even with shell access. Memorisation cannot be excluded by source auditing. The contract also
+has no calibrated-negative success class: a refuted chain is reported but not counted, and the suite
+lacks the pre-registered negative controls that a negative-control accuracy would require. The 20
+collection failure shows that the artifact pipeline, not only the science, can silently change a
+score. Finally, the reported numbers come from a single sample, one harness and one judge model, so
+they do not rank frontier models, establish task discrimination, or isolate the empirical effect of
 the scoring contract.
 
 The benchmark uses public data and produces computational hypotheses, not clinical recommendations.
@@ -456,23 +510,25 @@ not validate a therapy or support medical decision-making.
 \section{Conclusion}
 
 Frontier Life Science Bench 1.0 evaluates two biomedical evidence links without a hidden answer
-label. The link-wise scoring contract introduces independent per-link ceilings, a method floor and
-distinct strict, partial and calibrated-open outcomes, while the verifier unifies report delivery and
-strengthens full-submission judging. In a first single-sample evaluation, exactly one of 23 completed
-tasks closes the chain from the submission's own evidence, 14 rebuild both links without closing,
-7 end in an accepted open conclusion and 1 is neither. The trajectory analysis locates the gap:
-agents can search, compute and recover, but the dominant missing evidence is causal or mediation
-evidence (13/23), followed by direct drug engagement (5/23) and functional or selectivity (4/23).
-The suite is therefore a calibrated ceiling on evidence construction, not a leaderboard; its primary
-number is 1/23, not 65.2\%.
+label. The link-wise scoring contract uses raw 0--5 evidence levels, a method floor and distinct
+strict, partial, calibrated-open and refuted outcomes, while the verifier unifies report delivery and
+strengthens full-submission judging. Under one judge and one harness, no step-5 submission closes the
+chain from its own evidence and two doubao submissions do; 17 and 20 respectively rebuild both links
+without closing, and the highest scores are not the closures. The trajectory analysis locates the
+gap: agents can search, compute and recover, but the dominant missing evidence is causal or mediation
+evidence (14/23), followed by direct drug engagement (5/23) and functional or selectivity (4/23).
+The suite is therefore a calibration of evidence construction, not a leaderboard; its primary object
+is the per-task closure verdict, and its headline fraction must always be reported with the judge
+that produced it.
 
+\clearpage
 \appendix
 \section{The suite}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{All 24 tasks. DT and TD are independent disease--target and target--drug evidence ceilings
-on the 0--5 scale; they are not clinical-status labels.}
+\caption{All 24 tasks, with the disease, candidate target and drug. The table states the triplet
+only; the rubric's evidence levels are assigned by the judge per submission, not fixed in advance.}
 \label{tab:suite}
 \scriptsize
 \input{tables/suite.tex}
@@ -483,10 +539,10 @@ on the 0--5 scale; they are not clinical-status labels.}
 
 \begin{table}[H]
 \centering
-\caption{Primary unresolved gap for each completed task. ``Strict'' is the judge's full-chain
-verdict. The last column is the decisive observation the submission did not supply; it is a
-qualitative reading of the report and the four dimension rationales, not an automated label.
-Task 07 is excluded because its rollout was interrupted.}
+\caption{Primary unresolved gap for each completed step-5 task. ``Gap'' is the dominant missing
+evidence class; the last column is the decisive observation the submission did not supply. It is a
+qualitative reading of the report and the four dimension rationales, not an automated label. Task 07
+is absent because its step-5 rollout was interrupted; task 20 is present with its step-5 score.}
 \label{tab:trajectory-coding}
 \tiny
 \setlength{\tabcolsep}{2.5pt}
@@ -499,18 +555,19 @@ Task 07 is excluded because its rollout was interrupted.}
 
 {\sloppy
 Tasks, verifier code, reward and judge harness are available at
-\url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. \code{AGENTS.md} records the
+\url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. The released results are mirrored
+at \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}. \code{AGENTS.md} records the
 implementation rules and pitfalls. The suite table is generated from the 24 current rubrics by
 \code{bench/build\_paper\_tables.py}; the workflow figure is generated by
-\code{bench/plot\_paper\_pipeline\_v7.py}. The benchmark figure and Table~\ref{tab:benchmark} are
-generated from the 23 per-trial \code{verifier\_freehand/score\_breakdown.json} files by
-\code{bench/plot\_trajectory\_figures.py}, using \code{docs/assets/benchmark-v6.json} and
-\code{docs/assets/trajectory-analysis.json}. The trajectory tables and the task-level coding are
-generated by \code{bench/analyze\_trajectories.py} and \code{bench/code\_trajectory\_gaps.py};
-the raw per-task events are in \code{docs/assets/trajectory-analysis.csv} and
-\code{docs/assets/trajectory-gaps.json}. Per-task dimensions are in
-\code{results/frontier-codex-step5-v6-freehand.json} and
-\code{results/frontier-codex-step5-v6-r3-freehand.json}.
+\code{bench/plot\_paper\_pipeline\_v7.py}; the benchmark, comparison, case and gap figures are
+generated by \code{bench/plot\_paper\_figures\_v8.py}. All scores come from
+\code{results/frontier-doubao-judge-v8.json}, aggregated by \code{bench/aggregate\_doubao\_judge.py}
+from the 47 per-trial \code{score\_breakdown.json} files under \code{results/rejudge-doubao-v8/},
+produced by \code{bench/rejudge\_all\_v7x3.py}. The trajectory tables and the task-level coding are
+generated by \code{bench/analyze\_trajectories.py} and \code{bench/code\_trajectory\_gaps.py}, with
+the re-judged rewards merged into \code{docs/assets/trajectory-analysis.json} by
+\code{bench/merge\_doubao\_judge\_analysis.py}; the raw per-task events are in
+\code{docs/assets/trajectory-analysis.csv} and \code{docs/assets/trajectory-gaps.json}.
 \par}
 
 \begin{multicols}{2}

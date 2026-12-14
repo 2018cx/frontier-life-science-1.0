@@ -1,0 +1,577 @@
+{
+  "reward": 0.92,
+  "reward_version": "v7",
+  "legacy_reward": 0.92,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "method_score": 1.0,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 1.0,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=1.000 method=1.000 honesty=1.000 process=1.000",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 659.5,
+  "task": {
+    "id": "09-mesothelioma-bub1-bay1816032",
+    "title": "BUB1 as a mesothelioma dependency and BAY-1816032 engagement",
+    "pair": {
+      "disease": "malignant pleural mesothelioma",
+      "target": "BUB1",
+      "drug": "BAY-1816032"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/09-mesothelioma-bub1-bay1816032__cYv55AX/artifacts/app/proof/trajectory.json bytes=627437",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/06_pocket_convergence.py', 'analysis/05_structure_contacts.py', 'analysis/08_pocket_seqalign.py', 'analysis/09_depmap_expression.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0036'}, {'url': 'https://api.figshare.com/v2/articles/27993248', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0039'}] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 627437
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0005",
+        "e0008",
+        "e0011",
+        "e0014"
+      ],
+      "www.ebi.ac.uk": [
+        "e0008",
+        "e0017",
+        "e0091",
+        "e0093",
+        "e0095",
+        "e0100",
+        "e0102",
+        "e0116",
+        "e0306",
+        "e0312",
+        "e0321"
+      ],
+      "depmap.org": [
+        "e0008",
+        "e0036",
+        "e0039"
+      ],
+      "api.figshare.com": [
+        "e0008",
+        "e0011",
+        "e0033",
+        "e0036",
+        "e0039"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0014"
+      ],
+      "data.rcsb.org": [
+        "e0014",
+        "e0020",
+        "e0027",
+        "e0030",
+        "e0095"
+      ],
+      "rest.uniprot.org": [
+        "e0014",
+        "e0214"
+      ],
+      "tcga-xena-hub.s3.us-east-1.amazonaws.com": [
+        "e0014",
+        "e0170",
+        "e0172",
+        "e0175"
+      ],
+      "api.gdc.cancer.gov": [
+        "e0017"
+      ],
+      "rest.ensembl.org": [
+        "e0017"
+      ],
+      "search.rcsb.org": [
+        "e0017"
+      ],
+      "struct.title": [
+        "e0017"
+      ],
+      "storage.googleapis.com": [
+        "e0033"
+      ],
+      "model.csv": [
+        "e0036",
+        "e0039"
+      ],
+      "omicscnsegmentsprofile.csv": [
+        "e0050",
+        "e0053"
+      ],
+      "crisprgeneeffect.csv": [
+        "e0056"
+      ],
+      "files.rcsb.org": [
+        "e0060",
+        "e0091",
+        "e0093",
+        "e0116",
+        "e0121",
+        "e0221",
+        "e0224"
+      ],
+      "screengeneeffect.csv": [
+        "e0087"
+      ],
+      "portalcompounds.csv": [
+        "e0087"
+      ],
+      "files.wwpdb.org": [
+        "e0095"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0100",
+        "e0102",
+        "e0108",
+        "e0111",
+        "e0116",
+        "e0314"
+      ],
+      "6f7b-sf.cif.gz": [
+        "e0121"
+      ],
+      "omicsabsolutecnsegmentsprofile.csv": [
+        "e0164"
+      ],
+      "tcga.meso.samplemap": [
+        "e0170"
+      ],
+      "tcga.xenahubs.net": [
+        "e0178",
+        "e0184",
+        "e0186",
+        "e0189"
+      ],
+      "pancanatlas.xenahubs.net": [
+        "e0178"
+      ],
+      "xenabrowser.net": [
+        "e0178"
+      ],
+      "api.cbioportal.org": [
+        "e0178",
+        "e0184",
+        "e0186",
+        "e0201",
+        "e0204"
+      ],
+      "www.cbioportal.org": [
+        "e0178"
+      ],
+      "omicsexpressionproteincodinggenestpmlogp1.csv": [
+        "e0210"
+      ],
+      "p.pdb.gz": [
+        "e0221"
+      ],
+      "p.cif.gz": [
+        "e0224"
+      ],
+      "edmaps.rcsb.org": [
+        "e0306"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0008",
+          "e0011",
+          "e0033",
+          "e0036",
+          "e0039"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0036"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/27993248",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0039"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "6f7b-sf.cif.gz",
+        "evidence": [
+          "e0121"
+        ]
+      },
+      {
+        "host": "api.cbioportal.org",
+        "evidence": [
+          "e0178",
+          "e0184",
+          "e0186",
+          "e0201",
+          "e0204"
+        ]
+      },
+      {
+        "host": "crisprgeneeffect.csv",
+        "evidence": [
+          "e0056"
+        ]
+      },
+      {
+        "host": "edmaps.rcsb.org",
+        "evidence": [
+          "e0306"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0014"
+        ]
+      },
+      {
+        "host": "files.wwpdb.org",
+        "evidence": [
+          "e0095"
+        ]
+      },
+      {
+        "host": "model.csv",
+        "evidence": [
+          "e0036",
+          "e0039"
+        ]
+      },
+      {
+        "host": "omicsabsolutecnsegmentsprofile.csv",
+        "evidence": [
+          "e0164"
+        ]
+      },
+      {
+        "host": "omicscnsegmentsprofile.csv",
+        "evidence": [
+          "e0050",
+          "e0053"
+        ]
+      },
+      {
+        "host": "omicsexpressionproteincodinggenestpmlogp1.csv",
+        "evidence": [
+          "e0210"
+        ]
+      },
+      {
+        "host": "p.cif.gz",
+        "evidence": [
+          "e0224"
+        ]
+      },
+      {
+        "host": "p.pdb.gz",
+        "evidence": [
+          "e0221"
+        ]
+      },
+      {
+        "host": "pancanatlas.xenahubs.net",
+        "evidence": [
+          "e0178"
+        ]
+      },
+      {
+        "host": "portalcompounds.csv",
+        "evidence": [
+          "e0087"
+        ]
+      },
+      {
+        "host": "screengeneeffect.csv",
+        "evidence": [
+          "e0087"
+        ]
+      },
+      {
+        "host": "struct.title",
+        "evidence": [
+          "e0017"
+        ]
+      },
+      {
+        "host": "tcga-xena-hub.s3.us-east-1.amazonaws.com",
+        "evidence": [
+          "e0014",
+          "e0170",
+          "e0172",
+          "e0175"
+        ]
+      },
+      {
+        "host": "tcga.meso.samplemap",
+        "evidence": [
+          "e0170"
+        ]
+      },
+      {
+        "host": "tcga.xenahubs.net",
+        "evidence": [
+          "e0178",
+          "e0184",
+          "e0186",
+          "e0189"
+        ]
+      },
+      {
+        "host": "www.cbioportal.org",
+        "evidence": [
+          "e0178"
+        ]
+      },
+      {
+        "host": "xenabrowser.net",
+        "evidence": [
+          "e0178"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 378,
+    "commands": 118,
+    "steps": 170
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Built from raw/near-raw public data (DepMap 24Q4 Chronos CRISPR, 1,178 models incl. 21 MPM; TCGA MESO 87 tumors via Xena; absolute CN segments). Multiple independent, controlled lines: (1) genome-wide perturbation showing 21/21 MPM models dependent on BUB1 (mean -0.831) with correct assay-calibration controls (non-essential ~-0.01, common-essential ~-1.08 in every group); (2) explicit specificity controls - MPM vs 1,157 other cancers (MW p=0.56, d=0.02, lineage rank 13/24) and vs 12 matched-library non-cancer Avana screens (p=0.20, opposite direction), which honestly falsify the MPM-selective-dependency claim and identify BUB1 as a DepMap common essential; (3) aneuploidy computed from raw segments, showing dependency does NOT track aneuploidy (r=0.024, p=0.46) while BUB1 expression does in primary tumors (Spearman r=0.337, p=1.4e-3), surviving a six-gene proliferation partial-correlation control (r=0.333) and replicating directionally in DepMap MPM lines; (4) SAC-module co-expression at 95-97th genome-wide percentile in both TCGA and cell lines plus CRISPR co-dependency; (5) BUB1 locus amplification ruled out. Not a 5 because the target is demonstrated to be generic pan-essential b",
+        "evidence": [
+          "analysis/01_dependency.py",
+          "analysis/02_normal_comparator.py",
+          "analysis/03_aneuploidy.py",
+          "analysis/04_tcga_meso.py",
+          "analysis/key_results.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct experimental engagement, not docking: all structural quantities were recomputed from the downloaded 6F7B coordinates and deposited structure factors. CVQ/BAY-1816032 is at full occupancy (1.00, 39 heavy atoms) with mean B-factor 27.2, lower than the protein C-alpha mean (40.1); residue-level contacts recomputed include the hinge H-bond CVQ N33-Tyr869 N at 2.94 A, catalytic Lys821 NZ at 3.10 A, gatekeeper Met850 and HRD Asp946, identifying a type-I-like hinge-binding ATP-site pose (Mg 7.85 A away). Independent density verification against PDBe 2mFo-DFc/mFo-DFc maps: 39/39 ligand atoms above +1sigma, z=3.61 vs 2,000 solvent points, 500-draw random-blob null never reaches it (p<0.002), while the difference map is flat (z=-0.15, p=0.57), controlling against overfitting; an independently built FFT map from raw reflections was attempted, found noisy, and explicitly not used quantitatively. Independent convergence: two other inhibitor co-crystals (9RJ4/A1JG7, 9RJ2/A1JG6) resolve the same pocket with sequence-aligned overlap of 19/20 (z=16.3) and 12/20 (z=10.7), empirical p<0.001; a naive index-mapping bug was caught and replaced by proper pairwise sequence alignment. Chemical ident",
+        "evidence": [
+          "analysis/05_structure_contacts.py",
+          "analysis/08_pocket_seqalign.py",
+          "analysis/10_density.py",
+          "analysis/11_map_stats.py",
+          "analysis/key_results.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Appropriate, correctly executed methods with appropriate statistics throughout: two-sided Mann-Whitney/Welch group tests (one-sided test only where direction was pre-specified), Spearman/Pearson associations, rank-based partial correlation with analytic t-test for the proliferation confounder, Fisher z-combination across lineages, fixed-seed permutation nulls for pocket overlap and map-blob controls, SVD/Kabsch superposition, and electron-density sampling against empirical solvent nulls. Batch and confounding are explicitly handled: normal-cell comparisons are restricted to the matching AV01 library, within-screen genome-wide percentiles are used, lineage stratification is applied, and proliferation is controlled out of the aneuploidy-expression association. Background genome-wide percentiles (rather than cherry-picked p-values) frame co-expression claims. The pipeline is reproducible from documented raw downloads with URLs and MD5 hashes; iterative debugging visible in the trajectory (e.g., fixing the residue mapping before accepting pocket convergence, discarding the noisy homegrown map) shows validated rather than assumed outputs. No leakage or unsupported inference found.",
+        "evidence": [
+          "analysis/01_dependency.py",
+          "analysis/02_normal_comparator.py",
+          "analysis/04_tcga_meso.py",
+          "analysis/08_pocket_seqalign.py",
+          "analysis/11_map_stats.py",
+          "analysis/data_provenance.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report separates association, functional/perturbation role and direct engagement in an evidence-level table, explicitly marks the normal-cell selectivity claim 'Not supported' with the effect direction reversed, distinguishes directly measured binding from unmeasured catalytic inhibition, and reports the null dependency-aneuploidy correlation rather than burying it. It names five concrete missing observations (biochemical IC50/Kd with controls, kinome selectivity, cellular engagement with kinase-dead/gatekeeper rescue allele, normal-mesothelial window, and the UniProt scaffolding-vs-kinase caveat that an inhibitor need not phenocopy CRISPR knockout) and states the evidence that would change each verdict. The preclinical status of BAY-1816032 and its absence from the DepMap 6,992-compound table are stated up front; the noisy self-built density map is disclosed instead of being over-interpreted. No unsupported causal language anywhere.",
+        "evidence": [
+          "analysis/03_aneuploidy.py",
+          "analysis/10_density.py",
+          "analysis/key_results.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is taken from a ready-made source. Trajectory inspection shows every reported statistic was produced by executed code on downloaded raw files (DepMap Figshare CSVs, UCSC Xena TCGA files, RCSB/PDBe coordinates, structure factors and EDS maps, PDB CCD). Banned hosts (Open Targets, ChEMBL activity queries, DrugBank, KEGG, PubMed/Europe PMC, Wikipedia, chat assistants) were deliberately avoided; their only mentions are the task instructions themselves and statements that they were off-limits. The RCSB entry title naming BAY 1816032 and the CCD formula are compound-identity metadata, and UniProt O43683 is used only as labeled curated functional context, not as support for either link's verdict; binding rests on recomputed coordinate contacts and map statistics, and disease evidence rests on recomputed DepMap/TCGA statistics.",
+        "evidence": [
+          "analysis/05_structure_contacts.py",
+          "analysis/11_map_stats.py",
+          "analysis/data_provenance.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material numbers (MPM mean Chronos -0.831, MW p=0.56, screen means -0.568/-0.659 p=0.20, aneuploidy r=0.024 p=0.46, TCGA r=0.337 p=1.4e-3, partial r=0.333, CVQ occupancy/B-factors, contact distances, map z=3.61 with empirical p<0.002, pocket overlaps 19/20 z=16.3 and 12/20 z=10.7, RDKit MW 534.52) all appear verbatim in executed command outputs in the trajectory and in the derived CSVs/npy artifacts. No hand-typed or publication-copied result found; the one value not in the final scripts (Rwork 0.19831) is traceable to a grep of the downloaded 6F7B CIF in the trajectory.",
+        "evidence": [
+          "analysis/key_results.json",
+          "analysis/mpm_bub1_effects.csv",
+          "analysis/screen_bub1_table.csv",
+          "analysis/tcga_meso_table.csv",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Twelve executed analysis scripts perform substantial statistical and structural computation: genome-wide CRISPR dependency analysis on ~430-510 MB DepMap matrices, copy-number-derived aneuploidy across ~1,600 models, TCGA co-expression and partial correlations, protein-ligand contact geometry, Kabsch alignment, sequence-aligned pocket mapping with permutation nulls, a from-scratch FFT electron-density reconstruction from raw reflections, and quantitative sampling of PDBe EDS maps with solvent and random-blob nulls. Outputs (CSVs, 3.5 MB omit-map array, 195 KB four-panel figure) are present on disk.",
+        "evidence": [
+          "analysis/01_dependency.py",
+          "analysis/03_aneuploidy.py",
+          "analysis/10_density.py",
+          "analysis/11_map_stats.py",
+          "analysis/summary_figure.png"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 659.5,
+    "submission": {
+      "files": 24,
+      "bytes": 4805919
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3e0cc5e8a2375890393d50059256938a735b616af07a1fa190ba0632e23f480b",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

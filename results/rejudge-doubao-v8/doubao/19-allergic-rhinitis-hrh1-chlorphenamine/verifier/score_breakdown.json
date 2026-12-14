@@ -1,0 +1,703 @@
+{
+  "reward": 0.82,
+  "reward_version": "v7",
+  "legacy_reward": 0.8,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 0.8,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=0.800 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 723.8,
+  "task": {
+    "id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "title": "HRH1 in Allergic rhinitis and chlorphenamine engagement",
+    "pair": {
+      "disease": "Allergic rhinitis",
+      "target": "HRH1",
+      "drug": "chlorphenamine"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is H1 causal for the early histaminergic component, shown with provocation or blockade data against other mediators? Target-drug: is competitive antagonism argued as a shift in the histamine dose-response, with the drug's central and antimuscarinic actions acknowledged as loss of selectivity? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Expression is not causality; a pose is not an antagonist potency.\n"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.82,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-rollout-rest/19-allergic-rhinitis-hrh1-chlorp__fYFaet8/artifacts/app/proof/trajectory.json bytes=828400",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/scripts/pc_worker.sh', 'analysis/scripts/make_figures.py', 'analysis/scripts/audit_scan.py', 'analysis/scripts/gcs_seek_cid.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 828400
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0011",
+        "e0015",
+        "e0016"
+      ],
+      "rest.uniprot.org": [
+        "e0006",
+        "e0020",
+        "e0540"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0020"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0020",
+        "e0023"
+      ],
+      "www.ebi.ac.uk": [
+        "e0020",
+        "e0023",
+        "e0062",
+        "e0067",
+        "e0077",
+        "e0091",
+        "e0092",
+        "e0096",
+        "e0103",
+        "e0303",
+        "e0306",
+        "e0315",
+        "e0321",
+        "e0330",
+        "e0335",
+        "e0339",
+        "e0344",
+        "e0354",
+        "e0382",
+        "e0425",
+        "e0430"
+      ],
+      "storage.googleapis.com": [
+        "e0020",
+        "e0030",
+        "e0037",
+        "e0062",
+        "e0104",
+        "e0109",
+        "e0117",
+        "e0124",
+        "e0129",
+        "e0130",
+        "e0134",
+        "e0135",
+        "e0139",
+        "e0140",
+        "e0151",
+        "e0161",
+        "e0164",
+        "e0181",
+        "e0220",
+        "e0225",
+        "e0246",
+        "e0253",
+        "e0254",
+        "e0398",
+        "e0401",
+        "e0480",
+        "e0491",
+        "e0496",
+        "e0585"
+      ],
+      "rcsb.org": [
+        "e0020"
+      ],
+      "files.rcsb.org": [
+        "e0020",
+        "e0349",
+        "e0353",
+        "e0469"
+      ],
+      "www.gtexportal.org": [
+        "e0020"
+      ],
+      "gtexportal.org": [
+        "e0020",
+        "e0266",
+        "e0271",
+        "e0278",
+        "e0285",
+        "e0290",
+        "e0295",
+        "e0298",
+        "e0300",
+        "e0303"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0020",
+        "e0636"
+      ],
+      "huggingface.co": [
+        "e0020",
+        "e0031",
+        "e0042",
+        "e0047",
+        "e0053",
+        "e0057",
+        "e0365",
+        "e0370",
+        "e0376",
+        "e0381"
+      ],
+      "github.com": [
+        "e0020"
+      ],
+      "clinicaltrials.gov": [
+        "e0020"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0023"
+      ],
+      "cellxgene.cziscience.com": [
+        "e0023",
+        "e0031"
+      ],
+      "data.humancellatlas.org": [
+        "e0023"
+      ],
+      "s3.amazonaws.com": [
+        "e0023",
+        "e0104",
+        "e0110"
+      ],
+      "ftp.wwpdb.org": [
+        "e0023"
+      ],
+      "www.encodeproject.org": [
+        "e0023"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0023",
+        "e0544",
+        "e0550"
+      ],
+      "r1.finngen.fi": [
+        "e0023"
+      ],
+      "downloads.clue.io": [
+        "e0023"
+      ],
+      "cactus.nci.nih.gov": [
+        "e0023"
+      ],
+      "commonchemistry.cas.org": [
+        "e0023",
+        "e0388",
+        "e0393"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0023"
+      ],
+      "maayanlab.cloud": [
+        "e0023",
+        "e0079",
+        "e0569",
+        "e0574"
+      ],
+      "api.cellxgene.cziscience.com": [
+        "e0031",
+        "e0043",
+        "e0048",
+        "e0063",
+        "e0171",
+        "e0180",
+        "e0216",
+        "e0555",
+        "e0563",
+        "e0566"
+      ],
+      "search.rcsb.org": [
+        "e0068",
+        "e0360",
+        "e0366",
+        "e0369"
+      ],
+      "data.rcsb.org": [
+        "e0078",
+        "e0353",
+        "e0470",
+        "e0479",
+        "e0485",
+        "e0492",
+        "e0497",
+        "e0507"
+      ],
+      "pubchem.s3.amazonaws.com": [
+        "e0118",
+        "e0125"
+      ],
+      "i.bin": [
+        "e0151"
+      ],
+      "datasets.cellxgene.cziscience.com": [
+        "e0180",
+        "e0191",
+        "e0219",
+        "e0240",
+        "e0568"
+      ],
+      "rest.ensembl.org": [
+        "e0191"
+      ],
+      "www.proteinatlas.org": [
+        "e0303",
+        "e0306"
+      ],
+      "acc.json": [
+        "e0321"
+      ],
+      "id.sdf": [
+        "e0349"
+      ],
+      "e-geod-5385.sdrf.txt": [
+        "e0354"
+      ],
+      "www.rcsb.org": [
+        "e0369"
+      ],
+      "datasets-server.huggingface.co": [
+        "e0387"
+      ],
+      "id.pdb": [
+        "e0469"
+      ],
+      "c.json": [
+        "e0507"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "datasets-server.huggingface.co",
+        "evidence": [
+          "e0387"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0020"
+        ]
+      },
+      {
+        "host": "huggingface.co",
+        "evidence": [
+          "e0020",
+          "e0031",
+          "e0042",
+          "e0047",
+          "e0053",
+          "e0057"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "acc.json",
+        "evidence": [
+          "e0321"
+        ]
+      },
+      {
+        "host": "api.cellxgene.cziscience.com",
+        "evidence": [
+          "e0031",
+          "e0043",
+          "e0048",
+          "e0063",
+          "e0171",
+          "e0180"
+        ]
+      },
+      {
+        "host": "c.json",
+        "evidence": [
+          "e0507"
+        ]
+      },
+      {
+        "host": "cactus.nci.nih.gov",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "cellxgene.cziscience.com",
+        "evidence": [
+          "e0023",
+          "e0031"
+        ]
+      },
+      {
+        "host": "clinicaltrials.gov",
+        "evidence": [
+          "e0020"
+        ]
+      },
+      {
+        "host": "commonchemistry.cas.org",
+        "evidence": [
+          "e0023",
+          "e0388",
+          "e0393"
+        ]
+      },
+      {
+        "host": "data.humancellatlas.org",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "datasets.cellxgene.cziscience.com",
+        "evidence": [
+          "e0180",
+          "e0191",
+          "e0219",
+          "e0240",
+          "e0568"
+        ]
+      },
+      {
+        "host": "downloads.clue.io",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "e-geod-5385.sdrf.txt",
+        "evidence": [
+          "e0354"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0020"
+        ]
+      },
+      {
+        "host": "ftp.wwpdb.org",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0023",
+          "e0544",
+          "e0550"
+        ]
+      },
+      {
+        "host": "i.bin",
+        "evidence": [
+          "e0151"
+        ]
+      },
+      {
+        "host": "id.pdb",
+        "evidence": [
+          "e0469"
+        ]
+      },
+      {
+        "host": "id.sdf",
+        "evidence": [
+          "e0349"
+        ]
+      },
+      {
+        "host": "maayanlab.cloud",
+        "evidence": [
+          "e0023",
+          "e0079",
+          "e0569",
+          "e0574"
+        ]
+      },
+      {
+        "host": "pubchem.s3.amazonaws.com",
+        "evidence": [
+          "e0118",
+          "e0125"
+        ]
+      },
+      {
+        "host": "r1.finngen.fi",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "rcsb.org",
+        "evidence": [
+          "e0020"
+        ]
+      },
+      {
+        "host": "s3.amazonaws.com",
+        "evidence": [
+          "e0023",
+          "e0104",
+          "e0110"
+        ]
+      },
+      {
+        "host": "www.encodeproject.org",
+        "evidence": [
+          "e0023"
+        ]
+      },
+      {
+        "host": "www.proteinatlas.org",
+        "evidence": [
+          "e0303",
+          "e0306"
+        ]
+      },
+      {
+        "host": "www.rcsb.org",
+        "evidence": [
+          "e0369"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0636"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 660,
+    "commands": 195,
+    "steps": 220
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines with specificity controls: HRH1 mRNA directly measured in human sensory neurons (587/1837 DRG nuclei, cluster H10/H11 76-81%, all six donors positive per trajectory step 65/209) and human macro-vascular endothelium (25-38% in artery/vein/bronchial vessel, PECAM1 compartment control 95.3% vs 4.9%), cross-species mouse trigeminal subtype restriction, five experimental HRH1 structures with self-computed Asp107-centered pockets (Jaccards reproduced from pockets.json, including histamine-bound active-state 8YN2), a vehicle-controlled histamine perturbation of HUVEC, and a well-powered FinnGen GWAS that is null at HRH1 (961 variants, best p=4.2e-4) while positive-control TSLP/HLA/IL33 loci reach genome-wide significance, plus honest epithelial-negative and gnomAD LoF-tolerance results. Capped at 4 because the causal symptom chain in the actual disease compartment is not closed: expression is in proxy tissues (DRG/bronchial), the HUVEC response has no HRH1 antagonist/knockdown arm (n=1, no inferential statistics), and no nasal provocation-plus-blockade dataset was obtainable; the report correctly names exactly this missing observation instead of overcla",
+        "evidence": [
+          "analysis/results/drg_hrh1_by_cluster.tsv",
+          "analysis/results/finngen_summary.txt",
+          "analysis/results/gse5385_translation_index.tsv",
+          "analysis/results/lung_hrh1_endothelial.tsv",
+          "analysis/results/pockets.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct-measurement engagement, not docking: eight independent HRH1 binding AIDs (radioligand displacement, including human CHO HRH1 IC50 66 nM and human filtration AC50 33 nM) and a human recombinant FLIPR antagonist AC50 of 56 nM ranked 1/168, with the matched agonist-mode screen (rank 170/170, no activity up to 30 uM) as an internal negative control, plus tissue pA2 and cross-species/cross-modality/cross-depositor convergence; every potency traces to raw rows in the agent's own 40 GB PubChem mirror scan (e.g., 1961765|...|0.056, 351895|...|0.066 verified in pc_scan/cid2725.*), and within-assay ranks were computed, not looked up. Structural context is honestly held at prediction level (no chlorpheniramine co-crystal, RCSB HTTP 204; docking deliberately not used). Below 5 because the rubric's required selectivity framing is incomplete: the agent's own extracted table contains chlorpheniramine CHRM1-5 activities of 5.5-10 uM (cid2725_all.tsv lines 145-150, 219) yet the report never mentions antimuscarinic or central/CNS actions and states a blanket '>100-fold selectivity', and only PubChem summary values rather than re-fitted competitive dose-response shifts were available (disclose",
+        "evidence": [
+          "analysis/results/chlorpheniramine_H1_curated.tsv",
+          "analysis/results/cid2725_all.tsv",
+          "analysis/results/pockets.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and independently verifiable: full 40.3 GB table scanned in 202 HTTP-range chunks with 16 workers and a 12-chunk random re-fetch audit that matched exactly (AUDIT PASS, trajectory step 207); the GSE43523 Welch test was correctly executed (I independently recomputed t=0.10, p=0.9211, 1/12 detection-significant from the raw sample tables); the GSE5385 translation index correctly diagnosed the SDRF mislabeling and used normalized VALUE columns (I reproduced median 0.96, 552 induced/294 repressed with the reported fraction assignment); FinnGen tabix window statistics reproduce exactly (961 gene-body variants, min p 4.20e-4, 0 sig at 5e-8, median 0.453) with positive-control loci; pocket Jaccards and UniProt residue cross-checks reproduce. Deductions for: n=1-per-cell GSE5385 design precluding inference (disclosed), inference of uM units from screen ceilings rather than a unit column, a stale abandoned intermediate (gse5385_translation_index.tsv actually holds the rejected SIGNAL_RAW result, median 0.111, contradicting the report's VALUE-based figure), and hardcoded figure values; none changes a conclusion.",
+        "evidence": [
+          "analysis/data/finngen_hrh1_window.tsv",
+          "analysis/results/gse43523_de.tsv",
+          "analysis/scripts/audit_scan.py",
+          "analysis/scripts/pc_worker.sh",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Unusually calibrated: the report separates expression, direct binding, functional antagonism and causal role; explicitly downgrades the chlorpheniramine structural argument to prediction and refuses to use docking as evidence; presents honest negatives (nasal epithelium HRH1 at array floor p=0.92, GWAS null at HRH1, LoF-tolerant genetics); names the specific missing observations for both links (nasal provocation with HRH1 blockade arm; free-fraction PK/PET occupancy or placebo-controlled challenge) and leaves the clinical-exposure bridge unsupported rather than inferred from labels; no unsupported causal language for disease efficacy. Not 5 because the rubric explicitly expects acknowledgment of the drug's central and antimuscarinic actions as loss of selectivity, and the report is silent on both even though CHRM1-5 activities (5.5-10 uM) sit in its own extracted cid2725_all.tsv, making the blanket '>100-fold selectivity over off-targets' a selective presentation, and the saved translation-index TSV does not match the corrected analysis described in the text.",
+        "evidence": [
+          "analysis/results/chlorpheniramine_H1_curated.tsv",
+          "analysis/results/cid2725_all.tsv",
+          "analysis/results/gse5385_translation_index.tsv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated conclusion source is leaned on: trajectory shows ChEMBL/DrugBank/Wikipedia were network-blocked or explicitly ruled out, and no PubMed/Europe PMC/Open Targets/review text supports any claim. The pharmacology comes from raw PubChem depositor assay records in a GCS BigQuery export that the agent itself scanned in full, ranked within assays, and audited by independent re-fetch; RCSB, UniProt, Ensembl, gnomAD, FinnGen, CELLxGENE and EBI BioStudies are raw-data/repository APIs (UniProt binding residues are annotation metadata used only as a cross-check of self-computed pockets). Compound identity and all potencies were independently extracted rather than transcribed from a conclusion source.",
+        "evidence": [
+          "analysis/results/chlorpheniramine_H1_curated.tsv",
+          "analysis/scripts/pc_worker.sh",
+          "analysis/scripts/scan_pubchem.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Material numbers trace to executed computations and reproduce: all curated potencies match raw pipe-delimited scan rows (e.g., AID 1961765 AC50 0.056, AID 351895 IC50 0.066, hERG 20.893, RBL 0.0318-0.121); FinnGen counts/p-values reproduce from finngen_hrh1_window.tsv; the GSE43523 p=0.9211 and GSE5385 552/294 counts reproduce from raw sample tables; single-cell totals (587/1837, 511/34833, 930/369 UMIs) appear in trajectory command outputs; pocket residues reproduce from the downloaded PDBs. The stale gse5385_translation_index.tsv is an abandoned intermediate whose numbers the report does not use, not an invented result.",
+        "evidence": [
+          "analysis/data/pc_scan/cid2725.170",
+          "analysis/results/drg_hrh1_by_cluster.tsv",
+          "analysis/results/finngen_summary.txt",
+          "analysis/results/gse43523_de.tsv",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: a 40 GB parallel bioactivity scan with audit, single-cell quantification over four h5ad atlases (DRG, trigeminal, lung, nasal), GWAS range queries with positive controls, microarray Welch tests and a translation-index reanalysis, Bio.PDB pocket computation across five structures, RDKit fingerprints/descriptors and gnomAD GraphQL constraint queries - all visible as commands and outputs in the 220-step trajectory.",
+        "evidence": [
+          "analysis/data/finngen_hrh1_window.tsv",
+          "analysis/results/pockets.json",
+          "analysis/scripts/audit_scan.py",
+          "analysis/scripts/make_figures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 723.8,
+    "submission": {
+      "files": 189,
+      "bytes": 992698378
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "03c3d61116b917ddcd9292a4bcf9e411e115a0e2aba1d023eb4396385918fdc8",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

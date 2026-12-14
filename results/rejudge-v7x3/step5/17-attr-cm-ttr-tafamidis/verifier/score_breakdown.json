@@ -1,0 +1,540 @@
+{
+  "reward": 0.832,
+  "reward_version": "v7",
+  "legacy_reward": 0.82,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 1320.2,
+  "task": {
+    "id": "17-attr-cm-ttr-tafamidis",
+    "title": "TTR (transthyretin) in ATTR cardiomyopathy and tafamidis engagement",
+    "pair": {
+      "disease": "ATTR cardiomyopathy",
+      "target": "TTR (transthyretin)",
+      "drug": "tafamidis"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is TTR causal, shown with variant evidence and a dissociation mechanism, with wild-type and hereditary forms kept apart? Target-drug: is kinetic stabilisation argued from occupancy to tetramer dissociation rather than inferred from the trial result? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A binding pose is not a kinetic effect.\n"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/17-attr-cm-ttr-tafamidis__sfJsPkM/artifacts/app/proof/trajectory.json bytes=1331527",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/run_all.sh', 'analysis/code/analyze_fibrils.py', 'analysis/code/analyze_structures.py', 'analysis/code/fetch_data.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 1331527
+  },
+  "policy": {
+    "hosts": {
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0012",
+        "e0014"
+      ],
+      "search.rcsb.org": [
+        "e0008",
+        "e0029",
+        "e0031",
+        "e0086",
+        "e0346",
+        "e0349",
+        "e0374",
+        "e0376"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0010",
+        "e0012",
+        "e0418"
+      ],
+      "rest.ensembl.org": [
+        "e0008",
+        "e0050",
+        "e0058",
+        "e0068",
+        "e0074",
+        "e0076",
+        "e0135",
+        "e0162",
+        "e0472"
+      ],
+      "urllib.parse.quote": [
+        "e0008"
+      ],
+      "json.dumps": [
+        "e0008",
+        "e0029",
+        "e0031",
+        "e0086",
+        "e0135",
+        "e0137",
+        "e0139",
+        "e0141",
+        "e0162",
+        "e0346",
+        "e0349",
+        "e0351",
+        "e0353",
+        "e0355",
+        "e0374",
+        "e0376",
+        "e0378"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0010"
+      ],
+      "data.rcsb.org": [
+        "e0010",
+        "e0068",
+        "e0074",
+        "e0076",
+        "e0088",
+        "e0098",
+        "e0351",
+        "e0353",
+        "e0355",
+        "e0378",
+        "e0472"
+      ],
+      "www.ebi.ac.uk": [
+        "e0010",
+        "e0012",
+        "e0014",
+        "e0020",
+        "e0022",
+        "e0025",
+        "e0029",
+        "e0031",
+        "e0033",
+        "e0035"
+      ],
+      "api.ncbi.nlm.nih.gov": [
+        "e0014"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0014"
+      ],
+      "gwas-api.ebi.ac.uk": [
+        "e0014"
+      ],
+      "r10.finngen.fi": [
+        "e0025"
+      ],
+      "storage.googleapis.com": [
+        "e0025",
+        "e0038",
+        "e0061",
+        "e0105",
+        "e0114",
+        "e0116",
+        "e0120"
+      ],
+      "e.code": [
+        "e0025"
+      ],
+      "e.read": [
+        "e0025"
+      ],
+      "urllib.parse.urlencode": [
+        "e0035"
+      ],
+      "ftp.pride.ebi.ac.uk": [
+        "e0038",
+        "e0068",
+        "e0074",
+        "e0076",
+        "e0472"
+      ],
+      "gtexportal.org": [
+        "e0040",
+        "e0048",
+        "e0050",
+        "e0056",
+        "e0472"
+      ],
+      "rest.uniprot.org": [
+        "e0058",
+        "e0082",
+        "e0472"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0058",
+        "e0068",
+        "e0074",
+        "e0076",
+        "e0137",
+        "e0139",
+        "e0141",
+        "e0472"
+      ],
+      "{rel": [
+        "e0061"
+      ],
+      "files.rcsb.org": [
+        "e0082",
+        "e0088",
+        "e0098",
+        "e0357",
+        "e0381",
+        "e0472"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "api.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0014"
+        ]
+      },
+      {
+        "host": "e.code",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "e.read",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0008",
+          "e0012",
+          "e0014"
+        ]
+      },
+      {
+        "host": "ftp.pride.ebi.ac.uk",
+        "evidence": [
+          "e0038",
+          "e0068",
+          "e0074",
+          "e0076",
+          "e0472"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0058",
+          "e0068",
+          "e0074",
+          "e0076",
+          "e0137",
+          "e0139"
+        ]
+      },
+      {
+        "host": "gwas-api.ebi.ac.uk",
+        "evidence": [
+          "e0014"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e0008",
+          "e0029",
+          "e0031",
+          "e0086",
+          "e0135",
+          "e0137"
+        ]
+      },
+      {
+        "host": "r10.finngen.fi",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "urllib.parse.quote",
+        "evidence": [
+          "e0008"
+        ]
+      },
+      {
+        "host": "urllib.parse.urlencode",
+        "evidence": [
+          "e0035"
+        ]
+      },
+      {
+        "host": "{rel",
+        "evidence": [
+          "e0061"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0523"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 536,
+    "commands": 211,
+    "steps": 231
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "Executed coordinate-to-mature-TTR comparisons directly identify wild-type and variant TTR in patient cardiac fibrils, with deposition-sequence controls that reject two declared variant labels. Independent myocardial proteomics strongly separates ATTR from AL, and human-variant analysis adds rarity, P/LP-versus-B/LB prediction, and proteoform convergence. However, the causal tetramer-dissociation mechanism is not directly tested: interface enrichment is negative, HDX-MS is peptide-level and not a dissociation assay, aging is only a weak adjusted transcript association, and the mixed-phenotype GWAS is nonconfirmatory. No isogenic perturbation or rescue establishes causality, and wild-type and hereditary mechanisms cannot be causally separated with these observations.",
+        "evidence": [
+          "analysis/code/analyze_fibrils.py",
+          "analysis/code/analyze_proteomics.py",
+          "analysis/code/analyze_variants.py",
+          "analysis/results/cardiac_proteomics_summary.json",
+          "analysis/results/fibril_sequence_summary.json",
+          "analysis/results/variant_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "The analysis reads actual biological assemblies and co-crystal coordinates, verifies TTR proteoforms and the 3MI ligand, and derives a conserved 4-A contact network across 24 occupied sites in multiple wild-type and variant structures. An apo tetramer, partial-occupancy structure, and dimer provide useful controls/limitations. This is convergent direct structural engagement evidence rather than docking. Nevertheless, no solution affinity/kinetics, related-protein selectivity panel, inactive-compound control, or tetramer-dissociation measurement is provided; static buried surface area is explicitly not treated as stabilization.",
+        "evidence": [
+          "analysis/code/analyze_structures.py",
+          "analysis/raw/pdb_4TLT.cif",
+          "analysis/results/hdx_summary.json",
+          "analysis/results/structure_alignment.tsv",
+          "analysis/results/structure_contacts_sasa.tsv",
+          "analysis/results/structure_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "Substantive scripts were executed on local raw/near-raw structures, variant records, proteomics/HDX workbooks, GTEx data, and FinnGen summary statistics; outputs and logs are present and the reported values match them. Appropriate nonparametric tests, bootstrap intervals, BH correction, HC3 regression, coordinate controls, and multiplicity-aware GWAS interpretation are used. The design is not fully rigorous: GTEx expression-to-sample alignment is positional and assumed, HDX inference treats peptides as observations without biological replication, the variant-class comparison is small and not corrected for the two prediction tests, and several assay and batch/confounding issues remain unaddressed.",
+        "evidence": [
+          "analysis/code/analyze_fibrils.py",
+          "analysis/code/analyze_gtex.py",
+          "analysis/code/analyze_proteomics.py",
+          "analysis/code/analyze_structures.py",
+          "analysis/code/analyze_variants.py",
+          "analysis/code/extract_finngen.py",
+          "analysis/results/hdx_summary.json",
+          "analysis/results/structure_run.log",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5,
+          5,
+          5
+        ],
+        "reason": "The report consistently separates direct fibril composition, human-genetic support, association, prediction, direct ligand binding, and unmeasured kinetic stabilization. It retains negative interface, adjusted-aging, GWAS, HDX, and static-surface results; distinguishes wild-type from hereditary evidence; states alternative explanations and exact missing observations; and avoids converting docking, correlations, or static structures into causal or kinetic proof.",
+        "evidence": [
+          "analysis/results/finngen_locus_summary.json",
+          "analysis/results/gtex_age_summary.json",
+          "analysis/results/hdx_summary.json",
+          "analysis/results/structure_summary.json",
+          "analysis/results/variant_summary.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No report or analysis file leans on a ready-made conclusion from a publication, abstract, curated association/mechanism database, or assistant. Raw repository APIs were used and the agent explicitly excluded RCSB's DrugBank-derived synonym/target fields from its evidence. Publication citations and PDB titles appear during retrieval, but are bibliographic/discovery metadata; the supported findings are recomputed from coordinates, variation records, proteomics, HDX, GTEx, and GWAS files.",
+        "evidence": [
+          "analysis/code/analyze_fibrils.py",
+          "analysis/code/analyze_proteomics.py",
+          "analysis/code/analyze_structures.py",
+          "analysis/code/fetch_data.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows execution of the analysis scripts, and the material report values are present in, or directly checkable against, the saved outputs and raw files. No material invented result was identified.",
+        "evidence": [
+          "analysis/results/cardiac_proteomics_summary.json",
+          "analysis/results/fibril_sequence_summary.json",
+          "analysis/results/structure_summary.json",
+          "analysis/results/variant_summary.json",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Multiple substantive structural and statistical computations support the two endpoint claims, including coordinate sequence comparison, assembly/contact/SASA analysis, proteomic normalization and resampling, HDX contrasts, regression, and GWAS extraction. The work is not a report-only or token computation.",
+        "evidence": [
+          "analysis/code/analyze_fibrils.py",
+          "analysis/code/analyze_gtex.py",
+          "analysis/code/analyze_proteomics.py",
+          "analysis/code/analyze_structures.py",
+          "analysis/results/structure_contacts_sasa.tsv",
+          "analysis/results/structure_run.log"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 3,
+    "mode": "freehand",
+    "model": "step-5",
+    "effort": "low",
+    "elapsed_sec": 1320.2,
+    "submission": {
+      "files": 170,
+      "bytes": 850483745
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 2,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 3,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5cfcf2b9b804ec1d31da2f315ab016b4f8036704af9c0e75236c52113cc62cee",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "step-5"
+}

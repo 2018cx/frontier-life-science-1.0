@@ -2,8 +2,6 @@
 id = "04-breast-prmt5-pemrametostat"
 title = "PRMT5 as an ER+/RB-deficient breast cancer dependency and pemrametostat engagement"
 pair = { disease = "ER-positive RB-deficient breast cancer", target = "PRMT5", drug = "pemrametostat" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 4
 brief = """
 The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

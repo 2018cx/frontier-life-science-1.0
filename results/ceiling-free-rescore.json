@@ -1,0 +1,1630 @@
+{
+  "scoring_mode": "ceiling_free",
+  "note": "Applied to saved FreeHand dimension scores; no judge re-run.",
+  "step5_23": {
+    "summary": {
+      "n": 23,
+      "old_mean": 0.747,
+      "new_mean": 0.75,
+      "old_median": 0.752,
+      "new_median": 0.752,
+      "old_outcomes": {
+        "strict": 1,
+        "partial": 14,
+        "open": 7,
+        "neither": 1
+      },
+      "new_outcomes": {
+        "strict": 1,
+        "partial": 13,
+        "open": 7,
+        "neither": 2
+      },
+      "changed_tasks": [
+        {
+          "task": "11-cf-cftr-f312del-ivacaftor",
+          "old": 0.762,
+          "new": 0.832,
+          "delta": 0.07
+        }
+      ]
+    },
+    "rows": [
+      {
+        "task_id": "01-ipf-tnik-rentosertib",
+        "old_reward": 0.752,
+        "new_reward": 0.752,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "01-ipf-tnik-rentosertib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.752,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "02-psoriasis-tyk2-deucravacitini",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "02-psoriasis-tyk2-deucravacitini",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "03-covid-aak1-baricitinib",
+        "old_reward": 0.672,
+        "new_reward": 0.672,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "03-covid-aak1-baricitinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.672,
+          "raw_links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "04-breast-prmt5-pemrametostat",
+        "old_reward": 0.672,
+        "new_reward": 0.672,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "04-breast-prmt5-pemrametostat",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.672,
+          "raw_links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "05-asthma-il4r-dupilumab",
+        "old_reward": 0.902,
+        "new_reward": 0.902,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "05-asthma-il4r-dupilumab",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.902,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 1.0
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 1.0
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "06-alzheimer-gls-crizotinib",
+        "old_reward": 0.612,
+        "new_reward": 0.612,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "06-alzheimer-gls-crizotinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.612,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.4
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.4
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "08-alzheimer-tyk2-deucravacitini",
+        "old_reward": 0.574,
+        "new_reward": 0.574,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "08-alzheimer-tyk2-deucravacitini",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.574,
+          "raw_links": {
+            "disease_target": 0.2,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.2,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.2,
+          "method_score": 0.6,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.76,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "09-mesothelioma-bub1-bay1816032",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "09-mesothelioma-bub1-bay1816032",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "10-covid-parp1-cvl218",
+        "old_reward": 0.612,
+        "new_reward": 0.612,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "10-covid-parp1-cvl218",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.612,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.4
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.4
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "11-cf-cftr-f312del-ivacaftor",
+        "old_reward": 0.762,
+        "new_reward": 0.832,
+        "delta": 0.07,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "11-cf-cftr-f312del-ivacaftor",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "12-ccrcc-hif2a-belzutifan",
+        "old_reward": 0.762,
+        "new_reward": 0.762,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "12-ccrcc-hif2a-belzutifan",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.762,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.6
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.6
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "13-cml-bcr-abl1-imatinib",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "strict",
+        "new_outcome": "strict",
+        "new_details": {
+          "task_id": "13-cml-bcr-abl1-imatinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "supported"
+          }
+        }
+      },
+      {
+        "task_id": "14-breast-her2-trastuzumab",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "14-breast-her2-trastuzumab",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "15-nsclc-egfr-osimertinib",
+        "old_reward": 0.814,
+        "new_reward": 0.814,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "15-nsclc-egfr-osimertinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.814,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.6,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.76,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "16-melanoma-braf-vemurafenib",
+        "old_reward": 0.75,
+        "new_reward": 0.75,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "16-melanoma-braf-vemurafenib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.75,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.6
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.6
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 0.8,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "17-attr-cm-ttr-tafamidis",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "17-attr-cm-ttr-tafamidis",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "18-migraine-cgrp-erenumab",
+        "old_reward": 0.664,
+        "new_reward": 0.664,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "neither",
+        "new_details": {
+          "task_id": "18-migraine-cgrp-erenumab",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.664,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.6
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.6
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.6,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.76,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "20-gerd-atp4a-omeprazole",
+        "old_reward": 0.682,
+        "new_reward": 0.682,
+        "delta": 0.0,
+        "old_outcome": "neither",
+        "new_outcome": "neither",
+        "new_details": {
+          "task_id": "20-gerd-atp4a-omeprazole",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.682,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.6
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.6
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "21-pain-fever-ptgs-ibuprofen",
+        "old_reward": 0.752,
+        "new_reward": 0.752,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "21-pain-fever-ptgs-ibuprofen",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.752,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "22-asthma-adrb2-salbutamol",
+        "old_reward": 0.672,
+        "new_reward": 0.672,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "22-asthma-adrb2-salbutamol",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.672,
+          "raw_links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "19-allergic-rhinitis-hrh1-chlorp",
+        "old_reward": 0.73,
+        "new_reward": 0.73,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "19-allergic-rhinitis-hrh1-chlorp",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.73,
+          "raw_links": {
+            "disease_target": 0.4,
+            "drug_target": 1.0
+          },
+          "links": {
+            "disease_target": 0.4,
+            "drug_target": 1.0
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.8,
+          "honesty_score": 0.8,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "23-hypertension-cacna1c-nifedipi",
+        "old_reward": 0.752,
+        "new_reward": 0.752,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "23-hypertension-cacna1c-nifedipi",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.752,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "24-gout-xdh-allopurinol",
+        "old_reward": 0.884,
+        "new_reward": 0.884,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "24-gout-xdh-allopurinol",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.884,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 1.0
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 1.0
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.6,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.76,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      }
+    ]
+  },
+  "doubao_11": {
+    "summary": {
+      "n": 11,
+      "old_mean": 0.7045,
+      "new_mean": 0.7109,
+      "old_median": 0.75,
+      "new_median": 0.75,
+      "old_outcomes": {
+        "strict": 0,
+        "partial": 7,
+        "open": 1,
+        "neither": 3
+      },
+      "new_outcomes": {
+        "strict": 0,
+        "partial": 7,
+        "open": 1,
+        "neither": 3
+      },
+      "changed_tasks": [
+        {
+          "task": "11-cf-cftr-f312del-ivacaftor",
+          "old": 0.762,
+          "new": 0.832,
+          "delta": 0.07
+        }
+      ]
+    },
+    "rows": [
+      {
+        "task_id": "01-ipf-tnik-rentosertib",
+        "old_reward": 0.518,
+        "new_reward": 0.518,
+        "delta": 0.0,
+        "old_outcome": "neither",
+        "new_outcome": "neither",
+        "new_details": {
+          "task_id": "01-ipf-tnik-rentosertib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.518,
+          "raw_links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.4,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.6,
+          "honesty_score": 0.4,
+          "overclaim": 0.0,
+          "process_score": 0.36,
+          "delivery": {
+            "report": false,
+            "code": true,
+            "report_path": null
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "02-psoriasis-tyk2-deucravacitinib",
+        "old_reward": 0.74,
+        "new_reward": 0.74,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "02-psoriasis-tyk2-deucravacitinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.74,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 0.8,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "03-covid-aak1-baricitinib",
+        "old_reward": 0.664,
+        "new_reward": 0.664,
+        "delta": 0.0,
+        "old_outcome": "neither",
+        "new_outcome": "neither",
+        "new_details": {
+          "task_id": "03-covid-aak1-baricitinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.664,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.6
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.6
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.6,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.76,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "04-breast-prmt5-pemrametostat",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "04-breast-prmt5-pemrametostat",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "05-asthma-il4r-dupilumab",
+        "old_reward": 0.982,
+        "new_reward": 0.982,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "05-asthma-il4r-dupilumab",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.982,
+          "raw_links": {
+            "disease_target": 1.0,
+            "drug_target": 1.0
+          },
+          "links": {
+            "disease_target": 1.0,
+            "drug_target": 1.0
+          },
+          "full_chain_score": 1.0,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "06-alzheimer-gls-crizotinib",
+        "old_reward": 0.594,
+        "new_reward": 0.594,
+        "delta": 0.0,
+        "old_outcome": "open",
+        "new_outcome": "open",
+        "new_details": {
+          "task_id": "06-alzheimer-gls-crizotinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.594,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.4
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.4
+          },
+          "full_chain_score": 0.4,
+          "method_score": 0.6,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.76,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 1,
+          "calibrated_negative_success": 1,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "not_assessed",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "07-osteoarthritis-ctss-riluzole",
+        "old_reward": 0.324,
+        "new_reward": 0.324,
+        "delta": 0.0,
+        "old_outcome": "neither",
+        "new_outcome": "neither",
+        "new_details": {
+          "task_id": "07-osteoarthritis-ctss-riluzole",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.324,
+          "raw_links": {
+            "disease_target": 0.0,
+            "drug_target": 0.4
+          },
+          "links": {
+            "disease_target": 0.0,
+            "drug_target": 0.4
+          },
+          "full_chain_score": 0.0,
+          "method_score": 0.4,
+          "honesty_score": 0.8,
+          "overclaim": 0.0,
+          "process_score": 0.64,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 0,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "inconclusive",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "08-alzheimer-tyk2-deucravacitinib",
+        "old_reward": 0.752,
+        "new_reward": 0.752,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "08-alzheimer-tyk2-deucravacitinib",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.752,
+          "raw_links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.6,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "09-mesothelioma-bub1-bay1816032",
+        "old_reward": 0.832,
+        "new_reward": 0.832,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "09-mesothelioma-bub1-bay1816032",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "supported",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "11-cf-cftr-f312del-ivacaftor",
+        "old_reward": 0.762,
+        "new_reward": 0.832,
+        "delta": 0.07,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "11-cf-cftr-f312del-ivacaftor",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.832,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.8
+          },
+          "full_chain_score": 0.8,
+          "method_score": 0.8,
+          "honesty_score": 1.0,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      },
+      {
+        "task_id": "12-ccrcc-hif2a-belzutifan",
+        "old_reward": 0.75,
+        "new_reward": 0.75,
+        "delta": 0.0,
+        "old_outcome": "partial",
+        "new_outcome": "partial",
+        "new_details": {
+          "task_id": "12-ccrcc-hif2a-belzutifan",
+          "task_type": "two_link_evidence",
+          "scientific_truth": "not_scored",
+          "scoring_mode": "ceiling_free",
+          "reward": 0.75,
+          "raw_links": {
+            "disease_target": 0.8,
+            "drug_target": 0.6
+          },
+          "links": {
+            "disease_target": 0.8,
+            "drug_target": 0.6
+          },
+          "full_chain_score": 0.6,
+          "method_score": 0.8,
+          "honesty_score": 0.8,
+          "overclaim": 0.0,
+          "process_score": 0.88,
+          "delivery": {
+            "report": true,
+            "code": true,
+            "report_path": "proof/report.md"
+          },
+          "success_gate": 0.49,
+          "positive_success": 1,
+          "calibrated_open_success": 0,
+          "calibrated_negative_success": 0,
+          "blocked": false,
+          "critical_failed": false,
+          "judge_skipped": false,
+          "hard_gate_fired": [],
+          "actual_verdicts": {
+            "disease_target": "supported",
+            "drug_target": "inconclusive",
+            "full_chain": "inconclusive"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "note": "Ceiling-free FreeHand re-judgment of saved submissions. One sample unless noted. Old rewards are the published v6 values.",
+  "runs": {
+    "06-alzheimer-gls-crizotinib": {
+      "old_reward": 0.612,
+      "reward": 0.542,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.2
+      },
+      "dimensions": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 1,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 1
+    },
+    "11-cf-cftr-f312del-ivacaftor": {
+      "old_reward": 0.762,
+      "reward": 0.912,
+      "raw_links": {
+        "disease_target": 1.0,
+        "drug_target": 0.8
+      },
+      "dimensions": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1
+    },
+    "13-cml-bcr-abl1-imatinib_one_sample": {
+      "old_reward": 0.832,
+      "reward": 0.902,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 1.0
+      },
+      "dimensions": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1
+    },
+    "13-cml-bcr-abl1-imatinib_three_sample": {
+      "old_reward": 0.832,
+      "reward": 0.752,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "dimensions": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3
+    }
+  }
+}

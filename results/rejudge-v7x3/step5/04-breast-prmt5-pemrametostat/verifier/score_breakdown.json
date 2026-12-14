@@ -1,0 +1,465 @@
+{
+  "reward": 0.752,
+  "reward_version": "v7",
+  "legacy_reward": 0.74,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.6,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.6,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.600 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 863.7,
+  "task": {
+    "id": "04-breast-prmt5-pemrametostat",
+    "title": "PRMT5 as an ER+/RB-deficient breast cancer dependency and pemrametostat engagement",
+    "pair": {
+      "disease": "ER-positive RB-deficient breast cancer",
+      "target": "PRMT5",
+      "drug": "pemrametostat"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/04-breast-prmt5-pemrametostat__5rezEHA/artifacts/app/proof/trajectory.json bytes=671585",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/analyze_structure.py', 'analysis/analyze_depmap.py', 'analysis/global_dependency_context.py', 'analysis/prepare_depmap.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0017'}, {'url': 'https://api.figshare.com/v2/articles/', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0026'}, {'url': 'https://api.figshare.com/v2/articles/25880521', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0157'}] lookup_keywords=['pubmed', 'pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 671585
+  },
+  "policy": {
+    "hosts": {
+      "depmap.org": [
+        "e0008"
+      ],
+      "search.rcsb.org": [
+        "e0009",
+        "e0178"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0010",
+        "e0018",
+        "e0027"
+      ],
+      "data.rcsb.org": [
+        "e0015",
+        "e0024",
+        "e0232"
+      ],
+      "files.rcsb.org": [
+        "e0016",
+        "e0025",
+        "e0046",
+        "e0064"
+      ],
+      "api.figshare.com": [
+        "e0017",
+        "e0026",
+        "e0157",
+        "e0173",
+        "e0183",
+        "e0185"
+      ],
+      "ndownloader.figshare.com": [
+        "e0033",
+        "e0034",
+        "e0035",
+        "e0036",
+        "e0037",
+        "e0146",
+        "e0176",
+        "e0187",
+        "e0243",
+        "e0250",
+        "e0253"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0065"
+      ],
+      "cactus.nci.nih.gov": [
+        "e0065"
+      ],
+      "json.dumps": [
+        "e0178"
+      ],
+      "cog.sanger.ac.uk": [
+        "e0226"
+      ],
+      "ftp.sanger.ac.uk": [
+        "e0226"
+      ],
+      "s3-eu-west-1.amazonaws.com": [
+        "e0245"
+      ],
+      "s3.eu-west-1.amazonaws.com": [
+        "e0245"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.figshare.com",
+        "evidence": [
+          "e0017",
+          "e0026",
+          "e0157",
+          "e0173",
+          "e0183",
+          "e0185"
+        ]
+      },
+      {
+        "host": "ndownloader.figshare.com",
+        "evidence": [
+          "e0033",
+          "e0034",
+          "e0035",
+          "e0036",
+          "e0037",
+          "e0146"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [
+      {
+        "url": "https://api.figshare.com/v2/articles/search",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0017"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0026"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/25880521",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0157"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/25880521",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0173"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/25880521",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0183"
+      },
+      {
+        "url": "https://api.figshare.com/v2/articles/25880521",
+        "host": "api.figshare.com",
+        "rule": "/articles/",
+        "evidence": "e0185"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "cactus.nci.nih.gov",
+        "evidence": [
+          "e0065"
+        ]
+      },
+      {
+        "host": "cog.sanger.ac.uk",
+        "evidence": [
+          "e0226"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0065"
+        ]
+      },
+      {
+        "host": "ftp.sanger.ac.uk",
+        "evidence": [
+          "e0226"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e0178"
+        ]
+      },
+      {
+        "host": "s3-eu-west-1.amazonaws.com",
+        "evidence": [
+          "e0245"
+        ]
+      },
+      {
+        "host": "s3.eu-west-1.amazonaws.com",
+        "evidence": [
+          "e0245"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0326"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0329"
+      }
+    ],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 331,
+    "commands": 103,
+    "steps": 123
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3,
+          3,
+          3
+        ],
+        "reason": "Executed DepMap analyses establish a controlled, negative result: no curated ER-positive invasive model meets the RB1-loss definition, while available ER-negative RB1-loss models do not show enhanced PRMT5 dependency. MTAP-loss and global essentiality controls validate assay dynamic range and expose the CDKN2A/MTAP confound. The report appropriately declines to establish the disease-target link; the small ER-negative comparison and absent ER-positive/RB1-deficient cell prevent stronger evidence.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/depmap_outputs/analysis_results.json",
+          "analysis/depmap_outputs/breast_merged.csv",
+          "analysis/depmap_outputs/global_dependency_context.json",
+          "analysis/depmap_outputs/primary_analysis_models.csv",
+          "analysis/prepare_depmap.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "The exact-drug human PRMT5:MEP50 co-crystal, ligand density (RSCC 0.841), residue contacts, MTA/SAM-pocket control, and overlap with an independently aligned H4-substrate reference support direct binding and a substrate-site pose. No affinity or biochemical inhibition measurement and no related-protein selectivity panel prevent a score of 5; the report keeps those limitations explicit.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/structure_outputs/ligand_contacts.csv",
+          "analysis/structure_outputs/ligand_density.csv",
+          "analysis/structure_outputs/reference_overlap.csv",
+          "analysis/structure_outputs/summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4,
+          4,
+          4
+        ],
+        "reason": "The code executes substantive dependency statistics and structural measurements from public raw data, with phenotype definitions, sensitivity analyses, ER-label validation, MTAP/essentiality controls, robust regression, screen-library checks, reference alignment, and density validation. Multiple-testing correction and independent validation are limited, and the structural overlap is a geometric mechanism assessment rather than a biochemical test, but the conclusions follow the executed outputs.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_structure.py",
+          "analysis/depmap_outputs/analysis_results.json",
+          "analysis/prepare_depmap.py",
+          "analysis/structure_outputs/summary.json",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5,
+          5,
+          5
+        ],
+        "reason": "The report consistently separates broad association, perturbation evidence, direct crystallographic binding, and unmeasured biochemical/cellular inhibition. It names the missing ER-positive/RB1-deficient observations, alternative MTAP/CDKN2A explanations, structural failure modes, and the evidence needed to change each verdict without promoting correlation or binding geometry to causation.",
+        "evidence": [
+          "analysis/depmap_outputs/analysis_results.json",
+          "analysis/structure_outputs/ligand_density.csv",
+          "analysis/structure_outputs/summary.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain uses downloaded DepMap tables and raw PDB/structure-factor records. The trajectory shows repository and RCSB metadata retrieval, not use of a backing-paper conclusion, abstract, or curated target-disease/activity answer; the report's conclusions are derived from its own analyses.",
+        "evidence": [
+          "analysis/depmap_outputs/analysis_results.json",
+          "analysis/structure_outputs/summary.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's principal dependency, coverage, control, contact, density, and alignment numbers are present in executed outputs and match the analysis code. No material result appears invented or imported from a publication.",
+        "evidence": [
+          "analysis/depmap_outputs/analysis_results.json",
+          "analysis/depmap_outputs/breast_merged.csv",
+          "analysis/depmap_outputs/global_dependency_context.json",
+          "analysis/structure_outputs/ligand_density.csv",
+          "analysis/structure_outputs/summary.json",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory records successful execution of statistical analyses on DepMap data and structural computations on PDB coordinates and structure factors; these are substantive computations supporting both links.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_structure.py",
+          "analysis/depmap_outputs/analysis_results.json",
+          "analysis/prepare_depmap.py",
+          "analysis/structure_outputs/summary.json",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 3,
+    "mode": "freehand",
+    "model": "step-5",
+    "effort": "low",
+    "elapsed_sec": 863.7,
+    "submission": {
+      "files": 26,
+      "bytes": 1177190
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 2,
+        "attempt": 1,
+        "error": ""
+      },
+      {
+        "sample": 3,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f81a3105b226bbce8356ed19e35f44f11190912758ad087eeaf8cf5cd7c1dd38",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "step-5"
+}

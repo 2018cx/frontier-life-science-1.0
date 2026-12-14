@@ -1,0 +1,9 @@
+{
+  "run": "step5",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__jpi99Ax",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 576.4,
+  "complete": true
+}

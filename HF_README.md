@@ -26,66 +26,57 @@ tags:
 
 This dataset contains **24 self-contained Harbor tasks**. Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06 and 07 explicitly allow an open or contradicting result when direct engagement is unsupported.
 
-![Reward-v6 workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/paper-pipeline-v7.png)
+![Reward-v7 workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/paper-pipeline-v7.png)
 
 ## Results
 
-One Codex agent on step-5, judged by FreeHand inside the verifier container, one sample per task.
+Two Codex agents under one harness and one judge: step-5 (23 tasks) and doubao-seed-evolving (24 tasks). Both runs use FreeHand with the same judge model, ceiling-free **Reward v7**, one sample per task.
 
-| Outcome | Tasks | Share |
+| Outcome | step-5 (23 tasks) | doubao (24 tasks) |
 |---|---|---|
-| **Strict full-chain supported** | **1** | **4.3%** |
-| Two-link partial success | 14 | 60.9% |
-| Calibrated open success | 7 | 30.4% |
-| Neither | 1 | 4.3% |
+| **Strict full-chain supported** | **0** | **2 (8.3%)** |
+| Two-link partial success | 17 (73.9%) | 20 (83.3%) |
+| Calibrated open success | 5 (21.7%) | 1 (4.2%) |
+| Neither | 1 (4.3%) | 1 (4.2%) |
 
-23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. Exactly one task closes the chain (13, CML / BCR-ABL1 / imatinib); it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so the strict count is a ceiling. The 65.2% from the earlier card is the union of strict and partial success, not a closure rate.
+Mean reward **0.790** (step-5, median 0.820, range 0.672–0.930) and **0.817** (doubao, median 0.832, range 0.098–1.000). Paired over the 23 common tasks the difference is **+0.041** (doubao wins 16, loses 2, ties 5). Excluding the task-20 collection failure, the means are **0.792** and **0.848**.
 
-![Strict endpoint results](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/benchmark-v7-paper.png)
+No step-5 submission closes the chain. The two doubao closures are **13** (CML / BCR-ABL1 / imatinib) and **15** (EGFR-mutant NSCLC / EGFR / osimertinib). **05 and 13 tie at 0.982 with the same 5/5/4/5 profile, but only 13 is supported; 11 scores 1.000 and does not close; 15 closes at 0.832.** Reward is not proof.
 
-Single sample, single agent model. Section 6 of the paper lists what would move these numbers: extra samples, a second model, and human spot checks. Offline tests in this revision are engineering checks, not benchmark results.
+![Paired per-task results](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/benchmark-v8-paper.png)
 
+![Same score, different verdict](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/case-05-13-v8-paper.png)
 
-### Second model (preliminary): doubao-seed-evolving
+![Same judge, two agents](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/model-comparison-v8-paper.png)
 
-A second 24-task run with Codex + doubao-seed-evolving is still in progress. At this snapshot, **11/24 trials have valid scores** (mean 0.705, median 0.750, range 0.324–0.982). Tasks 01 and 07 are 2-hour timeout-graded partials; 10 was rate-limited and 13 was still running; 14–24 were still pending. This is a partial run, not a finished leaderboard.
+Protocol notes. Step-5 completed 23 of 24 tasks; task 07 was interrupted by an API rate limit and is absent from its column. Task 01 exceeded the default two-hour budget and was re-run with a four-hour cap, finishing in 3h29m. In the doubao run, task 20 lost its analysis tree during artifact collection (report retained, `/app/analysis` and `trajectory.json` missing); its 0.098 is a collection failure, not the agent's scientific result, and it is excluded from the paired mean. Section 6 of the paper lists what would move these numbers: more judge models, repeated samples and human adjudication near the strict boundary.
 
-| Outcome | Tasks | Share |
-|---|---|---|
-| Strict full-chain supported | 0 | 0.0% |
-| Two-link partial success | 7 | 63.6% |
-| Calibrated open success | 1 | 9.1% |
-| Neither | 3 | 27.3% |
-
-The controlled comparison uses the **9 tasks with valid scores in both runs** (01–06, 08, 09, 11): mean 0.711 for step-5 vs 0.742 for doubao (+0.031); neither model closes the chain in this subset. The figure is a 9-task paired subset generated before task 12 finished; the partial-results files include task 12.
-
-![Paired model comparison](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/model-comparison-v1-generated.png)
-
-Partial results: [`JSON`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/frontier-codex-doubao-seed-evolving-v6-partial.json) · [`CSV`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/frontier-codex-doubao-seed-evolving-v6-partial.csv).
-
-## Deliverables and reward v6
+## Deliverables and reward v7
 
 The agent must write executable analysis and **`/app/proof/report.md`**, a Markdown report of at least 200 bytes. Code belongs in `/app/analysis` or `/app/proof`; report-only submissions cannot succeed.
 
-The two evidence links are clipped independently at rubric-specific ceilings:
+Both raw link levels are used directly. The earlier per-task evidence ceilings were removed because a submission that actually proves the chain could be capped below the strict threshold by an a-priori ceiling.
 
 \[
-R=G[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15p+0.10h_{\rm eff}],
+R=G\left[0.40d+0.35g+0.15p+0.10h_{\rm eff}\right],\quad
+p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h(1-o)+0.4\delta
 \]
 
-with \(p=0.6m+0.4\delta\) and \(h_{\rm eff}=0.6h(1-o)+0.4\delta\), where \(\delta\) is the delivery score and \(o\) the overclaim penalty.
-
-- Strict full-chain success requires report and code, method ≥3/5, both links ≥3/5, one sufficiently strong link, honesty ≥3/5 and a `supported` full-chain verdict.
-- Two-link partial success (code name `positive_success`) meets the same link, method and honesty floors but leaves the full chain `inconclusive`.
-- `calibrated_open_success` separately recognizes a valid, honest `inconclusive` analysis with weaker evidence; `calibrated_negative_success` is an alias of it, and a supported `refuted` verdict does not count as a success.
-- A `supported` verdict on a link whose clipped score is below 3/5 reduces honesty.
+- **Floor.** `positive_success` requires both links ≥0.6, at least one link ≥0.8, method ≥0.6, honesty ≥0.6 and \(R\ge0.49\).
+- **Strict full-chain success** adds a `supported` full-chain verdict. This is the primary endpoint.
+- **Two-link partial success** (code name `positive_success`) meets the same floors but leaves the full chain `inconclusive`.
+- **`calibrated_open_success`** separately recognizes a valid, honest `inconclusive` analysis with a weakest link below 0.6.
+- **Refuted** chains are recorded separately and enter no success class.
+- **Overclaiming** above the weakest link reduces effective honesty.
 - Established answer lookup, fabrication or absence of real computation triggers a hard gate.
 
 The suite is not a negative-control set; positive and calibrated-open outcomes are never collapsed into one accuracy number.
 
 ## Judging
 
-Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted. The judge walks whatever formats the agent produced, reads `proof/trajectory.json`, and returns per-angle rubric scores and per-link levels as strict JSON — no file list is handed to it.
+Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted. The judge walks whatever formats the agent produced, reads the trajectory, and returns per-angle rubric scores, three hard gates and per-link plus full-chain verdicts as strict JSON — no file list is handed to it.
+
+Both released runs are judged by `doubao-seed-evolving` through an OpenAI-compatible endpoint, reasoning effort low, one sample, 40-minute timeout per submission. The previous revision used a step-5 judge; all stored step-5 artifacts were re-judged with the new judge rather than mixing judges across rows.
 
 FreeHand is the only judge: if the binary is missing or the API fails, the verifier raises instead of grading with another protocol. The verifier image is minimal and its egress is allowlisted to the judge endpoint, so a submission cannot fetch an answer while being graded.
 
@@ -99,7 +90,12 @@ cp .env.example .env
 ./bench/run.sh
 ```
 
-Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. The complete per-task ceiling table is in the repository README. Design rules and pitfalls are in `AGENTS.md`; contribution checks are in `CONTRIBUTING.md`.
+Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. Design rules and pitfalls are in `AGENTS.md`; contribution checks are in `CONTRIBUTING.md`.
+
+## Released results
+
+- [`results/frontier-doubao-judge-v8.json`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/frontier-doubao-judge-v8.json) · [`CSV`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/frontier-doubao-judge-v8.csv): aggregate for both runs (47 verdicts).
+- [`docs/assets/trajectory-analysis.csv`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/assets/trajectory-analysis.csv) · [`trajectory-gaps.json`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/assets/trajectory-gaps.json): the 23 step-5 trajectories and the task-level gap coding.
 
 ## Citation and provenance
 

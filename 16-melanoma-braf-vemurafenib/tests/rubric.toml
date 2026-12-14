@@ -2,8 +2,6 @@
 id = "16-melanoma-braf-vemurafenib"
 title = "BRAF in BRAF V600E melanoma and vemurafenib engagement"
 pair = { disease = "BRAF V600E melanoma", target = "BRAF", drug = "vemurafenib" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 4
 brief = """
 The agent must establish both links from raw data. Disease-target: is V600E a driver shown through dependency or perturbation, with the ultraviolet-enrichment explanation ruled out? Target-drug: is selectivity over wild-type BRAF argued from the mutant complex and pocket comparison rather than asserted from one score? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Frequency is not dependence; a pose is not selectivity.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

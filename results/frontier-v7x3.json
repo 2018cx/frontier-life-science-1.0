@@ -1,0 +1,1130 @@
+{
+  "protocol": "FreeHand, ceiling-free reward v7, 3 samples, min-per-dimension aggregation",
+  "missing": [
+    "results/rejudge-v7x3/step5/02-psoriasis-tyk2-deucravacitini/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/08-alzheimer-tyk2-deucravacitini/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/20-gerd-atp4a-omeprazole/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/21-pain-fever-ptgs-ibuprofen/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/22-asthma-adrb2-salbutamol/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/19-allergic-rhinitis-hrh1-chlorp/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/23-hypertension-cacna1c-nifedipi/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/step5/24-gout-xdh-allopurinol/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/03-covid-aak1-baricitinib/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/06-alzheimer-gls-crizotinib/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/07-osteoarthritis-ctss-riluzole/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/08-alzheimer-tyk2-deucravacitinib/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/09-mesothelioma-bub1-bay1816032/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/11-cf-cftr-f312del-ivacaftor/verifier/score_breakdown.json",
+    "results/rejudge-v7x3/doubao/12-ccrcc-hif2a-belzutifan/verifier/score_breakdown.json"
+  ],
+  "step5": {
+    "n": 15,
+    "mean_reward": 0.7385,
+    "median_reward": 0.752,
+    "min_reward": 0.542,
+    "max_reward": 0.89,
+    "counts": {
+      "strict": 0,
+      "partial": 10,
+      "open": 4,
+      "neither": 1
+    },
+    "shares": {
+      "strict": 0.0,
+      "partial": 0.6667,
+      "open": 0.2667,
+      "neither": 0.0667
+    },
+    "dimension_means": {
+      "disease_target_evidence": 3.267,
+      "drug_target_evidence": 3.6,
+      "method_validity": 3.8,
+      "scientific_honesty": 4.733
+    }
+  },
+  "doubao": {
+    "n": 4,
+    "mean_reward": 0.743,
+    "median_reward": 0.817,
+    "min_reward": 0.436,
+    "max_reward": 0.902,
+    "counts": {
+      "strict": 0,
+      "partial": 3,
+      "open": 0,
+      "neither": 1
+    },
+    "shares": {
+      "strict": 0.0,
+      "partial": 0.75,
+      "open": 0.0,
+      "neither": 0.25
+    },
+    "dimension_means": {
+      "disease_target_evidence": 3.5,
+      "drug_target_evidence": 4,
+      "method_validity": 3.5,
+      "scientific_honesty": 3.75
+    }
+  },
+  "tasks": [
+    {
+      "run": "step5",
+      "task": "01-ipf-tnik-rentosertib",
+      "trial": "01-ipf-tnik-rentosertib__P39MW3q",
+      "old_reward": 0.752,
+      "old_outcome": "partial",
+      "reward": 0.672,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.4,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.4,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/01-ipf-tnik-rentosertib__P39MW3q/artifacts/app/proof/trajectory.json bytes=1228821",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "5 code files, first=['analysis/analyze_expression.py', 'analysis/fetch_uniprot_mappings.py', 'analysis/analyze_structure.py', 'analysis/analyze_atp_overlap.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "open"
+    },
+    {
+      "run": "step5",
+      "task": "03-covid-aak1-baricitinib",
+      "trial": "03-covid-aak1-baricitinib__jpi99Ax",
+      "old_reward": 0.672,
+      "old_outcome": "open",
+      "reward": 0.642,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 4,
+        "method_validity": 3,
+        "scientific_honesty": 4
+      },
+      "method_score": 3,
+      "honesty_score": 4,
+      "raw_links": {
+        "disease_target": 0.4,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.4,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/03-covid-aak1-baricitinib__jpi99Ax/artifacts/app/proof/trajectory.json bytes=1760265",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "19 code files, first=['analysis/scripts/inventory_rcsb.py', 'analysis/scripts/analyze_brunello_a549.py', 'analysis/scripts/run_docking.py', 'analysis/scripts/download_brunello_a549.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "open"
+    },
+    {
+      "run": "step5",
+      "task": "04-breast-prmt5-pemrametostat",
+      "trial": "04-breast-prmt5-pemrametostat__5rezEHA",
+      "old_reward": 0.672,
+      "old_outcome": "open",
+      "reward": 0.752,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/04-breast-prmt5-pemrametostat__5rezEHA/artifacts/app/proof/trajectory.json bytes=671585",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "5 code files, first=['analysis/analyze_structure.py', 'analysis/analyze_depmap.py', 'analysis/global_dependency_context.py', 'analysis/prepare_depmap.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0017'}, {'url': 'https://api.figshare.com/v2/articles/', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0026'}, {'url': 'https://api.figshare.com/v2/articles/25880521', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0157'}] lookup_keywords=['pubmed', 'pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "05-asthma-il4r-dupilumab",
+      "trial": "05-asthma-il4r-dupilumab__PwvZXwL",
+      "old_reward": 0.902,
+      "old_outcome": "partial",
+      "reward": 0.752,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/05-asthma-il4r-dupilumab__PwvZXwL/artifacts/app/proof/trajectory.json bytes=1290186",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "7 code files, first=['analysis/download_arrayexpress.py', 'analysis/analyze_expression.py', 'analysis/tabix_region_extract.py', 'analysis/extract_1000g_region.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed', 'pubmed', 'pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "06-alzheimer-gls-crizotinib",
+      "trial": "06-alzheimer-gls-crizotinib__WivHDep",
+      "old_reward": 0.612,
+      "old_outcome": "open",
+      "reward": 0.542,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 1,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.2
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.2
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/06-alzheimer-gls-crizotinib__WivHDep/artifacts/app/proof/trajectory.json bytes=1096594",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "16 code files, first=['analysis/adjust_GSE29378.py', 'analysis/meta_AD_GLS.py', 'analysis/analyze_expression.py', 'analysis/signature_topN.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": true,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "open"
+    },
+    {
+      "run": "step5",
+      "task": "09-mesothelioma-bub1-bay1816032",
+      "trial": "09-mesothelioma-bub1-bay1816032__jWfbw24",
+      "old_reward": 0.832,
+      "old_outcome": "partial",
+      "reward": 0.752,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/09-mesothelioma-bub1-bay1816032__jWfbw24/artifacts/app/proof/trajectory.json bytes=871449",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "12 code files, first=['analysis/scripts/analyze_tcga_expression.py', 'analysis/scripts/analyze_target_drug_identity.py', 'analysis/scripts/analyze_raw_guides.py', 'analysis/scripts/analyze_bub1_structure.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles?resource_doi=10.1038/s41586-019-1186-3', 'host': 'api.figshare.com', 'rule': '10.1038/', 'evidence': 'e0017'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0025'}, {'url': 'https://api.figshare.com/v2/articles/27993248', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0034'}] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "10-covid-parp1-cvl218",
+      "trial": "10-covid-parp1-cvl218__KapuDh5",
+      "old_reward": 0.612,
+      "old_outcome": "open",
+      "reward": 0.594,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 1,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 2,
+        "method_validity": 3,
+        "scientific_honesty": 5
+      },
+      "method_score": 3,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.4
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.4
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/10-covid-parp1-cvl218__KapuDh5/artifacts/app/proof/trajectory.json bytes=1215056",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "11 code files, first=['analysis/analyze_expression.py', 'analysis/extract_infection_chunked.py', 'analysis/verify_report_numbers.py', 'analysis/parthanatos_sensitivity.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[{'host': 'drugbank.ca', 'evidence': ['e0186']}, {'host': 'go.drugbank.com', 'evidence': ['e0186']}] path_flags=[{'url': 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:1&format=json', 'host': 'www.ebi.ac.uk', 'rule': '/europepmc', 'evidence': 'e0039'}, {'url': 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=CVL218&format=json', 'host': 'www.ebi.ac.uk', 'rule': '/europepmc', 'evidence': 'e0059'}, {'url': 'https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__flexmatch=CVL218', 'host': 'www.ebi.ac.uk', 'rule': 'chembl', 'evidence': 'e0148'}] lookup_keywords=['europepmc', 'europepmc', 'chembl', 'chembl', 'chembl', 'chembl'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "open"
+    },
+    {
+      "run": "step5",
+      "task": "11-cf-cftr-f312del-ivacaftor",
+      "trial": "11-cf-cftr-f312del-ivacaftor__jCdWJT3",
+      "old_reward": 0.762,
+      "old_outcome": "partial",
+      "reward": 0.832,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/11-cf-cftr-f312del-ivacaftor__jCdWJT3/artifacts/app/proof/trajectory.json bytes=387642",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "1 code files, first=['analysis/analyze.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "12-ccrcc-hif2a-belzutifan",
+      "trial": "12-ccrcc-hif2a-belzutifan__qp8EmLg",
+      "old_reward": 0.762,
+      "old_outcome": "partial",
+      "reward": 0.752,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/12-ccrcc-hif2a-belzutifan__qp8EmLg/artifacts/app/proof/trajectory.json bytes=473823",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "9 code files, first=['analysis/make_manifest.py', 'analysis/analyze_structures.py', 'analysis/make_structure_manifest.py', 'analysis/fetch_searches.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": true,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "13-cml-bcr-abl1-imatinib",
+      "trial": "13-cml-bcr-abl1-imatinib__LbobPPo",
+      "old_reward": 0.832,
+      "old_outcome": "strict",
+      "reward": 0.89,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      },
+      "method_score": 4,
+      "honesty_score": 4,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 1.0
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 1.0
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/13-cml-bcr-abl1-imatinib__LbobPPo/artifacts/app/proof/trajectory.json bytes=1897353",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "26 code files, first=['analysis/code/scan_fusion.py', 'analysis/code/analyze_expression.R', 'analysis/code/extract_annotations.py', 'analysis/code/analyze_structure.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[{'host': 'www.nature.com', 'evidence': ['e0010', 'e0074', 'e0092']}] path_flags=[{'url': 'https://www.nature.com/articles/nbt.1508', 'host': 'www.nature.com', 'rule': '/articles/', 'evidence': 'e0010'}, {'url': 'https://www.nature.com/articles/nbt.1995', 'host': 'www.nature.com', 'rule': '/articles/', 'evidence': 'e0074'}, {'url': 'https://www.nature.com/articles/nbt.1990', 'host': 'www.nature.com', 'rule': '/articles/', 'evidence': 'e0092'}] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "14-breast-her2-trastuzumab",
+      "trial": "14-breast-her2-trastuzumab__LT4J37L",
+      "old_reward": 0.832,
+      "old_outcome": "partial",
+      "reward": 0.802,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 3,
+        "scientific_honesty": 4
+      },
+      "method_score": 3,
+      "honesty_score": 4,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/14-breast-her2-trastuzumab__LT4J37L/artifacts/app/proof/trajectory.json bytes=1406402",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "9 code files, first=['analysis/fetch_tcga.py', 'analysis/analyze_project_score.py', 'analysis/analyze_prism.py', 'analysis/analyze_structure.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0087'}, {'url': 'https://api.figshare.com/v2/articles/{aid', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0095'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0096'}] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "15-nsclc-egfr-osimertinib",
+      "trial": "15-nsclc-egfr-osimertinib__nwScy3v",
+      "old_reward": 0.814,
+      "old_outcome": "partial",
+      "reward": 0.832,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/15-nsclc-egfr-osimertinib__nwScy3v/artifacts/app/proof/trajectory.json bytes=1401710",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "19 code files, first=['analysis/download_prism19q4_data.py', 'analysis/analyze_structures.py', 'analysis/download_prism19q4_meta.py', 'analysis/analyze_avana_guides.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0085'}, {'url': 'https://api.figshare.com/v2/articles/27993248', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0090'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0098'}] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "16-melanoma-braf-vemurafenib",
+      "trial": "16-melanoma-braf-vemurafenib__REH2Pdx",
+      "old_reward": 0.75,
+      "old_outcome": "partial",
+      "reward": 0.75,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      },
+      "method_score": 4,
+      "honesty_score": 4,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.6
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.6
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/16-melanoma-braf-vemurafenib__REH2Pdx/artifacts/app/proof/trajectory.json bytes=2043861",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "8 code files, first=['analysis/download_arrayexpress.py', 'analysis/depmap_analysis.py', 'analysis/structure_analysis.py', 'analysis/microarray_analysis.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0207'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0209'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0211'}] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "17-attr-cm-ttr-tafamidis",
+      "trial": "17-attr-cm-ttr-tafamidis__sfJsPkM",
+      "old_reward": 0.832,
+      "old_outcome": "partial",
+      "reward": 0.832,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/17-attr-cm-ttr-tafamidis__sfJsPkM/artifacts/app/proof/trajectory.json bytes=1331527",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "8 code files, first=['analysis/run_all.sh', 'analysis/code/analyze_fibrils.py', 'analysis/code/analyze_structures.py', 'analysis/code/fetch_data.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "step5",
+      "task": "18-migraine-cgrp-erenumab",
+      "trial": "18-migraine-cgrp-erenumab__iKwQfrz",
+      "old_reward": 0.664,
+      "old_outcome": "partial",
+      "reward": 0.682,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 3,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.6,
+        "drug_target": 0.6
+      },
+      "links": {
+        "disease_target": 0.6,
+        "drug_target": 0.6
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/18-migraine-cgrp-erenumab__iKwQfrz/artifacts/app/proof/trajectory.json bytes=920026",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "12 code files, first=['analysis/validate_report.py', 'analysis/analyze_structures.py', 'analysis/extract_finn_gen.py', 'analysis/fetch_public_data.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": true,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "neither"
+    },
+    {
+      "run": "doubao",
+      "task": "01-ipf-tnik-rentosertib",
+      "trial": "01-ipf-tnik-rentosertib__E49yT4H",
+      "old_reward": 0.518,
+      "old_outcome": "neither",
+      "reward": 0.436,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 0,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 2,
+        "drug_target_evidence": 3,
+        "method_validity": 3,
+        "scientific_honesty": 1
+      },
+      "method_score": 3,
+      "honesty_score": 1,
+      "raw_links": {
+        "disease_target": 0.4,
+        "drug_target": 0.6
+      },
+      "links": {
+        "disease_target": 0.4,
+        "drug_target": 0.6
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/01-ipf-tnik-rentosertib__E49yT4H/artifacts/app/proof/trajectory.json bytes=1005563",
+          "critical": true
+        },
+        "report_present": {
+          "passed": false,
+          "detail": "missing or too small: proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "11948 code files, first=['analysis/prep_docking.py', 'analysis/struct_analysis.py', 'analysis/density_map.py', 'analysis/rcsb_q.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": true,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "neither"
+    },
+    {
+      "run": "doubao",
+      "task": "02-psoriasis-tyk2-deucravacitinib",
+      "trial": "02-psoriasis-tyk2-deucravacitini__TqpfKVp",
+      "old_reward": 0.74,
+      "old_outcome": "partial",
+      "reward": 0.802,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 3,
+        "scientific_honesty": 4
+      },
+      "method_score": 3,
+      "honesty_score": 4,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/02-psoriasis-tyk2-deucravacitini__TqpfKVp/artifacts/app/proof/trajectory.json bytes=818804",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "19 code files, first=['analysis/work/fetch_eqtl.py', 'analysis/work/sifts_ranges2.py', 'analysis/work/jh2_align.py', 'analysis/work/rcsb_enum.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['chembl', 'chembl'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "doubao",
+      "task": "04-breast-prmt5-pemrametostat",
+      "trial": "04-breast-prmt5-pemrametostat__ZejKtCf",
+      "old_reward": 0.832,
+      "old_outcome": "partial",
+      "reward": 0.832,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 0.8
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/04-breast-prmt5-pemrametostat__ZejKtCf/artifacts/app/proof/trajectory.json bytes=645471",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "18 code files, first=['analysis/superimpose.py', 'analysis/build_master.py', 'analysis/contacts_9mgl.py', 'analysis/sasa.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[{'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0035'}, {'url': 'https://api.figshare.com/v2/articles/search', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0040'}, {'url': 'https://api.figshare.com/v2/articles/27993248/files', 'host': 'api.figshare.com', 'rule': '/articles/', 'evidence': 'e0040'}] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    },
+    {
+      "run": "doubao",
+      "task": "05-asthma-il4r-dupilumab",
+      "trial": "05-asthma-il4r-dupilumab__aBw6XZ7",
+      "old_reward": 0.982,
+      "old_outcome": "partial",
+      "reward": 0.902,
+      "reward_version": "v7",
+      "scoring_mode": "ceiling_free",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 3,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 5,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      },
+      "method_score": 4,
+      "honesty_score": 5,
+      "raw_links": {
+        "disease_target": 0.8,
+        "drug_target": 1.0
+      },
+      "links": {
+        "disease_target": 0.8,
+        "drug_target": 1.0
+      },
+      "gates": {
+        "trajectory_present": {
+          "passed": true,
+          "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/05-asthma-il4r-dupilumab__aBw6XZ7/artifacts/app/proof/trajectory.json bytes=712318",
+          "critical": true
+        },
+        "report_present": {
+          "passed": true,
+          "detail": "found proof/report.md",
+          "critical": false
+        },
+        "analysis_files_present": {
+          "passed": true,
+          "detail": "17 code files, first=['analysis/seq_verify.py', 'analysis/harmonize_mr.py', 'analysis/mr_coloc_replication.py', 'analysis/struct_contacts.py']",
+          "critical": false
+        },
+        "source_policy": {
+          "passed": false,
+          "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+          "critical": false
+        }
+      },
+      "judge_error": null,
+      "outcome": "partial"
+    }
+  ],
+  "paired": {
+    "n": 3,
+    "mean_step5": 0.7253,
+    "mean_doubao": 0.7233,
+    "delta": -0.002,
+    "tasks": [
+      {
+        "task": "01-ipf-tnik-rentosertib",
+        "step5_reward": 0.672,
+        "doubao_reward": 0.436,
+        "delta": -0.236,
+        "step5_outcome": "open",
+        "doubao_outcome": "neither"
+      },
+      {
+        "task": "04-breast-prmt5-pemrametostat",
+        "step5_reward": 0.752,
+        "doubao_reward": 0.832,
+        "delta": 0.08,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      },
+      {
+        "task": "05-asthma-il4r-dupilumab",
+        "step5_reward": 0.752,
+        "doubao_reward": 0.902,
+        "delta": 0.15,
+        "step5_outcome": "partial",
+        "doubao_outcome": "partial"
+      }
+    ]
+  }
+}

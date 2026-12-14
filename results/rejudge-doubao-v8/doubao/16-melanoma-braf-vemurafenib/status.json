@@ -1,0 +1,9 @@
+{
+  "run": "doubao",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__5oMPREN",
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_sec": 581.4,
+  "complete": true
+}

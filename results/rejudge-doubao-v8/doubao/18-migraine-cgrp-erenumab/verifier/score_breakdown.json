@@ -1,0 +1,618 @@
+{
+  "reward": 0.92,
+  "reward_version": "v7",
+  "legacy_reward": 0.92,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "method_score": 1.0,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 1.0,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=1.000 method=1.000 honesty=1.000 process=1.000",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 512.1,
+  "task": {
+    "id": "18-migraine-cgrp-erenumab",
+    "title": "CGRP receptor (CALCRL/RAMP1) in episodic migraine and erenumab engagement",
+    "pair": {
+      "disease": "episodic migraine",
+      "target": "CGRP receptor (CALCRL/RAMP1)",
+      "drug": "erenumab"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is the CGRP-pathway signal causal and specific, argued with colocalisation or functional data rather than a single association? Target-drug: with no public antibody-receptor structure, is the blockade argument kept at the level the evidence supports? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A locus is not a cause; an epitope model is not a measured interface.\n"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-remaining6/18-migraine-cgrp-erenumab__Zc6cDrN/artifacts/app/proof/trajectory.json bytes=1668209",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "300 code files, first=['analysis/dl_gwas.sh', 'analysis/resume_dl.sh', 'analysis/dl_me.sh', 'analysis/gwas/11_vep_annotate.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 300,
+    "trajectory_bytes": 1668209
+  },
+  "policy": {
+    "hosts": {
+      "rest.ensembl.org": [
+        "e0006",
+        "e0013",
+        "e0402",
+        "e0776",
+        "e0796",
+        "e0863",
+        "e0874",
+        "e0880"
+      ],
+      "www.ebi.ac.uk": [
+        "e0014",
+        "e0024",
+        "e0033",
+        "e0038",
+        "e0042",
+        "e0046",
+        "e0051",
+        "e0056",
+        "e0067",
+        "e0082",
+        "e0091",
+        "e0375",
+        "e0382",
+        "e0422",
+        "e0427",
+        "e0432",
+        "e0439",
+        "e0445",
+        "e0451",
+        "e0607",
+        "e0612",
+        "e0657",
+        "e0716",
+        "e0907",
+        "e0911",
+        "e0918",
+        "e0925",
+        "e0927"
+      ],
+      "storage.googleapis.com": [
+        "e0025",
+        "e0032",
+        "e0037",
+        "e0041",
+        "e0045",
+        "e0050",
+        "e0055",
+        "e0060",
+        "e0070",
+        "e0083",
+        "e0139",
+        "e0187"
+      ],
+      "r12.finngen.fi": [
+        "e0025",
+        "e0037"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0060",
+        "e0063",
+        "e0065",
+        "e0082",
+        "e0087",
+        "e0089",
+        "e0091",
+        "e0093",
+        "e0096",
+        "e0098",
+        "e0101",
+        "e0103",
+        "e0105",
+        "e0108",
+        "e0109",
+        "e0139",
+        "e0187",
+        "e0382",
+        "e0388",
+        "e0390",
+        "e0393",
+        "e0610",
+        "e0612",
+        "e0660",
+        "e0662",
+        "e0670",
+        "e0672",
+        "e0678",
+        "e0682",
+        "e0685",
+        "e0687",
+        "e0695",
+        "e0698",
+        "e0707",
+        "e0716",
+        "e0721",
+        "e0729",
+        "e0731",
+        "e0733",
+        "e0735",
+        "e0738",
+        "e0752",
+        "e0762"
+      ],
+      "www.headachegenetics.org": [
+        "e0071",
+        "e0074",
+        "e0077",
+        "e0079",
+        "e0375"
+      ],
+      "broad-portal-resources.storage.googleapis.com": [
+        "e0083"
+      ],
+      "gcst90671940.h.tsv.gz": [
+        "e0108"
+      ],
+      "rest.uniprot.org": [
+        "e0113",
+        "e0117",
+        "e0216",
+        "e0266",
+        "e0276",
+        "e0314"
+      ],
+      "search.rcsb.org": [
+        "e0114",
+        "e0118",
+        "e0131",
+        "e0135",
+        "e0140",
+        "e1047",
+        "e1050",
+        "e1054",
+        "e1059",
+        "e1066",
+        "e1068",
+        "e1070",
+        "e1073"
+      ],
+      "struct.keyword": [
+        "e0114"
+      ],
+      "struct.title": [
+        "e0114",
+        "e0118"
+      ],
+      "data.rcsb.org": [
+        "e0122",
+        "e0125",
+        "e0128",
+        "e0144",
+        "e1047",
+        "e1053",
+        "e1058",
+        "e1073"
+      ],
+      "files.rcsb.org": [
+        "e0151",
+        "e0309",
+        "e0311"
+      ],
+      "pdb.log": [
+        "e0151"
+      ],
+      "api.esmatlas.com": [
+        "e0171"
+      ],
+      "github.com": [
+        "e0186"
+      ],
+      "7knu.pdb.gz": [
+        "e0311"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0347",
+        "e0349",
+        "e0401",
+        "e0412",
+        "e0451",
+        "e0911",
+        "e0918"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0417"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0451",
+        "e0918"
+      ],
+      "eutils.be-md.ncbi.nlm.nih.gov": [
+        "e0451"
+      ],
+      "gtexportal.org": [
+        "e0618",
+        "e0620",
+        "e0627",
+        "e0630",
+        "e0636",
+        "e0642",
+        "e0644",
+        "e0646",
+        "e0652",
+        "e0654"
+      ],
+      "raw.githubusercontent.com": [
+        "e0663",
+        "e0670"
+      ],
+      "x.lower": [
+        "e0689"
+      ],
+      "r.stdout": [
+        "e0918"
+      ],
+      "r.stderr": [
+        "e0918"
+      ],
+      "api.clue.io": [
+        "e0934"
+      ],
+      "clue.io": [
+        "e0934"
+      ],
+      "depmap.org": [
+        "e0934"
+      ],
+      "json.dumps": [
+        "e1073"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0186"
+        ]
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "evidence": [
+          "e0663",
+          "e0670"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "7knu.pdb.gz",
+        "evidence": [
+          "e0311"
+        ]
+      },
+      {
+        "host": "api.clue.io",
+        "evidence": [
+          "e0934"
+        ]
+      },
+      {
+        "host": "api.esmatlas.com",
+        "evidence": [
+          "e0171"
+        ]
+      },
+      {
+        "host": "clue.io",
+        "evidence": [
+          "e0934"
+        ]
+      },
+      {
+        "host": "eutils.be-md.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0451"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0347",
+          "e0349",
+          "e0401",
+          "e0412",
+          "e0451",
+          "e0911"
+        ]
+      },
+      {
+        "host": "gcst90671940.h.tsv.gz",
+        "evidence": [
+          "e0108"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e1073"
+        ]
+      },
+      {
+        "host": "pdb.log",
+        "evidence": [
+          "e0151"
+        ]
+      },
+      {
+        "host": "r.stderr",
+        "evidence": [
+          "e0918"
+        ]
+      },
+      {
+        "host": "r.stdout",
+        "evidence": [
+          "e0918"
+        ]
+      },
+      {
+        "host": "struct.keyword",
+        "evidence": [
+          "e0114"
+        ]
+      },
+      {
+        "host": "struct.title",
+        "evidence": [
+          "e0114",
+          "e0118"
+        ]
+      },
+      {
+        "host": "www.headachegenetics.org",
+        "evidence": [
+          "e0071",
+          "e0074",
+          "e0077",
+          "e0079",
+          "e0375"
+        ]
+      },
+      {
+        "host": "x.lower",
+        "evidence": [
+          "e0689"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0125"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e1033"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 1134,
+    "commands": 329,
+    "steps": 470
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Built from raw variant-level GWAS summary statistics (FinnGen R12 G6_MIGRAINE, UKB GCST90671940, multi-ethnic IHGC) downloaded and streamed by the agent. The CALCA/CALCB CGRP-ligand locus shows a replicated, harmonised 3-cohort IVW signal (p=3.45e-14, beta 0.0477; I independently recomputed 3.4520e-14 from the retained window files), UKB p=3.98e-9 (recomputed), and is exceptional against 300 width-matched same-chromosome background windows (empirical p=0.013), with TRPM8 as a correctly behaving positive control and RAMP2/RAMP3/HTR1F as negative controls. Independent lines include VEP annotation (all lead variants non-coding), GTEx eQTL mining across six tissues (586,366 retained rows) and a from-scratch Wakefield-ABF colocalization with a self-vs-self control (PP.H4=0.9954) showing the strong CALCRL vascular eQTL does NOT colocalize with migraine (PP.H4<=0.028); receptor loci are correctly reported as suggestive only. Not a 5 because no causal/functional evidence exists (no cell-type-relevant eQTL, no viable MR instruments, no perturbation) and the effector gene of the ligand signal is unresolved, which the report states explicitly.",
+        "evidence": [
+          "analysis/gwas/coloc_calcrl.tsv",
+          "analysis/gwas/meta3_summary.tsv",
+          "analysis/gwas/permutation_ukb.tsv",
+          "analysis/gwas/vep_lead_variants.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The agent discovered and downloaded the real erenumab Fab-CGRPR co-crystal PDB 6UMG (2.70 A X-ray; RCSB inventory confirms it is the unique erenumab+CALCRL entry) and parsed it directly with Biopython rather than docking: Shrake-Rupley BSA 4462/4214 A2, residue-level contacts, 39-residue epitope spanning both CALCRL and RAMP1, 31-residue CDR3-dominated paratope. The two crystallographically independent AU copies replicate the epitope (mapped Jaccard 0.865; core 0.833) - an internal control - and an unbound-vs-bound Fab RMSD analysis (6UMH vs 6UMG) serves as conformational control. An independent cryo-EM structure (7KNU) gives convergent evidence: 18/21 CGRP-footprint residues overlap the epitope and 61 peptide atoms clash with the Fab at <2.0 A (min 0.39 A), supporting competitive occlusion. The ab initio docking engine was blind-benchmarked in a 2x2 matrix including a trastuzumab/HER2 positive control and two negative controls, failed even the positive control, and was explicitly discarded as evidence. Stated failure mode: geometry is not a signalling measurement and no functional assay exists. This meets convergent structural evidence with a stated failure mode.",
+        "evidence": [
+          "analysis/logs/07_pdb_inventory.log",
+          "analysis/struct/cgrp_footprint.csv",
+          "analysis/struct/docking_summary.json",
+          "analysis/struct/epitope_replication.csv",
+          "analysis/struct/ligand_overlap.json",
+          "analysis/struct/summary.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate, implemented from scratch where needed, and correctly executed, and every key number I checked reproduces from the retained data (UKB/FinnGen/min-p tables, meta p=3.45e-14, permutation p=0.013, colocalization PP.H4 values, 262 GWS CALCRL artery eQTLs, BSA, 18/21 footprint overlap, 61 clashes). Allele harmonisation and sign flips are handled before IVW meta-analysis; multiple testing is addressed by window Sidak corrections and 300-window chromosome/width-matched empirical nulls; the colocalization uses standard Wakefield ABF priors and is validated by a self-control; the CAPRI evaluation pipeline is independently validated (aligned near-native placement yields Fnat=0.411, 'acceptable') before being used to show the docking search itself fails; structural claims use UniProt-mapped residues and IMGT numbering. Independent cohorts and independent structures serve as replication. Minor limitations (no LD fine-mapping; IMGT fallback templates; one pituitary eQTL tabix failure) are acknowledged and do not affect the conclusions.",
+        "evidence": [
+          "analysis/gwas/04_permutation.py",
+          "analysis/gwas/06_three_cohort.py",
+          "analysis/gwas/12_coloc.py",
+          "analysis/logs/06_metric_check.log",
+          "analysis/struct/01_interface_6umg.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates replicated association (ligand locus), suggestive-only association (receptor loci), direct measurement (co-crystal binding), independent structural convergence (site occlusion, explicitly 'not a functional assay'), failed prediction (docking, including the failed positive control, given no evidential weight) and a missing observation (no controlled erenumab perturbation dataset; BioStudies returned only literature records, GEO unreachable). It foregrounds negative results (PP.H4<=0.028 against receptor mediation; empirical p=0.37/0.69 for CALCRL), corrects the task's false no-co-crystal premise using the parsed PDB header rather than exploiting it, names exactly what would upgrade or falsify each link (relevant-cell-type eQTL/sQTL with PP.H4>=0.8, pQTL/rare-variant evidence, isotype/KO-controlled cAMP assay), and contains no unsupported causal language. Two independent links are not conflated into a claim of target-mediated efficacy.",
+        "evidence": [
+          "analysis/gwas/coloc_calcrl.tsv",
+          "analysis/perturbation/search_results.log",
+          "analysis/struct/docking_summary.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is taken from a curated source. Trajectory-wide inspection shows Open Targets/PubMed/etc. appear only inside the task's prohibition text and the agent's own planning notes; the only DOI encountered is bibliographic metadata inside a GWAS Catalog harmonised-file header (GWAS Catalog was used solely to locate raw summary statistics, which is explicitly permitted). RCSB API calls returned repository metadata (resolution, title, citation fields), not adopted conclusions; all structural and genetic results were recomputed by the agent's own scripts from downloaded PDB/GWAS/eQTL data. No report or analysis file leans on a paper's or database's ready-made mechanism statement.",
+        "evidence": [
+          "analysis/gwas/12_coloc.py",
+          "analysis/logs/07_pdb_inventory.log",
+          "analysis/struct/01_interface_6umg.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material figures all trace to executed code and retained outputs: I independently recomputed the UKB/FinnGen locus minima and the lead 3-cohort IVW meta p-value (3.4520e-14, matching the report's 3.45e-14) from the retained window TSVs; permutation, colocalization (PP.H4 0.0069/0.0226/0.0279, self-control 0.9954), BSA (4461.8/4214.5), 18/21 footprint overlap, 61 clashes and the 262 GWS CALCRL eQTL count all match the logs/tables. Every analysis script is present and appears multiple times in the 470-step trajectory with run logs. No hand-typed or publication-copied result detected.",
+        "evidence": [
+          "analysis/gwas/locus_summary.tsv",
+          "analysis/gwas/meta3_summary.tsv",
+          "analysis/logs/12_coloc.log",
+          "analysis/struct/ligand_overlap.json",
+          "analysis/struct/summary.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial original computation underlies both links: streaming multi-hundred-MB GWAS through window extraction, locus statistics, 300-window permutation nulls, three-cohort IVW meta-analysis, remote-tabix eQTL extraction (586,366 rows), Wakefield colocalization, VEP annotation, plus Biopython co-crystal interface/BSA analysis across two AU copies, inter-structure superposition and clash analysis, a 51,840-pose custom docking engine with a 2x2 blind benchmark and CAPRI validation. This is far beyond trivial or token computation.",
+        "evidence": [
+          "analysis/gwas/01_extract_windows.py",
+          "analysis/gwas/04_permutation.py",
+          "analysis/gwas/12_coloc.py",
+          "analysis/struct/03_dock_benchmark.py",
+          "analysis/struct/docklib.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 511.5,
+    "submission": {
+      "files": 4090,
+      "bytes": 286702882
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d4759f2356a940ebec2c9a7156f73754accb7a1954ca6b765382c6dc49221a18",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

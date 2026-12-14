@@ -2,8 +2,6 @@
 id = "15-nsclc-egfr-osimertinib"
 title = "EGFR in EGFR-mutant non-small-cell lung cancer and osimertinib engagement"
 pair = { disease = "EGFR-mutant non-small-cell lung cancer", target = "EGFR", drug = "osimertinib" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 4
 brief = """
 The agent must establish both links from raw data. Disease-target: does the activating mutation create dependency, shown with perturbation or drug-response data against wild-type controls? Target-drug: is the covalent engagement and mutant selectivity argued from structure and modelling, given that the public co-crystal is wild type? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. Docking is not binding; a wild-type structure is not a mutant mechanism.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

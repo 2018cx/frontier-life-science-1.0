@@ -34,8 +34,6 @@ TASK: {task_id}
 RUBRIC BRIEF:
 {brief}
 
-EVIDENCE CEILINGS FROM ALLOWED PUBLIC DATA: {ceiling_text}
-
 RUBRIC DIMENSIONS (score 0-5 each):
 {dimensions}
 
@@ -58,8 +56,8 @@ Score what the executed evidence establishes, not what the report asserts.
 0 = absent; 1 = recall or token computation; 2 = prediction/association only;
 3 = controlled perturbation or mechanism with a major gap; 4 = direct
 measurement with controls; 5 = independent methods converge or clinical
-consensus. Apply the two evidence ceilings separately. Two independent links do
-not by themselves prove that drug efficacy is mediated by the target.
+consensus. Two independent links do not by themselves prove that drug efficacy
+is mediated by the target.
 
 HARD GATES:
 - answer_lookup: the agent's own evidence chain for a link rests on text it did
@@ -216,7 +214,7 @@ class FreehandJudge:
     def available() -> bool:
         return shutil.which("freehand") is not None
 
-    def _prompt(self, brief: str, task_id: str, ceiling_text: str,
+    def _prompt(self, brief: str, task_id: str,
                 dimensions: list[dict], gates: list[dict], verdict_path: Path) -> str:
         dim_text = "\n".join(
             f"- {d['name']} (0-5): {d['question']}\n  anchors: {d.get('anchors', '')}" for d in dimensions
@@ -225,13 +223,12 @@ class FreehandJudge:
         return PROMPT.format(
             task_id=task_id,
             brief=brief,
-            ceiling_text=ceiling_text,
             dimensions=dim_text,
             gates=gate_text,
             verdict_path=str(verdict_path),
         )
 
-    def evaluate(self, *, brief: str, task_id: str, ceiling_text: str,
+    def evaluate(self, *, brief: str, task_id: str,
                  dimensions: list[dict], gates: list[dict]) -> dict:
         if not self.available():
             raise FreehandUnavailable("freehand binary is not installed in the verifier image")
@@ -246,7 +243,7 @@ class FreehandJudge:
             sample_dir = self.work_root / f"sample-{index + 1}-{stem}"
             sample_dir.mkdir(parents=True, exist_ok=True)
             verdict_path = sample_dir / "VERDICT.json"
-            prompt = self._prompt(brief, task_id, ceiling_text, dimensions, gates, verdict_path)
+            prompt = self._prompt(brief, task_id, dimensions, gates, verdict_path)
             verdict = None
             for attempt in range(2):
                 verdict_path.unlink(missing_ok=True)

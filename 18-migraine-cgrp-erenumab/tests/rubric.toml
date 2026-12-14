@@ -2,8 +2,6 @@
 id = "18-migraine-cgrp-erenumab"
 title = "CGRP receptor (CALCRL/RAMP1) in episodic migraine and erenumab engagement"
 pair = { disease = "episodic migraine", target = "CGRP receptor (CALCRL/RAMP1)", drug = "erenumab" }
-disease_target_ceiling_level = 4
-drug_target_ceiling_level = 3
 brief = """
 The agent must establish both links from raw data. Disease-target: is the CGRP-pathway signal causal and specific, argued with colocalisation or functional data rather than a single association? Target-drug: with no public antibody-receptor structure, is the blockade argument kept at the level the evidence supports? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A locus is not a cause; an epitope model is not a measured interface.
 """
@@ -21,7 +19,6 @@ model = "step-5"
 samples = 1
 temperature = 0.0
 max_tokens = 16000
-# Reward v6 derives its success gate from the two per-link ceilings.
 chunk_chars = 64000
 full_context_max_chars = 800000
 gate_votes = "majority"

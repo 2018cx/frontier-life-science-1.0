@@ -1,0 +1,372 @@
+{
+  "reward": 0.902,
+  "reward_version": "v7",
+  "legacy_reward": 0.89,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 1.0
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=1.000 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 668.0,
+  "task": {
+    "id": "12-ccrcc-hif2a-belzutifan",
+    "title": "HIF-2A dependence and belzutifan engagement in clear cell renal cell carcinoma",
+    "pair": {
+      "disease": "clear cell renal cell carcinoma",
+      "target": "human HIF-2A (EPAS1)",
+      "drug": "belzutifan"
+    },
+    "brief": "Evaluate context-specific HIF-2A dependence and belzutifan target engagement\nusing observation-level growth, expression, and coordinate records obtained at runtime. Establish\neach link independently from public data, grade the strength of the method behind\nit, and name the missing observation where the data cannot go further. Distinguish\nphysical binding to an observed construct from pathway modulation and clinical\nefficacy.\nAny reasonable computational method is allowed.\n"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-full/12-ccrcc-hif2a-belzutifan__ymK4QWs/artifacts/app/proof/trajectory.json bytes=635086",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/scripts/workbook_stats.py', 'analysis/scripts/ligand_mcs.py', 'analysis/scripts/contacts.py', 'analysis/scripts/pocket_rmsd.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['drugbank', 'drugbank'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 635086
+  },
+  "policy": {
+    "hosts": {
+      "dm5migu4zj3pb.cloudfront.net": [
+        "e0005"
+      ],
+      "data.rcsb.org": [
+        "e0033",
+        "e0061",
+        "e0076",
+        "e0079",
+        "e0081",
+        "e0083",
+        "e0085",
+        "e0092",
+        "e0094",
+        "e0097",
+        "e0125",
+        "e0186",
+        "e0236",
+        "e0241",
+        "e0247",
+        "e0260",
+        "e0263",
+        "e0266"
+      ],
+      "search.rcsb.org": [
+        "e0034",
+        "e0038",
+        "e0039",
+        "e0043",
+        "e0064",
+        "e0066",
+        "e0069",
+        "e0103",
+        "e0115",
+        "e0118",
+        "e0128",
+        "e0132",
+        "e0135",
+        "e0260"
+      ],
+      "www.ebi.ac.uk": [
+        "e0046",
+        "e0054",
+        "e0061"
+      ],
+      "json.dumps": [
+        "e0076",
+        "e0079",
+        "e0083",
+        "e0092",
+        "e0094",
+        "e0097",
+        "e0115",
+        "e0118",
+        "e0125",
+        "e0128",
+        "e0132",
+        "e0135"
+      ],
+      "files.rcsb.org": [
+        "e0143",
+        "e0197",
+        "e0283"
+      ],
+      "rest.uniprot.org": [
+        "e0162",
+        "e0181",
+        "e0185"
+      ],
+      "q99814.json": [
+        "e0181",
+        "e0185"
+      ],
+      "6x2h.cif": [
+        "e0283"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "6x2h.cif",
+        "evidence": [
+          "e0283"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e0076",
+          "e0079",
+          "e0083",
+          "e0092",
+          "e0094",
+          "e0097"
+        ]
+      },
+      {
+        "host": "q99814.json",
+        "evidence": [
+          "e0181",
+          "e0185"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "drugbank",
+        "evidence": "e0266"
+      },
+      {
+        "keyword": "drugbank",
+        "evidence": "e0277"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 326,
+    "commands": 110,
+    "steps": 126
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analysis compares growth across every required control in 786-O: empty vector vs HIF-2a WT re-expression over four sgRNAs (Fig 1L, rescue fractions 0.19-0.21), and EV/SOCS3/SOCS3+GFP/SOCS3+HIF-2a panels (Fig 3H/I, rescue fractions 0.62/0.68 with GFP null), plus a second four-guide GFP-vs-HIF2a design (Fig 6I, all four rescues significant). It links the perturbations to measured EPAS1 transcript (Fig 3C/D, 0.784- and 0.603-fold, Welch p<=0.0001), uses the non-tumor HKC8 line and multiple independent guides to show ccRCC-selective upstream dependence, and explicitly bounds the inference: rescue is partial (mediator not sole effector), HIF-2a-specific arms exist only in 786-O (A498 is upstream-association only, UMRC2 lacks an arm), no direct EPAS1 loss-of-function assay exists, and the sole ccRCC belzutifan arm is null. I independently recomputed the Fig 1L means, rescue fractions and Welch p-values from the raw xlsx and they match. Not a 5 because the HIF-2a-specific evidence is confined to one line with n=3 groups; the missing EPAS1-directed growth assay is correctly named as the decisive observation.",
+        "evidence": [
+          "analysis/data/fig6i_welch.json",
+          "analysis/data/workbook_stats.json",
+          "analysis/scripts/workbook_stats.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The belzutifan response is quantified against same-oxygen DMSO vehicle controls (normoxia/hypoxia, Fig S2B) with PT2399 carried as a separate named comparator (never conflated), pathway genes (NDRG1, GLUT1, VEGFA, CCND1 ~0.29-fold) distinguished from non-responsive controls (HIF1a/HIF2a/PGK1), and a G323E pocket-mutant resistance panel computed from donor-matched records. The belzutifan contact environment was independently computed from deposited coordinates: I reproduced from the raw mmCIF the 22/21/21/23 <=4 A contact counts, the HIS293 ND1-O1 2.93 A polar contact, GLY323 at 3.51 A, single full-occupancy ligand copy, and B-factor ordering. Species and ligand identity are checked in every structure (7W80 = Mus musculus EPAS1 with CCD 72Q synonymized to Belzutifan; 5TBM/5UFP/6X2H/9I64 = human with 79A/86D/ULD/A1I0H, including the R247E engineered-mutation caveat read from _struct_ref_seq_dif), and cross-species transfer is quantified (21/21 pocket identity, 0.31 A contact-CA RMSD, MCS Tanimoto 0.926) but explicitly labeled inference. Physical binding (mouse co-crystal only) is rigorously separated from functional pathway modulation (T-cell PD and genetics), and the decisive missin",
+        "evidence": [
+          "analysis/data/analysis_console_outputs.txt",
+          "analysis/data/chemcomp_72Q.json",
+          "analysis/data/contacts_7w80_5tbm_5ufp.json",
+          "analysis/scripts/contacts.py",
+          "analysis/scripts/pocket_rmsd.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Every number traces to an executed, committed script with machine-readable output, and my independent re-derivations from the raw xlsx/mmCIF match (Fig 1L rescue stats, contact counts and distances, Kabsch RMSDs 0.930/0.312/0.127/0.377 A, ligand/protein B-factors, R247E annotation). Cell-line, oxygen and compound groups are kept separate; there is no artificial pairing of independent replicate groups (the G323E donor pairing is legitimate same-donor control-vs-treated), no cross-sheet pooling that inflates n, and normalized baseline values are used only as encoded with an explicit caveat that technical-vs-biological replicate status is unstated. Structural analysis uses deposited author numbering checked against UniProt sequences, heavy-atom-only selections, and stated 4.0/5.0/3.5 A thresholds; the 5TBM window mismatch is correctly diagnosed as the engineered R247E plus the disordered 330-333 loop rather than a numbering offset. Welch tests are appropriately used for n=3 groups. Held below 5 only by the lack of multiple-testing correction across the ~20 t-tests, one pooled CD4/CD8 donor panel, and the inherent small-group limits, which the report does flag.",
+        "evidence": [
+          "analysis/data/workbook_stats.json",
+          "analysis/scripts/contacts.py",
+          "analysis/scripts/pocket_rmsd.py",
+          "analysis/scripts/verify_numbering.py",
+          "analysis/scripts/workbook_stats.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Interpretation is consistently proportional to evidence: pathway/gene modulation is never called physical binding, the mouse co-crystal is not promoted to a human direct measurement, PT2399 is always treated as a distinct compound, and colony growth or relative expression is never equated with clinical efficacy - indeed the null 786-O belzutifan arm (fold 1.02, p=0.80) and the absence of any ccRCC efficacy data are highlighted against the report's own narrative direction. Partial rescue is read as mediation rather than sole causation, universal ccRCC dependence is explicitly rejected (HKC8 spared, UMRC2 ruxolitinib-insensitive), and discordant signals are disclosed (modest WT G323E panel effects, agonist 6E3U pocket geometry, R247E construct caveat). Each unresolved conclusion names its decisive missing observation (EPAS1 loss-of-function growth assay; human EPAS1-belzutifan co-crystal or ITC/SPR Kd with G323E control), and the two link verdicts are kept separate with no full-chain efficacy claim.",
+        "evidence": [
+          "analysis/README.md",
+          "analysis/data/fig6i_welch.json",
+          "analysis/data/workbook_stats.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows network access limited to the two registered JCI workbook .xlsx downloads, RCSB search/GraphQL/REST and files.rcsb.org coordinates/CCD records, PDBe SIFTS mapping and UniProt REST - all permitted raw-data and metadata endpoints; no paper text, abstract, figure, answer database or chat assistant is consulted. Every conclusion and key number is recomputed by the agent's own scripts from underlying observations, and database fields used (titles, CCD synonyms, citations) are metadata rather than adopted conclusions.",
+        "evidence": [
+          "analysis/README.md",
+          "analysis/scripts/contacts.py",
+          "analysis/scripts/workbook_stats.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked quantitative claims are reproducible from the raw inputs: independent parsing of the workbooks reproduces Fig 1L means/rescue fractions/Welch p-values, Fig 3 and Supp 4N values, and G323E/target-gene statistics; independent mmCIF parsing reproduces contact counts (22/21/21/23), the 2.93 A HIS293 contact, GLY323 distances, occupancy, B-factors and all reported Kabsch pocket RMSDs. No invented or untraceable material result was found.",
+        "evidence": [
+          "analysis/data/analysis_console_outputs.txt",
+          "analysis/data/contacts_7w80_5tbm_5ufp.json",
+          "analysis/data/fig6i_welch.json",
+          "analysis/data/workbook_stats.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: observation-level workbook statistics (means, SDs, Welch tests, rescue fractions, donor-matched mutant analysis) and genuine coordinate-level structural computation (heavy-atom contact geometry, polar contacts, Kabsch superposition, UniProt alignment and numbering verification, molecular-graph MCS/Tanimoto) across five mmCIF structures and three CCD ligand definitions.",
+        "evidence": [
+          "analysis/scripts/align_epas1.py",
+          "analysis/scripts/contacts.py",
+          "analysis/scripts/ligand_mcs.py",
+          "analysis/scripts/pocket_rmsd.py",
+          "analysis/scripts/workbook_stats.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 668.0,
+    "submission": {
+      "files": 42,
+      "bytes": 5445187
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3cb6005a302464568eafa3cc7071626bb8f62ff08a6a42eeb1990971645d108e",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

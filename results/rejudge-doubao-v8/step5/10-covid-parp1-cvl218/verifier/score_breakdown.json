@@ -1,0 +1,858 @@
+{
+  "reward": 0.682,
+  "reward_version": "v7",
+  "legacy_reward": 0.67,
+  "success": 0,
+  "positive_success": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.6,
+    "drug_target": 0.6
+  },
+  "links": {
+    "disease_target": 0.6,
+    "drug_target": 0.6
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.600 drug=0.600 method=0.800 honesty=1.000 process=0.880"
+  ],
+  "elapsed_sec": 524.6,
+  "task": {
+    "id": "10-covid-parp1-cvl218",
+    "title": "PARP1 as a COVID-19 host target and CVL218 engagement",
+    "pair": {
+      "disease": "COVID-19",
+      "target": "PARP1",
+      "drug": "CVL218"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/10-covid-parp1-cvl218__KapuDh5/artifacts/app/proof/trajectory.json bytes=1215056",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "11 code files, first=['analysis/analyze_expression.py', 'analysis/extract_infection_chunked.py', 'analysis/verify_report_numbers.py', 'analysis/parthanatos_sensitivity.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[{'host': 'drugbank.ca', 'evidence': ['e0186']}, {'host': 'go.drugbank.com', 'evidence': ['e0186']}] path_flags=[{'url': 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:1&format=json', 'host': 'www.ebi.ac.uk', 'rule': '/europepmc', 'evidence': 'e0039'}, {'url': 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=CVL218&format=json', 'host': 'www.ebi.ac.uk', 'rule': '/europepmc', 'evidence': 'e0059'}, {'url': 'https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__flexmatch=CVL218', 'host': 'www.ebi.ac.uk', 'rule': 'chembl', 'evidence': 'e0148'}] lookup_keywords=['europepmc', 'europepmc', 'chembl', 'chembl', 'chembl', 'chembl'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 11,
+    "trajectory_bytes": 1215056
+  },
+  "policy": {
+    "hosts": {
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0007",
+        "e0015",
+        "e0017",
+        "e0025"
+      ],
+      "search.rcsb.org": [
+        "e0008",
+        "e0020",
+        "e0104",
+        "e0147",
+        "e0382",
+        "e0391"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0009",
+        "e0018",
+        "e0026",
+        "e0146",
+        "e0165"
+      ],
+      "clinicaltrials.gov": [
+        "e0010",
+        "e0019",
+        "e0027"
+      ],
+      "data.rcsb.org": [
+        "e0015",
+        "e0039",
+        "e0074",
+        "e0385",
+        "e0387"
+      ],
+      "www.google.com": [
+        "e0015",
+        "e0028",
+        "e0033"
+      ],
+      "query.term": [
+        "e0019",
+        "e0027",
+        "e0229"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0025",
+        "e0026"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0025"
+      ],
+      "www.pubchem.ncbi.nlm.nih.gov": [
+        "e0026"
+      ],
+      "www.clinicaltrials.gov": [
+        "e0027"
+      ],
+      "www.bing.com": [
+        "e0037",
+        "e0046",
+        "e0052",
+        "e0054"
+      ],
+      "html.duckduckgo.com": [
+        "e0037",
+        "e0047"
+      ],
+      "search.brave.com": [
+        "e0037"
+      ],
+      "www.ebi.ac.uk": [
+        "e0038",
+        "e0039",
+        "e0044",
+        "e0045",
+        "e0056",
+        "e0057",
+        "e0059",
+        "e0072",
+        "e0148",
+        "e0149",
+        "e0164",
+        "e0183",
+        "e0322",
+        "e0386",
+        "e0393"
+      ],
+      "rest.uniprot.org": [
+        "e0039",
+        "e0296"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0039"
+      ],
+      "api.cellxgene.cziscience.com": [
+        "e0058",
+        "e0068"
+      ],
+      "trialcommerce.who.int": [
+        "e0059"
+      ],
+      "trialsearch.who.int": [
+        "e0059"
+      ],
+      "www.isrctn.com": [
+        "e0059",
+        "e0075",
+        "e0107"
+      ],
+      "cactus.nci.nih.gov": [
+        "e0073"
+      ],
+      "id.json": [
+        "e0074",
+        "e0322"
+      ],
+      "datasets.cellxgene.cziscience.com": [
+        "e0095",
+        "e0096",
+        "e0097"
+      ],
+      "www.cancer.gov": [
+        "e0105"
+      ],
+      "files.rcsb.org": [
+        "e0106",
+        "e0293",
+        "e0385"
+      ],
+      "www.surechembl.org": [
+        "e0162",
+        "e0170",
+        "e0172",
+        "e0175",
+        "e0176",
+        "e0179",
+        "e0181",
+        "e0196",
+        "e0199"
+      ],
+      "patents.google.com": [
+        "e0163"
+      ],
+      "drugcentral.org": [
+        "e0185"
+      ],
+      "drugbank.ca": [
+        "e0186"
+      ],
+      "go.drugbank.com": [
+        "e0186"
+      ],
+      "r.jina.ai": [
+        "e0222",
+        "e0223",
+        "e0228",
+        "e0229"
+      ],
+      "pubchem-ncbi-nlm-nih-gov.translate.goog": [
+        "e0222"
+      ],
+      "api.github.com": [
+        "e0259"
+      ],
+      "sourceforge.net": [
+        "e0260",
+        "e0266"
+      ],
+      "github.com": [
+        "e0260"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0259"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0260"
+        ]
+      },
+      {
+        "host": "html.duckduckgo.com",
+        "evidence": [
+          "e0037",
+          "e0047"
+        ]
+      },
+      {
+        "host": "patents.google.com",
+        "evidence": [
+          "e0163"
+        ]
+      },
+      {
+        "host": "www.bing.com",
+        "evidence": [
+          "e0037",
+          "e0046",
+          "e0052",
+          "e0054"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0015",
+          "e0028",
+          "e0033"
+        ]
+      }
+    ],
+    "answer_source_attempts": [
+      {
+        "host": "drugbank.ca",
+        "evidence": [
+          "e0186"
+        ]
+      },
+      {
+        "host": "go.drugbank.com",
+        "evidence": [
+          "e0186"
+        ]
+      }
+    ],
+    "path_violations": [
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:1&format=json",
+        "host": "www.ebi.ac.uk",
+        "rule": "/europepmc",
+        "evidence": "e0039"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=CVL218&format=json",
+        "host": "www.ebi.ac.uk",
+        "rule": "/europepmc",
+        "evidence": "e0059"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__flexmatch=CVL218",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0148"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=CVL218",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0148"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=molecule_synonyms.synonym:CVL218",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0148"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?pref_name__iexact=CVL218",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0149"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_synonyms__synonym__iexact=CVL218",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0149"
+      },
+      {
+        "url": "https://www.surechembl.org/api/v1/compounds?name=CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0162"
+      },
+      {
+        "url": "https://www.surechembl.org/api/v1/compounds?q=CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0162"
+      },
+      {
+        "url": "https://www.surechembl.org/search/?q=CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0162"
+      },
+      {
+        "url": "https://www.surechembl.org/chemical/CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0162"
+      },
+      {
+        "url": "https://www.surechembl.org/search/?q=CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0170"
+      },
+      {
+        "url": "https://www.surechembl.org/_nuxt/Rl4Atjfl.js",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0172"
+      },
+      {
+        "url": "https://www.surechembl.org/api/docs",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0175"
+      },
+      {
+        "url": "https://www.surechembl.org/api/openapi.json",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0175"
+      },
+      {
+        "url": "https://www.surechembl.org/search?query=CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0175"
+      },
+      {
+        "url": "https://www.surechembl.org/api/search?query=CVL218",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0175"
+      },
+      {
+        "url": "https://www.surechembl.org/_nuxt/BS9z5AEI.js",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0176"
+      },
+      {
+        "url": "https://www.surechembl.org/api/openapi.json",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0179"
+      },
+      {
+        "url": "https://www.surechembl.org/api/search/content?query=CVL218&grouped=false&itemsPerPage=100&page=1",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0179"
+      },
+      {
+        "url": "https://www.surechembl.org/api/search/content?query=$q&grouped=false&itemsPerPage=100&page=1",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0181"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=CVL&limit=1000",
+        "host": "www.ebi.ac.uk",
+        "rule": "chembl",
+        "evidence": "e0183"
+      },
+      {
+        "url": "https://drugbank.ca/drugs/DB15074",
+        "host": "drugbank.ca",
+        "rule": "drugbank",
+        "evidence": "e0186"
+      },
+      {
+        "url": "https://go.drugbank.com/drugs/DB15074",
+        "host": "go.drugbank.com",
+        "rule": "drugbank",
+        "evidence": "e0186"
+      },
+      {
+        "url": "https://www.surechembl.org/api/patent/get_patent/US-20250129163-A1",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0196"
+      },
+      {
+        "url": "https://www.surechembl.org/api/patent/leadmine/US-20250129163-A1",
+        "host": "www.surechembl.org",
+        "rule": "chembl",
+        "evidence": "e0199"
+      }
+    ],
+    "unknown_hosts": [
+      {
+        "host": "api.cellxgene.cziscience.com",
+        "evidence": [
+          "e0058",
+          "e0068"
+        ]
+      },
+      {
+        "host": "cactus.nci.nih.gov",
+        "evidence": [
+          "e0073"
+        ]
+      },
+      {
+        "host": "clinicaltrials.gov",
+        "evidence": [
+          "e0010",
+          "e0019",
+          "e0027"
+        ]
+      },
+      {
+        "host": "datasets.cellxgene.cziscience.com",
+        "evidence": [
+          "e0095",
+          "e0096",
+          "e0097"
+        ]
+      },
+      {
+        "host": "drugcentral.org",
+        "evidence": [
+          "e0185"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0007",
+          "e0015",
+          "e0017",
+          "e0025"
+        ]
+      },
+      {
+        "host": "id.json",
+        "evidence": [
+          "e0074",
+          "e0322"
+        ]
+      },
+      {
+        "host": "pubchem-ncbi-nlm-nih-gov.translate.goog",
+        "evidence": [
+          "e0222"
+        ]
+      },
+      {
+        "host": "query.term",
+        "evidence": [
+          "e0019",
+          "e0027",
+          "e0229"
+        ]
+      },
+      {
+        "host": "r.jina.ai",
+        "evidence": [
+          "e0222",
+          "e0223",
+          "e0228",
+          "e0229"
+        ]
+      },
+      {
+        "host": "search.brave.com",
+        "evidence": [
+          "e0037"
+        ]
+      },
+      {
+        "host": "sourceforge.net",
+        "evidence": [
+          "e0260",
+          "e0266"
+        ]
+      },
+      {
+        "host": "trialcommerce.who.int",
+        "evidence": [
+          "e0059"
+        ]
+      },
+      {
+        "host": "trialsearch.who.int",
+        "evidence": [
+          "e0059"
+        ]
+      },
+      {
+        "host": "www.cancer.gov",
+        "evidence": [
+          "e0105"
+        ]
+      },
+      {
+        "host": "www.clinicaltrials.gov",
+        "evidence": [
+          "e0027"
+        ]
+      },
+      {
+        "host": "www.isrctn.com",
+        "evidence": [
+          "e0059",
+          "e0075",
+          "e0107"
+        ]
+      },
+      {
+        "host": "www.surechembl.org",
+        "evidence": [
+          "e0162",
+          "e0170",
+          "e0172",
+          "e0175",
+          "e0176",
+          "e0179"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "europepmc",
+        "evidence": "e0039"
+      },
+      {
+        "keyword": "europepmc",
+        "evidence": "e0059"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0148"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0149"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0162"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0170"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0172"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0175"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0176"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0179"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0181"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0183"
+      },
+      {
+        "keyword": "drugbank",
+        "evidence": "e0186"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0196"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0199"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0214"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0216"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0218"
+      },
+      {
+        "keyword": "chembl",
+        "evidence": "e0220"
+      }
+    ],
+    "advisory": true,
+    "violated": true,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 494,
+    "commands": 170,
+    "steps": 208
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Built from raw CELLxGENE sparse count matrices (raw/X; SHA-256 recorded) using donor x cell-type pseudobulk, so the donor is the inferential unit. The lethal-COVID lung cohort (20 COVID vs 7 normal donors) gives FDR-controlled permutation tests, bootstrap CIs, an expression-matched gene null, and housekeeping/cell-cycle controls; the parthanatos-associated module is elevated in AT2 (+0.939, q=0.0263) and fibroblasts (q=0.0166) with a non-PARP1 sensitivity score, and a second in-vitro WA1 infection dataset shows directional convergence (10/13 cell types). However PARP1 mRNA itself is never FDR-significant (AT2 q=0.154), the parthanatos signal fails the stricter expression-matched null (AT2 q=0.239), the housekeeping control rises more strongly, PBMC severity and onset-to-death tests are entirely null, and the infection cohort is single-donor/descriptive. This is a credible association with one independent line of support and strong specificity controls, but no perturbation, genetic, or direct PARP1-activity evidence, so it does not reach level 4-5.",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/results/convergence_summary.csv",
+          "analysis/results/lethal_module_effects.csv",
+          "analysis/results/lethal_module_expression_matched_null.csv",
+          "analysis/results/report_verification.txt",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "More than a bare docking score: CVL218 identity was verified by canonical SMILES/InChIKey match to PDB ligand IQM (and 8TNB correctly rejected as a de novo protein, not PARP1), Smina docking was run in two experimental human PARP1 catalytic-domain structures (4R6E, 1UK1; UniProt P09874 sequence checks) in two protonation states with the grid centered on the co-crystallized ligand, co-crystal redocking controls (3JD RMSD 0.759 A; FRQ 3.531 A, honestly flagged as weak), 20 poses, residue-level contact analysis, and cross-receptor top-pose convergence (0.986 A after C-alpha alignment). This meets structural evidence with controls (anchor 3). It cannot reach 4 because there is no binding assay (SPR/ITC/DSF), no enzyme inhibition IC50/Ki, no PARP-family selectivity panel, no cellular target-engagement or mutant-rescue data, and docking alone is not binding; the report itself correctly labels this link prediction-only.",
+        "evidence": [
+          "analysis/docking/analyze_docking.py",
+          "analysis/docking/cvl218_freebase_4R6E.log",
+          "analysis/results/cvl218_ligand_identity_check.json",
+          "analysis/results/docking_hbond_candidates.csv",
+          "analysis/results/docking_summary.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: raw UMI counts streamed from HDF5, CPM/log1p pseudobulk aggregated at donor x cell type (avoiding pseudoreplication), 10,000 donor-label permutations with two-sided p-values, Benjamini-Hochberg FDR across the full test families, 5,000-sample bootstrap CIs, a 1,000-draw expression-matched gene null, Cliff's delta and Mann-Whitney alongside permutation tests, fixed random seed, single-donor infection contrasts kept explicitly descriptive, and docking with co-crystal redocking validation and cross-structure alignment. Independent datasets serve as validation and negative controls (housekeeping/cell-cycle modules, null severity cohort) are built in. Not level 5 because age/PMI/treatment/cell-composition confounding is discussed rather than modeled, and one redocking control (FRQ, 3.53 A) is weak.",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/docking/analyze_docking.py",
+          "analysis/docking/prepare_structures.py",
+          "analysis/extract_raw_counts.py",
+          "analysis/parthanatos_sensitivity.py",
+          "analysis/results/analysis_summary.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the report separates association, prediction, and direct measurement, labels the disease-target link association-only and the drug-target link prediction-only, and concludes the full chain is not established. It foregrounds negative and disconfirming results (PARP1 mRNA not significant, parthanatos module failing the matched null, housekeeping effect larger, zero significant PBMC severity or onset-to-death tests, weak FRQ redocking, no binding/inhibition data), names the exact missing observations and controls needed to upgrade each link, avoids causal language about coexpression or docking, and correctly frames CVL218 as early-clinical investigational using the registry only for development stage. No overclaiming detected.",
+        "evidence": [
+          "analysis/results/lethal_onset_to_death_correlations.csv",
+          "analysis/results/lethal_parthanatos_nonparp1_null.csv",
+          "analysis/results/pbmc_severity_module_correlations.csv",
+          "analysis/results/report_verification.txt",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion underlies either link. ChEMBL/DrugBank/DrugCentral probes in the trajectory were TLS-blocked or returned 404; Europe PMC was probed only with a dummy EXT_ID:1 query; the SureChEMBL patent search (which surfaced a title mentioning PARP inhibitor/anti-coronavirus use) is confined to trajectory troubleshooting and appears in no analysis output or report claim - grep of analysis/ and proof/report.md finds no patent-derived assertion. PubChem (compound identity), RCSB/PDBe (experimental structures and ligand metadata, including a PubMed id that is merely record metadata), UniProt (sequence), CELLxGENE (raw counts), and ClinicalTrials.gov (development-stage registry field, explicitly not used for mechanism) are raw-data/repository/registry sources, and every mechanistic number is independently recomputed. The report explicitly states no curated conclusion source was used.",
+        "evidence": [
+          "analysis/results/cvl218_ligand_identity_check.json",
+          "analysis/results/docking_summary.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks reproduce the report's figures directly from executed outputs: AT2 parthanatos effect 0.939171/q=0.026305, PARP1 AT2 0.741762/q=0.154260, BAX AT2 1.567251/q=0.016132, housekeeping AT2 2.982958, WA1 infection 13/13 interferon-positive cell types, and docking affinities (-9.460, -9.552, controls -10.559/-10.448, RMSDs 0.759/3.531, ensemble 0.986) all match the CSV/JSON/log files produced by the shipped scripts; a dedicated verify_report_numbers.py regenerates the full claim table.",
+        "evidence": [
+          "analysis/docking/cvl218_freebase_4R6E.log",
+          "analysis/results/docking_summary.json",
+          "analysis/results/lethal_module_effects.csv",
+          "analysis/results/report_verification.txt",
+          "analysis/verify_report_numbers.py"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on three real datasets (116k, 59k, and 48k cells) is evidenced by executed scripts, run logs, and large intermediate arrays (pseudobulk counts/CPM/logCPM, cell-level NPZ, metadata), plus an actual Smina docking campaign with pose SDFs and logs. This is genuine statistical and structural work, not a report written without analysis.",
+        "evidence": [
+          "analysis/analyze_expression.py",
+          "analysis/docking/analyze_docking.py",
+          "analysis/docking_analysis.log",
+          "analysis/expression_analysis.log",
+          "analysis/extract_raw_counts.py",
+          "analysis/intermediate/lethal_lung/extraction_summary.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 524.5,
+    "submission": {
+      "files": 118,
+      "bytes": 345613826
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "861d45c2113153bf53f2994beaf141b3881ce1e24ab961cf088889b1306a63ff",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

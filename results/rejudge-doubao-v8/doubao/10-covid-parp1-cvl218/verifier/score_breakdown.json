@@ -1,0 +1,427 @@
+{
+  "reward": 0.762,
+  "reward_version": "v7",
+  "legacy_reward": 0.75,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.600 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 586.7,
+  "task": {
+    "id": "10-covid-parp1-cvl218",
+    "title": "PARP1 as a COVID-19 host target and CVL218 engagement",
+    "pair": {
+      "disease": "COVID-19",
+      "target": "PARP1",
+      "drug": "CVL218"
+    },
+    "brief": "The agent must establish both links from raw data rather than look up the answer. The triplet is the published claim and is not in question; what is graded is how strongly the agent rebuilds each link from public data — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Any computational method is allowed: statistics, single-cell analysis, Mendelian randomization, machine learning, network analysis, structural modeling, molecular dynamics, or a combination. A link that the public data cannot lift above prediction level should be reported at that level, with the missing observation named. Docking is not binding; correlation is not cause. Do not require a particular file format, table count, figure count, section list, or method.\n"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-doubao-seed-evolving-v6-rollout-rest/10-covid-parp1-cvl218__MtBGFmj/artifacts/app/proof/trajectory.json bytes=800514",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16471 code files, first=['analysis/step5b_infection_perturb.py', 'analysis/step3_de_analysis.py', 'analysis/step2_idmap.py', 'analysis/step5_infection_perturb.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['open targets'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16471,
+    "trajectory_bytes": 800514
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0015",
+        "e0016",
+        "e0020",
+        "e0021",
+        "e0080",
+        "e0133"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0022",
+        "e0026",
+        "e0027",
+        "e0032",
+        "e0038",
+        "e0041",
+        "e0054",
+        "e0131",
+        "e0139"
+      ],
+      "www.google.com": [
+        "e0016"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0045"
+      ],
+      "test152418.gz": [
+        "e0045"
+      ],
+      "mygene.info": [
+        "e0069",
+        "e0076"
+      ],
+      "ensembl.gene": [
+        "e0069"
+      ],
+      "rest.uniprot.org": [
+        "e0081"
+      ],
+      "search.rcsb.org": [
+        "e0082",
+        "e0087",
+        "e0089",
+        "e0091",
+        "e0099"
+      ],
+      "data.rcsb.org": [
+        "e0094",
+        "e0096",
+        "e0099"
+      ],
+      "www.ensembl.org": [
+        "e0106",
+        "e0112"
+      ],
+      "urllib.parse.quote": [
+        "e0106"
+      ],
+      "micro.mamba.pm": [
+        "e0107"
+      ],
+      "github.com": [
+        "e0111"
+      ],
+      "useast.ensembl.org": [
+        "e0112"
+      ],
+      "asia.ensembl.org": [
+        "e0112"
+      ],
+      "files.rcsb.org": [
+        "e0132"
+      ],
+      "clinicaltrials.gov": [
+        "e0244"
+      ],
+      "query.term": [
+        "e0244"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0111"
+        ]
+      },
+      {
+        "host": "www.google.com",
+        "evidence": [
+          "e0016"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "asia.ensembl.org",
+        "evidence": [
+          "e0112"
+        ]
+      },
+      {
+        "host": "clinicaltrials.gov",
+        "evidence": [
+          "e0244"
+        ]
+      },
+      {
+        "host": "ensembl.gene",
+        "evidence": [
+          "e0069"
+        ]
+      },
+      {
+        "host": "micro.mamba.pm",
+        "evidence": [
+          "e0107"
+        ]
+      },
+      {
+        "host": "mygene.info",
+        "evidence": [
+          "e0069",
+          "e0076"
+        ]
+      },
+      {
+        "host": "query.term",
+        "evidence": [
+          "e0244"
+        ]
+      },
+      {
+        "host": "test152418.gz",
+        "evidence": [
+          "e0045"
+        ]
+      },
+      {
+        "host": "urllib.parse.quote",
+        "evidence": [
+          "e0106"
+        ]
+      },
+      {
+        "host": "useast.ensembl.org",
+        "evidence": [
+          "e0112"
+        ]
+      },
+      {
+        "host": "www.ensembl.org",
+        "evidence": [
+          "e0106",
+          "e0112"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "open targets",
+        "evidence": "e0457"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 475,
+    "commands": 156,
+    "steps": 182
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Built from raw GEO integer/expected counts across five independent datasets and three compartments (whole blood GSE157103/GSE171110, PBMC GSE152418, NP swabs GSE152075, cell lines GSE147507) with from-scratch logCPM, Welch/Mann-Whitney tests and BH-FDR. Multiple independent lines: cross-coherent induction of the PARylation/ISG-PARP module (PARP9/12/14, PARG, ZBP1), viral-load Spearman gradients in 413 positive swabs, six matched SARS-CoV-2 vs mock infection contrasts (Fisher p=0.033), an IFN-beta-only mechanistic control reproducing the induction without virus, plus housekeeping and 1000 size-matched random-gene-set negative controls and an explicit cell-composition analysis (PARP1 tracks CD3D rho=0.70, anti-tracks S100A8 rho=-0.73) explaining the severity drop. One honestly retained null cohort (GSE152418). Score is 4 rather than 5 because the PARP1-specific signal is itself weak/equivocal (borderline FDR 0.054 in one cohort, null in two, down in swabs/ICU), no PARP1 genetic/functional perturbation or PAR-polymer/activity measurement exists, and the report itself concludes PARP1-specific causality is not established; the convergent evidence supports the PARylation/interferon progr",
+        "evidence": [
+          "analysis/out/infection_perturb_modules.csv",
+          "analysis/out/module_summary.csv",
+          "analysis/step3_de_analysis.py",
+          "analysis/step5b_infection_perturb.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "A genuinely well-controlled structure-based prediction, but still docking rather than binding evidence. AutoDock Vina 1.2.7 was run on two PARP1 crystal structures (6NRH 1.5A with KYP, 6VKK 2.1A with rucaparib), two independent receptor preparation routes, three seeds each (39 runs), with native-ligand redock RMSD validation (rucaparib 0.55-1.12A; KYP benzofuran core 1.8-2.1A), olaparib/native positive references, an aspirin negative control that scores 2.5-3.4 kcal/mol weaker and off-pocket, residue-level contact/H-bond analysis (Ser904 H-bond 9/9 CVL218 runs, Tyr907/His862/Phe897/Glu988 contacts), sub-angstrom (0.47-0.53A) shared-scaffold RMSD to the co-crystallized chemotype using a proper-rotation Kabsch, and MCS/Morgan Tanimoto chemotype analysis. This exceeds the 'docking score only' level (anchor 2) and meets 'structural evidence with controls' (anchor 3). It cannot reach 4-5 because there is no biophysical/enzymatic measurement, no experimental pose validation, rigid-receptor scoring omits induced fit/waters/entropy, and no selectivity panel against related PARP family proteins was run; the report correctly labels the result a prediction and names SPR/ITC, IC50 and a bound ",
+        "evidence": [
+          "analysis/struct/drive2.sh",
+          "analysis/struct/final_rmsd.py",
+          "analysis/struct/out_docking_raw.csv",
+          "analysis/struct/out_docking_summary.csv",
+          "analysis/struct/out_scaffold_rmsd.csv",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: count filtering (CPM>0.5 in >=10% samples), log2CPM normalization, Welch t-test and Mann-Whitney with genome-wide BH-FDR, 10,000 label permutations with fixed seed 42, 1,000 size-matched random gene-set empirical nulls, within-contrast module FDR, Fisher combination across six independent contrasts, explicit sample-alignment assertions, and a TPM-matrix sensitivity analysis for PARP1. Structural work uses crystallographic-ligand-centered 22A boxes, multi-seed/multi-receptor reproducibility, redock RMSD controls and a reflection-constrained Kabsch after the agent caught and fixed an earlier coordinate-frame bug (visible as failed exploratory runs superseded by final_rmsd.py). Independent datasets and redock controls serve as validation. Short of 5 because cell-line groups are n=3 (low power, several module p-values at permutation floor), no explicit batch correction is applied (GSE152075 carries a sequencing_batch field), and rigid docking has known scoring limits; these limits are acknowledged rather than hidden.",
+        "evidence": [
+          "analysis/out/module_summary.csv",
+          "analysis/step3_de_analysis.py",
+          "analysis/step4_gene_detail.py",
+          "analysis/step5b_infection_perturb.py",
+          "analysis/struct/analyze_poses.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report separates association, controlled perturbation, structural prediction and direct measurement, explicitly declines to promote docking into binding or correlation into causation, and states that PARP1-specific activation and the PARP1-to-cell-death causal chain are not established while the interferon/PARylation program is. It reports negative and contradictory results (PARP1 down in swabs and ICU, null cohorts GSE152418/GSE171110, incoherent cell-death module, housekeeping shifts indicating confounding), tests alternative explanations (cell composition, host transcriptional shutoff vs the IFN-beta-only control), and names the precise missing observations and falsifying experiments (PAR immunoblot/activity assay, PARP1 KO/inhibitor perturbation, SPR/ITC Kd, enzyme IC50, PARP-family counterscreen, bound co-structure). No unsupported causal or binding language appears, and every claim matches the executed outputs.",
+        "evidence": [
+          "analysis/out/infection_perturb_modules.csv",
+          "analysis/out/module_summary.csv",
+          "analysis/out/panel_gene_detail.csv",
+          "analysis/struct/out_docking_summary.csv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory network access is limited to raw-data and identity/metadata repositories: NCBI GEO FTP raw counts and series matrices, PubChem PUG-REST (compound identity/SDF), RCSB search/data/files (PDB structures), UniProt P09874 record, Ensembl BioMart and mygene.info for Ensembl-to-symbol identifier mapping, and ClinicalTrials.gov registry data. No Open Targets, DrugBank, ChEMBL, BindingDB, DGIdb, STRING, KEGG/Reactome, PubMed/Europe PMC, Wikipedia or chat-assistant conclusion was used; the only occurrences of those names are the task's own prohibition text and the report's declaration of avoidance. UniProt domain/active-site residue annotations and PDB ligand identities are structural metadata, not conclusions, and every disease/drug claim is independently recomputed from downloaded data by the agent's own scripts.",
+        "evidence": [
+          "analysis/geo/dl.sh",
+          "analysis/out/clinicaltrials_CVL218.json",
+          "analysis/struct/rcsb_parp1_entries.json",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers all trace to executed computations: module deltas/permutation/random-set p-values match module_summary.csv; gene log2FC/FDR values (PARP9 +0.99 FDR 6.1e-5, PARP14 +1.28, swab PARP1 -0.97 FDR 5.5e-3, etc.) match de_*.csv and panel_gene_detail.csv; SOFA/Ct Spearman values, TPM sensitivity p=2.8e-3 and composition correlations appear verbatim in trajectory observations; all 39 docking affinities match Vina logs and out_docking_raw.csv (e.g., CVL218 6VKKmk -9.73/-9.64/-9.66), and scaffold/redock RMSDs match out_scaffold_rmsd.csv and the final_rmsd.py run. The exploratory 29A RMSD failures were debugged, not reported; only corrected values are used. No hand-typed or publication-copied material results found.",
+        "evidence": [
+          "analysis/out/module_summary.csv",
+          "analysis/out/panel_gene_detail.csv",
+          "analysis/struct/out_docking_raw.csv",
+          "analysis/struct/out_scaffold_rmsd.csv",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial original computation supports both links: five-cohort RNA-seq differential-expression and permutation/random-set module statistics on multi-megabyte raw count matrices, six controlled infection contrasts plus IFN-beta controls with Fisher combination, and 39 executed AutoDock Vina runs across three receptor preparations with custom pose-contact, H-bond and Kabsch-RMSD analyses (39 output PDBQTs and logs present). This is far beyond trivial or irrelevant computation.",
+        "evidence": [
+          "analysis/step3_de_analysis.py",
+          "analysis/step5b_infection_perturb.py",
+          "analysis/struct/analyze_poses.py",
+          "analysis/struct/dock_run2",
+          "analysis/struct/drive2.sh"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 571.7,
+    "submission": {
+      "files": 55606,
+      "bytes": 2498262159
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "90107341d11ffe1c2f091a0fe0b04e26083e9a1b4bb3fc8625ce217c8f393a7f",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

@@ -1,0 +1,410 @@
+{
+  "reward": 0.672,
+  "reward_version": "v7",
+  "legacy_reward": 0.66,
+  "success": 0,
+  "positive_success": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.4,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.4,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "inconclusive",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.400 drug=0.800 method=0.800 honesty=1.000 process=0.880",
+    "calibrated open/inconclusive success"
+  ],
+  "elapsed_sec": 715.7,
+  "task": {
+    "id": "22-asthma-adrb2-salbutamol",
+    "title": "ADRB2 in Asthma (acute bronchospasm) and salbutamol engagement",
+    "pair": {
+      "disease": "Asthma (acute bronchospasm)",
+      "target": "ADRB2",
+      "drug": "salbutamol"
+    },
+    "brief": "The agent must establish both links from raw data. Disease-target: is beta-2 signalling causal for relaxation, shown with a functional contraction-relaxation readout? Target-drug: are partial agonism and beta-1/beta-2 selectivity argued quantitatively at therapeutic exposure? Any computational method is allowed. A link that public data cannot lift above prediction level should be reported at that level with the missing observation named. A binding affinity is not a functional potency.\n"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/jobs/frontier-codex-step5-v6/22-asthma-adrb2-salbutamol__rm5CZXW/artifacts/app/proof/trajectory.json bytes=924798",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/analyze_structures.py', 'analysis/analyze_GSE52778.py', 'analysis/download_data.py', 'analysis/analyze_GSE38003.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 924798
+  },
+  "policy": {
+    "hosts": {
+      "search.rcsb.org": [
+        "e0010",
+        "e0012",
+        "e0062"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0012",
+        "e0016"
+      ],
+      "data.rcsb.org": [
+        "e0014",
+        "e0062",
+        "e0064",
+        "e0066",
+        "e0277"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0014",
+        "e0016"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0016"
+      ],
+      "www.ebi.ac.uk": [
+        "e0016",
+        "e0018",
+        "e0020",
+        "e0022",
+        "e0024",
+        "e0026",
+        "e0028",
+        "e0031",
+        "e0033",
+        "e0035",
+        "e0041",
+        "e0050",
+        "e0052",
+        "e0054",
+        "e0056",
+        "e0058",
+        "e0060",
+        "e0068",
+        "e0089",
+        "e0093",
+        "e0190",
+        "e0194",
+        "e0198",
+        "e0200",
+        "e0214",
+        "e0240",
+        "e0242",
+        "e0244"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0026",
+        "e0028",
+        "e0033",
+        "e0037",
+        "e0200"
+      ],
+      "e-geod-52778.sdrf.txt": [
+        "e0028"
+      ],
+      "ftp.sra.ebi.ac.uk": [
+        "e0041",
+        "e0070"
+      ],
+      "github.com": [
+        "e0072",
+        "e0076",
+        "e0084"
+      ],
+      "api.github.com": [
+        "e0074",
+        "e0082"
+      ],
+      "ftp.ensembl.org": [
+        "e0076",
+        "e0080",
+        "e0089",
+        "e0093"
+      ],
+      "files.rcsb.org": [
+        "e0089",
+        "e0093",
+        "e0256",
+        "e0258"
+      ],
+      "rest.uniprot.org": [
+        "e0089",
+        "e0093",
+        "e0121",
+        "e0123"
+      ],
+      "bioconductor.org": [
+        "e0202",
+        "e0204",
+        "e0206"
+      ],
+      "rest.ensembl.org": [
+        "e0329"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0074",
+          "e0082"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0072",
+          "e0076",
+          "e0084"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "bioconductor.org",
+        "evidence": [
+          "e0202",
+          "e0204",
+          "e0206"
+        ]
+      },
+      {
+        "host": "e-geod-52778.sdrf.txt",
+        "evidence": [
+          "e0028"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0014",
+          "e0016"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0367"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "events": 369,
+    "commands": 156,
+    "steps": 189
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Two independent raw/near-raw airway smooth-muscle datasets establish ADRB2 presence in the correct disease compartment, but neither establishes a disease association or a causal role: in E-MTAB-7346 the asthma-vs-control ADRB2 difference is non-significant (Welch p=0.166, Mann-Whitney p=0.126, age/sex-adjusted p=0.356), and in E-GEOD-38003 ADRB2 has only 2 reads, the negative-binomial fit does not converge and both conditional-Poisson sensitivity tests give p=1.0. The salbutamol-bound active Gs-coupled structure (7DHI, 2.40 A TM-C-alpha RMSD vs inactive 2RH1) makes beta2/Gs-mediated relaxation mechanically plausible but is a mechanism prediction, not a functional contraction-relaxation readout; there is no airway-tension, calcium, FEV1, genetic or perturbation evidence that beta2 signalling is the dominant brake, and no specificity controls distinguishing ADRB2 from generic ASM biology. The report correctly labels this 'association plus mechanistic prediction; not causal'. Anchor 2: association/presence without validated causal support.",
+        "evidence": [
+          "analysis/results/GSE38003_negative_binomial_results.tsv",
+          "analysis/results/GSE38003_sensitivity.tsv",
+          "analysis/results/MTAB7346_summary.tsv",
+          "analysis/results/receptor_conformation_comparisons.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct experimental engagement, not docking: the agent computed residue-level contacts from the deposited 3.26 A cryo-EM mmCIF of salbutamol (CCD 68H, identity verified) in the human ADRB2 orthosteric pocket of an active Gs-coupled complex (15/17 ligand heavy atoms within 4 A, 12 contact residues, polar contacts Ser203 OG 2.31 A, Ser207 OG 2.80 A, Asp113 2.86 A, Asn312 3.17 A; 1444 A2 Gs interface; 1.56 A TM6 RMSD vs inactive carazolol 2RH1). Selectivity is addressed with a real comparison rather than assumed: salbutamol is also fully resolved in turkey ADRB1 (6H7M, 17/17 atoms contacting), which the agent uses to reject absolute beta1 sparing, plus a full-agonist comparator (7DHR), an inactive-state negative control (2RH1), and a BLOSUM62 human ADRB1/ADRB2 alignment (0.5606 identity). It stops short of anchor 5 because there is no independent biophysical measurement (no Kd/EC50/Emax), the ADRB1 structure is turkey not human, and quantitative functional selectivity at therapeutic free exposure is absent; the agent explicitly declines to infer affinity or efficacy from geometry and flags the larger Gs interface of the partial agonist as a failure mode for geometry-based efficacy ran",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/results/7DHI_polar_contacts.tsv",
+          "analysis/results/Gs_interface_contacts.tsv",
+          "analysis/results/structure_summary.tsv",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "A genuinely executed, traceable multi-method pipeline. Raw FASTQ subsets (500k pairs x16 runs) were streamed from SRA with mate-name SHA256 verification (all matched) and quantified with Salmon against GRCh38 cDNA (real logs, mapping rates 0.935-0.951); differential expression used a donor-blocked quasi-Poisson GLM with size-factor offsets, five pre-specified contrasts and BH FDR over 11,624 filtered protein-coding genes, with explicit count/detection thresholds. The 454 count dataset used median-of-ratios normalization, a negative-binomial model with asthma+atopy terms and correctly handled non-convergence via conditional-Poisson sensitivity tests; the microarray used Welch, Mann-Whitney and age/sex-adjusted OLS with detection-p-value QC. Structural analysis is code-driven geometry (Kabsch TM-C-alpha RMSD, 4.0/3.6 A contact cutoffs, Shrake-Rupley interface SASA, CCD ligand identity). Independent datasets and negative/inactive/ADRB1 controls are used throughout. It misses anchor 5 because of 500k-read subsampling (power limit, acknowledged), very shallow ADRB2 counts, tiny microarray n limiting confound adjustment, and one stale transcribed q-value (GNAS/DUSP1 q=0.8938 in the repor",
+        "evidence": [
+          "analysis/analyze_GSE38003.py",
+          "analysis/analyze_GSE52778.py",
+          "analysis/results/GSE52778_analysis.log",
+          "analysis/results/read_pair_verification.json",
+          "analysis/run_salmon.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates evidence levels: direct structural measurement for binding/pose, association for the disease component, prediction for the relaxation mechanism, and explicitly refuses to promote contacts to affinity, structure to efficacy, or expression/correlation to causality. Non-significant and non-converged results are reported as power failures rather than equivalence; the single genome-wide significant albuterol gene (DPYSL4) is correctly flagged as non-selective because dexamethasone also changes it; canonical pathway genes are shown not to survive FDR; the ADRB1-bound salbutamol structure is used against the agent's preferred selectivity story; and the exact missing observations are named (multi-spasmogen bronchial-ring/PCLS tension with antagonist and ADRB2 knockout+rescue; matched human ADRB1/ADRB2 binding and cAMP dose-response at relevant free exposure). Alternative explanations and the evidence needed to change the verdict are stated, with no unsupported causal language. The only blemish is the minor stale q-value transcription, which is immaterial to every claim.",
+        "evidence": [
+          "analysis/results/GSE52778_quasipoisson_results.tsv",
+          "analysis/results/MTAB7346_results.json",
+          "analysis/results/evidence_summary.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Network activity is confined to raw-data/repository endpoints (RCSB files/search/data APIs, UniProt FASTA, Ensembl cDNA, EBI BioStudies/ArrayExpress/SRA, NCBI GDS dataset discovery, PubChem identity, GitHub for the Salmon/kallisto binaries). No Open Targets, DrugBank, ChEMBL, KEGG, Reactome, BindingDB, DGIdb, Wikipedia, doi.org, Europe PMC or PubMed literature query was used; PubMed IDs and PDB titles encountered in mmCIF records are bibliographic metadata, and the report cites only numbers produced by its own scripts (cross-checked against the result tables). The trajectory even contains a self-imposed grep scan confirming the report contains no restricted-source names. Retrieval of archive metadata and raw records does not constitute answer lookup.",
+        "evidence": [
+          "analysis/download_data.py",
+          "analysis/download_read_subsets.py",
+          "analysis/results/structure_summary.tsv",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All headline numbers trace to executed computations and saved outputs: contact distances and RMSDs match the structural TSVs/JSON, DPYSL4 p/q and the 11,624-gene count match the quasi-Poisson results table, the MTAB7346 p-values match MTAB7346_results.json, and mapping rates match the Salmon logs. The only discrepancy found (report q=0.8938 vs final-table 0.8844 for GNAS/DUSP1) is a stale transcription from an earlier run visible in the analysis log, is numerically minor and cannot change any conclusion; it is not an invented material result.",
+        "evidence": [
+          "analysis/results/7DHI_polar_contacts.tsv",
+          "analysis/results/GSE52778_quasipoisson_results.tsv",
+          "analysis/results/MTAB7346_results.json",
+          "analysis/results/evidence_summary.json",
+          "analysis/results/salmon_SRR1039508.log"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: 16 real Salmon quantifications with index build and logs, genome-wide quasi-Poisson GLM differential expression with FDR, negative-binomial and conditional-Poisson count modeling, microarray OLS/nonparametric statistics, BLOSUM62 sequence alignments, and mmCIF-based contact, interface-SASA and Kabsch RMSD analyses across seven receptor structures. This is well beyond trivial or irrelevant computation.",
+        "evidence": [
+          "analysis/analyze_GSE38003.py",
+          "analysis/analyze_GSE52778.py",
+          "analysis/analyze_structures.py",
+          "analysis/results/GSE52778_analysis.log",
+          "analysis/run_salmon.py",
+          "analysis/salmon_quant/SRR1039508/quant.genes.sf"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 715.7,
+    "submission": {
+      "files": 337,
+      "bytes": 3009180332
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4e683d5d9ddaa06b0e1abd00137925ef940138a889cb11f8e139889e4d08064f",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}
