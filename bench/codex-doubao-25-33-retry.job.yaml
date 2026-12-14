@@ -1,0 +1,49 @@
+schema_version: 1
+
+# Sequential retry of the tasks that the first 25-33 sweep could not finish.
+#
+# Why concurrency 1: the Ark account's tokens-per-minute limit for
+# doubao-seed-evolving cannot sustain several long-context agents at once.
+# At n_concurrent_trials=3, tasks 28/29/30 died with HTTP 429 (TPM limit)
+# mid-agent-phase. One task at a time keeps each agent inside the budget.
+#
+# Judge: the co.air-outer.com gateway stopped serving doubao-seed-evolving
+# for this account (HTTP 403, 2026-12-14) and now exposes step-5 only, so the
+# judge points at the Ark endpoint, which serves the same model. Record the
+# judge endpoint in the result metadata when comparing with the 24-task run.
+#
+# Run from the repository root:
+#   harbor run -c bench/codex-doubao-25-33-retry.job.yaml \
+#       --env-file ~/.config/harbor/doubao-ark-judge.env
+job_name: frontier-codex-doubao-seed-evolving-v6-25-33-retry
+jobs_dir: jobs
+n_attempts: 1
+n_concurrent_trials: 1
+environment_build_timeout_multiplier: 6
+
+agents:
+  - name: codex
+    model_name: doubao-seed-evolving
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    kwargs:
+      # No hosted web search: the trajectory source policy must see every fetch.
+      disable_web_search: true
+      config:
+        model_provider: doubao_ark
+        model_context_window: 1048576
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          doubao_ark:
+            name: Doubao Ark
+            base_url: https://ark.cn-beijing.volces.com/api/v3
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+
+tasks:
+  - path: 28-hae-klkb1-lanadelumab
+  - path: 29-ascvd-acly-bempedoic-acid
+  - path: 30-pkd-pklr-mitapivat
+  - path: 31-hcm-myh7-mavacamten
+  - path: 32-alzheimer-mapt-sildenafil
+  - path: 33-asthma-nos2-beclomethasone
