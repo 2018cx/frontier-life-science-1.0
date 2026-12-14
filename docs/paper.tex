@@ -485,23 +485,90 @@ somewhat stronger; and a strict count of one or two out of twenty-four is inside
 single judge call. That is why the paper leads with the per-task table and the identical-profile
 case, not with a single headline fraction.
 
-The judge shares a model family with one of the two agents. \code{doubao-seed-evolving} grades both
-runs, including the run produced by a doubao agent. Self-preference is a real risk and is not
-controlled here; the step-5 and doubao columns are comparable in protocol but not necessarily
-unbiased in model-specific style. A second judge family and a blinded human adjudication are the
-required controls, and neither has been run. The same limitation applies to the previous revision's
-step-5 judge and its now-retracted single closure.
+\paragraph{Statistical scope and single rollouts.}
+The paired comparison covers only 23 tasks, each run once per agent. The mean paired difference is
+$+0.041$ reward points (median $+0.070$; 16 wins, 2 losses, 5 ties; two-sided sign test
+$p=0.0013$), but a task-level bootstrap 95\% interval for the mean is approximately
+$[-0.035,0.096]$ (Student-$t$ interval $[-0.032,0.114]$). The direction count is therefore more
+stable than the effect size: task 20 contributes a $-0.654$ collection-failure outlier and the
+paired-difference SD is $0.169$. As a post-hoc sensitivity analysis, excluding that known artifact
+failure leaves 22 pairs with mean $+0.073$ (SD $0.075$; interval roughly $[0.04,0.11]$); the
+exclusion must not replace the primary, all-pairs number. The doubao distribution is wider (SD
+$0.187$ over 24 runs, or $0.109$ after excluding task 20) than step-5 ($0.087$ over 23), and five
+tasks (04, 01, 08, 09, 14) account for $0.89$ of the $0.95$ net summed improvement. Tasks were
+hand-selected rather than sampled from a defined population, so even a tight bootstrap quantifies
+resampling over this suite, not uncertainty over future biomedical tasks. Repeated rollouts,
+multiple judge samples and a larger pre-registered task set are required before claiming a stable
+model ranking.
 
+\paragraph{Judge dependence and a non-blind re-check.}
+All 47 judged runs use one judge family, \code{doubao-seed-evolving}, at low effort with one sample;
+the doubao agent is graded by a related model, so self-preference is not controlled, and the same
+caveat applies to the previous revision's step-5 judge and its now-retracted single closure. After
+the main aggregation, one author re-scored all 24 doubao submissions from trajectories, reports and
+artefacts with the shipped reward v7 code. This was explicitly \emph{not} a blind independent audit:
+the published rationales were read first and the re-scorer belongs to the development team. It
+nevertheless bounds disagreement on the same artifacts: mean reward $0.799$ versus $0.817$
+(excluding task 20, $0.830$ versus $0.848$), mean absolute difference $0.045$, Pearson $r=0.916$,
+with 12 exact ties. Dimension agreement was 24/24 for honesty, 21/24 for method, 17/24 for disease
+and 16/24 for drug; one boundary case (task 16) moved from partial to strict under identical code
+because the full-chain verdict changed. The per-task re-scores are released in
+\code{results/independent-reeval-24/}. They support the overall ordering while showing that strict
+closure near a threshold remains judge-discretionary; a second judge family and blinded human
+adjudication are still required.
+
+\paragraph{Score-construct saturation and unvalidated weights.}
+The dimension weights ($0.40/0.35/0.15/0.10$), link and method floors and success threshold are
+explicit policy choices rather than estimated or externally validated parameters, and no
+weight-ablation study has been run. Across the 47 released breakdowns the honesty overclaim penalty
+was zero in every run, the three integrity hard gates (answer lookup, fabricated results, no real
+computation) never fired, and the honesty dimension averaged 4.91 (step-5) and 4.83 (doubao) on the
+1--5 scale (mean formula honesty score $0.974$). Delivery was complete (report plus code) in 46 of 47
+runs, so that term is nearly constant; because the process score combines method with delivery,
+format compliance also enters a scientific dimension. These components currently contribute little
+discrimination, which argues either for prompts that genuinely induce overclaiming or missing code,
+or for reallocating their weight. Separately, 19 runs carry non-critical advisory source-policy flags
+(4 include an answer-source host attempt). The flags do not affect score, and manual review of the
+doubao cases found task-denylist mentions, data-landing pages and file metadata rather than answer
+copying, but the scanner is heuristic and was not adjudicated run by run; it cannot certify the
+absence of lookup.
+
+\paragraph{Infrastructure is part of the measured variance.}
+Task 20's agent produced a report but its trajectory and analysis directory were truncated during
+artifact staging; judged from the report alone it received 0.098 ($0/0/0/4$) and should be read as a
+collection failure rather than a capability estimate. Task 01 did not finish within the default
+two-hour budget and completed in 3h29m when re-run with a larger timeout multiplier, so the time
+contract changes scores. A simple string scan of the released doubao trajectories finds explicit
+rate-limit messages in 12/24 runs, a missing \code{vina} Python module in 8/24 and SSL errors in
+6/24; the parser-based step-5 event counts are reported above. Only 4/24 doubao reports explicitly
+describe a blocked analysis arm, so a missing observation in the prose can reflect an unavailable
+tool, endpoint or budget rather than a scientific negative result. Blocked arms, retries and budget
+overruns should be recorded as first-class fields and reported separately from scientific coverage;
+until then, cross-model differences partly measure operational resilience.
+
+\paragraph{Effort and cost do not monotonically predict reward.}
+For the 23 doubao runs with complete usage metrics, prompt tokens correlate negatively with reward
+($r=-0.48$; agent steps $-0.44$, tool calls $-0.45$), while the corresponding step-5 correlations
+are near zero ($+0.09$, $+0.01$, $+0.02$). The extremes are large: task 11 used about 1.6M prompt
+tokens and 36 tool calls for 1.000, whereas task 01 used 47.9M tokens and 443 calls for 0.832;
+total prompt tokens were nevertheless similar (about 458M for doubao versus 494M for step-5). These
+are observational correlations on fixed tasks, not evidence that computation harms performance;
+long retry loops on blocked or unusually hard tasks are the more plausible mechanism. Cost should be
+reported alongside reward, since equal scores at roughly thirty-fold different token spend are not
+equivalent deployments.
+
+\paragraph{Coverage, contamination and baselines.}
 The suite remains small and biased toward well-studied diseases and public-data-rich mechanisms.
-Some tasks may not have an achievable level-3 route on both links; this must be handled as an open
-scientific design property, not hidden by inflated scores. LLM judges retain variance and can make
-errors even with shell access. Memorisation cannot be excluded by source auditing. The contract also
-has no calibrated-negative success class: a refuted chain is reported but not counted, and the suite
-lacks the pre-registered negative controls that a negative-control accuracy would require. The 20
-collection failure shows that the artifact pipeline, not only the science, can silently change a
-score. Finally, the reported numbers come from a single sample, one harness and one judge model, so
-they do not rank frontier models, establish task discrimination, or isolate the empirical effect of
-the scoring contract.
+Some tasks may have no achievable strong route on both links; an oracle-feasibility audit is needed
+to separate evidence the public record does not contain from evidence the agent missed. Source-use
+auditing cannot exclude memorisation, because every triplet and many reference findings are already
+published. There is no human-expert baseline, no simple retrieval-and-template agent and no
+open-weight model, so gains from the harness cannot be separated from gains of the base model. The
+contract also has no calibrated-negative success class: a refuted chain is recorded but not counted,
+and the suite lacks the pre-registered negative controls that negative-control accuracy would
+require. All numbers come from one harness, one judge family and largely one sample per cell; they
+characterise these runs, not a frontier-model ranking, task discrimination or the isolated causal
+effect of the scoring contract.
 
 The benchmark uses public data and produces computational hypotheses, not clinical recommendations.
 A high reward means that a submission satisfied a particular evidence and delivery contract; it does
@@ -567,7 +634,11 @@ produced by \code{bench/rejudge\_all\_v7x3.py}. The trajectory tables and the ta
 generated by \code{bench/analyze\_trajectories.py} and \code{bench/code\_trajectory\_gaps.py}, with
 the re-judged rewards merged into \code{docs/assets/trajectory-analysis.json} by
 \code{bench/merge\_doubao\_judge\_analysis.py}; the raw per-task events are in
-\code{docs/assets/trajectory-analysis.csv} and \code{docs/assets/trajectory-gaps.json}.
+\code{docs/assets/trajectory-analysis.csv} and \code{docs/assets/trajectory-gaps.json}. The 47
+released rollout bundles (trajectory, report and agent-written code, with known cloud-key fragments
+redacted) are under \code{rollouts/}, indexed by \code{rollouts/INDEX.json} and assembled by
+\code{bench/build\_rollouts\_bundle.py}; the non-blind author re-score is under
+\code{results/independent-reeval-24/}, recomputed by \code{bench/independent\_reeval\_24.py}.
 \par}
 
 \begin{multicols}{2}
