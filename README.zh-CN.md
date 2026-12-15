@@ -71,11 +71,9 @@ Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里�
 
 ### 从已发布 rollout 复现 judge 评分
 
-不需要本地 63 GB 的 `jobs/` 工作目录（已被 git 忽略：里面是下载的原始数据、索引和每次运行的容器文件）。已发布的 `rollouts/` 包里就有 judge 要读的全部内容。有两种重判方式，**verifier 容器路径才是正式跑分使用的方式**，应作为权威复现方法。
+不需要本地 63 GB 的 `jobs/` 工作目录（已被 git 忽略：里面是下载的原始数据、索引和每次运行的容器文件）；已发布的 `rollouts/` 包里就有 judge 要读的全部内容。正式分数是**在逐题 verifier 容器内部**判出来的，密封出网本身就是评分契约的一部分，因此复现分数只支持这一条容器路径。直接在宿主机跑 verifier Python 不算合法复现：它跳过了独立容器的网络白名单，无法保证评分时提交无法联网取答案。
 
-#### 方式 A（权威）：运行与 Harbor 完全相同的 verifier 容器
-
-正式跑分在逐题 verifier 镜像（`<task>/tests/Dockerfile`，锁定 `freehand-ai==0.1.5`）里判分：独立容器、出网只放行 judge 端点，`/app` 和 `/logs` 挂载给 judge。重建该镜像，并按 Harbor 产出的同款布局挂载 rollout。FreeHand 已装进镜像，宿主机只需要 Docker 和端点凭据：
+verifier 镜像定义在逐题的 `<task>/tests/Dockerfile`，锁定 `freehand-ai==0.1.5`，挂载 `/app`（提交内容）和 `/logs`（harness 轨迹）。构建该镜像，并按 Harbor 产出的同款布局挂载 rollout。宿主机只需要 Docker 和端点凭据，不需要在本机安装任何 judge 组件：
 
 ```bash
 # 1. 构建目标题锁定的 verifier 镜像（以 30 题为例）
@@ -89,7 +87,10 @@ cp "$R/report.md" "$S/app/proof/"
 cp "$R/trajectory.json" "$S/logs/agent/"
 cp -R "$R/code/." "$S/app/analysis/"
 
-# 3. 容器内运行 test.sh；JUDGE_* 通过环境注入，绝不烤进镜像
+# 3. 容器内运行 verifier 入口；JUDGE_* 通过环境注入，绝不烤进镜像
+export JUDGE_API_KEY=<你的 key>
+export JUDGE_MODEL=doubao-seed-evolving
+export JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3
 docker run --rm \
   -e JUDGE_API_KEY="$JUDGE_API_KEY" \
   -e JUDGE_BASE_URL="$JUDGE_BASE_URL" \
@@ -99,46 +100,11 @@ docker run --rm \
 # 分数写入 $S/logs/verifier/score_breakdown.json
 ```
 
-逐题 `task.toml` 给 verifier 设了 `allowed_hosts = ["co.air-outer.com"]`。在 Harbor 下换网关时用运行参数覆盖白名单，无需改题：`harbor run -c <job.yaml> --allow-verifier-host ark.cn-beijing.volces.com --verifier-env JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3`。若像上面那样直接 `docker run`，网络由你自己控制；为保持密封出网契约，应只放行 judge 端点。
-
-#### 方式 B（轻量）：宿主机免 Docker 重判
-
-`bench/rejudge_from_rollout.py` 在临时目录重建成同款 Harbor 布局，直接在宿主机调用逐题 `tests/verify/run.py`。它跑的是完全相同的 verifier Python（33 题的 `verify/` 文件逐字节一致）和同一个 `freehand` CLI，评分代码没有变化——但没有独立容器的出网密封，因此方式 A 才是忠实复现。先安装 FreeHand：
-
-```bash
-uv tool install freehand-ai          # 或 pipx install freehand-ai
-freehand --version                    # 已在 0.1.5 验证
-```
-
-把它指向任意一个提供 `doubao-seed-evolving` 的 OpenAI 兼容端点。凭据只从环境变量读取，绝不入库：
-
-```bash
-export JUDGE_API_KEY=<你的 key>
-export JUDGE_MODEL=doubao-seed-evolving
-export JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3   # 任意 OpenAI 兼容 base URL
-```
-
-然后对单个 rollout 或整个目录重新判分：
-
-```bash
-# 只跑确定性的交付/来源 gate，不调 LLM（没有维度分时 reward 保持 0）
-python3 bench/rejudge_from_rollout.py \
-    --rollout rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8 --no-judge
-
-# 完整 FreeHand 判分；写出 <out>/<task>/verifier/score_breakdown.json
-python3 bench/rejudge_from_rollout.py \
-    --rollout rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8 \
-    --out results/rejudge-from-rollout
-
-python3 bench/rejudge_from_rollout.py --rollouts rollouts/doubao \
-    --out results/rejudge-from-rollout          # 全部 33 个 doubao run
-```
-
-若要对原始 Harbor 工作树而不是已发布 rollout 重判，改用 `bench/rejudge_all_v7x3.py`。
+逐题 `task.toml` 给 verifier 设了 `allowed_hosts = ["co.air-outer.com"]`。在 Harbor 下换网关时用运行参数覆盖白名单，无需改题：`harbor run -c <job.yaml> --allow-verifier-host ark.cn-beijing.volces.com --verifier-env JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3`。若像上面那样直接 `docker run`，网络由你自己控制；为保持密封出网契约，应只放行 judge 端点（例如自定义 Docker 网络，除该 host 外不开通用出站路由）。
 
 两个可复现性注意点：
 
-- **Judge 采样方差。** judge 是 LLM，参数为 `temperature = 0`、1 个 sample、reasoning effort `low`，但并非逐比特确定。对同一份 rollout 重判，证据档可能浮动一档（例如 5 变 4），但 verdict 和硬门通常不变，因此单 sample 的 reward 可能与库存数值不同。方式 A、B 都会出现：对 30 题重新判分得 0.832（4/4/4/5），库存为 1.0（5/5/5/5），verdict 相同、无硬门触发。已发布表每个 run 记录一个 sample；调高 `JUDGE_SAMPLES` 取多次平均可收窄估计。
+- **Judge 采样方差。** judge 是 LLM，参数为 `temperature = 0`、1 个 sample、reasoning effort `low`，但并非逐比特确定。在同一个 verifier 镜像里对同一份 rollout 重判，证据档可能浮动一档（例如 5 变 4），但 verdict 和硬门通常不变，因此单 sample 的 reward 可能与库存数值不同。对 30 题用容器重新判分得 0.832（4/4/4/5），库存为 1.0（5/5/5/5），verdict 相同、无硬门触发。已发布表每个 run 记录一个 sample；调高 `JUDGE_SAMPLES` 取多次平均可收窄估计。
 - **可能不同的是端点，不是模型。** 已发布 24 题走 `co.air-outer.com` 网关；25-33 题及任何新的重判走 Ark 端点，因为该网关已对本账号停供 `doubao-seed-evolving`。judge 模型、rubric、FreeHand 协议、锁定的 `freehand-ai` 版本和 Reward v7 公式完全一致，只有承载网关不同。
 
 ## 题库
