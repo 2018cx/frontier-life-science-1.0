@@ -99,3 +99,15 @@ glm,doubao,27-influenza-pa-baloxavir,False,0.92,1,1,0,supported,0,0,0,4.0,5.0,5.
 kimi,doubao,25-fabry-gla-migalastat,False,0.89,1,0,0,inconclusive,0,0,0,4.0,5.0,4.0,4.0,8,5,8
 kimi,doubao,26-hfref-sglt2-dapagliflozin,False,0.82,1,0,0,inconclusive,0,0,0,4.0,4.0,4.0,4.0,15,8,9
 kimi,doubao,27-influenza-pa-baloxavir,False,0.752,1,0,0,inconclusive,0,0,0,3.0,4.0,4.0,5.0,7,4,7
+glm,doubao,28-hae-klkb1-lanadelumab,False,1.0,1,0,0,inconclusive,0,0,0,5.0,5.0,5.0,5.0,19,12,0
+glm,doubao,29-ascvd-acly-bempedoic-acid,False,0.762,1,0,0,inconclusive,0,0,0,4.0,3.0,4.0,5.0,34,8,0
+glm,doubao,30-pkd-pklr-mitapivat,False,0.85,1,1,0,supported,0,0,0,4.0,4.0,5.0,5.0,13,12,0
+glm,doubao,31-hcm-myh7-mavacamten,False,0.85,1,0,0,inconclusive,0,0,0,4.0,4.0,5.0,5.0,22,11,0
+glm,doubao,32-alzheimer-mapt-sildenafil,False,0.85,1,0,0,inconclusive,0,0,0,4.0,4.0,5.0,5.0,10,6,2
+glm,doubao,33-asthma-nos2-beclomethasone,False,0.86,1,0,0,inconclusive,0,0,0,5.0,3.0,5.0,5.0,10,5,2
+kimi,doubao,28-hae-klkb1-lanadelumab,False,0.0,0,0,0,supported,1,0,0,4.0,4.0,4.0,4.0,19,7,17
+kimi,doubao,29-ascvd-acly-bempedoic-acid,False,0.664,0,0,0,inconclusive,0,0,0,3.0,3.0,3.0,5.0,34,9,16
+kimi,doubao,30-pkd-pklr-mitapivat,False,0.902,1,0,0,inconclusive,0,0,0,4.0,5.0,4.0,5.0,13,4,12
+kimi,doubao,31-hcm-myh7-mavacamten,False,0.82,1,0,0,inconclusive,0,0,0,4.0,4.0,4.0,4.0,22,7,13
+kimi,doubao,32-alzheimer-mapt-sildenafil,False,0.762,1,0,0,inconclusive,0,0,0,4.0,3.0,4.0,5.0,10,5,9
+kimi,doubao,33-asthma-nos2-beclomethasone,False,0.842,1,0,0,inconclusive,0,0,0,5.0,3.0,4.0,5.0,10,7,7

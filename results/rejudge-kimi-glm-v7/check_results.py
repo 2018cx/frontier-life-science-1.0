@@ -1,4 +1,5 @@
 """Check the released verdicts and paired results offline with Python 3.11+."""
+import argparse
 import csv
 import hashlib
 import json
@@ -12,22 +13,39 @@ sys.path.insert(0, str(ROOT / "01-ipf-tnik-rentosertib" / "tests"))
 from verify import freehand_judge, gates, reward  # noqa: E402
 
 
-def verify_row(row, record):
+def verify_extension(trial, record):
+    """Compare recovered or newly released inputs with the pinned rollout bundle."""
+    files = {}
+    for path in trial.rglob("*"):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(trial).as_posix()
+        name = ("analysis/" + relative[5:] if relative.startswith("code/")
+                else "proof/" + relative)
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        files[name] = hashlib.sha256(data).hexdigest()
+    assert files["proof/trajectory.json"] == record["trajectory_sha256"]
+    assert files["proof/report.md"] == record["report_sha256"]
+    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+    assert digest == record["submission"], trial
+
+
+def verify_row(row, record, bundle):
     task = row["task"]
     agent = row["agent"]
     assert task.startswith(record["trial"].split("__")[0])
-    if task[:2] in {"25", "26", "27"}:
+    extension = int(task[:2]) >= 25
+    if extension:
         assert agent == "doubao"
-        archive = ROOT / "results" / "rejudge-doubao-v8-25-33" / agent / task
-        status = json.loads((archive / "status.json").read_bytes())
-        assert record["trial"] == status["trial"]
-        trace = (archive / "agent/trajectory.json").read_bytes().replace(b"\r\n", b"\n")
-        assert hashlib.sha256(trace).hexdigest() == record["trajectory_sha256"]
-        metrics = json.loads((archive / "verifier/score_breakdown.json").read_bytes())["gate_metrics"]
-        assert metrics["report"] == "proof/report.md" and metrics["trajectory_bytes"] == len(trace)
-        code = metrics["code_files"]
+    if extension and bundle is None:
+        # The PR base lacks the extension bundle. Use the recorded delivery
+        # count for the offline calculation. --rollouts verifies the files.
+        code = int(row["code_files"])
+        assert code > 0 and record["report_sha256"] and record["trajectory_sha256"]
     else:
-        trial = ROOT / "rollouts" / agent / record["trial"]
+        trial = (bundle if extension else ROOT / "rollouts") / agent / record["trial"]
+        if extension:
+            verify_extension(trial, record)
         assert (trial / "trajectory.json").stat().st_size > 0
         assert (trial / "report.md").stat().st_size >= gates.REPORT_MIN_BYTES
         code = sum(f.is_file() and f.suffix in gates.CODE_SUFFIXES
@@ -58,20 +76,25 @@ def verify_row(row, record):
 def main():
     if not __debug__:
         raise SystemExit("Run without -O so all checks are active")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rollouts", type=Path, help="Pinned dev0.1 rollouts directory")
+    bundle = parser.parse_args().rollouts
+    if bundle is None:
+        print("Using recorded delivery for 25-33. Supply --rollouts for file checks.")
     with (HERE / "scores.csv").open(encoding="utf-8", newline="") as fp:
         rows = list(csv.DictReader(fp))
-    assert len(rows) == 100
+    assert len(rows) == 112
     inputs = {}
     for judge, model in (("kimi", "Kimi-K3.1-Pro"), ("glm", "GLM-5.3")):
         data = (HERE / (judge + ".jsonl")).read_bytes().splitlines()
         selected = [r for r in rows if r["judge"] == judge]
-        assert len(selected) == len(data) == 50
+        assert len(selected) == len(data) == 56
         seen = set()
         scores = {"step5": {}, "doubao": {}}
         for row, line in zip(selected, data):
             record = json.loads(line)
             assert record["model"] == model
-            verify_row(row, record)
+            verify_row(row, record, bundle)
             key = row["agent"], row["task"]
             assert key not in seen
             seen.add(key)
@@ -80,8 +103,12 @@ def main():
             assert inputs.setdefault(key, fingerprint) == fingerprint
             if row["comparison_eligible"] == "True":
                 scores[key[0]][key[1]] = float(row["reward"])
+        for agent, expected in (("step5", set(range(1, 25)) - {7}), ("doubao", set(range(1, 34)))):
+            assert {int(t[:2]) for a, t in seen if a == agent} == expected
+            values = [float(r["reward"]) for r in selected if r["agent"] == agent]
+            print(model, agent, "all available", len(values), round(statistics.mean(values), 5))
         step, doubao = scores["step5"], scores["doubao"]
-        assert len(inputs) == 50 and len(step) == 22 and step.keys() == doubao.keys()
+        assert len(inputs) == 56 and len(step) == 22 and step.keys() == doubao.keys()
         wins = sum(doubao[k] > step[k] for k in step)
         ties = sum(doubao[k] == step[k] for k in step)
         print(model, "Step-5", round(statistics.mean(step.values()), 5),

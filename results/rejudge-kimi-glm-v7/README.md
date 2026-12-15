@@ -1,8 +1,22 @@
-# Paired re-evaluation of 50 published rollouts
+# Two judges on 56 published rollouts
 
-This independent evaluation compares Kimi-K3.1-Pro and GLM-5.3 as judges of
-the same [original submissions](../../rollouts/) and three archived Doubao trials at commit
-`ad12dda0f16077a1aaef56b459cf12ab45febfb1`. It leaves the published baseline intact.
+This independent evaluation covers all 23 Step-5 and 33 Doubao Seed Evolving
+rollouts in dev0.1 at `03e81a469e7365b829a5c91e18b9728a9471060b`.
+The original 47 submissions and their rubrics are unchanged from
+`ad12dda0f16077a1aaef56b459cf12ab45febfb1`. Both judges scored each
+submission once. They agreed on 47 of 56 full-chain decisions.
+
+## All available tasks
+
+| Judge | Agent | Runs | Mean Reward v7 | Positive | Strict | Calibrated open |
+|---|---|---:|---:|---:|---:|---:|
+| Kimi-K3.1-Pro | Step-5 | 23 | 0.76409 | 15 | 1 | 5 |
+| Kimi-K3.1-Pro | Doubao Seed Evolving | 33 | 0.76473 | 26 | 3 | 2 |
+| GLM-5.3 | Step-5 | 23 | 0.82426 | 19 | 4 | 1 |
+| GLM-5.3 | Doubao Seed Evolving | 33 | 0.86873 | 31 | 5 | 1 |
+
+The two agents cover different tasks. Use the matched table for direct
+comparisons. The all-run means include the incomplete Doubao task 20.
 
 ## Results on 22 matched tasks
 
@@ -14,8 +28,8 @@ the same [original submissions](../../rollouts/) and three archived Doubao trial
 | GLM-5.3 | Doubao Seed Evolving | 0.88418 | 22 | 3 | 0 | 14 / 6 / 2 |
 
 A win means higher reward on the same task. Strict success requires positive
-success and a supported full-chain verdict. The two judges agreed on 41 of
-47 full-chain verdicts. The largest reward difference was Doubao task 24.
+success and a supported full-chain verdict. On the original 47 runs the two judges
+agreed on 41 full-chain decisions. Their largest difference was Doubao task 24.
 Kimi treated the use of curated disease annotations as answer lookup (0).
 GLM treated them as background annotations (0.832).
 
@@ -24,27 +38,31 @@ Task 07 lacks a Step-5 run. Task 20 has a reconstructed Doubao trajectory
 without separate analysis files. The table excludes both tasks for both
 agents. The extension below has no paired Step-5 submissions.
 
-## Doubao extension, tasks 25–27
+## Doubao extension, tasks 25–33
 
-| Task | Kimi reward | GLM reward | Report bytes | Code files |
-|---|---:|---:|---:|---:|
-| 25 | 0.890 | 1.000 | 16,795 | 8 |
-| 26 | 0.820 | 0.920 | 20,907 | 15 |
-| 27 | 0.752 | 0.920 | 14,102 | 7 |
+| Task | Kimi reward | GLM reward | Kimi full chain | GLM full chain |
+|---|---:|---:|---|---|
+| 25-fabry-gla-migalastat | 0.890 | 1.000 | inconclusive | inconclusive |
+| 26-hfref-sglt2-dapagliflozin | 0.820 | 0.920 | inconclusive | inconclusive |
+| 27-influenza-pa-baloxavir | 0.752 | 0.920 | inconclusive | supported |
+| 28-hae-klkb1-lanadelumab | 0.000 | 1.000 | supported | inconclusive |
+| 29-ascvd-acly-bempedoic-acid | 0.664 | 0.762 | inconclusive | inconclusive |
+| 30-pkd-pklr-mitapivat | 0.902 | 0.850 | inconclusive | supported |
+| 31-hcm-myh7-mavacamten | 0.820 | 0.850 | inconclusive | inconclusive |
+| 32-alzheimer-mapt-sildenafil | 0.762 | 0.850 | inconclusive | inconclusive |
+| 33-asthma-nos2-beclomethasone | 0.842 | 0.860 | inconclusive | inconclusive |
 
-The [extension archive](../rejudge-doubao-v8-25-33/doubao/) contains
-trajectories for 25–27. Reports and scripts were recovered from recorded
-file writes and subsequent text edits without running the logged commands.
-The final report lengths match the recorded byte counts and the script
-counts match the archived delivery metrics. These checks cannot establish
-byte-for-byte identity with the original workspaces. The archived judge
-scores were excluded from both judges' inputs. Both judges inspected the
-report, trajectory and separate analysis files for all three trials.
+For 25–27 the recovered reports, scripts and trajectories matched the
+newly published files byte for byte, so we retained their earlier verdicts.
+Both judges evaluated 28–33 from the newly released rollouts. We excluded
+upstream scores and judge outputs from the inputs. The extension has no
+Step-5 submissions.
 
-Across all 27 available Doubao trials, including the reconstructed task 20,
-mean rewards are 0.78689 (Kimi) and 0.87022 (GLM). This is a separate
-descriptive summary. Tasks 28–33 have no archived trajectories at this
-revision and receive no score.
+Task 28 produced the largest difference across all 56 submissions. Kimi
+triggered the answer-lookup gate because it judged the mechanism to rely
+on curated annotations. GLM treated those annotations as permissible and
+awarded full marks on every dimension. A full reward does not imply
+strict success since GLM marked the full chain inconclusive.
 
 ## Protocol and limitations
 
@@ -57,21 +75,22 @@ No submitted code was executed. This adaptation differs from the container
 protocol used for the published benchmark.
 
 Ten submissions used a prefix limit for long trajectory selections. The
-other 40 used per-step excerpts with a turn reminder. Each paired judge
-run used the same viewer variant, submission, rubric and prompt. One
-Kimi run on Doubao 02 reached the turn limit and was retried. Scores use
+other 46 used per-step excerpts with a turn reminder. Each paired judge
+run used the same viewer variant, submission, rubric and prompt. Kimi
+retried Doubao 02 after the turn limit and 29 after an invalid score.
+GLM retried Doubao 28 after malformed JSON. Scores use
 the first valid verdict. Single samples do not measure sampling variance.
 
-Both judges inspected reports and trajectories across the original 47 submissions.
-Of 46 submissions with separate analysis files, Kimi read or searched
-files in 46 and GLM in 21. Counts reflect nonempty viewer responses,
+Both judges inspected reports and trajectories across all 56 submissions.
+Of 55 submissions with separate analysis files, Kimi read or searched
+files in 55 and GLM in 26. Counts reflect nonempty viewer responses,
 excluding directory listings. The trajectory can also contain code.
 Some GLM commands used unsupported shell syntax. Differences in inspection
 behavior may affect the comparison.
 
 ## Files and offline verification
 
-- [scores.csv](scores.csv) contains all 100 scores, gate decisions, success
+- [scores.csv](scores.csv) contains all 112 scores, gate decisions, success
   flags and counts. Filter on `comparison_eligible` for the matched set.
 - [kimi.jsonl](kimi.jsonl) and [glm.jsonl](glm.jsonl) contain one validated
   verdict per line in the corresponding CSV order, with evidence, reasons,
@@ -83,17 +102,24 @@ behavior may affect the comparison.
   Submission hashes cover a sorted JSON mapping of relative file names to
   SHA-256 hashes of the original checkout bytes. Line endings can vary by
   checkout. Rubric and prompt hashes refer to the files and rendered text
-  used at evaluation time. For 25–27 the submission mapping uses
-  reconstructed proof and analysis paths. The verifier checks the archived
-  trajectory hash with LF line endings and uses the archived delivery
-  metrics. Report hashes document the reconstructed copies.
+  used at evaluation time. For 25–33 the mapping uses `proof/` and
+  `analysis/` paths and LF line endings from the pinned revision.
 
-Run from the repository root with Python 3.11 or newer.
+## Check the results
+
+With Python 3.11 or newer, run the following from the repository root.
+The default mode uses recorded delivery counts for 25–33 because the
+base branch lacks these rollouts. It validates all verdicts, recomputes
+112 rewards and success flags, checks paired fingerprints, and prints
+all-run means and matched win counts without making model calls.
 
 ```sh
 python results/rejudge-kimi-glm-v7/check_results.py
 ```
 
-The check reads the published artifacts, validates the verdicts, recomputes
-the 100 rewards and success flags, compares the recorded input fingerprints
-across judges and prints paired means and win counts. It requires no model calls.
+To validate each extension file against its recorded fingerprint, supply
+the rollouts directory from the pinned dev0.1 checkout.
+
+```sh
+python results/rejudge-kimi-glm-v7/check_results.py --rollouts /path/to/dev-checkout/rollouts
+```
