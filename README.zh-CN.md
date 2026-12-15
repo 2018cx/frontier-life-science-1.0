@@ -69,6 +69,48 @@ p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h(1-o)+0.4\delta
 
 Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里的代码无法在评分时联网取答案。
 
+### 从已发布 rollout 复现 judge 评分
+
+不需要本地 63 GB 的 `jobs/` 工作目录（已被 git 忽略：里面是下载的原始数据、索引和每次运行的容器文件）。已发布的 `rollouts/` 包里就有 judge 要读的全部内容。FreeHand 是唯一支持的 judge，必须先安装：
+
+```bash
+# FreeHand CLI，提供 tests/verify/freehand_judge.py 调用的 freehand 二进制
+uv tool install freehand-ai          # 或 pipx install freehand-ai
+freehand --version                    # 已在 0.1.5 验证
+```
+
+把它指向任意一个提供 `doubao-seed-evolving` 的 OpenAI 兼容端点。凭据只从环境变量读取，绝不入库：
+
+```bash
+export JUDGE_API_KEY=<你的 key>
+export JUDGE_MODEL=doubao-seed-evolving
+export JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3   # 任意 OpenAI 兼容 base URL
+```
+
+然后对单个 rollout 或整个目录重新判分：
+
+```bash
+# 只跑确定性的交付/来源 gate，不调 LLM（没有维度分时 reward 保持 0）
+python3 bench/rejudge_from_rollout.py \
+    --rollout rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8 --no-judge
+
+# 完整 FreeHand 判分；写出 <out>/<task>/verifier/score_breakdown.json
+python3 bench/rejudge_from_rollout.py \
+    --rollout rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8 \
+    --out results/rejudge-from-rollout
+
+python3 bench/rejudge_from_rollout.py --rollouts rollouts/doubao \
+    --out results/rejudge-from-rollout          # 全部 33 个 doubao run
+```
+
+脚本会在临时目录里把平铺的 rollout 包重建成 verifier 期望的 Harbor 布局（`proof/report.md`、`analysis/`、以及 harness 的 `agent/trajectory.json`），再调用跑分同款的逐题 `tests/verify/run.py`。若要对原始 Harbor 工作树重判，改用 `bench/rejudge_all_v7x3.py`。
+
+两个可复现性注意点：
+
+- **Judge 采样方差。** judge 是 LLM，参数为 `temperature = 0`、1 个 sample、reasoning effort `low`，但并非逐比特确定。对同一份 rollout 重判，证据档可能浮动一档（例如 5 变 4），但 verdict 和硬门通常不变，因此单 sample 的 reward 可能与库存数值不同。已发布表每个 run 记录一个 sample；调高 `JUDGE_SAMPLES` 取多次平均可收窄估计。
+- **可能不同的是端点，不是模型。** 已发布 24 题走 `co.air-outer.com` 网关；25-33 题及任何新的重判走 Ark 端点，因为该网关已对本账号停供 `doubao-seed-evolving`。judge 模型、rubric、FreeHand 协议和 Reward v7 公式完全一致，只有承载网关不同。
+
+
 ## 题库
 
 | # | 疾病 | 靶点 | 药物 |

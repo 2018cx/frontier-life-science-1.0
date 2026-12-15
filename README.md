@@ -73,6 +73,48 @@ Both released runs are judged by `doubao-seed-evolving` through an OpenAI-compat
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
+### Reproducing a judge score from a published rollout
+
+You do not need the 63 GB local `jobs/` working tree (git-ignored: it holds downloaded raw data, indexes and per-run containers). The published `rollouts/` bundles contain everything the judge reads. FreeHand is the only supported judge, so it must be installed first:
+
+```bash
+# FreeHand CLI (provides the `freehand` binary used by tests/verify/freehand_judge.py)
+uv tool install freehand-ai          # or: pipx install freehand-ai
+freehand --version                    # tested with 0.1.5
+```
+
+Point it at any OpenAI-compatible endpoint that serves `doubao-seed-evolving`. Credentials are read only from the environment, never from the repo:
+
+```bash
+export JUDGE_API_KEY=<your key>
+export JUDGE_MODEL=doubao-seed-evolving
+export JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3   # any OpenAI-compatible base URL
+```
+
+Then re-judge one rollout, or every rollout under a directory:
+
+```bash
+# deterministic delivery/source gates only, no LLM (reward stays 0 without dimension scores)
+python3 bench/rejudge_from_rollout.py \
+    --rollout rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8 --no-judge
+
+# full FreeHand judging; writes <out>/<task>/verifier/score_breakdown.json
+python3 bench/rejudge_from_rollout.py \
+    --rollout rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8 \
+    --out results/rejudge-from-rollout
+
+python3 bench/rejudge_from_rollout.py --rollouts rollouts/doubao \
+    --out results/rejudge-from-rollout          # all 33 doubao runs
+```
+
+The script rebuilds the Harbor layout a verifier expects (`proof/report.md`, `analysis/`, and the harness `agent/trajectory.json`) from the flat rollout bundle in a temp dir, then invokes the same per-task `tests/verify/run.py` used in the scored runs. To re-judge the raw Harbor working tree instead, use `bench/rejudge_all_v7x3.py`.
+
+Two reproducibility caveats:
+
+- **Judge sampling variance.** The judge is an LLM run with `temperature = 0`, one sample and reasoning effort `low`, but it is not bit-deterministic. Re-judging the identical rollout can move an evidence level by one notch (e.g. a 5 to a 4) while the verdict and hard gates stay the same, so a single-sample reward can differ from the stored number. The published tables record one sample per run; raise `JUDGE_SAMPLES` to average several and tighten the estimate.
+- **Endpoint, not model, may differ.** The 24 published runs were judged through the `co.air-outer.com` gateway; tasks 25-33 and any fresh re-judge use the Ark endpoint because that gateway stopped serving `doubao-seed-evolving` for this account. The judge model, rubric, FreeHand protocol and Reward v7 formula are identical; only the serving gateway changes.
+
+
 ## The 33 tasks
 
 | # | Disease | Target | Drug |
