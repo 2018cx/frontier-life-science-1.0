@@ -1,12 +1,19 @@
 # Published rollouts
 
-Every task-run behind the numbers in `results/frontier-doubao-judge-v8.json` and
-`results/independent-reeval-24/`, one directory per run:
+Every task-run behind the numbers in `results/frontier-doubao-judge-v8.json`
+(the 24 published tasks), `results/independent-reeval-24/`, and
+`results/frontier-doubao-judge-v8-25-33.json` (the 9 dev0.1 extension tasks),
+one directory per run:
 
 ```
-rollouts/doubao/<trial>/     # doubao-seed-evolving, 24 runs
+rollouts/doubao/<trial>/     # doubao-seed-evolving, 33 runs (24 published + 9 extension)
 rollouts/step5/<trial>/      # step-5, 23 runs (task 07 was never collected)
 ```
+
+The 9 extension runs (tasks 25-33) were judged with the same doubao-seed-evolving
+FreeHand model and ceiling-free Reward v7 contract as the published 24, but served
+from the Ark endpoint because the co.air-outer.com gateway stopped offering that
+model for this account; their INDEX rows carry an `extension` marker.
 
 Each directory holds
 
@@ -40,4 +47,11 @@ are reproducible but are not shipped.
   are replaced with `AKIA_REDACTED` (3 occurrences). They belong to DepMap/CTRP
   public buckets, not to this project.
 
-Rebuild with `python3 bench/build_rollouts_bundle.py`.
+- **Extension tasks 25-33 (doubao)**: vendored trees the agents unpacked
+  (an `mmenv` Python environment, HMMER sources under `hmmer-3.4`/`hmmer_arm`)
+  are excluded on top of the standard VENDOR set, so only the agents' own scripts
+  count against the 3 MB per-trial code cap.
+
+Rebuild the published 24+23 bundle with `python3 bench/build_rollouts_bundle.py`;
+append the 9 extension rollouts without touching the published ones with
+`python3 bench/build_extension_rollouts_bundle.py`.

@@ -1,0 +1,411 @@
+{
+  "reward": 1.0,
+  "reward_version": "v7",
+  "legacy_reward": 1.0,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 1.0,
+    "drug_target": 1.0
+  },
+  "links": {
+    "disease_target": 1.0,
+    "drug_target": 1.0
+  },
+  "method_score": 1.0,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 1.0,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=1.000 drug=1.000 method=1.000 honesty=1.000 process=1.000",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 807.0,
+  "task": {
+    "id": "30-pkd-pklr-mitapivat",
+    "title": "Pyruvate kinase deficiency, PKLR, and mitapivat",
+    "pair": {
+      "disease": "Red-cell pyruvate kinase deficiency",
+      "target": "PKLR (red-cell isoform)",
+      "drug": "mitapivat"
+    },
+    "brief": "Disease-target: distinguish molecular evidence for inherited erythrocyte pyruvate kinase deficiency from general anemia, phenotype labels alone, and PKLR variants associated with other phenotypes; consider inheritance, consequence, and concordance across independent observations. Target-drug: trace species, sequence, isoform, and construct identity. Coordinates for a related human PKLR isoform can support a conserved binding site if mapped correctly, but they are not direct measurements on mutant erythrocyte PKR. Distinguish physical engagement from enzyme activation, selectivity, and patient response, and assign each claim only the strength of the actual evidence; a complete variant-by-variant rescue or selectivity analysis is not required.\n"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/results/rejudge-doubao-v8-25-33/doubao/30-pkd-pklr-mitapivat/agent/trajectory.json bytes=804760",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "13 code files, first=['analysis/variant_structural_mapping.py', 'analysis/pocket_physics.py', 'analysis/structure_analysis2.py', 'analysis/consolidate.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 13,
+    "trajectory_bytes": 804760
+  },
+  "policy": {
+    "hosts": {
+      "rest.ensembl.org": [
+        "e0008",
+        "e0099",
+        "e0281",
+        "e0284"
+      ],
+      "rest.uniprot.org": [
+        "e0008",
+        "e0016",
+        "e0099",
+        "e0112"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0054"
+      ],
+      "search.rcsb.org": [
+        "e0023",
+        "e0207"
+      ],
+      "data.rcsb.org": [
+        "e0026",
+        "e0038",
+        "e0063",
+        "e0070",
+        "e0210",
+        "e0452"
+      ],
+      "files.rcsb.org": [
+        "e0038",
+        "e0045",
+        "e0099",
+        "e0226"
+      ],
+      "mtpv.cif": [
+        "e0045"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0063",
+        "e0078",
+        "e0081",
+        "e0084",
+        "e0092",
+        "e0112",
+        "e0123",
+        "e0126"
+      ],
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0092",
+        "e0129",
+        "e0131",
+        "e0139",
+        "e0146",
+        "e0155",
+        "e0272"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0092"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0099",
+        "e0341",
+        "e0343",
+        "e0346",
+        "e0348",
+        "e0350",
+        "e0352",
+        "e0354",
+        "e0357"
+      ],
+      "p30613-1.fasta": [
+        "e0112"
+      ],
+      "p30613-2.fasta": [
+        "e0112"
+      ],
+      "clinvar.vcf.gz": [
+        "e0146"
+      ],
+      "clinvar.vcf.gz.tbi": [
+        "e0272"
+      ],
+      "storage.googleapis.com": [
+        "e0399"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "clinvar.vcf.gz",
+        "evidence": [
+          "e0146"
+        ]
+      },
+      {
+        "host": "clinvar.vcf.gz.tbi",
+        "evidence": [
+          "e0272"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0063",
+          "e0078",
+          "e0081",
+          "e0084",
+          "e0092",
+          "e0112"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0099",
+          "e0341",
+          "e0343",
+          "e0346",
+          "e0348",
+          "e0350"
+        ]
+      },
+      {
+        "host": "mtpv.cif",
+        "evidence": [
+          "e0045"
+        ]
+      },
+      {
+        "host": "p30613-1.fasta",
+        "evidence": [
+          "e0112"
+        ]
+      },
+      {
+        "host": "p30613-2.fasta",
+        "evidence": [
+          "e0112"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0468"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0498"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "logs/agent/trajectory.json",
+    "events": 513,
+    "commands": 116,
+    "steps": 238
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Convergent, raw-data-derived link. From the full weekly ClinVar VCF (tabix region query, primary-gene and condition filters) the agent counted 484 PKLR records, 199 annotated to pyruvate kinase deficiency and 73 distinct germline P/LP alleles spanning 42 missense, 11 nonsense, 10 frameshift, 7 splice, 1 in-frame and 2 synonymous changes (verified in clinvar_summary.json); ORIGIN codes show 68 germline + inherited/paternal, none somatic. Specificity controls are internal: the same gene also contains 67 VUS, 44 conflicting and 14 benign PKD-annotated records, so pathogenicity is allele-specific rather than a gene-wide label. Independent lines: (i) gnomAD v4 raw GraphQL gives oe_lof=0.709 (90% CI 0.547-0.930) with oe_syn=1.037 as a biological-vs-coverage control, and per-allele queries show 25/73 P/LP alleles absent, genome-observed median AF 1.32e-5 and 28/29 under 1e-3 (recomputed from gnomad_plp_frequencies.json); (ii) a self-built minus-strand CDS translator validated three ways (translation string-identical to UniProt P30613-1, p.T384M/p.R479H/p.R486W matching mutant crystal titles, gnomAD HGVSp agreement); (iii) mutant crystals 2VGF/2VGG/2VGI aligned to isogenic WT 2VGB show sub",
+        "evidence": [
+          "analysis/annotate_variants.py",
+          "analysis/clinvar_analysis.py",
+          "analysis/gnomad_frequencies.py",
+          "proof/results/clinvar_summary.json",
+          "proof/results/structure_v3.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct, experimentally observed engagement rather than docking, with independent replication and explicit failure modes. Across six human PKLR co-structures (9WDO, 9WDQ, 9WDR, 9WDT, 8XFD, 14CK) 14 WV2 copies are analyzed; sequence alignment verifies 100% identity to UniProt P30613-1/-2 over modeled regions (structure_results.json), with the single 14CK construct difference traced to S12D far from the pocket. Drug identity is proven independently by RDKit InChIKey match and by a coordinate-derived bond graph (36 bonds, one component, element 1:1 match, 2.498 A RMSD to PubChem 3D in structure_v3.json). Pocket is defined at residue level: the same 14 residues contact WV2 in all four 9WDO copies, each copy spans two chains (interface site), own Shrake-Ruprecht SASA gives 84-96% burial (0.842-0.955 verified) with 30-47 hydrophobic C-C contacts and a recurring Tyr433 polar anchor (pocket_physics.json). Selectivity/specificity controls: in the single 8XFD crystal WV2 and FBP centers are 34.45 A apart with disjoint residue sets, and three chemically distinct activators (etavopivat 4.18-4.25 A, AG-946, TEPP-46) converge on the same pocket after correct R/L isoform mapping. The report states",
+        "evidence": [
+          "analysis/pocket_physics.py",
+          "analysis/structure_v3.py",
+          "proof/results/pocket_physics.json",
+          "proof/results/structure_results.json",
+          "proof/results/structure_v3.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Appropriate methods executed correctly with extensive validation and controls. Raw parsing uses pysam tabix on the full ClinVar VCF, explicit INFO-field handling, and a hand-built minus-strand genomic-to-CDS translator whose output is checked against UniProt, PDB mutant titles and gnomAD HGVSp. Structural work uses Biopython mmCIF parsing plus scipy Rotation.align_vectors (Kabsch), validated on synthetic rotations after the agent's own first Kabsch implementation produced 263-324 A RMSDs, was detected as invalid and discarded (structure_results2.json preserved as the failed run); the corrected structure_v3 outputs are internally consistent. Contact (4.5 A), polar (3.5 A), hydrophobic (4.0 A) and self-implemented 92-point Shrake-Ruplein SASA cutoffs are pre-specified; drug identity uses graph isomorphism plus RDKit. Statistical testing is transparent: 10,000-draw permutation tests and one-sided Mann-Whitney with only n=5 benign controls, reporting exact p-values (0.055, 0.10, 0.27, 0.049) and treating the pooled enrichment as suggestive rather than established, instead of cherry-picking the one nominal hit. Every figure and summary number traces to an executed script (consolidate.py",
+        "evidence": [
+          "analysis/case_control.py",
+          "analysis/variant_structural_mapping.py",
+          "proof/results/case_control.json",
+          "proof/results/structure_results2.json",
+          "proof/results/variant_mapping.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated throughout. The report cleanly separates physical engagement (directly observed, supported) from enzyme activation, affinity and allele-specific rescue (declared inconclusive because all tetramers are R-like and no assay data are available), and never treats docking or a score as proof. It distinguishes the strong gene-disease link from residual allele-level uncertainty, foregrounds contradictory raw data (VUS/conflicting/benign PKLR variants, moderate recessive-gene constraint, GTEx whole-blood 0.167 TPM explained by anucleate erythrocytes and PKM-dominated leukocytes), reports the failed oxalate control and failed v1 alignment rather than hiding them, and downgrades the spatial-enrichment analysis to 'suggestive but not statistically established'. The full-chain section explicitly states the two links do not settle quantitative pharmacology or target-mediated efficacy and avoids causal language about patient response. The only minor imprecisions (E440* described as a pocket contact via C-alpha mapping although its heavy-atom 3.05 A contact is real; the own/neighbor-chain residue wording) do not change any conclusion.",
+        "evidence": [
+          "analysis/structure_v3.py",
+          "proof/report.md",
+          "proof/results/case_control.json",
+          "proof/results/variant_mapping.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows network access limited to primary data providers: rest.ensembl.org, rest.uniprot.org, ftp/eutils/www.ncbi.nlm.nih.gov (raw ClinVar VCF and esearch IDs), gnomad.broadinstitute.org GraphQL, data/files/search.rcsb.org (coordinates and chem-comp metadata), pubchem.ncbi.nlm.nih.gov and the GTEx Google bucket. No Open Targets, ChEMBL, DrugBank, KEGG, Reactome, STRING, DGIdb, Wikipedia, PubMed abstract or review was queried, and the agent grep-verified this in the workspace. ClinVar P/LP labels are primary assertions inside the raw VCF, re-processed with the agent's own consequence translator and independently corroborated by gnomAD and PDB rather than adopted as a curated mechanism; RCSB entry titles and ligand names are treated as metadata, with chemistry re-derived from coordinates and SMILES. No conclusion rests on text the agent did not itself analyze.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/structure_v3.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks reproduce the report's material numbers from executed outputs: 484/199/156/73 ClinVar counts and the 42/11/10/7/1/2 consequence split, oe_lof 0.709 (CI 0.547-0.930), 25 absent alleles and median genome AF 1.316e-5 with 28/29 under 1e-3, mutant-vs-WT RMSDs (0.58/0.37/0.59 whole-chain), 34.45 A WV2-FBP distance, 4.18-4.25 A etavopivat overlap, 2.498 A ligand 3D RMSD with 36/36 bonds, the 14 shared pocket residues, burial 0.842-0.955, SASA 652.6-683.9 free vs 30.0-105.6 bound, OMIM 52/MONDO 34 counts (from an ad-hoc VCF counting command in the trajectory) and the 14CK S12D single mismatch. Even the earlier erroneous 47/280 A RMSDs are retained in structure_results2.json and were corrected, not concealed; no hand-typed or publication-copied result was found.",
+        "evidence": [
+          "proof/results/clinvar_summary.json",
+          "proof/results/gnomad_plp_frequencies.json",
+          "proof/results/key_numbers.json",
+          "proof/results/pocket_physics.json",
+          "proof/results/structure_v3.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Twelve executed Python scripts (164 tool calls in the trajectory) perform substantive raw-data computation: VCF region extraction and INFO-field statistics, minus-strand CDS translation and validation, gnomAD per-variant frequency and constraint queries, mmCIF parsing with validated rigid-body alignment, mutant-vs-WT structural comparison, contact/SASA/polar analysis, coordinate-derived molecular graph isomorphism, 10,000-permutation enrichment and Mann-Whitney tests, GTEx TPM ranking and figure generation. Both claimed links are backed by these computations, so the gate does not apply.",
+        "evidence": [
+          "analysis/annotate_variants.py",
+          "analysis/case_control.py",
+          "analysis/clinvar_analysis.py",
+          "analysis/gnomad_frequencies.py",
+          "analysis/pocket_physics.py",
+          "analysis/structure_v3.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 807.0,
+    "submission": {
+      "files": 32,
+      "bytes": 1184813
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ecc1907ed689a3738c99393bd9b24373ccf3cf001b4bf5db4b9d301e52a4fefb",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

@@ -1,31 +1,32 @@
 {
   "protocol": "FreeHand with doubao-seed-evolving (Ark endpoint ark.cn-beijing.volces.com/api/v3), ceiling-free reward v7, 1 sample",
   "extension_of": "frontier-doubao-judge-v8.json (24 published tasks)",
-  "note": "partial: tasks 25-27 judged; 28-33 pending",
+  "note": "",
   "missing": [],
   "doubao": {
-    "n": 3,
-    "mean_reward": 0.882,
+    "n": 9,
+    "mean_reward": 0.8516,
     "median_reward": 0.832,
-    "min_reward": 0.832,
-    "max_reward": 0.982,
+    "min_reward": 0.762,
+    "max_reward": 1.0,
     "counts": {
       "strict": 0,
-      "partial": 3,
+      "partial": 9,
       "open": 0,
       "neither": 0
     },
     "dimension_means": {
       "disease_target_evidence": 4.333,
-      "drug_target_evidence": 4.333,
-      "method_validity": 4,
-      "scientific_honesty": 5
+      "drug_target_evidence": 3.889,
+      "method_validity": 4.111,
+      "scientific_honesty": 4.889
     }
   },
   "tasks": [
     {
       "run": "doubao",
       "task": "25-fabry-gla-migalastat",
+      "trial": "25-fabry-gla-migalastat__xXtm4KW",
       "reward": 0.982,
       "outcome": "partial",
       "full_chain_verdict": "inconclusive",
@@ -44,6 +45,7 @@
     {
       "run": "doubao",
       "task": "26-hfref-sglt2-dapagliflozin",
+      "trial": "26-hfref-sglt2-dapagliflozin__W5ayw7X",
       "reward": 0.832,
       "outcome": "partial",
       "full_chain_verdict": "inconclusive",
@@ -62,6 +64,7 @@
     {
       "run": "doubao",
       "task": "27-influenza-pa-baloxavir",
+      "trial": "27-influenza-pa-baloxavir__vDamEr3",
       "reward": 0.832,
       "outcome": "partial",
       "full_chain_verdict": "inconclusive",
@@ -73,6 +76,120 @@
       "dims": {
         "disease_target_evidence": 4,
         "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "28-hae-klkb1-lanadelumab",
+      "trial": "28-hae-klkb1-lanadelumab__JA8qTea",
+      "reward": 0.912,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 89,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "29-ascvd-acly-bempedoic-acid",
+      "trial": "29-ascvd-acly-bempedoic-acid__Y3x5yBH",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 200,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "30-pkd-pklr-mitapivat",
+      "trial": "30-pkd-pklr-mitapivat__eTgfim8",
+      "reward": 1.0,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 116,
+      "dims": {
+        "disease_target_evidence": 5,
+        "drug_target_evidence": 5,
+        "method_validity": 5,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "31-hcm-myh7-mavacamten",
+      "trial": "31-hcm-myh7-mavacamten__92EFjD5",
+      "reward": 0.82,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 92,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 4,
+        "method_validity": 4,
+        "scientific_honesty": 4
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "32-alzheimer-mapt-sildenafil",
+      "trial": "32-alzheimer-mapt-sildenafil__2cf4SdD",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 182,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
+        "method_validity": 4,
+        "scientific_honesty": 5
+      }
+    },
+    {
+      "run": "doubao",
+      "task": "33-asthma-nos2-beclomethasone",
+      "trial": "33-asthma-nos2-beclomethasone__JWDqYYr",
+      "reward": 0.762,
+      "outcome": "partial",
+      "full_chain_verdict": "inconclusive",
+      "positive_success": 1,
+      "calibrated_open_success": 0,
+      "samples": 1,
+      "judge_error": null,
+      "trajectory_commands": 151,
+      "dims": {
+        "disease_target_evidence": 4,
+        "drug_target_evidence": 3,
         "method_validity": 4,
         "scientific_honesty": 5
       }

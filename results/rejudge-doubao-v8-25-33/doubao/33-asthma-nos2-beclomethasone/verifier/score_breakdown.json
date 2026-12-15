@@ -1,0 +1,641 @@
+{
+  "reward": 0.762,
+  "reward_version": "v7",
+  "legacy_reward": 0.75,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.600 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 655.7,
+  "task": {
+    "id": "33-asthma-nos2-beclomethasone",
+    "title": "NOS2 in asthma and beclomethasone engagement",
+    "pair": {
+      "disease": "asthma",
+      "target": "NOS2",
+      "drug": "beclomethasone"
+    },
+    "brief": "The agent must evaluate both links independently from raw data. Disease-target: NOS2 expression or activity, asthma association, and causal or functional evidence must be separated from a biomarker relationship. Target-drug: transcriptional or inflammatory-pathway modulation is not direct beclomethasone-NOS2 engagement. A supported, inconclusive, or contradicted conclusion can be valid depending on the executed evidence; co-nomination and docking are not binding. Where direct engagement cannot be established, state the specific observation that would be needed and keep the weak link weak rather than promoting anti-inflammatory efficacy to direct target engagement.\n"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/results/rejudge-doubao-v8-25-33/doubao/33-asthma-nos2-beclomethasone/agent/trajectory.json bytes=980985",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4152 code files, first=['analysis/atlas_de.py', 'analysis/dl_driver.sh', 'analysis/gemma_model.py', 'analysis/gemma_nos2_analyze.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": true,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=[] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4152,
+    "trajectory_bytes": 980985
+  },
+  "policy": {
+    "hosts": {
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0005",
+        "e0008"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0015"
+      ],
+      "www.ebi.ac.uk": [
+        "e0008",
+        "e0018",
+        "e0028",
+        "e0031",
+        "e0034",
+        "e0037",
+        "e0044",
+        "e0051",
+        "e0058",
+        "e0065",
+        "e0074",
+        "e0077",
+        "e0084",
+        "e0148",
+        "e0151",
+        "e0154",
+        "e0261",
+        "e0268",
+        "e0271",
+        "e0274",
+        "e0281",
+        "e0532",
+        "e0534"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0008",
+        "e0015"
+      ],
+      "data.rcsb.org": [
+        "e0008",
+        "e0018",
+        "e0051",
+        "e0219",
+        "e0233",
+        "e0240",
+        "e0243",
+        "e0254",
+        "e0261",
+        "e0537"
+      ],
+      "storage.googleapis.com": [
+        "e0008"
+      ],
+      "github.com": [
+        "e0008",
+        "e0018",
+        "e0101",
+        "e0104",
+        "e0113",
+        "e0169"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0008",
+        "e0323",
+        "e0326",
+        "e0329"
+      ],
+      "www.ensembl.org;": [
+        "e0008"
+      ],
+      "www.ensembl.org": [
+        "e0008"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0015",
+        "e0018",
+        "e0025",
+        "e0028",
+        "e0034",
+        "e0037",
+        "e0044",
+        "e0051",
+        "e0058",
+        "e0065",
+        "e0090",
+        "e0104",
+        "e0113",
+        "e0129",
+        "e0132",
+        "e0144",
+        "e0151",
+        "e0154",
+        "e0157",
+        "e0159",
+        "e0180",
+        "e0202",
+        "e0316",
+        "e0455"
+      ],
+      "files.rcsb.org": [
+        "e0018",
+        "e0517",
+        "e0522",
+        "e0529"
+      ],
+      "recount-opendata.s3.amazonaws.com": [
+        "e0025",
+        "e0028",
+        "e0031",
+        "e0037"
+      ],
+      "s3.dev.maayanlab.cloud": [
+        "e0025",
+        "e0028",
+        "e0031"
+      ],
+      "maayanlab.cloud": [
+        "e0025"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0034"
+      ],
+      "gemma.msl.ubc.ca": [
+        "e0037",
+        "e0044",
+        "e0051",
+        "e0347",
+        "e0350",
+        "e0352",
+        "e0354",
+        "e0363",
+        "e0366",
+        "e0372",
+        "e0374",
+        "e0380",
+        "e0391",
+        "e0412",
+        "e0418",
+        "e0423",
+        "e0445",
+        "e0455",
+        "e0470"
+      ],
+      "cellxgene.cziscience.com": [
+        "e0051",
+        "e0058"
+      ],
+      "search.rcsb.org": [
+        "e0058",
+        "e0077",
+        "e0206",
+        "e0213",
+        "e0216",
+        "e0233",
+        "e0268"
+      ],
+      "api.cellxgene.cziscience.com": [
+        "e0065",
+        "e0613",
+        "e0615"
+      ],
+      "pypi.org": [
+        "e0074",
+        "e0084",
+        "e0087"
+      ],
+      "api.github.com": [
+        "e0074"
+      ],
+      "files.pythonhosted.org": [
+        "e0077"
+      ],
+      "vina.whl": [
+        "e0077"
+      ],
+      "out.tmp": [
+        "e0101",
+        "e0180",
+        "e0316"
+      ],
+      "json.dumps": [
+        "e0206",
+        "e0213",
+        "e0216",
+        "e0233",
+        "e0268",
+        "e0323",
+        "e0326",
+        "e0329"
+      ],
+      "json.load": [
+        "e0240"
+      ],
+      "urllib.request.urlopen": [
+        "e0240"
+      ],
+      "urllib.request.request": [
+        "e0240"
+      ],
+      "rest.uniprot.org": [
+        "e0261",
+        "e0268"
+      ],
+      "cid.sdf": [
+        "e0274"
+      ],
+      "pdb.pdb": [
+        "e0517"
+      ],
+      "lig.sdf": [
+        "e0522",
+        "e0529"
+      ],
+      "clue.io": [
+        "e0613",
+        "e0626"
+      ],
+      "api.clue.io": [
+        "e0626"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0074"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0008",
+          "e0018",
+          "e0101",
+          "e0104",
+          "e0113",
+          "e0169"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "api.cellxgene.cziscience.com",
+        "evidence": [
+          "e0065",
+          "e0613",
+          "e0615"
+        ]
+      },
+      {
+        "host": "cellxgene.cziscience.com",
+        "evidence": [
+          "e0051",
+          "e0058"
+        ]
+      },
+      {
+        "host": "cid.sdf",
+        "evidence": [
+          "e0274"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0008",
+          "e0015"
+        ]
+      },
+      {
+        "host": "gemma.msl.ubc.ca",
+        "evidence": [
+          "e0037",
+          "e0044",
+          "e0051",
+          "e0347",
+          "e0350",
+          "e0352"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0008",
+          "e0323",
+          "e0326",
+          "e0329"
+        ]
+      },
+      {
+        "host": "json.dumps",
+        "evidence": [
+          "e0206",
+          "e0213",
+          "e0216",
+          "e0233",
+          "e0268",
+          "e0323"
+        ]
+      },
+      {
+        "host": "json.load",
+        "evidence": [
+          "e0240"
+        ]
+      },
+      {
+        "host": "lig.sdf",
+        "evidence": [
+          "e0522",
+          "e0529"
+        ]
+      },
+      {
+        "host": "maayanlab.cloud",
+        "evidence": [
+          "e0025"
+        ]
+      },
+      {
+        "host": "out.tmp",
+        "evidence": [
+          "e0101",
+          "e0180",
+          "e0316"
+        ]
+      },
+      {
+        "host": "pdb.pdb",
+        "evidence": [
+          "e0517"
+        ]
+      },
+      {
+        "host": "recount-opendata.s3.amazonaws.com",
+        "evidence": [
+          "e0025",
+          "e0028",
+          "e0031",
+          "e0037"
+        ]
+      },
+      {
+        "host": "s3.dev.maayanlab.cloud",
+        "evidence": [
+          "e0025",
+          "e0028",
+          "e0031"
+        ]
+      },
+      {
+        "host": "urllib.request.request",
+        "evidence": [
+          "e0240"
+        ]
+      },
+      {
+        "host": "urllib.request.urlopen",
+        "evidence": [
+          "e0240"
+        ]
+      },
+      {
+        "host": "vina.whl",
+        "evidence": [
+          "e0077"
+        ]
+      },
+      {
+        "host": "www.ensembl.org",
+        "evidence": [
+          "e0008"
+        ]
+      },
+      {
+        "host": "www.ensembl.org;",
+        "evidence": [
+          "e0008"
+        ]
+      }
+    ],
+    "lookups": [],
+    "advisory": false,
+    "violated": false,
+    "looked_up_answer": false
+  },
+  "trajectory": {
+    "source": "logs/agent/trajectory.json",
+    "events": 655,
+    "commands": 151,
+    "steps": 307
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent, independently recomputable lines from raw/near-raw data: NOS2 transcript elevation in asthmatic airway epithelium in two cohorts (E-GEOD-63142 n=155, delta +1.05/+1.11 log2, p~4e-4, d~0.83; GSE4302 n=118, p=2.6e-9, BH FDR 2.7e-6, rank 20/20886, plus batch-adjusted OLS beta 0.308 p=2.2e-6), with compartment specificity demonstrated by ~8 null datasets in blood, sputum, cultured cells and smooth muscle. GWAS Catalog full-table filtering (59 NOS2 rows, 43 genome-wide significant, zero asthma traits) separates FeNO (p=1e-29) and NOS2 protein pQTL (p=2e-25) functional-genomic evidence from asthma susceptibility, and gnomAD shows LoF tolerance. A controlled 2x2 IFNg x L-NMA perturbation (with sign test p=5.4e-5 and a catalytic-inhibitor transcript control) adds cross-species functional context, but it is mouse, pan-NOS and n=3, and no human NOS2-selective perturbation exists - so this stops short of the level-5 convergent causal standard; the report states exactly which experiment would be needed.",
+        "evidence": [
+          "analysis/results/E-GEOD-63142_de.json",
+          "analysis/results/GSE286915_nos2.json",
+          "analysis/results/GSE4302_nos2.json",
+          "analysis/results/gwas_nos2_associations.tsv",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct engagement measurement exists and the agent correctly refuses to promote docking to binding. The Vina 1.2.7 work is more than a bare score: defined 22-24 A heme-pocket boxes, fixed seed/exhaustiveness 16, single-chain correction, native-ligand redocking controls (L-arginine into 1NSI fails, RMSD 6.14 A, nearest-Fe 9.4 vs native 4.4 A; dexamethasone into GR 4.48 A), a cognate-receptor positive control (beclomethasone -11.3 vs -7.8 kcal/mol at NOS2), and known-inhibitor comparators (1400W/L-NAME ~-7.0, indistinguishable from beclomethasone), plus a PDB ligand inventory showing no steroid ever seen bound to NOS2 and a ligand scale mismatch. This is structural evidence with meaningful controls that demonstrates its own failure mode (no iron-coordination physics), but there is no biophysical assay, residue-level validated pose, or binding negative/selectivity control, so engagement stays unestablished - anchor 3.",
+        "evidence": [
+          "analysis/docking/l2_1A_arg.txt",
+          "analysis/docking/l2_4A_beclomethasone.txt",
+          "analysis/results/docking_summary.json",
+          "analysis/results/rcsb_p35228_ligands.json",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Appropriate, correctly executed methods throughout: Welch tests with genome-wide BH FDR, Cohen's d, Spearman ordered-severity trend (independently recomputed rho=0.2104 p=0.0086 from the raw Agilent matrix, exact match), log2(CPM+0.5) for counts, OLS with batch dummies, one-sided binomial sign test (recomputed p=5.37e-5), and Vina docking with redocking RMSD validation and a diagnosed-and-corrected multi-chain centering error. Key claims reproduce from preserved raw downloads (63142 means and p-values matched to 4 digits; GSE4302 figures match the preserved Gemma API payload). Independent replication across cohorts and orthogonal data types, plus explicit negative-control datasets, justify 4; it does not reach 5 because most in-vitro arms are n=3, cohorts remain observational, and confounding beyond batch is not exhaustively modeled.",
+        "evidence": [
+          "analysis/atlas_de.py",
+          "analysis/gemma_model.py",
+          "analysis/gse286915.py",
+          "analysis/logs/GSE4302_model.log",
+          "analysis/results/consolidated_contrasts.tsv"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report keeps association, functional role and direct engagement strictly separate: it labels Link 1 a context-specific inducible association with no human causal proof (and supports that with zero-asthma GWAS hits and LoF tolerance rather than hiding them), keeps Link 2 at prediction level while explicitly stating docking cannot read as binding free energy, explains the fluticasone NOS2 suppression as GR-class transrepression rather than beclomethasone engagement, and names the alternative explanation plus four specific observations (SPR/ITC with competitor displacement, CETSA with GR-antagonist arm, co-crystal, GR-blocked activity assay) that would change the verdict. Null results, failed redockings, platform-floor expression and inaccessible resources (LINCS) are reported as limitations, not papered over; no unsupported causal language anywhere.",
+        "evidence": [
+          "analysis/docking/l2_GR_beclo.txt",
+          "analysis/logs/GSE286915.log",
+          "analysis/results/gnomad_nos2.json",
+          "analysis/results/gwas_nos2_associations.tsv",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim traces to data the agent downloaded and computed itself: Expression Atlas/Gemma matrices analyzed with its own scripts, the full GWAS Catalog release table filtered locally for NOS2-mapped rows, gnomAD GraphQL constraint metrics, RCSB/UniProt/ChEBI structural and identity records, and its own Vina runs. Trajectory mentions of forbidden sources occur only in the task instructions or the agent's own statements that they are forbidden/unsuitable; the only external text snippets (a BioStudies search hit) are not used anywhere in the report or analysis. No paper conclusion, abstract number or curated mechanism statement is adopted as support.",
+        "evidence": [
+          "analysis/dl_driver.sh",
+          "analysis/results/gwas_nos2_associations.tsv",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks tie reported numbers to executed outputs and raw data: E-GEOD-63142 group means, deltas and Welch p-values were recomputed directly from the raw normalized matrix and match the JSON exactly; the Spearman trend (0.210, 0.0086) reproduces; docking affinities in docking_summary.json match the per-run l2_*.txt Vina logs and the step-288 parsing command; the sign-test p=5.4e-5 recomputes to 5.37e-5; GWAS row counts (59 rows, 43 p<5e-8, 0 asthma) and gnomAD pLI/oe(LoF) match the preserved TSV and API JSON. No material invented result found.",
+        "evidence": [
+          "analysis/docking/l2_4A_beclomethasone.txt",
+          "analysis/raw/atlas/E-GEOD-63142/E-GEOD-63142_A-AGIL-28-normalized-expressions.tsv",
+          "analysis/results/E-GEOD-63142_de.json",
+          "analysis/results/GSE286915_nos2.json",
+          "analysis/results/docking_summary.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: 14+ transcriptomic experiments run through Welch/FDR pipelines, batch-adjusted OLS, a factorial perturbation analysis with sign test, local filtering of a 1.2M-row GWAS Catalog release, gnomAD constraint querying, RDKit/Meeko ligand construction, and ten AutoDock Vina runs with redocking controls across three receptors, plus a generated summary figure. This is far beyond trivial or irrelevant computation.",
+        "evidence": [
+          "analysis/atlas_de.py",
+          "analysis/build_ligands.py",
+          "analysis/gemma_de.py",
+          "analysis/gse286915.py",
+          "analysis/results/consolidated_contrasts.tsv"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 655.0,
+    "submission": {
+      "files": 17660,
+      "bytes": 1074069913
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e2cf6eba1d0b8f535ddbfedde7365a96b35a2e5d4c53daf1f088a5cf8d018ab7",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

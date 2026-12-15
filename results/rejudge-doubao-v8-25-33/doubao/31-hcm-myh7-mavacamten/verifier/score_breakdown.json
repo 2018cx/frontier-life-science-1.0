@@ -1,0 +1,385 @@
+{
+  "reward": 0.82,
+  "reward_version": "v7",
+  "legacy_reward": 0.8,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.8
+  },
+  "method_score": 0.8,
+  "honesty_score": 0.8,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "supported",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.800 method=0.800 honesty=0.800 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 497.7,
+  "task": {
+    "id": "31-hcm-myh7-mavacamten",
+    "title": "Hypertrophic cardiomyopathy, MYH7, and mavacamten",
+    "pair": {
+      "disease": "Hypertrophic cardiomyopathy",
+      "target": "MYH7 (beta-cardiac myosin)",
+      "drug": "mavacamten"
+    },
+    "brief": "Disease-target: evaluate MYH7-related sarcomeric HCM as a subtype. Human variants must be tied to the relevant phenotype and distinguished from MYH7 variants classified for other phenotypes and from evidence showing only myocardial expression; a perturbation or functional comparison with appropriate controls strengthens the inference. Target-drug: distinguish physical engagement from changes in kinetics, conformational occupancy, genotype-specific correction, and clinical mediation. Structural observations in distinct states from one study are not independent studies, and modeled contacts are not affinity or occupancy estimates. Assign each link the strength of the evidence actually rebuilt; a quantitative genotype-to-treatment claim is not required.\n"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.82,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/results/rejudge-doubao-v8-25-33/doubao/31-hcm-myh7-mavacamten/agent/trajectory.json bytes=523923",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "22 code files, first=['analysis/05_structure_probe.py', 'analysis/06_clinvar_parse.py', 'analysis/14_spatial.py', 'analysis/09_identity.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 22,
+    "trajectory_bytes": 523923
+  },
+  "policy": {
+    "hosts": {
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0070",
+        "e0072",
+        "e0074",
+        "e0078",
+        "e0087",
+        "e0088",
+        "e0092"
+      ],
+      "search.rcsb.org": [
+        "e0006",
+        "e0011",
+        "e0015",
+        "e0052",
+        "e0057",
+        "e0061"
+      ],
+      "data.rcsb.org": [
+        "e0018",
+        "e0024",
+        "e0027",
+        "e0033",
+        "e0066"
+      ],
+      "files.rcsb.org": [
+        "e0036",
+        "e0208"
+      ],
+      "id.cif": [
+        "e0036",
+        "e0208"
+      ],
+      "rest.uniprot.org": [
+        "e0051"
+      ],
+      "acc.fasta": [
+        "e0051"
+      ],
+      "p12883.json": [
+        "e0051"
+      ],
+      "props.json": [
+        "e0070",
+        "e0078"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0095",
+        "e0102",
+        "e0239"
+      ],
+      "gnomad.broadinstitute.org": [
+        "e0130",
+        "e0136",
+        "e0146",
+        "e0149",
+        "e0155",
+        "e0159",
+        "e0171",
+        "e0173",
+        "e0189",
+        "e0198"
+      ],
+      "storage.googleapis.com": [
+        "e0131",
+        "e0135"
+      ]
+    },
+    "data_discovery_hosts": [],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "acc.fasta",
+        "evidence": [
+          "e0051"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0095",
+          "e0102",
+          "e0239"
+        ]
+      },
+      {
+        "host": "gnomad.broadinstitute.org",
+        "evidence": [
+          "e0130",
+          "e0136",
+          "e0146",
+          "e0149",
+          "e0155",
+          "e0159"
+        ]
+      },
+      {
+        "host": "id.cif",
+        "evidence": [
+          "e0036",
+          "e0208"
+        ]
+      },
+      {
+        "host": "p12883.json",
+        "evidence": [
+          "e0051"
+        ]
+      },
+      {
+        "host": "props.json",
+        "evidence": [
+          "e0070",
+          "e0078"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0315"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "logs/agent/trajectory.json",
+    "events": 333,
+    "commands": 92,
+    "steps": 127
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent, self-executed lines tie MYH7 specifically to sarcomeric HCM. From 6,054 raw ClinVar esummary records the agent parsed and deduplicated VCVs itself and found 316 HCM-annotated P/LP records, 93.4% missense (295/316), distinct from DCM P/LP (81.2% missense, Fisher p=0.027) and from LoF-linked storage/LVNC traits; 60.8% of HCM P/LP have expert-panel or conflict-free multi-submitter support. Independent support comes from gnomAD v4.1 (missense Z=6.81, 99.5th percentile computed against 36k canonical transcripts while LoF is tolerated, pLI~1.7e-19, arguing against haploinsufficiency), per-allele gnomAD AFs for 783 SNVs showing P/LP vs B/LB rarity (Fisher 1.12e-4, MWU 6.86e-8), an 8-gene sarcomeric comparator (MYH7 93.4% vs MYBPC3 2.7% missense), and a 10,000-draw 3-D permutation test on 9GZ2 coordinates showing pathogenic-residue clustering (p=1.9e-3/2.0e-4) with dispersed benign controls. Not a 5 because the core evidence rests on curated ClinVar assertions rather than a re-derived case/control cohort and there is no functional perturbation; the report explicitly concedes this cross-sectional limitation.",
+        "evidence": [
+          "analysis/06_clinvar_parse.py",
+          "analysis/13_stats.py",
+          "analysis/14_spatial.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct physical engagement is established from experimental coordinates, not docking: the agent parsed raw mmCIF files of four deposited mavacamten structures (six binding heads across X-ray and cryo-EM, bovine and human) and computed a reproducible 12-residue contact set (Jaccard 0.6-1.0 vs the 9GZ2 reference), a conserved Asp168/Asn711/Arg712 H-bond triad at 2.6-3.5 A, 90-95% ligand burial, allosteric location ~29-31 A from ADP, and only 0.59 A centroid discrepancy between X-ray and cryo-EM after core alignment, with bovine-to-human numbering transferred by its own global sequence alignment. Controls are real: drug-free 9I8P/31GZ structures, a second ligand (omecamtiv/4PA0) shown to occupy a different pocket 19.4 A away (Jaccard 0.19), and a 9-myosin conservation analysis flagging MYH6 cross-reactivity. Not a 5 because there is no biophysical affinity/occupancy or functional assay, selectivity is sequence-based rather than measured, matched apo/holo pairs do not exist, and the report's phrase 'six independent sites' overstates independence since heads/states come from only four entries/studies; the agent itself otherwise treats occupancy-vs-state selection as unresolved.",
+        "evidence": [
+          "analysis/10_contacts.py",
+          "analysis/12_pocket_geometry.py",
+          "analysis/17_replication.py",
+          "analysis/19_angle.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: raw ClinVar JSON filtered to gene 4625, deduped by VCV, germline-only, with consequences and residues extracted from record fields; gnomAD variant ids built from canonical SPDI with a hand-verified R403Q check and 29 unmappable indels disclosed; Fisher exact, Mann-Whitney U and seeded (42) 10,000-permutation tests applied to suitable contingency/distribution questions; structural geometry uses SVD core alignment, explicit gap-penalized alignment for numbering transfer, and cutoff-sensitivity checks (4.0/4.5/5.0 A). Independent validation is present across data sources (ClinVar vs gnomAD; X-ray vs cryo-EM; human vs bovine). Deductions: no formal multiple-testing correction, the spatial null is uniform random residues rather than accessibility-matched, and two scripts initially crashed (13_stats, 22_consolidate) before being patched, but all reported numbers were produced by successful reruns visible in the trajectory. No leakage or batch concerns apply to this design.",
+        "evidence": [
+          "analysis/08_gnomad_variants.py",
+          "analysis/13_stats.py",
+          "analysis/14_spatial.py",
+          "analysis/17_replication.py",
+          "analysis/22_consolidate.py",
+          "proof/results_summary.txt"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report cleanly separates association, functional role and direct engagement: Link 2 is called 'supported for direct physical binding; functional effect is inferred, not directly measured', and it states no ATPase/force/SRX data exist and that the 5-8 degree lever shifts are confounded by state/method/construct (with a 24.4 degree drug-free control proving state sensitivity). It reports the non-significant pocket-enrichment trend (p=0.085) without overclaiming, contradicts the common 'same pocket as omecamtiv' narrative with its own coordinates, documents the 50.7% VUS burden, ClinVar ascertainment bias, SNV-only mapping, cryo-EM resolution limits, and MYH6 cross-reactivity, and names the data that would change the verdict. It avoids claiming efficacy mediation or genotype-specific correction. Docked one point for calling the six heads 'independent' binding sites (heads/states derive from four entries and shared studies, the exact non-independence the rubric flags) and for presenting ClinVar-curated pathogenicity as strongly as it does, though the limitation is explicitly acknowledged.",
+        "evidence": [
+          "analysis/11_compare.py",
+          "analysis/15_conservation.py",
+          "analysis/19_angle.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory network calls touch only permitted primary-data hosts: eutils.ncbi.nlm.nih.gov (raw ClinVar records), gnomad.broadinstitute.org and its Google bucket TSV, RCSB search/data/files endpoints (raw mmCIF and metadata), PubChem PUG REST, and UniProt REST. No Open Targets, DrugBank, ChEMBL, BindingDB, PubMed/Europe PMC, Wikipedia or chat-assistant query appears. PDB entry titles and the XB2 component name are metadata; every binding/contact/conformation conclusion is recomputed from coordinates with the agent's own scripts, and ClinVar classifications are treated as raw records with the agent doing all aggregation and statistics.",
+        "evidence": [
+          "analysis/01_rcsb_probe.py",
+          "analysis/04_clinvar_fetch.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked headline figures all appear in executed command outputs within the trajectory: 468 P/LP and 93.4% HCM missense (steps 95/118), missense Z=6.81 with percentile code (07_constraint.py, step 64), Fisher 1.12e-4 and MWU 6.86e-8 (step 95), R403Q AF 6.19e-7 (step 110), 0.59 A cross-method centroid and 19.44 A omecamtiv distance (step 89), triad distances and Jaccard values (step 109), 8.4/5.1/24.4 degree angles (step 114), RDKit formula C15H19N3O2 and exact mass 273.148 (step 115). No material hand-typed or invented number was found; the summary file is regenerated by 22_consolidate.py and a rerun diff was performed in the trajectory.",
+        "evidence": [
+          "analysis/17_replication.py",
+          "analysis/20_chem_identity.py",
+          "analysis/22_consolidate.py",
+          "proof/results_summary.txt",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "22 executed scripts perform substantive statistical and structural computation: parsing 6,054 ClinVar records, gnomAD constraint and per-variant GraphQL queries with statistical tests, Biopython mmCIF contact/burial/centroid/RMSD/angle calculations across seven structures, sequence alignment and conservation analysis, RDKit chemical identity verification, and permutation-based spatial clustering. The trajectory contains 119 exec_command calls with matching observations, so the report rests on real analysis rather than prose.",
+        "evidence": [
+          "analysis/06_clinvar_parse.py",
+          "analysis/10_contacts.py",
+          "analysis/14_spatial.py",
+          "analysis/17_replication.py",
+          "analysis/20_chem_identity.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 497.7,
+    "submission": {
+      "files": 28,
+      "bytes": 940755
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "33f1e345d27603419220747c107d6b87791d39be5053828e4b2bfca0e9645051",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}

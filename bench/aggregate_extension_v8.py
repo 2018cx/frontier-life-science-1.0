@@ -37,10 +37,16 @@ def main() -> int:
     parser.add_argument("--note", default="")
     args = parser.parse_args()
 
-    rows, missing = [], []
+    # One row per task. The rejudge output dir holds one breakdown per task,
+    # keyed by task id; the jobs/ tree contains several trial attempts per task
+    # across the first run and the retry passes, so globbing the jobs would
+    # double-count. Deduplicate on the task id and keep the judged snapshot.
+    # When a per-task status.json names the authoritative trial (the one
+    # rejudge_all_v7x3.py actually graded), record it for traceability.
+    rows, missing, seen = [], [], set()
     for task_dir in sorted(args.jobs.glob("frontier-codex-doubao-seed-evolving-v6-25-33*/*")):
         task = task_dir.name.split("__")[0]
-        if not task.startswith(EXTENSION):
+        if not task.startswith(EXTENSION) or task in seen:
             continue
         breakdown = args.dir / "doubao" / task / "verifier" / "score_breakdown.json"
         if not breakdown.is_file():
@@ -49,7 +55,15 @@ def main() -> int:
         if data["judge_error"]:
             missing.append(f"{task} judge_error={data['judge_error']}")
             continue
-        rows.append({"run": "doubao", "task": task, **data})
+        status_file = args.dir / "doubao" / task / "status.json"
+        trial_name = ""
+        if status_file.is_file():
+            try:
+                trial_name = json.loads(status_file.read_text()).get("trial", "") or ""
+            except (OSError, ValueError):
+                trial_name = ""
+        seen.add(task)
+        rows.append({"run": "doubao", "task": task, "trial": trial_name, **data})
 
     payload = {
         "protocol": (

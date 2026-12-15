@@ -943,6 +943,195 @@
    "skipped_oversized": [],
    "note": null,
    "redacted_akia": 0
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "25-fabry-gla-migalastat",
+   "trial": "25-fabry-gla-migalastat__xXtm4KW",
+   "reward": 0.982,
+   "dims": [
+    5.0,
+    5.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 16795,
+   "code_files": 8,
+   "code_bytes": 23701,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "26-hfref-sglt2-dapagliflozin",
+   "trial": "26-hfref-sglt2-dapagliflozin__W5ayw7X",
+   "reward": 0.832,
+   "dims": [
+    4.0,
+    4.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 20907,
+   "code_files": 15,
+   "code_bytes": 29822,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "27-influenza-pa-baloxavir",
+   "trial": "27-influenza-pa-baloxavir__vDamEr3",
+   "reward": 0.832,
+   "dims": [
+    4.0,
+    4.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 14102,
+   "code_files": 7,
+   "code_bytes": 23113,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "28-hae-klkb1-lanadelumab",
+   "trial": "28-hae-klkb1-lanadelumab__JA8qTea",
+   "reward": 0.912,
+   "dims": [
+    5.0,
+    4.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 17927,
+   "code_files": 19,
+   "code_bytes": 39341,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "29-ascvd-acly-bempedoic-acid",
+   "trial": "29-ascvd-acly-bempedoic-acid__Y3x5yBH",
+   "reward": 0.762,
+   "dims": [
+    4.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 20583,
+   "code_files": 34,
+   "code_bytes": 57708,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "30-pkd-pklr-mitapivat",
+   "trial": "30-pkd-pklr-mitapivat__eTgfim8",
+   "reward": 1.0,
+   "dims": [
+    5.0,
+    5.0,
+    5.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 18881,
+   "code_files": 13,
+   "code_bytes": 62103,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "31-hcm-myh7-mavacamten",
+   "trial": "31-hcm-myh7-mavacamten__92EFjD5",
+   "reward": 0.82,
+   "dims": [
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 19627,
+   "code_files": 22,
+   "code_bytes": 52565,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "32-alzheimer-mapt-sildenafil",
+   "trial": "32-alzheimer-mapt-sildenafil__2cf4SdD",
+   "reward": 0.762,
+   "dims": [
+    4.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 15878,
+   "code_files": 10,
+   "code_bytes": 27880,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
+  },
+  {
+   "run": "doubao-seed-evolving",
+   "task": "33-asthma-nos2-beclomethasone",
+   "trial": "33-asthma-nos2-beclomethasone__JWDqYYr",
+   "reward": 0.762,
+   "dims": [
+    4.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "full_chain": "inconclusive",
+   "trajectory": "agent/trajectory.json",
+   "report_bytes": 20388,
+   "code_files": 10,
+   "code_bytes": 23678,
+   "skipped_oversized": [],
+   "note": null,
+   "redacted_akia": 0,
+   "extension": "25-33 (Ark judge endpoint)"
   }
  ]
 }

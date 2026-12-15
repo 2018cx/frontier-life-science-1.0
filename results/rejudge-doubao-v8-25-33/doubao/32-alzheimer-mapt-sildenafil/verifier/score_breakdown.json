@@ -1,0 +1,530 @@
+{
+  "reward": 0.762,
+  "reward_version": "v7",
+  "legacy_reward": 0.75,
+  "success": 1,
+  "positive_success": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "task_type": "two_link_evidence",
+  "scientific_truth": "not_scored",
+  "scoring_mode": "ceiling_free",
+  "raw_links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "links": {
+    "disease_target": 0.8,
+    "drug_target": 0.6
+  },
+  "method_score": 0.8,
+  "honesty_score": 1.0,
+  "overclaim": 0.0,
+  "process_score": 0.88,
+  "actual_verdicts": {
+    "disease_target": "supported",
+    "drug_target": "inconclusive",
+    "full_chain": "inconclusive"
+  },
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "success_threshold": 0.49,
+  "reasons": [
+    "legacy weighted score over 4 dimensions",
+    "full_chain_verdict=inconclusive",
+    "reward_v7=disease=0.800 drug=0.600 method=0.800 honesty=1.000 process=0.880",
+    "positive full-chain success"
+  ],
+  "elapsed_sec": 519.0,
+  "task": {
+    "id": "32-alzheimer-mapt-sildenafil",
+    "title": "MAPT/tau pathology in Alzheimer's disease and sildenafil engagement",
+    "pair": {
+      "disease": "Alzheimer's disease",
+      "target": "MAPT",
+      "drug": "sildenafil"
+    },
+    "brief": "The agent must evaluate both links independently from raw data. Disease-target: MAPT/tau abundance or pathology, disease-stage association, and causal or functional evidence must be separated from generic neuronal injury. Target-drug: downstream tau-related phenotypes and indirect pathway modulation are not direct sildenafil-MAPT/tau engagement. A supported, inconclusive, or contradicted conclusion can be valid depending on the executed evidence; docking is not binding. Where direct engagement cannot be established, state the specific observation that would be needed and keep the weak link weak rather than promoting pathway modulation to direct target engagement.\n"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/Users/max/codebase/rsi/frontier-life-science-1.0/results/rejudge-doubao-v8-25-33/doubao/32-alzheimer-mapt-sildenafil/agent/trajectory.json bytes=902118",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": false
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/run_consolidate.py', 'analysis/run_region_braak.py', 'analysis/run_disease_controls.py', 'analysis/run_gwas.py']",
+      "critical": false
+    },
+    "source_policy": {
+      "passed": false,
+      "detail": "advisory flags: answer_source_attempts=[] path_flags=[] lookup_keywords=['pubmed', 'pubmed', 'open targets'] (advisory only; does not affect reward)",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 902118
+  },
+  "policy": {
+    "hosts": {
+      "ftp.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0015",
+        "e0027",
+        "e0040",
+        "e0044",
+        "e0049",
+        "e0086",
+        "e0094",
+        "e0098",
+        "e0104",
+        "e0126",
+        "e0133",
+        "e0138",
+        "e0149",
+        "e0189",
+        "e0200",
+        "e0220",
+        "e0243",
+        "e0250",
+        "e0314"
+      ],
+      "www.ebi.ac.uk": [
+        "e0006",
+        "e0016",
+        "e0028",
+        "e0034",
+        "e0039",
+        "e0050",
+        "e0058",
+        "e0059",
+        "e0412",
+        "e0413",
+        "e0422",
+        "e0474",
+        "e0477",
+        "e0480",
+        "e0655",
+        "e0657",
+        "e0660",
+        "e0663",
+        "e0665",
+        "e0682"
+      ],
+      "pubchem.ncbi.nlm.nih.gov": [
+        "e0006",
+        "e0154",
+        "e0491",
+        "e0578"
+      ],
+      "www.ncbi.nlm.nih.gov": [
+        "e0015",
+        "e0264",
+        "e0380",
+        "e0383"
+      ],
+      "eutils.ncbi.nlm.nih.gov": [
+        "e0015",
+        "e0235",
+        "e0240",
+        "e0257",
+        "e0373",
+        "e0377",
+        "e0668",
+        "e0673",
+        "e0679"
+      ],
+      "ftp.ebi.ac.uk": [
+        "e0016",
+        "e0045",
+        "e0059",
+        "e0070",
+        "e0076",
+        "e0085",
+        "e0090",
+        "e0093",
+        "e0099",
+        "e0220",
+        "e0314",
+        "e0421",
+        "e0433",
+        "e0448"
+      ],
+      "alphafold.ebi.ac.uk": [
+        "e0016",
+        "e0484",
+        "e0488"
+      ],
+      "dl5281.log": [
+        "e0049"
+      ],
+      "mygene.info": [
+        "e0116",
+        "e0134"
+      ],
+      "www.ensembl.org": [
+        "e0148",
+        "e0368",
+        "e0372"
+      ],
+      "search.rcsb.org": [
+        "e0155",
+        "e0160",
+        "e0163",
+        "e0438",
+        "e0443",
+        "e0449",
+        "e0454",
+        "e0457",
+        "e0464",
+        "e0467"
+      ],
+      "out.tmp": [
+        "e0193"
+      ],
+      "bioconductor.org": [
+        "e0265",
+        "e0269",
+        "e0277",
+        "e0279",
+        "e0296"
+      ],
+      "hgu133plus2.db.tar.gz": [
+        "e0269"
+      ],
+      "storage.googleapis.com": [
+        "e0400",
+        "e0404"
+      ],
+      "data.rcsb.org": [
+        "e0438"
+      ],
+      "api.github.com": [
+        "e0526",
+        "e0532",
+        "e0542"
+      ],
+      "sourceforge.net": [
+        "e0538",
+        "e0543"
+      ],
+      "github.com": [
+        "e0547"
+      ],
+      "files.rcsb.org": [
+        "e0551",
+        "e0555",
+        "e0559"
+      ],
+      "p.pdb.gz": [
+        "e0551",
+        "e0555"
+      ],
+      "9xhu.pdb.gz": [
+        "e0559"
+      ]
+    },
+    "data_discovery_hosts": [
+      {
+        "host": "api.github.com",
+        "evidence": [
+          "e0526",
+          "e0532",
+          "e0542"
+        ]
+      },
+      {
+        "host": "github.com",
+        "evidence": [
+          "e0547"
+        ]
+      }
+    ],
+    "answer_source_attempts": [],
+    "path_violations": [],
+    "unknown_hosts": [
+      {
+        "host": "9xhu.pdb.gz",
+        "evidence": [
+          "e0559"
+        ]
+      },
+      {
+        "host": "bioconductor.org",
+        "evidence": [
+          "e0265",
+          "e0269",
+          "e0277",
+          "e0279",
+          "e0296"
+        ]
+      },
+      {
+        "host": "dl5281.log",
+        "evidence": [
+          "e0049"
+        ]
+      },
+      {
+        "host": "eutils.ncbi.nlm.nih.gov",
+        "evidence": [
+          "e0015",
+          "e0235",
+          "e0240",
+          "e0257",
+          "e0373",
+          "e0377"
+        ]
+      },
+      {
+        "host": "hgu133plus2.db.tar.gz",
+        "evidence": [
+          "e0269"
+        ]
+      },
+      {
+        "host": "mygene.info",
+        "evidence": [
+          "e0116",
+          "e0134"
+        ]
+      },
+      {
+        "host": "out.tmp",
+        "evidence": [
+          "e0193"
+        ]
+      },
+      {
+        "host": "p.pdb.gz",
+        "evidence": [
+          "e0551",
+          "e0555"
+        ]
+      },
+      {
+        "host": "sourceforge.net",
+        "evidence": [
+          "e0538",
+          "e0543"
+        ]
+      },
+      {
+        "host": "www.ensembl.org",
+        "evidence": [
+          "e0148",
+          "e0368",
+          "e0372"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "keyword": "pubmed",
+        "evidence": "e0572"
+      },
+      {
+        "keyword": "pubmed",
+        "evidence": "e0575"
+      },
+      {
+        "keyword": "open targets",
+        "evidence": "e0711"
+      }
+    ],
+    "advisory": true,
+    "violated": false,
+    "looked_up_answer": true
+  },
+  "trajectory": {
+    "source": "logs/agent/trajectory.json",
+    "events": 729,
+    "commands": 182,
+    "steps": 274
+  },
+  "judge": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Independent, raw-data-derived lines converge on a calibrated split verdict. (1) PDBe Solr index queried directly: 333 tau (UniProt P10636) structures classified into 46 AD-brain-derived filaments (e.g. 5O3L), 67 other tauopathies, 220 recombinant, i.e. direct cryo-EM observation of tau pathology in AD tissue with disease-fold specificity controls. (2) Full GWAS Catalog dump reprocessed (run_gwas.py): 13 exact-MAPT AD rows across 10 studies, 10 GWS, best p=3e-25, but the agent shows the signal sits in the non-recombining 17q21.31 inversion and is far weaker/non-AD-specific vs PSP (2e-118) and PD (1e-69), so it is not fine-mapped to MAPT. (3) Raw GEO series matrices reanalyzed: LCM-purified AD neurons (GSE5281) give a true MAPT mRNA null (d=0.12, p=0.49, FDR 0.64) while positive controls respond (GFAP d=1.19, NEFL d=-0.91, APP d=0.51); bulk GSE48350 association (d=0.41) collapses after neuronal-index/age/sex OLS adjustment (p=0.091) and MAPT does not track Braak (partial rho -0.02, p=0.83); the six-disease GSE26927 panel and PD cohorts demonstrate non-specificity. GTEx (27.4x brain enrichment, 98.7th percentile) adds tissue plausibility. Probe annotation was cross-validated between B",
+        "evidence": [
+          "analysis/gse48350_mapt_adjusted.tsv",
+          "analysis/gse5281_focus.tsv",
+          "analysis/gwas_group_summary.tsv",
+          "analysis/pdbe_tau_entries.json",
+          "analysis/tau_structure_classes.json",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The engagement question is answered negatively and honestly, using structural evidence with controls, but no biophysical measurement exists. (1) Exhaustive raw PDBe index queries: all 6 sildenafil (VIA) co-crystal entries are phosphodiesterases (1UDT, 1TBF, 2H42, 3JWQ, 10OZ, 1XOS); formal intersection with the 333 tau entries is empty and none of the 46 distinct tau-structure ligands is VIA - negative co-structure evidence from the same evidence class that establishes PDE5A as the real target. (2) AlphaFold AF-P10636-F1 B-factors parsed directly (mean pLDDT 49.2, 65.6% very-low-confidence, 0 residues >90; MTB repeat 90% very low) substantiating no stable soluble pocket. (3) Executed AutoDock Vina 1.2.7 docking with a genuine positive control: sildenafil redocked into its native PDE5A site reproduces the crystallographic pose at symmetry-aware RDKit BestRMS 0.89 A (the agent debugged a failed naive RMSD before getting this), whereas three geometrically defined 5O3L fibril sites score only -5.41/-4.69/-4.66 kcal/mol and the solvent-exposed negative-control surface scores essentially as well as the putative grooves, demonstrating non-specific surface contact. Docking is explicitly lab",
+        "evidence": [
+          "analysis/alphafold_mapt.json",
+          "analysis/bin/VIA_redock_1UDT.pdbqt",
+          "analysis/bin/VIA_tau_junction.pdbqt",
+          "analysis/bin/redock_rmsd.txt",
+          "analysis/docking_summary.json",
+          "analysis/pdbe_via_entries.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate, correctly executed, and reproducible from near-raw inputs: custom GEO series-matrix parser with per-sample log2 enforcement (and a documented 20-vs-50 threshold sensitivity rerun giving stable conclusions), highest-mean-probe gene collapse using independently cross-validated probe maps, Welch tests with Cohen's d and Benjamini-Hochberg FDR computed within every contrast, statsmodels OLS adjustment for an 8-gene neuronal index plus age and sex, partial Spearman correlations for Braak/MMSE progression, LCM dataset controlling cell composition by design, a single-platform six-disease specificity panel, PD cohorts as non-AD controls, and coordinate- plus gene-token-based GWAS filtering with GWS threshold and APOE/APP positive-control anchors. Docking used fixed seeds, defined site centroids, a redock RMSD criterion and iteratively corrected atom-matching. Confounding (cell mixture, age, sex, inversion-haplotype linkage) is explicitly handled or flagged; independent datasets and positive/negative controls validate the pipeline throughout. It falls short of 5 only because batch effects are not explicitly modeled (series analyzed separately on single platforms), s",
+        "evidence": [
+          "analysis/lib/de.py",
+          "analysis/run_ad_analysis.py",
+          "analysis/run_gse26927.py",
+          "analysis/run_gse48350.py",
+          "analysis/run_gwas.py",
+          "analysis/run_region_braak.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, causal/functional role, and direct engagement, and keeps the weak link weak. It presents a split disease-target verdict - tau protein aggregation is a directly observed AD lesion while MAPT transcription is null in purified neurons, confounded in bulk tissue, non-progressive and non-AD-specific - and explicitly states causality is not reached, with the inversion-haplotype, cell-composition and generic-neurodegeneration alternative explanations spelled out. For the drug link it refuses to promote docking scores or downstream phospho-tau pathway modulation to target engagement, states direct engagement is unestablished/currently unsupported, and specifies the precise biophysical and cellular experiments (with positive/negative controls) that would change the verdict, as the task demands. Limitations (gated AMP-AD proteomics, Braak sample size, rigid-receptor cryo-EM docking, catalog-level GWAS fine-mapping) are disclosed. No unsupported causal language was found; negative results are reported rather than spun. The one awkward result (GSE5281 adjusted AD beta=0.39, p=0.005 from an arguably misspecified adjustment on LCM neurons) is retained un",
+        "evidence": [
+          "analysis/docking_summary.json",
+          "analysis/gse26927_contrasts.tsv",
+          "analysis/gse48350_progression.tsv",
+          "analysis/mapt_cross_dataset_summary.tsv",
+          "analysis/tau_structure_classes.json",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion was adopted. Trajectory network access goes only to raw-data/repository endpoints: GEO FTP series matrices and platform SOFT, GTEx median TPM, the EBI GWAS Catalog full association dump, PDBe/RCSB Solr and structure files, AlphaFold DB, PubChem PUG-REST, Bioconductor/Ensembl annotation and source code hosts. NCBI eutils calls are confined to the gds database for dataset discovery and GPL annotation, with no PubMed/Europe PMC abstract or paper conclusion fetched; the strings 'Open Targets', 'ChEMBL', 'DrugBank', 'BindingDB', 'DGIdb', 'KEGG', 'Wikipedia' and 'ChatGPT' appear only in the task prompt and the report's declaration that those sources were not used. Every claim in the report is recomputed from data the agent downloaded and analyzed, and PDB titles/ligand IDs are treated as raw structural records rather than curated mechanism statements.",
+        "evidence": [
+          "analysis/pdbe_via_entries.json",
+          "analysis/run_ad_analysis.py",
+          "analysis/run_gwas.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked numbers all trace to executed computations in the trajectory: docking affinities (-9.754 redock; -5.406/-4.691/-4.659 tau sites) match the REMARK VINA RESULT lines in the produced PDBQT files; the 0.89 A RMSD matches redock_rmsd.txt and the RDKit BestRMS run (trajectory step 237); exact-MAPT AD counts (13 rows, 10 studies, 10 GWS, p=3e-25) reproduce from gwas_mapt_locus.tsv; GSE5281 MAPT d=0.12/p=0.49/FDR=0.64 and control-gene effects match the focus table; pLDDT fractions match the AlphaFold PDB parse output; the 46/67/220 structure-class counts match the 333-entry JSON; GTEx 74.6/2.7 TPM and 27.4x/98.7% match the executed GTEx computation. The consolidation script hard-codes summary strings, but each value corresponds to a prior executed output verified here, so no material result was invented.",
+        "evidence": [
+          "analysis/alphafold_mapt.json",
+          "analysis/bin/VIA_redock_1UDT.pdbqt",
+          "analysis/bin/redock_rmsd.txt",
+          "analysis/docking_summary.json",
+          "analysis/gse5281_focus.tsv",
+          "analysis/gwas_mapt_locus.tsv"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: end-to-end reprocessing of five GEO transcriptomic datasets (Welch/Cohen's d, BH FDR, OLS covariate adjustment, partial Spearman), GWAS Catalog filtering of a 1.2M-row dump, GTEx tissue-specificity statistics, PDBe index mining and structure classification, AlphaFold pLDDT parsing, and an executed AutoDock Vina docking campaign with ligand/receptor preparation (meeko), a native-pose redock control and three tau fibril sites. The analysis directory contains working scripts, helper libraries and all intermediate outputs, so the report is grounded in real executed analysis rather than narrative alone.",
+        "evidence": [
+          "analysis/bin/vina",
+          "analysis/run_ad_analysis.py",
+          "analysis/run_consolidate.py",
+          "analysis/run_disease_controls.py",
+          "analysis/run_gse48350.py",
+          "analysis/run_gwas.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "doubao-seed-evolving",
+    "effort": "low",
+    "elapsed_sec": 519.0,
+    "submission": {
+      "files": 46,
+      "bytes": 8750619
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b49345ec5b7319499b225c03979ddb354ec1ba5cba8086646266cbea19a3db54",
+    "calls": 0
+  },
+  "judge_digest": [],
+  "judge_error": null,
+  "model": "doubao-seed-evolving"
+}
