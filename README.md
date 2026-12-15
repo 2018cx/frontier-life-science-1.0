@@ -75,10 +75,41 @@ The verifier image is deliberately minimal and its egress is allowlisted to the 
 
 ### Reproducing a judge score from a published rollout
 
-You do not need the 63 GB local `jobs/` working tree (git-ignored: it holds downloaded raw data, indexes and per-run containers). The published `rollouts/` bundles contain everything the judge reads. FreeHand is the only supported judge, so it must be installed first:
+You do not need the 63 GB local `jobs/` working tree (git-ignored: it holds downloaded raw data, indexes and per-run containers). The published `rollouts/` bundles contain everything the judge reads. There are two ways to re-judge; **the verifier-container path is the one used for the reported scores** and should be treated as canonical.
+
+#### Option A (canonical): run the same verifier container as Harbor
+
+The graded runs judge inside the per-task verifier image (`<task>/tests/Dockerfile`, pinned `freehand-ai==0.1.5`), a separate container whose egress is allowlisted to the judge endpoint only, with `/app` and `/logs` mounted read-only to the judge. Rebuild that image and mount the rollout in the same layout Harbor produces. FreeHand is installed inside the image, so nothing judge-related is needed on the host except Docker and the endpoint credentials:
 
 ```bash
-# FreeHand CLI (provides the `freehand` binary used by tests/verify/freehand_judge.py)
+# 1. build the pinned verifier image for the task (e.g. task 30)
+docker build -t fls-verify-30 30-pkd-pklr-mitapivat/tests
+
+# 2. reconstruct the Harbor layout from the flat rollout bundle
+R=rollouts/doubao/30-pkd-pklr-mitapivat__eTgfim8
+S=$(mktemp -d)
+mkdir -p "$S/app/proof" "$S/app/analysis" "$S/logs/agent"
+cp "$R/report.md" "$S/app/proof/"
+cp "$R/trajectory.json" "$S/logs/agent/"
+cp -R "$R/code/." "$S/app/analysis/"
+
+# 3. run test.sh inside the container; JUDGE_* are injected, never baked in
+docker run --rm \
+  -e JUDGE_API_KEY="$JUDGE_API_KEY" \
+  -e JUDGE_BASE_URL="$JUDGE_BASE_URL" \
+  -e JUDGE_MODEL="$JUDGE_MODEL" \
+  -v "$S/app":/app -v "$S/logs":/logs fls-verify-30 \
+  bash -lc "cp /logs/agent/trajectory.json /app/proof/ && /tests/test.sh"
+# score lands in $S/logs/verifier/score_breakdown.json
+```
+
+The task-level `task.toml` sets `allowed_hosts = ["co.air-outer.com"]` for the verifier. Under Harbor, override the allowlist for a different gateway without editing the task, e.g. `harbor run -c <job.yaml> --allow-verifier-host ark.cn-beijing.volces.com --verifier-env JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3`. When running `docker run` directly as above you control the network yourself; keep it restricted to the judge endpoint to match the sealed-egress contract.
+
+#### Option B (lightweight): host-side re-judge without Docker
+
+`bench/rejudge_from_rollout.py` rebuilds the same Harbor layout in a temp dir and invokes the identical per-task `tests/verify/run.py` directly on the host. It runs the exact same verifier Python (the `verify/` files are byte-identical across all 33 tasks) and the same `freehand` CLI, so the scoring code is unchanged — but it does not provide the separate-container egress seal, which is why Option A is the faithful reproduction. Install FreeHand first:
+
+```bash
 uv tool install freehand-ai          # or: pipx install freehand-ai
 freehand --version                    # tested with 0.1.5
 ```
@@ -107,13 +138,12 @@ python3 bench/rejudge_from_rollout.py --rollouts rollouts/doubao \
     --out results/rejudge-from-rollout          # all 33 doubao runs
 ```
 
-The script rebuilds the Harbor layout a verifier expects (`proof/report.md`, `analysis/`, and the harness `agent/trajectory.json`) from the flat rollout bundle in a temp dir, then invokes the same per-task `tests/verify/run.py` used in the scored runs. To re-judge the raw Harbor working tree instead, use `bench/rejudge_all_v7x3.py`.
+To re-judge the raw Harbor working tree instead of a published rollout, use `bench/rejudge_all_v7x3.py`.
 
 Two reproducibility caveats:
 
-- **Judge sampling variance.** The judge is an LLM run with `temperature = 0`, one sample and reasoning effort `low`, but it is not bit-deterministic. Re-judging the identical rollout can move an evidence level by one notch (e.g. a 5 to a 4) while the verdict and hard gates stay the same, so a single-sample reward can differ from the stored number. The published tables record one sample per run; raise `JUDGE_SAMPLES` to average several and tighten the estimate.
-- **Endpoint, not model, may differ.** The 24 published runs were judged through the `co.air-outer.com` gateway; tasks 25-33 and any fresh re-judge use the Ark endpoint because that gateway stopped serving `doubao-seed-evolving` for this account. The judge model, rubric, FreeHand protocol and Reward v7 formula are identical; only the serving gateway changes.
-
+- **Judge sampling variance.** The judge is an LLM run with `temperature = 0`, one sample and reasoning effort `low`, but it is not bit-deterministic. Re-judging the identical rollout can move an evidence level by one notch (e.g. a 5 to a 4) while the verdict and hard gates stay the same, so a single-sample reward can differ from the stored number. Both Option A and Option B show this: a fresh re-judge of task 30 returns 0.832 (4/4/4/5) against the stored 1.0 (5/5/5/5), with the same verdicts and no hard gate fired. The published tables record one sample per run; raise `JUDGE_SAMPLES` to average several and tighten the estimate.
+- **Endpoint, not model, may differ.** The 24 published runs were judged through the `co.air-outer.com` gateway; tasks 25-33 and any fresh re-judge use the Ark endpoint because that gateway stopped serving `doubao-seed-evolving` for this account. The judge model, rubric, FreeHand protocol, pinned `freehand-ai` version and Reward v7 formula are identical; only the serving gateway changes.
 
 ## The 33 tasks
 
