@@ -93,3 +93,9 @@ glm,step5,21-pain-fever-ptgs-ibuprofen,True,0.832,1,0,0,inconclusive,0,0,0,4.0,4
 glm,step5,22-asthma-adrb2-salbutamol,True,0.752,1,0,0,inconclusive,0,0,0,3.0,4.0,4.0,5.0,8,10,0
 glm,step5,23-hypertension-cacna1c-nifedipine,True,0.832,1,0,0,inconclusive,0,0,0,4.0,4.0,4.0,5.0,12,10,0
 glm,step5,24-gout-xdh-allopurinol,True,0.832,1,1,0,supported,0,0,0,4.0,4.0,4.0,5.0,17,6,0
+glm,doubao,25-fabry-gla-migalastat,False,1.0,1,0,0,inconclusive,0,0,0,5.0,5.0,5.0,5.0,8,6,1
+glm,doubao,26-hfref-sglt2-dapagliflozin,False,0.92,1,0,0,inconclusive,0,0,0,4.0,5.0,5.0,5.0,15,9,2
+glm,doubao,27-influenza-pa-baloxavir,False,0.92,1,1,0,supported,0,0,0,4.0,5.0,5.0,5.0,7,6,2
+kimi,doubao,25-fabry-gla-migalastat,False,0.89,1,0,0,inconclusive,0,0,0,4.0,5.0,4.0,4.0,8,5,8
+kimi,doubao,26-hfref-sglt2-dapagliflozin,False,0.82,1,0,0,inconclusive,0,0,0,4.0,4.0,4.0,4.0,15,8,9
+kimi,doubao,27-influenza-pa-baloxavir,False,0.752,1,0,0,inconclusive,0,0,0,3.0,4.0,4.0,5.0,7,4,7
