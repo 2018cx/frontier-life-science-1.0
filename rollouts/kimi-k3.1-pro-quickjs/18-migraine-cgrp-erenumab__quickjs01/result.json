@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "18-migraine-cgrp-erenumab",
+  "trial_name": "18-migraine-cgrp-erenumab__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 29904,
+    "n_output_tokens": 12739,
+    "n_cache_tokens": 15360
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "0e614cc694cba859f1a674751ab9582fc07f72b5ffbaeea56672138cb90e0ed2"
+}

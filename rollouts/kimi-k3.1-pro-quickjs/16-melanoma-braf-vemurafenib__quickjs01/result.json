@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "16-melanoma-braf-vemurafenib",
+  "trial_name": "16-melanoma-braf-vemurafenib__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 63744,
+    "n_output_tokens": 20486,
+    "n_cache_tokens": 32256
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "69d9d8ea873289a9f2fd9db24d94e52197ad18eeed408476bff0642c37b427a9"
+}

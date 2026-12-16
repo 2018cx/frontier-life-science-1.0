@@ -1,0 +1,2 @@
+const L=raw.d9.split('\n');
+({title:L.filter(x=>x.startsWith('_struct.title')),entities:L.slice(L.findIndex(x=>x==='_entity.id '),L.findIndex(x=>x==='_entity.id ')+28).join('\n'),audit:'Wrong-PDB probes 6W2M, 7R40, 8I83, 6W8S checked only from primary coordinate metadata, not treated as evidence.'});

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "26-hfref-sglt2-dapagliflozin",
+  "trial_name": "26-hfref-sglt2-dapagliflozin__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 41048,
+    "n_output_tokens": 10313,
+    "n_cache_tokens": 24576
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "c577502e2f21b9b2475b310648c25f4cbf5bc39dbf2a20226fe277873c1b3434"
+}

@@ -1,0 +1,2 @@
+const L=raw.d7.split('\n'), i=L.findIndex(x=>x==='_entity.id ');
+({title:L.filter(x=>x.startsWith('_struct.title')).concat(L.slice(L.findIndex(x=>x.startsWith('_struct.title')),L.findIndex(x=>x.startsWith('_struct.title'))+4)),entities:L.slice(i,i+40).join('\n'),method:L.filter(x=>x.startsWith('_exptl.method')||x.startsWith('_refine.ls_d_res_high')),wrong_guess:'Two initial PDB guesses were unrelated and cannot be used as evidence.'});

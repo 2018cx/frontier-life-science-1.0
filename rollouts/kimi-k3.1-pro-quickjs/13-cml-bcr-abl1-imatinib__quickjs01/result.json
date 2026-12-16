@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 81369,
+    "n_output_tokens": 17001,
+    "n_cache_tokens": 55296
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "3b48b86c36f33200b8f321d12a0d75baaeaced2bc793ec01b9c69627eb3513c1"
+}

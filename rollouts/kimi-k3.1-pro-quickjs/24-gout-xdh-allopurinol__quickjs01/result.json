@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "24-gout-xdh-allopurinol",
+  "trial_name": "24-gout-xdh-allopurinol__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 47978,
+    "n_output_tokens": 6408,
+    "n_cache_tokens": 32256
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "d75fb8d87cd8ca5dccd63f404da11097e20f4cc1b074ad825eb97945044d11fd"
+}

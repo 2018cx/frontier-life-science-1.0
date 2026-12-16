@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 44827,
+    "n_output_tokens": 8974,
+    "n_cache_tokens": 32256
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "b15cd4502e4ffb9805b23955a650a69ad5871a6123dee4e307739ba370d5487e"
+}

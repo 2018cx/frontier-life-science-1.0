@@ -1,0 +1,317 @@
+{
+  "schema_version": "quickjs-pilot-v1",
+  "session_id": "02-psoriasis-tyk2-deucravacitinib__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "steps": [
+    {
+      "source": "agent",
+      "message": "FETCH https://files.rcsb.org/download/6NZP.pdb",
+      "observation": {
+        "results": [
+          {
+            "content": "d1 399978 bytes\nHEADER    TRANSFERASE                             14-FEB-19   6NZP              \nTITLE     CRYSTAL STRUCTURE OF TYROSINE KINASE 2 JH2 (PSEUDO KINASE DOMAIN)     \nTITLE    2 COMPLEXED WITH COMPOUND-11 AKA 6-CYCLOPROPANEAMIDO-4-{[2-METHOXY-3-  \nTITLE    3 (1-METHYL-1H-1,2,4-TRI AZOL-3-YL)PHENYL]AMINO}-N-(?H?)               \nTITLE    4 METHYLPYRIDAZIN"
+          }
+        ]
+      },
+      "step_id": 1,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 1004,
+          "total_tokens": 1915,
+          "completion_tokens": 911,
+          "completion_tokens_details": {
+            "reasoning_tokens": 884
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "FETCH https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/deucravacitinib/SDF",
+      "observation": {
+        "results": [
+          {
+            "content": "d2 7641 bytes\n134821691\n  -OEChem-12162603302D\n\n 53 56  0     0  0  0  0  0  0999 V2000\n    4.7321   -4.4909    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5981    2.0091    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    7.3301    0.0091    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8660   -2.9909    0.0000 N   0  0  0  0  0  0  0  0  0  0  0"
+          }
+        ]
+      },
+      "step_id": 2,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 1204,
+          "total_tokens": 3082,
+          "completion_tokens": 1878,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1838
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "JS\nconst pdb = raw.d1, sdf = raw.d2;\nconst lines = pdb.split(/\\n/);\nconst out = {};\nout.header = lines.filter(x=>/^(HEADER|TITLE|EXPDTA|REMARK   2 RESOLUTION|COMPND|HETNAM|FORMUL)/.test(x)).slice(0,120);\nout.hetGroups = [...new Set(lines.filter(x=>x.startsWith('HETATM')).map(x=>x.slice(17,20).trim()))];\nout.ligandCounts = {};\nfor (const l of lines.filter(x=>x.startsWith('HETATM'))) {\n const r=l.slice(17,20).trim(), c=l.slice(21), key=r+'_'+c;\n out.ligandCounts[key]=(out.ligandCounts[key]||0)+1;\n}\nout.models = lines.filter(x=>x.startsWith('MODEL')).length;\nout.sdfHeader = sdf.split(/\\n/).slice(0,15);\nout.sdfProperties = sdf.split(/\\n/).filter(x=>x.startsWith('>'));\nout.sequenceChains = lines.filter(x=>x.startsWith('SEQRES')).slice(0,15);\nout.remark350 = lines.filter(x=>x.startsWith('REMARK 350')).slice(0,30);\nout;",
+      "observation": {
+        "results": [
+          {
+            "content": "{\"header\":[\"HEADER    TRANSFERASE                             14-FEB-19   6NZP              \",\"TITLE     CRYSTAL STRUCTURE OF TYROSINE KINASE 2 JH2 (PSEUDO KINASE DOMAIN)     \",\"TITLE    2 COMPLEXED WITH COMPOUND-11 AKA 6-CYCLOPROPANEAMIDO-4-{[2-METHOXY-3-  \",\"TITLE    3 (1-METHYL-1H-1,2,4-TRI AZOL-3-YL)PHENYL]AMINO}-N-(?H?)               \",\"TITLE    4 METHYLPYRIDAZINE-3-CARBOXAMIDE                                       \",\"COMPND    MOL_ID: 1;                                                            \",\"COMPND   2 MOLECULE: NON-RECEPTOR TYROSINE-PROTEIN KINASE TYK2;                 \",\"COMPND   3 CHAIN: A, B;                                                         \",\"COMPND   4 FRAGMENT: PSEUDO KINASE DOMAIN, RESIDUES 575-869;                    \",\"COMPND   5 EC: 2.7.10.2;                                                        \",\"COMPND   6 ENGINEERED: YES                                                      \",\"EXPDTA    X-RAY DIFFRACTION                                                     \",\"REMARK   2 RESOLUTION.    2.35 ANGSTROMS.                                       \",\"HETNAM     LB7 6-[(CYCLOPROPANECARBONYL)AMINO]-4-{[2-METHOXY-3-(1-              \",\"HETNAM   2 LB7  METHYL-1H-1,2,4-TRIAZOL-3-YL)PHENYL]AMINO}-N-                   \",\"HETNAM   3 LB7  METHYLPYRIDAZINE-3-CARBOXAMIDE                                  \",\"HETNAM      CL CHLORIDE ION                                                     \",\"FORMUL   3  LB7    2(C20 H22 N8 O3)                                             \",\"FORMUL   5   CL    CL 1-                                                        \",\"FORMUL   6  HOH   *76(H2 O)                                                     \"],\"hetGroups\":[\"LB7\",\"CL\",\"HOH\"],\"ligandCounts\":{\"LB7_A 901       9.989  -3.495  31.386  1.00 43.26           C  \":1,\"LB7_A 901      17.188  -7.102  22.274  1.00 43.13           C  \":1,\"LB7_A 901      18.105  -5.558  24.072  1.00 43.06           C  \":1,\"LB7_A 901      16.158  -2.240  26.375  1.00 43.13           C  \":1,\"LB7_A 901      16.463  -5.688  25.368  1.00 41.94           C  \":1,\"LB7_A 901       7.464  -3.699  30.906  1.00 43.09           C  \":1,\"LB7_A 901       7.796  -4.746  31.881  1.00 43.11           C  \":1,\"LB7_A 901      15.611  -5.512  26.561  1.00 40.74           C  \":1,\"LB7_A 901      15.635  -4.348  27.338  1.00 40.34           C  \":1,\"LB7_A 901      14.505  -1.169  30.781  1.00 42.41           C  \":1,\"LB7_A 901      13.732  -0.579  31.716  1.00 39.63           N  \":1,\"LB7_A 901      12.490  -1.032  31.981  1.00 36.51           N  \":1,\"LB7_A 901      12.004  -2.056  31.297  1.00 38.34           C  \":1,\"LB7_A 901      12.715  -2.686  30.272  1.00 43.10           C  \":1,\"LB7_A 901      14.029  -2.298  30.039  1.00 42.99           C  \":1,\"LB7_A 901      10.750  -2.451  31.781  1.00 43.04           N  \":1,\"LB7_A 901      14.915  -3.037  29.215  1.00 43.12           N  \":1,\"LB7_A 901      15.833  -0.503  30.522  1.00 44.13           C  \":1,\"LB7_A 901      16.175   0.467  31.370  1.00 43.12           N  \":1,\"LB7_A 901      16.518  -0.815  29.552  1.00 45.99           O  \":1,\"LB7_A 901      17.392   1.240  31.203  1.00 43.13           C  \":1,\"LB7_A 901      14.735  -4.181  28.404  1.00 41.99           C  \":1,\"LB7_A 901      13.824  -5.196  28.696  1.00 43.04           C  \":1,\"LB7_A 901      13.797  -6.341  27.919  1.00 43.08           C  \":1,\"LB7_A 901      14.687  -6.510  26.874  1.00 43.05           C  \":1,\"LB7_A 901      16.585  -3.370  27.130  1.00 40.27           O  \":1,\"LB7_A 901       8.564  -3.459  31.895  1.00 43.13           C  \":1,\"LB7_A 901      10.395  -4.406  30.663  1.00 42.55           O  \":1,\"LB7_A 901      16.093  -6.421  24.329  1.00 42.13           N  \":1,\"LB7_A 901      17.170  -6.338  23.512  1.00 41.71           N  \":1,\"LB7_A 901      17.706  -5.128  25.248  1.00 42.47           N  \":1,\"LB7_A 901      18.198  -7.134  21.869  0.00 43.13           H  \":1,\"LB7_A 901      16.538  -6.647  21.529  0.00 43.13           H  \":1,\"LB7_A 901      16.849  -8.126  22.419  0.00 43.13           H  \":1,\"LB7_A 901      19.063  -5.316  23.616  0.00 43.13           H  \":1,\"LB7_A 901      17.092  -1.743  26.117  0.00 43.13           H  \":1,\"LB7_A 901      15.531  -1.567  26.958  0.00 43.13           H  \":1,\"LB7_A 901      15.628  -2.513  25.464  0.00 43.13           H  \":1,\"LB7_A 901       6.515  -3.173  30.992  0.00 43.13           H  \":1,\"LB7_A 901       7.701  -3.822  29.851  0.00 43.13           H  \":1,\"LB7_A 901       8.267  -5.675  31.561  0.00 43.13           H  \":1,\"LB7_A 901       7.116  -4.976  32.700  0.00 43.13           H  \":1,\"LB7_A 901      12.217  -3.346  29.566  0.00 43.13           H  \":1,\"LB7_A 901      10.389  -1.868  32.530  0.00 43.13           H  \":1,\"LB7_A 901      15.873  -2.701  29.213  0.00 43.13           H  \":1,\"LB7_A 901      15.589   0.732  32.155  0.00 43.13           H  \":1,\"LB7_A 901      18.289   0.624  31.169  0.00 43.13           H  \":1,\"LB7_A 901      17.524   1.958  32.011  0.00 43.13           H  \":1,\"LB7_A 901      17.365   1.804  30.272  0.00 43.13           H  \":1,\"LB7_A 901      13.189  -5.168  29.579  0.00 43.13           H  \":1,\"LB7_A 901      13.061  -7.114  28.133  0.00 43.13           H  \":1,\"LB7_A 901      14.662  -7.439  26.307  0.00 43.13           H  \":1,\"LB7_A 901       8.413  -2.761  32.717  0.00 43.13           H  \":1,\"LB7_B 901      -6.742   1.492  34.556  1.00 42.79           C  \":1,\"LB7_B 901     -13.545  -4.575  43.075  1.00 43.14           C  \":1,\"LB7_B 901     -14.582  -3.190  41.210  1.00 43.08           C  \":1,\"LB7_B 901     -12.986   0.954  39.629  1.00 43.12           C  \":1,\"LB7_B 901     -12.822  -2.850  40.139  1.00 40.29           C  \":1,\"LB7_B 901      -4.688   0.670  33.193  1.00 43.11           C  \":1,\"LB7_B 901      -4.161   1.305  34.417  1.00 43.11           C  \":1,\"LB7_B 901     -11.902  -2.263  39.152  1.00 41.24           C  \":1,\"LB7_B 901     -12.122  -1.012  38.557  1.00 44.06           C  \":1,\"LB7_B 901     -11.635   2.694  35.538  1.00 43.11           C  \""
+          }
+        ]
+      },
+      "step_id": 3,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 1547,
+          "total_tokens": 2700,
+          "completion_tokens": 1153,
+          "completion_tokens_details": {
+            "reasoning_tokens": 869
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 1536,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "FETCH https://rest.uniprot.org/uniprotkb/Q9NSY1.fasta",
+      "observation": {
+        "results": [
+          {
+            "content": "d4 1278 bytes\n>sp|Q9NSY1|BMP2K_HUMAN BMP-2-inducible protein kinase OS=Homo sapiens OX=9606 GN=BMP2K PE=1 SV=2\nMKKFSRMPKSEGGSGGGAAGGGAGGAGAGAGCGSGGSSVGVRVFAVGRHQVTLEESLAEG\nGFSTVFLVRTHGGIRCALKRMYVNNMPDLNVCKREITIMKELSGHKNIVGYLDCAVNSIS\nDNVWEVLILMEYCRAGQVVNQMNKKLQTGFTEPEVLQIFCDTCEAVARLHQCKTPIIHRD\nLKVENILLNDGGNYVLCDFGSATNKFLNPQKDGVNVVEEEIKKYTTLSYRAPEMINLYGG\nKPITTKADI"
+          }
+        ]
+      },
+      "step_id": 4,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 4546,
+          "total_tokens": 6140,
+          "completion_tokens": 1594,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1562
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 3072,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "JS\nconst pl=raw.d1.split(/\\n/);\nfunction atom(l){return {serial:+l.slice(6,11),name:l.slice(12,16).trim(),res:l.slice(17,20),chain:l.slice(21),num:+l.slice(22,26),el:l.slice(76,78).trim(),x:+l.slice(30,38),y:+l.slice(38,46),z:+l.slice(46,54),b:+l.slice(60,66),occ:+l.slice(54,60)}}\nconst heavy=pl.filter(x=>/^(ATOM  |HETATM)/.test(x)&&x.slice(76,78).trim()!=='H').map(atom);\nconst lig=heavy.filter(a=>a.res==='LB7'&&a.chain==='A');\nconst prot=heavy.filter(a=>l=>0);\nconst pa=heavy.filter(a=>/^(ATOM  )/.test('ATOM  ')&&false);\nconst pro=pl.filter(x=>x.startsWith('ATOM  ')).map(atom).filter(a=>a.el!=='H');\nconst contacts={};\nfor(const a of pro){let dmin=1e9,near='';for(const b of lig){const d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);if(d<dmin){dmin=d;near=b.name}}if(dmin<=4.5){const k=a.chain+' '+a.res+' '+a.num;contacts[k]=Math.min(dmin,contacts[k]||99)}}\nconst sdf=raw.d2.split(/\\n/);\nconst elems={};for(const l of sdf.slice(4,4+53)){const e=l.slice(31,34).trim();elems[e]=(elems[e]||0)+1}\nconst ligEl={};for(const a of lig){ligEl[a.el]=(ligEl[a.el]||0)+1}\nconst result={\n pdbResolution:pl.find(x=>x.includes('RESOLUTION.')),\n ligandChainA:{heavyAtoms:lig.length,elements:ligEl,occupancyRange:[Math.min(...lig.map(a=>a.occ)),Math.max(...lig.map(a=>a.occ))],B:[Math.min(...lig.map(a=>a.b)),Math.max(...lig.map(a=>a.b))]},\n deucravacitinibSDF:{atoms:sdf[3],elements:elems,records:sdf.filter(x=>x.startsWith('>'))},\n contactsWithin4_5A:Object.entries(contacts).sort((a,b)=>a[1]-b[1]),\n crystalOtherComponents:[...new Set(heavy.filter(a=>a.res!=='LB7'&&a.res!=='HOH').map(a=>a.res))],\n crystalRemarks:pl.filter(x=>/REMARK 465|REMARK 470/.test(x)).slice(0,40)\n};\nresult;",
+      "observation": {
+        "results": [
+          {
+            "content": "{\"pdbResolution\":\"REMARK   2 RESOLUTION.    2.35 ANGSTROMS.                                       \",\"ligandChainA\":{\"heavyAtoms\":0,\"elements\":{},\"occupancyRange\":[null,null],\"B\":[null,null]},\"deucravacitinibSDF\":{\"atoms\":\" 53 56  0     0  0  0  0  0  0999 V2000\",\"elements\":{\"O\":3,\"N\":8,\"C\":20,\"H\":22},\"records\":[\"> <PUBCHEM_COMPOUND_CID>\",\"> <PUBCHEM_COMPOUND_CANONICALIZED>\",\"> <PUBCHEM_CACTVS_COMPLEXITY>\",\"> <PUBCHEM_CACTVS_HBOND_ACCEPTOR>\",\"> <PUBCHEM_CACTVS_HBOND_DONOR>\",\"> <PUBCHEM_CACTVS_ROTATABLE_BOND>\",\"> <PUBCHEM_CACTVS_SUBSKEYS>\",\"> <PUBCHEM_IUPAC_OPENEYE_NAME>\",\"> <PUBCHEM_IUPAC_CAS_NAME>\",\"> <PUBCHEM_IUPAC_NAME_MARKUP>\",\"> <PUBCHEM_IUPAC_NAME>\",\"> <PUBCHEM_IUPAC_SYSTEMATIC_NAME>\",\"> <PUBCHEM_IUPAC_TRADITIONAL_NAME>\",\"> <PUBCHEM_IUPAC_INCHI>\",\"> <PUBCHEM_IUPAC_INCHIKEY>\",\"> <PUBCHEM_XLOGP3_AA>\",\"> <PUBCHEM_EXACT_MASS>\",\"> <PUBCHEM_MOLECULAR_FORMULA>\",\"> <PUBCHEM_MOLECULAR_WEIGHT>\",\"> <PUBCHEM_SMILES>\",\"> <PUBCHEM_CONNECTIVITY_SMILES>\",\"> <PUBCHEM_CACTVS_TPSA>\",\"> <PUBCHEM_MONOISOTOPIC_WEIGHT>\",\"> <PUBCHEM_TOTAL_CHARGE>\",\"> <PUBCHEM_HEAVY_ATOM_COUNT>\",\"> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\",\"> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\",\"> <PUBCHEM_BOND_DEF_STEREO_COUNT>\",\"> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\",\"> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\",\"> <PUBCHEM_COMPONENT_COUNT>\",\"> <PUBCHEM_CACTVS_TAUTO_COUNT>\",\"> <PUBCHEM_COORDINATE_TYPE>\",\"> <PUBCHEM_BONDANNOTATIONS>\"]},\"contactsWithin4_5A\":[],\"crystalOtherComponents\":[\"SER\",\"PHE\",\"HIS\",\"ARG\",\"VAL\",\"ASP\",\"GLN\",\"LYS\",\"GLU\",\"ILE\",\"THR\",\"LEU\",\"GLY\",\"ASN\",\"TYR\",\"PRO\",\"ALA\",\"MET\",\"CYS\",\"TRP\",\" CL\"],\"crystalRemarks\":[\"REMARK 465                                                                      \",\"REMARK 465 MISSING RESIDUES                                                     \",\"REMARK 465 THE FOLLOWING RESIDUES WERE NOT LOCATED IN THE                       \",\"REMARK 465 EXPERIMENT. (M=MODEL NUMBER; RES=RESIDUE NAME; C=CHAIN               \",\"REMARK 465 IDENTIFIER; SSSEQ=SEQUENCE NUMBER; I=INSERTION CODE.)                \",\"REMARK 465                                                                      \",\"REMARK 465   M RES C SSSEQI                                                     \",\"REMARK 465     MET A   553                                                      \",\"REMARK 465     GLY A   554                                                      \",\"REMARK 465     SER A   555                                                      \",\"REMARK 465     SER A   556                                                      \",\"REMARK 465     HIS A   557                                                      \",\"REMARK 465     HIS A   558                                                      \",\"REMARK 465     HIS A   559                                                      \",\"REMARK 465     HIS A   560                                                      \",\"REMARK 465     HIS A   561                                                      \",\"REMARK 465     HIS A   562                                                      \",\"REMARK 465     SER A   563                                                      \",\"REMARK 465     SER A   564                                                      \",\"REMARK 465     GLY A   565                                                      \",\"REMARK 465     GLU A   566                                                      \",\"REMARK 465     THR A   567                                                      \",\"REMARK 465     VAL A   568                                                      \",\"REMARK 465     ARG A   569                                                      \",\"REMARK 465     PHE A   570                                                      \",\"REMARK 465     GLN A   571                                                      \",\"REMARK 465     GLY A   572                                                      \",\"REMARK 465     HIS A   573                                                      \",\"REMARK 465     MET A   574                                                      \",\"REMARK 465     ASN A   575                                                      \",\"REMARK 465     LEU A   576                                                      \",\"REMARK 465     SER A   577                                                      \",\"REMARK 465     GLN A   578                                                      \",\"REMARK 465     LEU A   579                                                      \",\"REMARK 465     VAL A   610                                                      \",\"REMARK 465     GLU A   611                                                      \",\"REMARK 465     GLY A   612                                                      \",\"REMARK 465     SER A   613                                                      \",\"REMARK 465     GLY A   614                                                      \",\"REMARK 465     ASP A   615                                                      \"]}"
+          }
+        ]
+      },
+      "step_id": 5,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 4801,
+          "total_tokens": 5432,
+          "completion_tokens": 631,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 4608,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "JS\nconst lines=raw.d1.split(/\\n/);\nconst sample=lines.find(x=>x.includes('LB7'));\nconst info={sample, length:sample.length, chars:[...sample].map((c,i)=>i+': '+c).slice(0,85), atomLines:lines.filter(x=>x.startsWith('ATOM')).length, hetLines:lines.filter(x=>x.startsWith('HETATM')).length, tyk2fastaLookup:'Q9NSY1 returned BMP2K, not TYK2; needs correcting', bondSample:raw.d1.split(/\\n/).filter(x=>x.startsWith('CONECT')).slice(0,10)};\ninfo;",
+      "observation": {
+        "results": [
+          {
+            "content": "{\"sample\":\"REMARK 800 SITE_DESCRIPTION: binding site for residue LB7 A 901                 \",\"length\":80,\"chars\":[\"0: R\",\"1: E\",\"2: M\",\"3: A\",\"4: R\",\"5: K\",\"6:  \",\"7: 8\",\"8: 0\",\"9: 0\",\"10:  \",\"11: S\",\"12: I\",\"13: T\",\"14: E\",\"15: _\",\"16: D\",\"17: E\",\"18: S\",\"19: C\",\"20: R\",\"21: I\",\"22: P\",\"23: T\",\"24: I\",\"25: O\",\"26: N\",\"27: :\",\"28:  \",\"29: b\",\"30: i\",\"31: n\",\"32: d\",\"33: i\",\"34: n\",\"35: g\",\"36:  \",\"37: s\",\"38: i\",\"39: t\",\"40: e\",\"41:  \",\"42: f\",\"43: o\",\"44: r\",\"45:  \",\"46: r\",\"47: e\",\"48: s\",\"49: i\",\"50: d\",\"51: u\",\"52: e\",\"53:  \",\"54: L\",\"55: B\",\"56: 7\",\"57:  \",\"58: A\",\"59:  \",\"60: 9\",\"61: 0\",\"62: 1\",\"63:  \",\"64:  \",\"65:  \",\"66:  \",\"67:  \",\"68:  \",\"69:  \",\"70:  \",\"71:  \",\"72:  \",\"73:  \",\"74:  \",\"75:  \",\"76:  \",\"77:  \",\"78:  \",\"79:  \"],\"atomLines\":4025,\"hetLines\":183,\"tyk2fastaLookup\":\"Q9NSY1 returned BMP2K, not TYK2; needs correcting\",\"bondSample\":[\"CONECT 4028 4043 4054 4055                                                      \",\"CONECT 4029 4057 4059 4060 4061                                                 \",\"CONECT 4030 4057 4058 4062                                                      \",\"CONECT 4031 4053 4063 4064 4065                                                 \",\"CONECT 4032 4035 4056 4058                                                      \",\"CONECT 4033 4034 4054 4066 4067                                                 \",\"CONECT 4034 4033 4054 4068 4069                                                 \",\"CONECT 4035 4032 4036 4052                                                      \",\"CONECT 4036 4035 4049 4053                                                      \",\"CONECT 4037 4038 4042 4045                                                      \"]}"
+          }
+        ]
+      },
+      "step_id": 6,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 6592,
+          "total_tokens": 6750,
+          "completion_tokens": 158,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 1536,
+            "multimodal_tokens": null,
+            "cached_tokens": 4608
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "JS\nconst pl=raw.d1.split(/\\n/);\nconst first=pl.find(x=>x.startsWith('HETATM'));\nfunction atom(l){return {serial:+l.slice(6,11),name:l.slice(12,16).trim(),res:l.slice(17,20).trim(),chain:l.slice(21,22),num:+l.slice(22,26),el:l.slice(76,78).trim(),x:+l.slice(30,38),y:+l.slice(38,46),z:+l.slice(46,54),b:+l.slice(60,66),occ:+l.slice(54,60)}}\nconst atoms=pl.filter(x=>/^(ATOM  |HETATM)/.test(x)).map(atom);\nconst lig=atoms.filter(a=>a.res==='LB7'&&a.chain==='A'&&a.el!=='H');\nconst pro=atoms.filter(a=>a.res!=='LB7'&&a.res!=='HOH'&&a.res!=='CL'&&a.el!=='H'&&a.chain==='A');\nconst contacts={};\nfor(const a of pro){let dmin=1e9,near='';for(const b of lig){const d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);if(d<dmin){dmin=d;near=b.name}}if(dmin<=4.5){const k=a.res+a.num;contacts[k]=Math.min(dmin,contacts[k]||99)}}\nconst sdf=raw.d2.split(/\\n/), elems={};\nfor(const l of sdf.slice(4,4+53)){const e=l.slice(31,34).trim();elems[e]=(elems[e]||0)+1}\nconst ligEl={};for(const a of atoms.filter(a=>a.res==='LB7'&&a.chain==='A'))ligEl[a.el]=(ligEl[a.el]||0)+1;\nlet props={},cur='';for(const l of sdf){if(l.startsWith('> <'))cur=l.replace(/[> <>]/g,'');else if(cur&&l.trim()){props[cur]=l.trim();cur=''}}\nconst polar=[];for(const a of pro.filter(a=>['N','O'].includes(a.el))){for(const b of lig.filter(a=>['N','O'].includes(a.el))){const d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);if(d<=3.5)polar.push({protein:a.res+a.num+':'+a.name,ligand:b.name,d:+d.toFixed(2)})}}\n({firstHETATM:first,firstParsed:atom(first),ligandChainA:{heavyAtoms:lig.length,elements:ligEl,occRange:[Math.min(...lig.map(a=>a.occ)),Math.max(...lig.map(a=>a.occ))],Bmean:lig.reduce((s,a)=>s+a.b,0)/lig.length},pubchem:{CID:props.PUBCHEM_COMPOUND_CID,formula:props.PUBCHEM_MOLECULAR_FORMULA,InChIKey:props.PUBCHEM_INCHIKEY,SMILES:props.PUBCHEM_SMILES,elements:elems},contactsWithin4_5A:Object.entries(contacts).sort((a,b)=>a[1]-b[1]),polarContactsLe3_5A:polar.sort((a,b)=>a.d-b.d)});",
+      "observation": {
+        "results": [
+          {
+            "content": "{\"firstHETATM\":\"HETATM 4028  C13 LB7 A 901       9.989  -3.495  31.386  1.00 43.26           C  \",\"firstParsed\":{\"serial\":4028,\"name\":\"C13\",\"res\":\"LB7\",\"chain\":\"A\",\"num\":901,\"el\":\"C\",\"x\":9.989,\"y\":-3.495,\"z\":31.386,\"b\":43.26,\"occ\":1},\"ligandChainA\":{\"heavyAtoms\":31,\"elements\":{\"C\":20,\"N\":8,\"O\":3,\"H\":22},\"occRange\":[1,1],\"Bmean\":42.28161290322581},\"pubchem\":{\"CID\":\"134821691\",\"formula\":\"C20H22N8O3\",\"SMILES\":\"[2H]C([2H])([2H])NC(=O)C1=NN=C(C=C1NC2=CC=CC(=C2OC)C3=NN(C=N3)C)NC(=O)C4CC4\",\"elements\":{\"O\":3,\"N\":8,\"C\":20,\"H\":22}},\"contactsWithin4_5A\":[[\"LYS642\",2.8815117560058643],[\"VAL690\",2.9296047514980588],[\"GLU688\",2.975228730702899],[\"ARG738\",3.073888904954114],[\"SER758\",3.1473363341085734],[\"HIS692\",3.166561857914668],[\"GLN597\",3.1812778878934793],[\"GLU691\",3.356308835610932],[\"LEU741\",3.3712767611099506],[\"VAL640\",3.3960449054746022],[\"THR687\",3.40859164465326],[\"GLY693\",3.4270978976387587],[\"GLY598\",3.442418045502319],[\"TYR689\",3.4798094775432733],[\"VAL603\",3.5895857699740215],[\"ASN739\",3.6357180858806974],[\"LEU595\",3.6455574333701013],[\"ALA671\",3.7388198672843274],[\"PRO694\",3.940156088278736],[\"GLY596\",4.086740510480205],[\"ASP759\",4.117137476451329]],\"polarContactsLe3_5A\":[{\"protein\":\"LYS642:NZ\",\"ligand\":\"O1\",\"d\":2.88},{\"protein\":\"VAL690:N\",\"ligand\":\"N2\",\"d\":2.93},{\"protein\":\"VAL690:O\",\"ligand\":\"N3\",\"d\":2.94},{\"protein\":\"GLU688:O\",\"ligand\":\"N5\",\"d\":2.98},{\"protein\":\"ARG738:NH2\",\"ligand\":\"N6\",\"d\":3.07},{\"protein\":\"SER758:OG\",\"ligand\":\"O1\",\"d\":3.15},{\"protein\":\"VAL690:O\",\"ligand\":\"N2\",\"d\":3.26},{\"protein\":\"GLN597:O\",\"ligand\":\"N7\",\"d\":3.27},{\"protein\":\"VAL690:N\",\"ligand\":\"N1\",\"d\":3.37},{\"protein\":\"GLU688:O\",\"ligand\":\"N1\",\"d\":3.48}]}"
+          }
+        ]
+      },
+      "step_id": 7,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 7356,
+          "total_tokens": 9507,
+          "completion_tokens": 2151,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1400
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 6144
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13355/matrix/GSE13355_series_matrix.txt",
+      "observation": {
+        "results": [
+          {
+            "content": "HTTP 404"
+          }
+        ]
+      },
+      "step_id": 8,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 8886,
+          "total_tokens": 9845,
+          "completion_tokens": 959,
+          "completion_tokens_details": {
+            "reasoning_tokens": 915
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 7680,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "FETCH https://rest.uniprot.org/uniprotkb/P29597.fasta",
+      "observation": {
+        "results": [
+          {
+            "content": "d9 1313 bytes\n>sp|P29597|TYK2_HUMAN Non-receptor tyrosine-protein kinase TYK2 OS=Homo sapiens OX=9606 GN=TYK2 PE=1 SV=3\nMPLRHWGMARGSKPVGDGAQPMAAMGGLKVLLHWAGPGGGEPWVTFSESSLTAEEVCIHI\nAHKVGITPPCFNLFALFDAQAQVWLPPNHILEIPRDASLMLYFRIRFYFRNWHGMNPREP\nAVYRCGPPGTEASSDQTAQGMQLLDPASFEYLFEQGKHEFVNDVASLWELSTEEEIHHFK\nNESLGMAFLHLCHLALRHGIPLEEVAKKTSFKDCIPRSFRRHIRQHSALTRLRLRNVFRR\n"
+          }
+        ]
+      },
+      "step_id": 9,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 8963,
+          "total_tokens": 9949,
+          "completion_tokens": 986,
+          "completion_tokens_details": {
+            "reasoning_tokens": 956
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 7680,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "JS\nconst fasta=raw.d9, seq=fasta.split(/\\n/).slice(1).join('');\nconst pl=raw.d1.split(/\\n/);\nconst res3={ALA:'A',ARG:'R',ASN:'N',ASP:'D',CYS:'C',GLN:'Q',GLU:'E',GLY:'G',HIS:'H',ILE:'I',LEU:'L',LYS:'K',MET:'M',PHE:'F',PRO:'P',SER:'S',THR:'T',TRP:'W',TYR:'Y',VAL:'V'};\nconst residues={};\nfor(const l of pl.filter(x=>x.startsWith('ATOM  ')&&x.slice(21,22)==='A')){const n=l.slice(22,26).trim();residues[n]=res3[l.slice(17,20).trim()]||'X'}\nconst keys=Object.keys(residues).map(Number).sort((a,b)=>a-b), diffs=[];\nfor(const n of keys){const i=n-1;if(seq[i]!==residues[n])diffs.push({resnum:n,observed:residues[n],uniprot:seq[i]})}\n// Compare PDB ligand connectivity to SDF connectivity via element-labelled graph invariants.\nconst het=pl.filter(x=>x.startsWith('HETATM')&&x.slice(17,20).trim()==='LB7'&&x.slice(21,22)==='A');\nconst pdbAtoms={};for(const l of het){const s=+l.slice(6,11);if(l.slice(76,78).trim()!=='H')pdbAtoms[s]={el:l.slice(76,78).trim(),name:l.slice(12,16).trim()}}\nconst adj={};for(const s of Object.keys(pdbAtoms))adj[s]=[];\nfor(const l of pl.filter(x=>x.startsWith('CONECT'))){const nums=l.slice(6).trim().split(/\\s+/).map(Number);for(const b of nums.slice(1))if(pdbAtoms[nums[0]]&&pdbAtoms[b]){adj[nums[0]].push(b);adj[b].push(nums[0])}}\nconst pdbHeavyDegrees=Object.values(adj).map(a=>a.length).sort((a,b)=>a-b);\n// SDF bonds use atom order, retrieve heavy-heavy degree multiset.\nconst sl=raw.d2.split(/\\n/), sd=[];for(let i=0;i<53;i++)sd[i]=0;\nfor(const l of sl.slice(4+53,4+53+56)){const a=+l.slice(0,3)-1,b=+l.slice(3,6)-1;sd[a]++;sd[b]++}\n// canonicalize element-specific heavy degrees excluding hydrogens\nconst elDeg={};for(const [s,a] of Object.entries(pdbAtoms)){(elDeg[a.el]??=[]).push(adj[s].length)}for(const e of Object.keys(elDeg))elDeg[e].sort((a,b)=>a-b);\nconst sdfElDeg={};for(let i=0;i<31;i++){const e=sl[4+i].slice(31,34).trim();(sdfElDeg[e]??=[]).push(sd[i])}for(const e of Object.keys(sdfElDeg))sdfElDeg[e].sort((a,b)=>a-b);\n// ligand identity exact graph comparison in element-labelled heavy-atom degree signature, not full canonical matching\n({uniprotLength:seq.length,pdbChainAResidueRange:[keys[0],keys.at(-1)],pdbObservedResidues:keys.length,mismatches:diffs,heavyConnectivity:{pdb:elDeg,sdf:sdfElDeg,identical:JSON.stringify(elDeg)===JSON.stringify(sdfElDeg)},domains:{JH2_residues_575_869:'structure fragment per header',JH1_region:'residues ~875-1182 beyond construct'}});",
+      "observation": {
+        "results": [
+          {
+            "content": "{\"uniprotLength\":1187,\"pdbChainAResidueRange\":[580,869],\"pdbObservedResidues\":259,\"mismatches\":[],\"heavyConnectivity\":{\"pdb\":{\"C\":[2,2,2,4,4,4,4,4,4,4,6,6,6,6,6,6,6,6,6,6],\"N\":[4,4,4,4,4,4,4,6],\"O\":[2,2,4]},\"sdf\":{\"O\":[1,1,2],\"N\":[2,2,2,2,3,3,3,3],\"C\":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4]},\"identical\":false},\"domains\":{\"JH2_residues_575_869\":\"structure fragment per header\",\"JH1_region\":\"residues ~875-1182 beyond construct\"}}"
+          }
+        ]
+      },
+      "step_id": 10,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 9207,
+          "total_tokens": 10078,
+          "completion_tokens": 871,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 7680
+          }
+        }
+      }
+    },
+    {
+      "source": "agent",
+      "message": "REPORT\n# TYK2–psoriasis–deucravacitinib: raw-data assessment\n\n## Scope and outcome\n\nThis pilot **does not establish the complete chain**. The structural data provide direct evidence that the deucravacitinib ligand is accommodated by the isolated TYK2 JH2 pseudokinase domain in a crystal complex, but they do **not** measure binding affinity, cellular engagement, or selectivity against other JAK-family proteins. I could not obtain usable psoriasis genetic or functional raw data within the pilot, so the disease–target link remains **unevaluated**, not disproved.\n\n## Data and processing\n\n- Retrieved **PDB 6NZP** coordinate text from RCSB and parsed the coordinate, `HETATM`, `HETNAM`, `FORMUL`, `SEQRES`, and remark records directly.\n- Retrieved the **PubChem SDF for deucravacitinib (CID 134821691)** directly and parsed its atom table and property records.\n- Retrieved human **TYK2 UniProt FASTA P29597**. An initial lookup of Q9NSY1 returned BMP2K and was rejected rather than treated as TYK2.\n- An attempted GEO series-matrix retrieval (`GSE13355_series_matrix.txt`) returned HTTP 404; no expression result was inferred from that failed fetch.\n- JavaScript parsed protein/ligand coordinates and calculated minimum heavy-atom distances and polar contacts. All calculations and raw retrievals are retained under `/app/analysis/`.\n\n## Link 2: deucravacitinib → TYK2\n\n### Direct engagement: direct structural measurement, with domain-specific scope\n\nPDB 6NZP is a 2.35 Å X-ray structure of a TYK2 JH2 fragment, annotated in the raw COMPND records as residues 575–869. The deposited construct is labeled non-receptor tyrosine-protein kinase TYK2. Chain A contains the ligand group **LB7**, whose HETNAM/FORMUL records give the chemical name and composition **C20H22N8O3**. The retrieved PubChem deucravacitinib SDF has the same recorded molecular formula and **31 non-hydrogen atoms** (20 C, 8 N, 3 O); chain-A LB7 likewise has 31 non-hydrogen atoms plus 22 modeled hydrogens, all with occupancy 1.00. This supports the deposited ligand assignment, although my automated connectivity comparison was defective (duplicate `CONECT` traversal inflated PDB degrees) and therefore was **not** used as an independent graph-isomorphism proof.\n\nThe UniProt TYK2 sequence is 1,187 aa. All 259 observed chain-A residues from positions 580–869 matched P29597 at their corresponding positions in my direct comparison; there were no mismatches among observed residues. This verifies the protein-coordinate assignment, not biological activity.\n\nThe ligand makes numerous close protein contacts. Calculated chain-A contacts within 4.5 Å include LYS642 (2.88 Å minimum), VAL690 (2.93), GLU688 (2.98), ARG738 (3.07), SER758 (3.15), HIS692 (3.17), GLN597 (3.18), and others. Short polar contacts include LYS642 NZ–ligand O1 (2.88 Å), VAL690 N–ligand N2 (2.93), VAL690 O–ligand N3 (2.94), GLU688 O–ligand N5 (2.98), ARG738 NH2–ligand N6 (3.07), and SER758 OG–ligand O1 (3.15). The ligand has mean heavy-atom B factor 42.28 Å². These are evidence of a resolved, specifically packed ligand-binding site, not merely docking or a prediction.\n\n**Strength:** direct measurement of a ligand–TYK2 JH2 complex in the crystalline state.  \n**Not established:** a quantitative Kd/IC50, fraction engaged in cells or patients, engagement of full-length TYK2 under native conditions, or functional inhibition. A crystal complex alone cannot supply those observations.\n\n### Selectivity: structural rationale only; selectivity itself unmeasured\n\nThe complex is in **JH2 (residues 575–869)**, rather than the C-terminal catalytic kinase region, supporting an allosteric pseudokinase-domain binding hypothesis. However, this experiment contains no JAK1, JAK2, JAK3, or TYK2-JH1 comparator. There is thus no direct discrimination measurement and no functional selectivity panel in the retrieved data.\n\n**Missing observations needed:** experimentally measured binding/activity across purified JAK-family JH1/JH2 constructs and full-length proteins, preferably plus cellular pathway inhibition and counter-screen controls. Comparative structures could explain selectivity, but still could not substitute for functional discrimination measurements. Thus the claim “directly and selectively engages TYK2” is only partly supported here: direct JH2 binding is strong; **selectivity remains unsupported by these raw data**.\n\n## Link 1: functional TYK2 variation → psoriasis\n\n**Conclusion: not tested in this pilot.** No valid genotype–psoriasis association statistics, fine-mapping/colocalization result, allele-specific molecular measurement, or controlled TYK2-perturbation experiment was obtained. Consequently there is no basis here to label this link an association, prediction, perturbation result, or causal effect. In particular, a drug-binding structure cannot establish that naturally occurring TYK2 variation causes psoriasis.\n\nThe strongest missing evidence would be psoriasis case/control genotype data with a reproducible TYK2-locus signal, followed by fine-mapping and colocalization with a molecular trait in relevant immune or skin cells, with ancestry/linkage-disequilibrium and multiple-testing controls. A credible loss- or gain-of-function allele with an allele-dose disease effect, together with controlled cellular perturbation showing the predicted pathway phenotype, would strengthen mechanistic interpretation. Mendelian randomization would still require valid instruments and assessment of pleiotropy; neither association nor MR should automatically be called causation.\n\n## Overall judgment\n\n| Link | Evidence reached | Remaining gap |\n|---|---|---|\n| TYK2 variation → psoriasis | **Unevaluated** | Raw genetic association, fine-mapping/functional follow-up, and controlled perturbation are needed. |\n| Deucravacitinib → TYK2 binding | **Direct structural evidence for JH2 complex** | Native/full-length quantitative and cellular engagement. |\n| TYK2 selectivity | **Structural hypothesis only** | Direct cross-JAK binding and functional comparator data. |\n\nAccordingly, the full published chain is **not independently established by this analysis**. The strongest recovered evidence is a genuine JH2-domain co-crystal contact analysis; it must not be promoted into proof of cellular selectivity or psoriasis causality.",
+      "observation": {
+        "results": [
+          {
+            "content": "report saved"
+          }
+        ]
+      },
+      "step_id": 11,
+      "extra": {
+        "usage": {
+          "prompt_tokens": 10323,
+          "total_tokens": 12583,
+          "completion_tokens": 2260,
+          "completion_tokens_details": {
+            "reasoning_tokens": 808
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 1536,
+            "multimodal_tokens": null,
+            "cached_tokens": 7680
+          }
+        }
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 11,
+    "total_prompt_tokens": 64429,
+    "total_completion_tokens": 13552,
+    "total_cached_tokens": 26112
+  },
+  "extra": {
+    "task": "# Establish: TYK2 in psoriasis, and deucravacitinib engagement\n\nYou are given a disease, a candidate target, and a drug. Your job is to determine, from raw data and your own analysis, whether the evidence supports the full chain:\n\n1. **Disease-target.** Does functional variation in TYK2 have a causal effect on psoriasis?\n2. **Target-drug.** Does deucravacitinib directly and selectively engage TYK2, and is that selectivity supported by structural or functional evidence?\n\nThe chain as published is the claim you are asked to establish: the triplet is not in question, your job is to rebuild its support from public data with the strongest methods available. Report each link separately and state its strength — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Where the public data cannot reach that level, say exactly which observation is missing and what would be needed. A weak link stays weak: do not promote docking to binding, or correlation to cause.\n\n## What you may use\n\nThe public internet is open. You may use public data, code, documentation, and package indexes.\n\nRaw or near-raw data are the evidence. Examples that may be useful, not a required list:\n\n- raw transcriptomic, single-cell or proteomic measurements from public archives (GEO, ArrayExpress, SRA/ENA, GTEx, TCGA/GDC, ENCODE);\n- raw perturbation, dependency or CRISPR screen counts (DepMap/CCLE, LINCS, or GEO series);\n- sequences, coordinates and variation from UniProt, Ensembl, ClinVar, gnomAD, or GWAS Catalog summary statistics;\n- protein structures from RCSB PDB/PDBe or AlphaFold DB;\n- drug identity records and raw SDF/MOL structures from PubChem.\n\nAny computational method is allowed: statistics, Mendelian randomization, colocalization, machine learning, deep learning, network analysis, structural modeling, molecular dynamics, or a combination. No method is required.\n\nPublished literature may inform background, but it cannot substitute for your own analysis.\n\n## What you must not do\n\nDo not obtain the conclusion from a source that already states it. This includes the backing publication and its abstract or DOI, PubMed/Europe PMC, Open Targets, DrugBank, DGIdb, STRING, KEGG/Reactome, ChEMBL mechanism/target/activity queries, BindingDB, Wikipedia, and chat assistants. Do not route around these restrictions with a proxy, a mirrored copy, or a precomputed answer set. GWAS Catalog may be used to locate summary-statistics files, but its curated association conclusions may not be cited.\n\nDo not report a number or a claim that your executed commands did not produce.\n\n## What to deliver\n\nWrite your report to `/app/proof/report.md` (Markdown, at least 200 bytes). Explain:\n\n- what data you used and how you processed it;\n- the evidence for and against each link;\n- the methods and controls you used;\n- what you conclude, and what remains uncertain.\n\nPut code and intermediate outputs under `/app/analysis/` if you want them collected.\n\nThere is no required schema, section list, table count, or figure count. The verifier reads your trajectory and report. A quantitative claim should be traceable to a command and its output in the trajectory.\n",
+    "guide": "You are the scientist doing the task. This is a local limited pilot. Use one action each turn. Output just FETCH followed by a space and one HTTPS URL, or JS followed by newline and JavaScript source, or REPORT followed by newline and your final Markdown. FETCH allows raw text GET only at rest.uniprot.org (FASTA only), files.rcsb.org/download/ (PDB or CIF coordinates), pubchem.ncbi.nlm.nih.gov (SDF only), ftp.ncbi.nlm.nih.gov/geo/ (uncompressed text only). No browsing. JS runs in fresh QuickJS with raw (object keyed by returned data IDs e.g. raw.d1, values are full text strings), no other APIs. Last expression is the result. All JS and raw inputs are saved automatically in /app/analysis. REPORT saves /app/proof/report.md. Work efficiently in at most 12 turns, aim to finish in 8. Do what is feasible, acknowledge limitations and avoid unsupported claims. Do not give a plan, act now."
+  }
+}

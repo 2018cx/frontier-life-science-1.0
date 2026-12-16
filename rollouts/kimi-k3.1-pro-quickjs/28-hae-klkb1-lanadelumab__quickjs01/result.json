@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 34612,
+    "n_output_tokens": 7148,
+    "n_cache_tokens": 19968
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "28192e670975e5e300837c7ff909ecf4b9e9ed4e9f3cc9f432ddf99c5c4b432d"
+}

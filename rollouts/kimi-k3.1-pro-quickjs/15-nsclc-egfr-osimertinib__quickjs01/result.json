@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "15-nsclc-egfr-osimertinib",
+  "trial_name": "15-nsclc-egfr-osimertinib__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 41379,
+    "n_output_tokens": 8481,
+    "n_cache_tokens": 24576
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "462dfe5eda233cec7d4056cf10ca08f867359582184ecd6fce08b88c2fff0e2e"
+}

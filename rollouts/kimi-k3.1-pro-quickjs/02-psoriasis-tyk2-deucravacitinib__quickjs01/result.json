@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "02-psoriasis-tyk2-deucravacitinib",
+  "trial_name": "02-psoriasis-tyk2-deucravacitinib__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 64429,
+    "n_output_tokens": 13552,
+    "n_cache_tokens": 26112
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "65f22f97424cd467aa1969b8c0c5b07ea6cde0fbc8fe3acb36bdf9368da1c146"
+}

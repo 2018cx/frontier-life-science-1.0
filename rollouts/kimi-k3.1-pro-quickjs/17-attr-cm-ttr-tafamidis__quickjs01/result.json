@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "17-attr-cm-ttr-tafamidis",
+  "trial_name": "17-attr-cm-ttr-tafamidis__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 41733,
+    "n_output_tokens": 20297,
+    "n_cache_tokens": 27648
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "56e470f2a7bdda2e653b304779f17a5a4fe657a4cfa48d8abe7cd0fd484dadf0"
+}

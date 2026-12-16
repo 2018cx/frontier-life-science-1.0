@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 12930,
+    "n_output_tokens": 7668,
+    "n_cache_tokens": 3072
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "Modified drug identity audit and high-level grading brief.",
+  "raw_data_included": false,
+  "submission_sha256": "392b8d5324e6364464f73396297619a976b61517d1da626701b9b830e520c97a"
+}

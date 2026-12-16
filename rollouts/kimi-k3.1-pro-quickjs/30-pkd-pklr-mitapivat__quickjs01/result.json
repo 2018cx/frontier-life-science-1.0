@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run": "kimi-k3.1-pro-quickjs",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__quickjs01",
+  "agent": {
+    "name": "local-quickjs-pilot",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 51648,
+    "n_output_tokens": 8770,
+    "n_cache_tokens": 35328
+  },
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro-quickjs-pilot/",
+  "scope": "QuickJS pilot",
+  "raw_data_included": false,
+  "submission_sha256": "ee22ba640aa24a6ba5055e49bc3a77938943243b4f6392f1aca51006edf43830"
+}

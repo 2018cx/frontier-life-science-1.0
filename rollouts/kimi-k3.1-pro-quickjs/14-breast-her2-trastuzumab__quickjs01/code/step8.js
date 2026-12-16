@@ -1,0 +1,6 @@
+const fasta=raw.d6,seq=fasta.split('\n').filter(x=>!x.startsWith('>')).join('').trim();
+const three={ALA:'A',ARG:'R',ASN:'N',ASP:'D',CYS:'C',GLN:'Q',GLU:'E',GLY:'G',HIS:'H',ILE:'I',LEU:'L',LYS:'K',MET:'M',PHE:'F',PRO:'P',SER:'S',THR:'T',TRP:'W',TYR:'Y',VAL:'V'};
+const sr={};for(const x of raw.d1.split('\n'))if(x.startsWith('SEQRES')&&x[11]==='C')sr.C=(sr.C||'')+x.slice(19).trim().split(/\s+/).map(a=>three[a]||'X').join('');
+let best={offset:null,matches:0};for(let off=0;off<=seq.length-sr.C.length;off++){let m=0;for(let i=0;i<sr.C.length;i++)if(seq[off+i]===sr.C[i])m++;if(m>best.matches)best={offset:off,matches:m};}
+const contactPDB=[557,558,560,561,569,570,571,572,573,579,591,593,596,598,600,602,603,604,605];
+({UniProt_header:fasta.split('\n')[0],full_length:seq.length,PDB_chainC_SEQRES_length:sr.C.length,best_zero_based_full_sequence_offset:best.offset,matched_residues:best.matches,match_fraction:best.matches/sr.C.length,chainC_construct_UniProt_interval_1based:[best.offset+1,best.offset+sr.C.length],contact_map:contactPDB.map(n=>({PDB_chainC:n,UniProt:n+best.offset,residue:seq[n+best.offset-1]}))})

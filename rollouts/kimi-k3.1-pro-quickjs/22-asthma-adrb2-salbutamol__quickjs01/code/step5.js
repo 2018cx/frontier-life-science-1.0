@@ -1,0 +1,2 @@
+function inspect(id){const s=raw[id], L=s.split('\n');return {id,head:L.filter(x=>/_struct\.title|_exptl\.method|_citation\.title|_entity\.id|_entity\.pdbx_description|_pdbx_entity_nonpoly\.|_chem_comp\.id|_chem_comp\.name|_chem_comp\.type|_struct_asym\.|_entity_poly\.pdbx_seq_one_letter_code/.test(x)).slice(0,150).join('\n'),matches:L.filter(x=>/salbut|salmeter|albut|SAL|'SAL'|epineph|adrenalin/i.test(x)).slice(0,150).join('\n')}}
+[inspect('d3'),inspect('d4'),inspect('d1')];
