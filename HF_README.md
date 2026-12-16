@@ -97,7 +97,7 @@ Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. D
 - [rollouts/INDEX.json](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/rollouts/INDEX.json): the 122 released rollout bundles.
 - [paper.pdf](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [paper.tex](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex).
 
-## Citation and provenance## Citation and provenance
+## Citation and provenance
 
 ```bibtex
 @misc{scaling2026frontier,
