@@ -29,11 +29,17 @@
 
 三个模型覆盖相同的 33 题，均值包含超时、缺报告与采集失败；“均值”为两位 judge 均值的平均，“Strict K/G”为 Kimi / GLM 下严格完整链成功的数量。MiniMax-M4 在两位 judge 下都排第 1，doubao-seed-evolving 第 2，GLM-5.4 第 3；但前两者的差距在 Kimi 下是 0.050，在 GLM 下只有 0.001。GLM-5.3 对每个模型都更宽松（均值差 +0.055 到 +0.104）。两位 judge 在 99 个 full-chain verdict 上一致 84 个（84.8%），但 doubao-seed-evolving 与 MiniMax-M4 的精确 reward 相关系数只有 0.32 和 0.28，差异主要来自硬门：Kimi 下 answer lookup 触发 3 次、no real computation 8 次，GLM 下只有 no real computation（5 次）；13 次 no real computation 硬门全部落在 GLM-5.4 上。最大单题差距是 doubao-seed-evolving 题 28，Kimi 以 answer lookup 硬门给 0，GLM 给 1.000。
 
+**排名之外的四个发现。**（i）模型方法流畅但证据偏弱：method validity 均值 3.92、honesty 4.85（88% 的 honesty 为 5），两条证据链只有 3.49 / 3.65；198 个评分里仅 18 个 strict 完整链成功，99 个 rollout 中任一 judge 判 strict 的有 14 个，两位 judge 同时判 strict 的只有 4 个。（ii）两条链有差异时，disease–target 更弱（74 次）多于 target–drug（45 次，79 次打平）；GLM-5.3 相对 Kimi-K3.1-Pro 在 method validity 高 0.58、disease–target 高 0.34，而在 target–drug 上只高 0.09。（iii）任务身份解释 29.6% 的 reward 方差，模型解释 22.5%，judge 只解释 1.8%；剔除硬门样本后 GLM-5.4 从 0.529/0.589 升到 0.698/0.694，其他模型–judge 组合最多变化 0.049。（iv）模型区分度集中在 25–33 题：逐题模型极差均值 0.68，而 01–24 题只有 0.21。
+
 ![33 题模型排行榜](docs/assets/figure-leaderboard.png)
 
 *两位 judge 下全部 33 题的排名；条形按均值排序，并标出排名与均值。*
 
 ![结局构成](docs/assets/figure-outcome-mix.png)
+
+![198 条评分的四个发现](docs/assets/figure-insights.png)
+
+*四个发现：judge 分维度宽松度、rubric 分数画像、剔除硬门后的增益与任务分组均值。*
 
 数据：[comparison.csv](results/model-comparison/comparison.csv) · [198 条三模型评分](results/model-comparison/scores.csv) · [离线校验脚本](results/model-comparison/check_results.py)。逐题热图在论文附录。
 

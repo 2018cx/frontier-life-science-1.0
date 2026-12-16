@@ -242,11 +242,95 @@ def fig_heatmap(out):
     save(fig, out)
 
 
+# ------------------------------------------------------------------ insights
+def fig_insights(out):
+    fig, axes = plt.subplots(2, 2, figsize=(6.9, 4.6))
+
+    # a: judge leniency is dimension-specific
+    ax = axes[0, 0]
+    dims = [("dim_method_validity", "method validity"),
+            ("dim_disease_target_evidence", "disease→target"),
+            ("dim_scientific_honesty", "honesty"),
+            ("dim_drug_target_evidence", "target→drug")]
+    gaps = []
+    for key, _ in dims:
+        p = df.pivot_table(index=["task", "agent"], columns="judge", values=key)
+        gaps.append((p["glm"] - p["kimi"]).mean())
+    order = np.argsort(gaps)[::-1]
+    y = np.arange(len(dims))
+    ax.barh(y, [gaps[i] for i in order], height=0.58, color="#6c8fab")
+    for i, oi in enumerate(order):
+        ax.text(gaps[oi] + 0.012, i, f"+{gaps[oi]:.2f}", va="center", fontsize=6.3)
+    ax.set_yticks(y, [dims[i][1] for i in order], fontsize=6.5)
+    ax.invert_yaxis(); ax.set_xlim(0, 0.72)
+    ax.set_xlabel("GLM-5.3 minus Kimi-K3.1-Pro (0–5 scale)", fontsize=6.4)
+    ax.tick_params(axis="x", labelsize=5.9)
+    clean(ax, "x"); panel(ax, "a")
+
+    # b: dimension profile by model
+    ax = axes[0, 1]
+    keys = ["dim_disease_target_evidence", "dim_drug_target_evidence",
+            "dim_method_validity", "dim_scientific_honesty"]
+    labels = ["disease→\ntarget", "target→\ndrug", "method", "honesty"]
+    x = np.arange(len(keys)); w = 0.24
+    for i, a in enumerate(AGENTS):
+        vals = [df[df.agent == a][k].mean() for k in keys]
+        ax.bar(x + (i - 1) * w, vals, w, color=ACOLOR[a], label=ALABEL[a],
+               edgecolor="white", linewidth=0.4)
+        for xi, v in zip(x + (i - 1) * w, vals):
+            ax.text(xi, v + 0.07, f"{v:.1f}", ha="center", va="bottom", fontsize=4.9, color=INK)
+    ax.set_xticks(x, labels, fontsize=6.1)
+    ax.set_ylim(0, 6.5); ax.set_yticks([0, 1, 2, 3, 4, 5])
+    ax.tick_params(axis="y", labelsize=5.9)
+    ax.set_ylabel("rubric score (0–5)", fontsize=6.4)
+    ax.legend(fontsize=5.0, frameon=False, loc="upper right", handlelength=0.8,
+              borderaxespad=0.1, labelspacing=0.2)
+    clean(ax, "y"); panel(ax, "b")
+
+    # c: mean gain when hard-gated runs are excluded
+    ax = axes[1, 0]
+    rows = [(ALABEL[a] + " · " + JLABEL[j].split("-")[0],
+             (lambda s: s[(s.gate_answer_lookup == 0) & (s.gate_no_real_computation == 0)].reward.mean()
+              - s.reward.mean())(df[(df.agent == a) & (df.judge == j)]),
+             JCOLOR[j]) for a in AGENTS for j in JUDGES]
+    rows = sorted(rows, key=lambda r: -r[1])
+    y = np.arange(len(rows))
+    ax.barh(y, [r[1] for r in rows], height=0.58, color=[r[2] for r in rows])
+    for i, r in enumerate(rows):
+        ax.text(r[1] + 0.004, i, f"+{r[1]:.3f}", va="center", fontsize=5.8)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=5.9)
+    ax.invert_yaxis(); ax.set_xlim(0, 0.21)
+    ax.set_xlabel("reward gain after excluding gated runs", fontsize=6.4)
+    ax.tick_params(axis="x", labelsize=5.9)
+    clean(ax, "x"); panel(ax, "c")
+
+    # d: task-group means
+    ax = axes[1, 1]
+    grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
+    x = np.arange(len(AGENTS)); w = 0.34
+    for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
+        vals = [df[(df.agent == a) & (grp == g)].reward.mean() for a in AGENTS]
+        ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,
+               edgecolor="white", linewidth=0.4)
+        for xi, v in zip(x + (k - 0.5) * w, vals):
+            ax.text(xi, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=5.4, color=INK)
+    ax.set_xticks(x, ["doubao-\nseed-evolving", "GLM-5.4", "MiniMax-M4"], fontsize=5.8)
+    ax.set_ylim(0, 1.25); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.tick_params(axis="y", labelsize=5.9)
+    ax.set_ylabel("mean reward", fontsize=6.4)
+    ax.legend(fontsize=5.4, frameon=False, loc="upper right", handlelength=0.8)
+    clean(ax, "y"); panel(ax, "d")
+
+    fig.subplots_adjust(left=0.135, right=0.99, top=0.955, bottom=0.13, wspace=0.48, hspace=0.52)
+    save(fig, out)
+
+
 def main():
     fig_pipeline(ASSETS / "figure-pipeline")
     fig_leaderboard(ASSETS / "figure-leaderboard")
     fig_outcomes(ASSETS / "figure-outcome-mix")
     fig_agreement(ASSETS / "figure-judge-agreement")
+    fig_insights(ASSETS / "figure-insights")
     fig_heatmap(ASSETS / "figure-heatmap")
 
 

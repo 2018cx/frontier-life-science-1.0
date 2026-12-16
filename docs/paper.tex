@@ -44,13 +44,21 @@ three frontier agent models in parallel---doubao-seed-evolving, GLM-5.4 and
 MiniMax-M4---over 99 rollouts, each scored once by two independent judges,
 Kimi-K3.1-Pro and GLM-5.3, for 198 scores. MiniMax-M4 ranks first under both judges
 (0.815 under Kimi, 0.870 under GLM), doubao-seed-evolving second (0.765, 0.869) and
-GLM-5.4 third (0.529, 0.589). The top two are separated by 0.050 under Kimi but only
-0.001 under GLM. The judges agree on 84 of 99 full-chain verdicts (84.8\%) yet correlate
-only weakly on exact reward for doubao-seed-evolving ($r=0.32$) and MiniMax-M4
-($r=0.28$), driven mostly by hard-gate calls: all 13 no-real-computation gates fall on
-GLM-5.4, and one answer-lookup gate on task 28 separates 0 from 1.000. A fair
-leaderboard therefore has to report judge identity, task denominator and gate decisions
-alongside the mean.
+GLM-5.4 third (0.529, 0.589). Beyond the ranking, four findings emerge. (i) Models are
+methodologically fluent but evidentially weak: mean method validity is 3.92 and
+scientific honesty 4.85 on a 0--5 scale (88\% of honesty scores are 5), against 3.49
+for disease--target and 3.65 for target--drug evidence; only 18 of 198 scores reach
+strict full-chain closure, and only 4 of 99 rollouts do so under both judges.
+(ii) When the two links differ, disease--target is weaker in 74 scores versus 45 for
+target--drug, and GLM-5.3 is more lenient than Kimi-K3.1-Pro by 0.58 on method
+validity and 0.34 on disease--target evidence but only 0.09 on target--drug evidence.
+(iii) Task identity explains 29.6\% of reward variance and model 22.5\%, while judge
+explains 1.8\%; nevertheless the top gap shrinks from 0.050 to 0.001 across judges,
+and excluding hard-gated runs lifts GLM-5.4 from 0.529/0.589 to 0.698/0.694.
+(iv) Model separation concentrates in the nine exploratory tasks 25--33 (mean
+per-task range 0.68 versus 0.21 on tasks 01--24). A fair evidence-chain leaderboard
+must therefore report strict and partial outcomes, dimension-level judge scores, gate
+decisions and task composition alongside the mean.
 \end{abstract}
 \vspace{0.8em}
 \end{@twocolumnfalse}
@@ -90,7 +98,11 @@ We evaluate three agent models in one parallel design: doubao-seed-evolving, GLM
 MiniMax-M4, 99 rollouts in total. Every rollout is judged by the same two independent read-only judges,
 Kimi-K3.1-Pro and GLM-5.3, giving 198 Reward scores on identical inputs. Comparing all
 models in one table, rather than in stages, makes the dependence on judge identity and
-gate decisions explicit.
+gate decisions explicit. Section~\ref{sec:insights} turns the scores into four findings:
+method and honesty scores saturate while evidence strength lags, judge leniency is
+concentrated in method validity and the disease--target link, task variance dominates
+while gates decide the bottom of the table, and model separation comes from the
+evidence-ambiguous tasks rather than the textbook ones.
 
 Our contributions are:
 \begin{itemize}
@@ -362,17 +374,91 @@ task 24 (0 vs 0.832) and MiniMax-M4 task 26 (0 vs 0.920). Such gate decisions, n
 gradual score noise, drive the low correlations for doubao-seed-evolving and MiniMax-M4.
 Appendix Figure~\ref{fig:heatmap} gives every task--agent--judge score.
 
+\section{Insights and implications}
+\label{sec:insights}
+
+Figure~\ref{fig:insights} summarizes four findings that the aggregate leaderboard hides.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{assets/figure-insights.pdf}
+\caption{Four findings from the 198 scores. (a) GLM-5.3 exceeds Kimi-K3.1-Pro most on
+method validity and disease--target evidence, least on target--drug evidence.
+(b) Method and honesty scores sit near the top of the scale while evidence levels lag.
+(c) Excluding hard-gated runs raises GLM-5.4 by 0.169 (Kimi) and 0.105 (GLM) and every
+other model--judge cell by at most 0.049. (d) Models converge on tasks 01--24 and
+separate on tasks 25--33.}
+\label{fig:insights}
+\end{figure*}
+
+\paragraph{Fluent method, weak evidence, saturated honesty.}
+Across the 198 scores, 151 are two-link partial successes, 18 are strict full-chain
+closures, 16 are calibrated open and 13 are neither. Strict closure is not only rare but
+fragile: 14 of 99 rollouts reach it under at least one judge, only 4 of 99 under both
+(2 doubao-seed-evolving, 1 GLM-5.4, 1 MiniMax-M4), and the best single cell is
+MiniMax-M4 under GLM-5.3 at 6/33. The dimension means explain why. Disease--target
+evidence averages 3.49 and target--drug evidence 3.65 out of 5, method validity 3.92
+and scientific honesty 4.85; 88\% of honesty scores are 5 and only 4 of 198 fall below
+4. Reward correlates 0.87/0.85 with the two evidence dimensions and 0.87 with method
+validity, but only 0.22 with honesty. Frontier agents are fluent at method and
+calibrated in tone, yet they rarely produce decisive evidence; the binding constraint is
+the evidence itself. The saturation also means the honesty dimension carries almost no
+discriminative signal in its current form, and that strict closure is too sparse and too
+judge-dependent to serve alone as the primary endpoint. We therefore recommend reporting
+strict and two-link partial outcomes together, and replacing the saturated honesty anchor
+with harder calibration cases.
+
+\paragraph{The weaker link is disease--target, and judge leniency is dimension-specific.}
+When the two links receive different levels, disease--target is lower in 74 scores and
+target--drug is lower in 45 (79 ties). Under Kimi-K3.1-Pro disease--target is the lower
+link in 48.5--57.6\% of runs, whereas under GLM-5.3 this falls to 24.2--33.3\%.
+The two judges do not differ uniformly: on the 0--5 scale GLM-5.3 is above
+Kimi-K3.1-Pro by 0.58 on method validity, 0.34 on disease--target evidence, 0.15 on
+honesty and only 0.09 on target--drug evidence (Fig.~\ref{fig:insights}a). Thus judge
+disagreement is not generic leniency; it sits exactly where the rubric leaves room for
+judgment---method quality and the upstream disease--target link---while the target--drug
+evidence level is the most judge-robust quantity. Dimension-level reporting and
+executable checks for method validity would make judge effects visible and harder to
+hide inside a scalar reward.
+
+\paragraph{Task variance dominates; gates decide the bottom, judges the top.}
+A linear decomposition of all 198 scores attributes 29.6\% of variance to task identity,
+22.5\% to model, and 1.8\% to judge; task, model and judge together explain 53.9\%,
+and adding a model--judge interaction changes this by only 0.1 percentage points. Yet
+judge identity decides the top rank because the top two models are nearly tied: the
+MiniMax-M4--doubao-seed-evolving gap is 0.050 under Kimi and 0.001 under GLM. At the
+bottom, the 13 no-real-computation gates all fall on GLM-5.4 ($p$ is not modeled here);
+both judges fire on the same five tasks (25, 26, 27, 28 and 30) and Kimi adds tasks 19,
+20 and 31. Excluding gated runs lifts GLM-5.4 from 0.529 to 0.698 under Kimi and from
+0.589 to 0.694 under GLM, while every other model--judge cell moves by at most 0.049
+(Fig.~\ref{fig:insights}c). The same pattern explains why GLM-5.4 has the highest judge
+correlation ($r=0.97$): once a gate fires, both judges mostly agree. Hard gates are
+therefore not cosmetic; a single gate policy can dominate one model's mean, and reporting
+all-run and non-gated means side by side separates compliance failures from evidence
+reasoning.
+
+\paragraph{The benchmark separates models on ambiguous tasks, not textbook ones.}
+Tasks 01--24 average 0.791 and tasks 25--33 average 0.601. The average within-task range
+across the three models is 0.214 on tasks 01--24 and 0.680 on tasks 25--33; five tasks
+already exceed 0.90 (02, 11, 12, 13 and 14, with 11 at 0.981). GLM-5.4 falls from 0.697
+on tasks 01--24 to 0.192 on tasks 25--33 (0.515 and 0.480 after excluding gated runs,
+with only 3--4 runs remaining, so this residual is noisy), whereas MiniMax-M4 moves from
+0.856 to 0.806 and doubao-seed-evolving from 0.822 to 0.804
+(Fig.~\ref{fig:insights}d). Established approvals test evidence reconstruction and
+compliance, but once the evidence is textbook, the three models converge near the
+ceiling. Model capability and failure modes are revealed by evidence-ambiguous triplets;
+benchmark versions should balance established and ambiguous tasks and report that mix.
+
 \section{Discussion and limitations}
 \label{sec:limits}
 
-The first lesson is that evidence strength is link-specific. A single clinical or
-preclinical label for a triplet obscures the failures the benchmark is designed to
-expose. The second is that delivery and judging are inseparable: if the gate accepts one
-report but the judge reads another, or if the judge sees prose but not coordinates, the
-measured object is not the advertised scientific analysis. The third is that honest
-uncertainty needs a defined outcome; otherwise the reward itself encourages overclaiming.
-The fourth is that removing per-task ceilings moves the binding constraint from the
-designer to the judge, which makes judge variance part of the result.
+\paragraph{Design implications.} Evidence strength is link-specific, so a single clinical
+or preclinical label for a triplet hides exactly the failures the benchmark is designed
+to expose. Delivery and judging are inseparable: if the gate accepts one report but the
+judge reads another, or if the judge sees prose but not coordinates, the measured object
+is not the advertised scientific analysis. Honest uncertainty needs a defined outcome,
+and removing per-task ceilings moves the binding constraint from the designer to the
+judge, making judge variance part of the result.
 
 \paragraph{Judge dependence.} The parallel comparison uses two judge models over
 identical inputs, which bounds one kind of judge variance, but the two judges still
@@ -411,10 +497,14 @@ floor and the delivery requirement explicit, and separates strict closure, parti
 success, calibrated-open uncertainty and refutation. In the parallel comparison of three
 agent models over 99 rollouts and two independent judges, MiniMax-M4 ranks first under
 both judges, doubao-seed-evolving second and GLM-5.4 third, although the top gap shrinks
-to 0.001 under GLM-5.3. The two judges agree on 84.8\% of full-chain verdicts but diverge
-sharply on exact reward when a hard gate fires. Reported side by side, these results
-show what a leaderboard must state to be meaningful: judge identity, task denominator,
-sample count and gate decisions.
+to 0.001 under GLM-5.3. The larger contribution is diagnostic: frontier agents are
+methodologically fluent and honest in tone, but evidence strength is the bottleneck;
+strict closure is rare and judge-dependent; judge leniency concentrates on method
+validity and the disease--target link; task variance dominates while hard gates decide
+the bottom of the table; and the benchmark separates models only on its evidence-ambiguous
+tasks. A meaningful leaderboard must report these ingredients---strict and partial
+outcomes, dimension-level judge scores, gate-adjusted means and task composition---rather
+than a single mean.
 
 \section*{Reproducibility}
 

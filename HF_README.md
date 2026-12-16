@@ -40,11 +40,15 @@ Three Codex-CLI agent models are compared in parallel across 99 rollouts on all 
 
 All three models cover the same 33 tasks, so the means include timeouts, missing reports and collection failures; Mean is the average of the two judge means and Strict K/G counts strict full-chain successes under Kimi / GLM. MiniMax-M4 ranks first under both judges, doubao-seed-evolving second and GLM-5.4 third, but the top gap is 0.050 under Kimi and only 0.001 under GLM. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 84 of 99 full-chain verdicts (84.8%), but exact-reward correlations for doubao-seed-evolving and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls; all 13 no-real-computation gates fall on GLM-5.4.
 
+**Four findings beyond the ranking.** Models are methodologically fluent but evidentially weak (method 3.92 and honesty 4.85 vs 3.49/3.65 for the two links; only 18/198 scores strict, 4/99 rollouts strict under both judges); disease–target is the weaker link and judge leniency concentrates on method validity (+0.58) and disease–target (+0.34) rather than target–drug (+0.09); task identity explains 29.6% of variance versus 22.5% for model and 1.8% for judge, while excluding gated runs lifts GLM-5.4 from 0.529/0.589 to 0.698/0.694; and model separation concentrates in tasks 25–33 (range 0.68 vs 0.21 on 01–24).
+
 ![Benchmark ranking on the 33 tasks](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-leaderboard.png)
 
 *Ranking on all 33 tasks under each judge; bars are sorted, with rank and mean Reward printed.*
 
 ![Outcome composition](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-outcome-mix.png)
+
+![Four findings from the 198 scores](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-insights.png)
 
 Files: [comparison.csv](results/model-comparison/comparison.csv) · [198 three-model scores](results/model-comparison/scores.csv) · [rollout index](rollouts/INDEX.json).
 

@@ -33,11 +33,17 @@ Three Codex-CLI agent models are compared in parallel across 99 rollouts on all 
 
 All three models cover the same 33 tasks, so the means include timeouts, missing reports and collection failures; Mean is the average of the two judge means and Strict K/G counts strict full-chain successes under Kimi / GLM. MiniMax-M4 ranks first under both judges, doubao-seed-evolving second and GLM-5.4 third, but the top gap is 0.050 under Kimi and only 0.001 under GLM. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 84 of 99 full-chain verdicts (84.8%), but exact-reward correlations for doubao-seed-evolving and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls: under Kimi the answer-lookup gate fires three times and no-real-computation eight times, under GLM only no-real-computation fires (five times). All 13 no-real-computation gates fall on GLM-5.4. The largest single gap is doubao-seed-evolving task 28, scored 0 by Kimi under its answer-lookup gate and 1.000 by GLM.
 
+**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 3.92 and honesty 4.85 out of 5 (88% of honesty scores are 5), against 3.49 for disease–target and 3.65 for target–drug evidence; only 18 of 198 scores are strict full-chain closures, 14 of 99 rollouts are strict under either judge, and 4 of 99 under both. (ii) Disease–target is the weaker link in 74 scores versus 45 for target–drug (79 ties), and GLM-5.3 exceeds Kimi-K3.1-Pro by 0.58 on method validity and 0.34 on disease–target evidence but only 0.09 on target–drug evidence. (iii) Task identity explains 29.6% of reward variance and model 22.5%, while judge explains 1.8%; excluding hard-gated runs lifts GLM-5.4 from 0.529/0.589 to 0.698/0.694 while every other model–judge cell moves by at most 0.049. (iv) Model separation concentrates in tasks 25–33 (mean per-task range 0.68 versus 0.21 on tasks 01–24).
+
 ![Benchmark ranking on the 33 tasks](docs/assets/figure-leaderboard.png)
 
 *Ranking on all 33 tasks under each judge; bars are sorted, with rank and mean Reward printed.*
 
 ![Outcome composition](docs/assets/figure-outcome-mix.png)
+
+![Four findings from the 198 scores](docs/assets/figure-insights.png)
+
+*Four findings: judge leniency by dimension, rubric-score profile, gate-adjusted gains and task-group means.*
 
 Data: [comparison.csv](results/model-comparison/comparison.csv) · [198 three-model scores](results/model-comparison/scores.csv) · [offline checker](results/model-comparison/check_results.py). Per-task heatmap in the paper appendix.
 
