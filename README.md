@@ -19,51 +19,26 @@ The submission must include executable analysis and a Markdown report at **`/app
 
 The benchmark has **no `expected_verdict` field and no points for guessing a label**. Most triplets are established or plausible claims to reconstruct. Tasks 06 and 07 deliberately permit an open or contradicting result when direct engagement is not supported. The public source policy is **audited**, not a claim of perfect network isolation.
 
-![Reward-v7 workflow](docs/assets/paper-pipeline-v7.png)
+![Reward-v7 workflow](docs/assets/figure-pipeline.png)
 
 ## Results
 
-### Original 24-task sweep under the sealed judge
+Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 244 Reward v7 scores on identical inputs.
 
-Two Codex agents under one harness and one judge: step-5 (23 tasks) and doubao-seed-evolving (24 tasks). Both runs use FreeHand with the same judge model, ceiling-free **Reward v7**, one sample per task.
+| Agent | Rollouts | Kimi · 23 shared | GLM · 23 shared | Kimi · all | GLM · all |
+|---|---:|---:|---:|---:|---:|
+| MiniMax-M4 | 33 | **0.845** | 0.868 | 0.815 | **0.870** |
+| Doubao Seed Evolving | 33 | 0.799 | **0.877** | 0.765 | 0.869 |
+| Step-5 | 23 | 0.764 | 0.824 | 0.764 | 0.824 |
+| GLM-5.4 | 33 | 0.659 | 0.729 | 0.529 | 0.589 |
 
-| Outcome | step-5 (23 tasks) | doubao (24 tasks) |
-|---|---|---|
-| **Strict full-chain supported** | **0** | **2 (8.3%)** |
-| Two-link partial success | 17 (73.9%) | 20 (83.3%) |
-| Calibrated open success | 5 (21.7%) | 1 (4.2%) |
-| Neither | 1 (4.3%) | 1 (4.2%) |
+Shared uses the 23 tasks where all eight agent–judge combinations exist (01–24 except 07); all-available uses every rollout and includes timeouts, missing reports and collection failures. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 104 of 122 full-chain verdicts (85.2%), but exact-reward correlations for Doubao and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls: under Kimi the answer-lookup gate fires three times and no-real-computation eight times, under GLM only no-real-computation fires (five times). The largest single gap is Doubao task 28, scored 0 by Kimi under its answer-lookup gate and 1.000 by GLM.
 
-Mean reward **0.790** (step-5, median 0.820, range 0.672–0.930) and **0.817** (doubao, median 0.832, range 0.098–1.000). Paired over the 23 common tasks the difference is **+0.041**, with doubao ahead on 16, behind on 2 and tied on 5. Excluding the task-20 collection failure, the means are **0.792** and **0.848**.
+![Four-model shared-task means](docs/assets/figure-shared-means.png)
 
-No step-5 submission closes the chain. The two doubao closures are **13** (CML / BCR-ABL1 / imatinib) and **15** (EGFR-mutant NSCLC / EGFR / osimertinib). 05 and 13 tie at **0.982** with the *same* 5/5/4/5 profile, but only 13 is supported; **11** scores **1.000** and does not close; **15** closes at **0.832**. Reward is not proof.
+![Outcome composition](docs/assets/figure-outcome-mix.png)
 
-![Paired per-task results](docs/assets/benchmark-v8-paper.png)
-
-![Same score, different verdict](docs/assets/case-05-13-v8-paper.png)
-
-![Same judge, two agents](docs/assets/model-comparison-v8-paper.png)
-
-Protocol notes. Step-5 completed 23 of 24 tasks; task 07 was interrupted by an API rate limit and is absent from its column. Task 01 exceeded the default two-hour budget and was re-run with a four-hour cap, finishing in 3h29m. In the doubao run, task 20 lost its analysis tree during artifact collection (report retained, `/app/analysis` and `trajectory.json` missing); its 0.098 is a collection failure, not the agent's scientific result, and it is excluded from the paired mean. Section 6 of the paper lists what would move these numbers: more judge models, repeated samples and human adjudication near the strict boundary.
-
-### Extension tasks and independent multi-model comparison
-
-The suite now contains **33 tasks**. For the nine extension tasks 25–33, Doubao-seed-evolving was run and judged under the same sealed FreeHand / doubao-seed-evolving protocol: mean reward **0.852**, with **9/9 two-link partial**, no strict closure, and no hard gate or overclaim penalty. These tasks use a separate denominator and are not folded into the original 24-task means.
-
-Sixty-six contributed rollouts add **GLM-5.4** and **MiniMax-M4** (33 each, Codex CLI, medium reasoning effort). Together with the 23 step-5 and 33 Doubao runs, this gives **122 rollouts**. Every rollout was then scored once by two independent judges, **Kimi-K3.1-Pro** and **GLM-5.3**, using FreeHand 0.1.5 with a read-only artifact viewer; no submitted code was executed. This is an independent re-evaluation, **not** the sealed verifier-container protocol and not the original doubao-judge sweep.
-
-| Agent | Kimi, 23 shared | GLM, 23 shared | Kimi, all available | GLM, all available |
-|---|---:|---:|---:|---:|
-| Step-5 | 0.764 | 0.824 | 0.764 (n=23) | 0.824 (n=23) |
-| Doubao | 0.799 | **0.877** | 0.765 (n=33) | 0.869 (n=33) |
-| GLM-5.4 | 0.659 | 0.729 | 0.529 (n=33) | 0.589 (n=33) |
-| MiniMax-M4 | **0.845** | 0.868 | 0.815 (n=33) | **0.870** (n=33) |
-
-The shared columns use the 23 tasks with all eight model/judge scores (01–24 except 07); all-available means include timeouts, missing reports and collection failures. The two judges agree on **104/122 full-chain verdicts (85.2%)**, but exact rewards can differ sharply when a hard gate or evidence level changes. These are single samples, so the small gap between Doubao and MiniMax-M4 is not a stable ranking.
-
-![Four-model shared-task means](results/model-comparison-2026-12-16/figures/01-shared-task-means.png)
-
-Data: [four-model comparison](results/rejudge-kimi-glm-v7/comparison.csv) · [244 detailed scores](results/rejudge-kimi-glm-v7/scores.csv) · [visual report](results/model-comparison-2026-12-16/index.html). The 66 GLM-5.4/MiniMax-M4 rollouts remain unjudged by the official sealed protocol; their null reward rows in `rollouts/INDEX.json` refer only to that official sweep.
+Data: [comparison.csv](results/rejudge-kimi-glm-v7/comparison.csv) · [244 scores](results/rejudge-kimi-glm-v7/scores.csv) · [offline checker](results/rejudge-kimi-glm-v7/check_results.py). Per-task heatmap in the paper appendix.
 
 ## Reward v7 (ceiling-free)
 
@@ -90,13 +65,13 @@ Strict, partial, calibrated-open and refuted outcomes are reported separately. T
 
 Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads the trajectory, and returns per-angle rubric scores, three hard gates and per-link plus full-chain verdicts as strict JSON. FreeHand is the only judge: if the binary is not installed the verifier raises instead of grading with a different protocol.
 
-Both released runs are judged by `doubao-seed-evolving` through an OpenAI-compatible endpoint, reasoning effort low, one sample, 40-minute timeout per submission. The previous revision used a step-5 judge; all stored step-5 artifacts were re-judged with the new judge rather than mixing judges across rows.
+The parallel comparison scores all 122 rollouts with two independent judges, `Kimi-K3.1-Pro` and `GLM-5.3`, using FreeHand 0.1.5, low reasoning effort, one sample per rollout, an 18-turn limit and a read-only artifact viewer (no submitted code executed). The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container; the recipe below reproduces a score with that container.
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
 ### Reproducing a judge score from a published rollout
 
-You do not need the 63 GB local `jobs/` working tree (git-ignored: it holds downloaded raw data, indexes and per-run containers); the published `rollouts/` bundles contain everything the judge reads. The reported scores are produced **inside the per-task verifier container**, whose sealed egress is part of the scoring contract, so that container is the only supported way to reproduce a score. Running the verifier Python directly on the host is not a valid reproduction: it skips the separate-container network allowlist that prevents a submission from fetching an answer while graded.
+You do not need the 63 GB local `jobs/` working tree (git-ignored: it holds downloaded raw data, indexes and per-run containers); the published `rollouts/` bundles contain everything the judge reads. To run the benchmark verifier on a published rollout, use the per-task verifier container whose sealed egress is part of the scoring contract. Running the verifier Python directly on the host is not a valid reproduction: it skips the separate-container network allowlist that prevents a submission from fetching an answer while graded.
 
 The verifier image is defined per task in `<task>/tests/Dockerfile` and pins `freehand-ai==0.1.5`; it mounts `/app` (the submission) and `/logs` (the harness trajectory). Build it and mount a rollout in the same layout Harbor produces. Only Docker and the endpoint credentials are needed on the host; nothing judge-related is installed there:
 
@@ -127,10 +102,7 @@ docker run --rm \
 
 The task-level `task.toml` sets `allowed_hosts = ["co.air-outer.com"]` for the verifier. Under Harbor, override the allowlist for a different gateway without editing the task, e.g. `harbor run -c <job.yaml> --allow-verifier-host ark.cn-beijing.volces.com --verifier-env JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3`. When running `docker run` directly as above you control the network yourself; restrict it to the judge endpoint to preserve the sealed-egress contract (e.g. a custom Docker network with no general outbound route except that host).
 
-Two reproducibility caveats:
-
-- **Judge sampling variance.** The judge is an LLM run with `temperature = 0`, one sample and reasoning effort `low`, but it is not bit-deterministic. Re-judging the identical rollout in the same verifier image can move an evidence level by one notch (e.g. a 5 to a 4) while the verdict and hard gates stay the same, so a single-sample reward can differ from the stored number. A fresh container re-judge of task 30 returns 0.832 (4/4/4/5) against the stored 1.0 (5/5/5/5), with the same verdicts and no hard gate fired. The published tables record one sample per run; raise `JUDGE_SAMPLES` to average several and tighten the estimate.
-- **Endpoint, not model, may differ.** The 24 published runs were judged through the `co.air-outer.com` gateway; tasks 25-33 and any fresh re-judge use the Ark endpoint because that gateway stopped serving `doubao-seed-evolving` for this account. The judge model, rubric, FreeHand protocol, pinned `freehand-ai` version and Reward v7 formula are identical; only the serving gateway changes.
+Each cell is a single judge sample on a single rollout; a re-judge can move an evidence level by one notch while the verdict and hard gates stay the same, so small gaps such as the 0.009 between the top two agents under GLM are not a stable ranking.
 
 ## The 33 tasks
 
@@ -170,7 +142,7 @@ Two reproducibility caveats:
 | 32 | Alzheimer's disease | MAPT | sildenafil |
 | 33 | Asthma | NOS2 | beclomethasone |
 
-Tasks 25–33 are the extension set added after the original 24-task sweep. They use the same ceiling-free Reward v7 contract and now have their own Doubao scores and rollouts, reported separately above; they are not included in the original 24-task outcome table or paired statistics.
+All 33 tasks are scored in the parallel comparison above; tasks 25–33 were added after the original 24 and use the same ceiling-free Reward v7 contract.
 
 ## Run the evaluation
 
@@ -195,20 +167,15 @@ harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
 
 Each trial runs the agent in its own container. Harbor then starts the separate verifier container for that task, which mounts `/app` (`proof/`, `analysis/`) and `/logs/agent/trajectory.json`, runs the FreeHand judge, and writes `verifier/score_breakdown.json` plus `verifier/reward.json` in the trial directory. `task.toml` allowlists only the judge host; to use another gateway, keep the task untouched and override at run time: `--allow-verifier-host <host> --verifier-env JUDGE_BASE_URL=https://<host>/api/v3`. Other job YAMLs in `bench/` are the batches used for the published sweeps; copy one and edit its `tasks:` list for a different subset.
 
-### Re-judge saved trials (no agent rerun)
+### Offline verification of the reported scores
 
-`bench/rejudge_all_v7x3.py` re-runs only the verifier on trials saved under the local `jobs/` tree (the tree is git-ignored because it holds downloaded raw data):
+The 244 reported scores come from the released rollouts and verdict files in `results/rejudge-kimi-glm-v7/`. The offline checker reverses every reward and success flag and verifies the comparison table without any model call:
 
 ```bash
-set -a; source .env; set +a
-python3 bench/rejudge_all_v7x3.py --workers 1 --samples 1 --runs doubao \
-    --only 25-,26-,27-,28-,29-,30-,31-,32-,33- \
-    --out results/rejudge-doubao-v8-25-33
-python3 bench/aggregate_extension_v8.py --dir results/rejudge-doubao-v8-25-33 \
-    --out results/frontier-doubao-judge-v8-25-33.json
+python3 results/rejudge-kimi-glm-v7/check_results.py
 ```
 
-The original 24-task aggregate is produced by `bench/aggregate_doubao_judge.py`. To reproduce a score from a published rollout without `jobs/`, use the verifier-container recipe under "Reproducing a judge score from a published rollout" above. `results/rejudge-kimi-glm-v7/check_results.py` is an offline checker for the independent Kimi/GLM scores and makes no model calls.
+```
 
 ### Offline checks (no judge call)
 
@@ -223,15 +190,11 @@ The last command runs the deterministic delivery, source-policy and reward gates
 
 ## Results files
 
-- `results/frontier-doubao-judge-v8.json` and `.csv`: the original 24-task aggregate (47 verdicts), produced by `bench/aggregate_doubao_judge.py`.
-- `results/frontier-doubao-judge-v8-25-33.json` and `.csv`: the nine-task Doubao extension table (separate denominator), produced by `bench/aggregate_extension_v8.py`.
-- `results/rejudge-doubao-v8/` and `results/rejudge-doubao-v8-25-33/`: per-task `verifier/score_breakdown.json` for the original and extension sweeps.
-- `results/rejudge-kimi-glm-v7/`: 244 independent Kimi/GLM scores, comparison table, verdict files and offline checker.
-- `results/model-comparison-2026-12-16/`: four-model comparison figures and `index.html` report; `results/independent-reeval-24/` is the non-blind author re-score of the 24 Doubao runs.
-- `rollouts/`: 122 published rollout bundles with `INDEX.json`; GLM-5.4/MiniMax-M4 rewards are null until an official sealed judging pass.
-- `docs/assets/trajectory-analysis.csv` and `docs/assets/trajectory-gaps.json`: the 23 step-5 trajectories and the task-level gap coding.
+- `results/rejudge-kimi-glm-v7/`: the parallel comparison — `scores.csv` (244 scores), `comparison.csv` (task × agent × judge), `kimi.jsonl` and `glm.jsonl` (one validated verdict per rollout), `README.md` and `check_results.py` (offline reward checker).
+- `rollouts/`: 122 rollout bundles (trajectory, report, code) indexed by `rollouts/INDEX.json`.
+- `docs/assets/figure-*.pdf` and `.png`: paper figures generated by `bench/plot_paper_figures.py`.
 
-## Repository layout
+## Repository layout## Repository layout
 
 ```text
 NN-disease-target-drug/

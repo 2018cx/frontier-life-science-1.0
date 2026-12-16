@@ -1,9 +1,0 @@
-{
-  "run": "doubao",
-  "task": "11-cf-cftr-f312del-ivacaftor",
-  "trial": "11-cf-cftr-f312del-ivacaftor__2ci8r8a",
-  "status": "incomplete",
-  "returncode": 1,
-  "elapsed_sec": 4.6,
-  "complete": false
-}

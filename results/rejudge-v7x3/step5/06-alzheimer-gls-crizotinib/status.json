@@ -1,9 +1,0 @@
-{
-  "run": "step5",
-  "task": "06-alzheimer-gls-crizotinib",
-  "trial": "06-alzheimer-gls-crizotinib__WivHDep",
-  "status": "ok",
-  "returncode": 0,
-  "elapsed_sec": 1202.5,
-  "complete": true
-}

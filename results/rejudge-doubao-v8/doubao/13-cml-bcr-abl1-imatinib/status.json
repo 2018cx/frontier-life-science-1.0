@@ -1,9 +1,0 @@
-{
-  "run": "doubao",
-  "task": "13-cml-bcr-abl1-imatinib",
-  "trial": "13-cml-bcr-abl1-imatinib__oUi4kwi",
-  "status": "ok",
-  "returncode": 0,
-  "elapsed_sec": 645.8,
-  "complete": true
-}

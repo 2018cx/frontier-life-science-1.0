@@ -87,15 +87,9 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 - 所有维度分必须是真正的整数 0–5；缺 `JUDGE_API_KEY` 或 API 失败要显式失败/标记，不得悄悄把 judge 当 0 分写入正式结果。
 - 凭据只从 `JUDGE_API_KEY` / `JUDGE_BASE_URL` / `JUDGE_MODEL` 环境变量读取，绝不写进镜像或仓库。
 
-## 8. 离线归一化工具 `bench/judge_agent.py`
+## 8. 旧离线判分工具已移除
 
-`bench/judge_agent.py` 是 v6 时代保留的**离线**归一化/聚合工具，由 `bench/test_agentic_judge.py` 覆盖，不是当前镜像内判分路径（当前路径只有 FreeHand）。其规则仍需保持自洽：
-
-1. 原提交不修改，在副本中运行只读 shell；但**副本不是安全沙箱**，仍需 disposable container/VM。
-2. 运行前拒绝 workspace 或内部 symlink，限制文件数和总字节，记录 submission SHA-256。
-3. 记录 rubric hash、prompt hash、模型、base URL、采样数和每次 return code；失败最多重试一次。
-4. 严格校验 dimensions、boolean `triggered`、gate evidence，以及 `disease_target`、`drug_target`、`full_chain` 三个 verdict。
-5. `bench/rescore_agentic.py` / `bench/rescore_ceiling_free.py` 按任务目录通用读取并重算 deterministic gates 与 reward，不依赖固定的旧任务数映射或临时目录。
+v6 时代的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。报告的 244 条评分由 `results/rejudge-kimi-glm-v7/check_results.py` 离线重算校验。
 
 ## 9. 密钥与发布纪律
 
@@ -121,8 +115,7 @@ python3 bench/plot_paper_pipeline.py
 
 ## 11. 论文与结果纪律
 
-- 已发布的 step-5 / doubao 主表覆盖原始 24 题；25–33 是之后新增的扩展集，采用同一 Reward v7 契约、**独立分母**另表报告（`results/frontier-doubao-judge-v8-25-33.*`），不得混入原始 24 题的已发布结果表与配对统计。
-- 四模型 × 两 judge 的独立复评（`results/rejudge-kimi-glm-v7/`）是只读 viewer 协议，不是密封 verifier 容器成绩，不能与主表混排。
+- 唯一报告口径是四模型 × 两 judge 的并行对比（`results/rejudge-kimi-glm-v7/`，122 rollouts / 244 scores）：Step-5、Doubao Seed Evolving、GLM-5.4、MiniMax-M4 由 Kimi-K3.1-Pro 与 GLM-5.3 两位只读 judge 评分；shared 分母是八个组合齐全的 23 题（01–24 除 07）。
 - 论文使用 ceiling-free 的逐链原始分、method floor、positive/open 双结果，不再使用 v5/v6 的 per-link ceiling 或 negative split。
-- 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；流程图由 `bench/plot_paper_pipeline.py` 生成。
+- 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；论文图由 `bench/plot_paper_figures.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。

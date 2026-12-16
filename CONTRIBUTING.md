@@ -61,17 +61,9 @@ Required boundary cases:
 
 Do not change the reward while comparing judges. A judge ablation changes only the judge, with identical rollouts, reward, sampling and commit.
 
-## Agentic judge runs
+## Judging runs
 
-Install `bench/requirements-judge.txt` and FreeHand in a disposable OS-level sandbox. Keep `JUDGE_API_KEY` in the environment only.
-
-```bash
-python3 bench/judge_agent.py --task TASK_ID \
-  --workspace /path/to/artifacts/app --out judge/TASK_ID --samples 3
-python3 bench/rescore_agentic.py --judge-dir judge --output results/v6-agentic.json
-```
-
-Retain raw samples, failure logs, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary. Text-judge and agentic-judge results are separate protocols.
+The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The reported parallel comparison is checked offline by `python3 results/rejudge-kimi-glm-v7/check_results.py`, which recomputes all 244 rewards without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
 
 ## Validation before a pull request
 

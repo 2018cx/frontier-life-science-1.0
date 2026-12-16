@@ -1,9 +1,0 @@
-{
-  "run": "step5",
-  "task": "15-nsclc-egfr-osimertinib",
-  "trial": "15-nsclc-egfr-osimertinib__nwScy3v",
-  "status": "ok",
-  "returncode": 0,
-  "elapsed_sec": 547.7,
-  "complete": true
-}
