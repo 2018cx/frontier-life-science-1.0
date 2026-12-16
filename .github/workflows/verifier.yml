@@ -54,7 +54,9 @@ jobs:
           PY
       - name: Check for common committed credential patterns
         run: |
-          if git grep -n -I -E '(sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})' -- .; then
+          # Require an identifier boundary: 'Risk-gene-for-...' contains
+          # 'sk-' at the end of 'Risk-' and is not a key.
+          if git grep -n -I -E '(^|[^A-Za-z0-9_-])(sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})' -- .; then
             echo 'Potential credential found' >&2
             exit 1
           fi
