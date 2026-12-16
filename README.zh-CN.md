@@ -2,6 +2,8 @@
 
 **Frontier Life Science Bench 1.0。** 只给疾病、候选靶点和药物，agent 必须用公开原始数据、靠自己的代码重建证据链，而不是拿到现成结论。
 
+**作者：** Scaling\*（通讯作者）、Jincheng Wang、YaxuanHu、zqxie、2018cx、Haodong Li（按贡献排序；具体分工见论文 Author contributions）。\*联系邮箱：scalingx666@gmail.com。
+
 [English](README.md) | [中文](README.zh-CN.md) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex)
 
 ## 测什么
