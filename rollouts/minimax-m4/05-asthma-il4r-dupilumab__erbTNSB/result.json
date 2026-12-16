@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "05-asthma-il4r-dupilumab",
+  "trial_name": "05-asthma-il4r-dupilumab__erbTNSB",
+  "task_checksum": "6de9d47d53ad5d7b23206868bc4b7f73779f45ff3974e122ee144d3d9367c1d3",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T21:33:42.544552Z",
+  "finished_at": "2026-12-15T22:49:14.840300Z",
+  "duration_sec": 4532.3,
+  "agent_result": {
+    "n_input_tokens": 58924035,
+    "n_cache_tokens": 57890432,
+    "n_output_tokens": 137172
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

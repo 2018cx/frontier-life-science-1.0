@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__MpcU7Ci",
+  "task_checksum": "36adc8daebc2a6c986fbb08912bbc14e072e1e62909d840e6c7b7d1ee30a47aa",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T21:33:42.703527Z",
+  "finished_at": "2026-12-15T23:23:18.164206Z",
+  "duration_sec": 6575.46,
+  "agent_result": {
+    "n_input_tokens": 191338613,
+    "n_cache_tokens": 188144562,
+    "n_output_tokens": 162052
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

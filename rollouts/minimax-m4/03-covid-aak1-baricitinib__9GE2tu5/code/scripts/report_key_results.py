@@ -1,0 +1,53 @@
+import json
+from pathlib import Path
+import pandas as pd
+R=Path('/app/analysis')
+a=pd.read_csv(R/'tables/crispr/aak1_primary_summary.tsv',sep='\t')
+meta=pd.read_csv(R/'tables/crispr/study_meta_focus.tsv',sep='\t')
+loo=pd.read_csv(R/'tables/crispr/aak1_leave_one_study_out.tsv',sep='\t')
+quality=pd.read_csv(R/'tables/crispr/controlled_screen_quality.tsv',sep='\t')
+bind=json.load(open(R/'tables/baricitinib_aak1_binding.json'))
+struct=json.load(open(R/'tables/structure_compatibility.json'))
+chem=json.load(open(R/'tables/baricitinib_chemical_identity.json'))
+pepdom=json.load(open(R/'tables/baricitinib_AAK1_peptide_domain_summary.json'))
+aakmeta=meta[meta.gene=='AAK1'].iloc[0]
+key={
+ 'disease_target':{
+  'primary_controlled_contrasts':len(a),
+  'independent_studies':5,
+  'aak1_fdr_significant_contrasts':int((a.q_positive<0.05).sum()),
+  'aak1_positive_median_lfc_contrasts':int((a.median_log2fc>0).sum()),
+  'aak1_min_unadjusted_p_positive':float(a.p_positive.min()),
+  'aak1_min_q_positive':float(a.q_positive.min()),
+  'aak1_best_rank':int(a.rank_positive.min()),
+  'aak1_meta_fixed_z':float(aakmeta.fixed_z),
+  'aak1_meta_p_positive':float(aakmeta.fixed_p_positive),
+  'aak1_meta_q_positive':float(aakmeta.fixed_q_positive),
+  'aak1_meta_i2_percent':float(aakmeta.i2_percent),
+  'leave_one_study_out_p_positive_range':[float(loo.p_positive.min()),float(loo.p_positive.max())],
+  'ace2_fdr_significant_primary_contrasts':int((quality.ace2_q_positive<0.05).sum()),
+ },
+ 'target_drug':{
+  'chemical_identity':chem,
+  'aak1_baricitinib_pdb_entries':0,
+  'baricitinib_pdb_entries':['4W9X','6VN8','6WTO'],
+  'bike_co_crystal':struct['baricitinib_co_crystal'],
+  'aak1_pocket_conservation':[{k:v for k,v in r.items() if k!='contact_map'} for r in struct['aak1_structures']],
+  'kinobead_source':bind['source'],
+  'aak1_protein_group':bind['aak1_protein_group'],
+  'curve_fit':bind['curve_fit'],
+  'screen_wide':bind['screen_wide_complete_curve_analysis'],
+  'unique_peptide_analysis':bind['aak1_unique_peptide_analysis'],
+  'kinase_domain_peptides':pepdom,
+  'processed_table_context':bind['processed_table_values_for_context_only'],
+ },
+}
+open(R/'tables/report_key_results.json','w').write(json.dumps(key,indent=2))
+print(json.dumps(key['disease_target'],indent=1))
+print(json.dumps({
+ 'four_pl_ic50_nM':bind['curve_fit']['four_parameter']['ic50_nM'],
+ 'four_pl_ci95':bind['curve_fit']['four_parameter']['ic50_ci95_nM'],
+ 'three_pl_ic50_nM':bind['curve_fit']['three_parameter_top_fixed_1']['ic50_nM'],
+ 'three_pl_ci95':bind['curve_fit']['three_parameter_top_fixed_1']['ic50_ci95_nM'],
+ 'rank_among_significant':bind['screen_wide_complete_curve_analysis']['aak1_rank_by_ic50_among_significant'],
+},indent=1))

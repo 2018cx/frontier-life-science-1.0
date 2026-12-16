@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__fymYM5P",
+  "task_checksum": "eff6095064dddb3ad8ce4002056a8983751c09ff6e57c6873513fad481c452db",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T01:21:45.086819Z",
+  "finished_at": "2026-12-16T02:27:31.238537Z",
+  "duration_sec": 3946.15,
+  "agent_result": {
+    "n_input_tokens": 76552868,
+    "n_cache_tokens": 75144760,
+    "n_output_tokens": 137105
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

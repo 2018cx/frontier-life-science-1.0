@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "32-alzheimer-mapt-sildenafil",
+  "trial_name": "32-alzheimer-mapt-sildenafil__pG8gCfc",
+  "task_checksum": "c1d93670f0a8733157a49082c7dc52f20ccf981c2cb59101353fbdb1c81892e4",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T00:39:21.300263Z",
+  "finished_at": "2026-12-15T01:33:31.281557Z",
+  "duration_sec": 3249.98,
+  "agent_result": {
+    "n_input_tokens": 12300533,
+    "n_cache_tokens": 12198336,
+    "n_output_tokens": 95481
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

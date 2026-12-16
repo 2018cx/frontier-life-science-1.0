@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "29-ascvd-acly-bempedoic-acid",
+  "trial_name": "29-ascvd-acly-bempedoic-acid__pw8LgyH",
+  "task_checksum": "c9a216f52d5472bc4bb834f3e305927ecb81f99435d927ceba67ac5ccdd689a7",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T18:36:36.699035Z",
+  "finished_at": "2026-12-15T19:59:11.946089Z",
+  "duration_sec": 4955.25,
+  "agent_result": {
+    "n_input_tokens": 30012502,
+    "n_cache_tokens": 29615156,
+    "n_output_tokens": 169580
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

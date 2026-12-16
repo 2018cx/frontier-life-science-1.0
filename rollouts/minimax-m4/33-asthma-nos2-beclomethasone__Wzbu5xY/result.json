@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "33-asthma-nos2-beclomethasone",
+  "trial_name": "33-asthma-nos2-beclomethasone__Wzbu5xY",
+  "task_checksum": "d95d8920f507a3d808ca03af6e7b9cfd46417c5e345f592111bd61a29974a921",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T19:56:42.224677Z",
+  "finished_at": "2026-12-15T21:19:19.786596Z",
+  "duration_sec": 4957.56,
+  "agent_result": {
+    "n_input_tokens": 40138957,
+    "n_cache_tokens": 39687072,
+    "n_output_tokens": 111425
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

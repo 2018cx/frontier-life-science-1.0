@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "32-alzheimer-mapt-sildenafil",
+  "trial_name": "32-alzheimer-mapt-sildenafil__DPRFDBm",
+  "task_checksum": "c1d93670f0a8733157a49082c7dc52f20ccf981c2cb59101353fbdb1c81892e4",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T19:16:10.916228Z",
+  "finished_at": "2026-12-15T20:27:07.313257Z",
+  "duration_sec": 4256.4,
+  "agent_result": {
+    "n_input_tokens": 84290183,
+    "n_cache_tokens": 83884920,
+    "n_output_tokens": 146441
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

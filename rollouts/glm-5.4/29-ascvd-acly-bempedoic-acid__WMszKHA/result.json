@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "29-ascvd-acly-bempedoic-acid",
+  "trial_name": "29-ascvd-acly-bempedoic-acid__WMszKHA",
+  "task_checksum": "c9a216f52d5472bc4bb834f3e305927ecb81f99435d927ceba67ac5ccdd689a7",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T23:59:50.354982Z",
+  "finished_at": "2026-12-15T01:22:47.536530Z",
+  "duration_sec": 4977.18,
+  "agent_result": {
+    "n_input_tokens": 20398089,
+    "n_cache_tokens": 20270272,
+    "n_output_tokens": 107695
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

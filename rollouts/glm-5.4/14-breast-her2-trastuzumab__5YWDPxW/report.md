@@ -1,0 +1,64 @@
+# ERBB2 (HER2) in HER2-overexpressing breast cancer, and trastuzumab engagement
+
+All numbers below were produced by the scripts in `/app/analysis/scripts/` run against the raw files in `/app/data/raw/`; tables are in `/app/analysis/tables/`, figures in `/app/analysis/figures/`, logs in `/app/analysis/logs/`. No literature, target–drug database or curated association resource was used to obtain any result. UniProt (P04626) was used only for sequence and domain coordinates.
+
+## Verdict
+
+| Link | Strongest evidence reached | Strength |
+|---|---|---|
+| 1. Disease → target: ERBB2 amplification/overexpression defines a breast-cancer subset whose growth depends on HER2 | Genome-wide CRISPR perturbation with essential/non-essential control genes, reproduced by an independent perturbation dataset; association with pathologist-defined HER2 status and with copy number in primary tumours | **Strong** for cell-line dependence; **association** only for patients' tumours |
+| 2a. Target → drug: trastuzumab binds HER2 | Direct measurement: the antibody–HER2 complex is observed in six independently deposited structures | **Strong** (binding); affinity **not measured** in any raw public data found |
+| 2b. Antitumour effect attributable to HER2 engagement | Structural binding plus a perturbation dataset in which trastuzumab had no detectable cell-intrinsic transcriptional effect | **Weak / unresolved**: engagement is proven, attribution of an antitumour effect is not |
+
+## Link 1: ERBB2 and the HER2-overexpressing subset
+
+### Data and processing
+- **TCGA-BRCA raw counts** (GDC Data Release 46, STAR – Counts, GENCODE v36): 1,231 files downloaded from the GDC API and parsed from the per-sample files (`03_tcga_matrix.py`). After keeping one aliquot per sample (largest library), 1,226 samples: 1,112 primary tumours, 99 adjacent normal, 15 metastases; 60,664 genes. I computed counts-per-million myself from the `unstranded` column (median library 57.6 M counts); no GDC-normalised values were used.
+- **Clinical annotation** (GDC BCR Biotab `clinical_patient_brca.txt`): pathologist HER2 IHC status and score, HER2 FISH status, ER/PR status (`04_tcga_erbb2.py`).
+- **Copy number** (GDC gene-level copy-number calls, 1,990 tumour/normal files streamed from the API keeping only chr17:39.0–40.5 Mb plus ERBB2/EGFR/ERBB3 and the genome-wide mean; `03b_tcga_cn.py`). The manifest request hit the API's 2,000-record cap, so copy number covers 714 tumours that also have mRNA.
+- **DepMap Public 24Q2** (Figshare, DOI 10.25452/figshare.plus.25880521.v1): CRISPR gene effect (Chronos), expression (log2 TPM+1), model annotation, and the Achilles common-essential (1,244 genes matched) and non-essential (730 genes matched) control lists (`05_depmap_erbb2.py`).
+- **GTEx v8** gene median TPM by tissue (`06_gtex.py`).
+- **GSE141352** (GEO): RNA-seq counts for four gastric cancer lines treated with trastuzumab, afatinib (a HER2/EGFR kinase inhibitor), cetuximab or EGF, in triplicate at 4 h and 24 h; 132 count files, 17,980 expressed genes after CPM > 1 filtering; Welch tests on log2 CPM (`10_geo_trastuzumab_perturbation.py`).
+
+### Evidence for
+
+**Amplification and overexpression coincide with the pathologist-defined subset (association).** Among tumours with a recorded IHC result, ERBB2 mRNA (log2 CPM) was 10.59 in HER2-positive tumours (n = 164), 8.77 in equivocal (n = 184) and 8.17 in HER2-negative tumours (n = 570; Kruskal–Wallis p = 4.6 × 10⁻⁴⁰). By FISH: 10.28 in FISH-positive (n = 79) versus 8.52 in FISH-negative (n = 338; p = 3.8 × 10⁻¹⁹). ERBB2 copy number correlated with mRNA (Spearman ρ = 0.53, n = 714, p = 1.6 × 10⁻⁵³). IHC-positive tumours carried a median of 5 ERBB2 copies versus 2 for neighbouring genes on chr17 (60.7% had ≥ 4 copies), whereas IHC-negative tumours had a median of 2 copies (19.5% had ≥ 4); FISH-positive tumours had a median of 7 copies (maximum 76). The gain is therefore focal, not a whole-chromosome effect.
+
+ERBB2 is the most up-regulated gene in IHC-positive versus IHC-negative tumours (log2FC 2.29; 27 genes up and 13 down at FDR < 0.01 and |log2FC| > 1), and the genes rising with it are its 17q12 neighbours (GRB7, STARD3, PGAP3, PNMT, MIEN1, MED1, PSMD3), as expected for a co-amplified amplicon. In IHC-positive tumours ERBB2 sits at a median expression percentile of 0.2 among protein-coding genes, versus 2.5 in IHC-negative tumours.
+
+**Growth of ERBB2-high breast cells depends on ERBB2 (perturbation with controls).** Across 43 breast lines in DepMap, the ERBB2 CRISPR gene effect fell with ERBB2 expression (Spearman ρ = −0.69, p = 2.3 × 10⁻⁷; pan-cancer across 1,066 lines ρ = −0.36, p = 4.3 × 10⁻³³). A two-component Gaussian mixture on ERBB2 expression split the breast lines into 8 high (mean log2 TPM+1 = 11.3) and 35 low (5.2) lines. In the high lines the median ERBB2 gene effect was −1.67 and all 8 were dependent (effect < −0.5); in the other 35 the median was −0.18 and 4 were dependent (Mann–Whitney p = 4.1 × 10⁻⁷).
+
+Controls: in the same 8 lines the median gene effect of common-essential control genes was −0.94 and of non-essential control genes −0.01, so ERBB2 (−1.67) behaved like a strong essential gene there; its effect lay below every non-essential control gene in most lines (median percentile 0.0, maximum 0.83). Genome-wide, ERBB2 was the **most selectively required gene of 18,443** in ERBB2-high versus ERBB2-low breast lines (mean effect difference −1.58; next were PPP1R15B −1.13, PIK3CA −1.05, FOXA1 −1.04, and the HER2 partner ERBB3 at −0.75). Ranked by mean effect within the ERBB2-high lines, ERBB2 came 227th of 18,443 genes (universal essentials rank above it); within ERBB2-low lines it ranked 2,819th. Grouping the lines by DepMap's own "HER2_amp" label instead gave the same answer (n = 8, median −1.93, 88% dependent versus 14%, p = 1.4 × 10⁻⁵).
+
+**Independent convergence from a different perturbation.** In GSE141352 the HER2/EGFR kinase inhibitor afatinib produced a transcriptional response only in lines with high ERBB2: at 24 h, 34.6% of expressed genes changed at p < 0.01 in N87 (ERBB2 12,570 CPM) and 17.5% in MKN7 (3,985 CPM), versus 5.3% in MKN1 (151 CPM) and 0.2% in Hs746T (86 CPM). Afatinib added on top of trastuzumab gave the same result as afatinib alone.
+
+### Evidence against, and limits
+- ERBB2 mRNA is an imperfect proxy for clinical HER2 positivity: the AUC for separating IHC-positive from IHC-negative tumours is 0.81, and only 44% of IHC-positive tumours fall in the top decile of ERBB2 mRNA (although 97% of that decile is IHC-positive). The subset is defined by protein level measured in the tumour, not by mRNA alone.
+- Over all tumours, ERBB2 mRNA is only modestly higher than in adjacent normal breast (median log2 CPM 8.45 versus 7.97, p = 1.5 × 10⁻¹⁰) because the amplified subset is a minority.
+- Three of 35 ERBB2-low breast lines were partly dependent on ERBB2 (HCC1143 −1.01, ZR751 −0.58, HCC38 −0.56), so the dependence is not perfectly binary.
+- GTEx shows ERBB2 is expressed in many normal tissues (breast 36.9 TPM, 23rd of 54 tissues; tibial nerve 130 TPM, whole blood 1.2 TPM). The therapeutic window rests on overexpression, not on tumour-specific presence.
+- The dependence evidence comes from cell lines grown in 2D culture (43 breast lines, grouped by expression rather than by copy number). **Missing:** perturbation of ERBB2 in HER2-positive tumours in vivo or in organoids with matched HER2-negative controls. That would need raw CRISPR/shRNA counts from primary tumour models, which I did not locate in public archives.
+
+## Link 2: trastuzumab and HER2
+
+### Data and processing
+- **PDB/mmCIF** entries containing both human HER2 and trastuzumab Fab, found by full-text search of the RCSB search API: 1N8Z (X-ray, 2.5 Å), 6BGT (X-ray, 2.7 Å), 7MN8 (cryo-EM, 3.45 Å, HER2–HER3–neuregulin dimer plus trastuzumab Fab), 8PWH (cryo-EM, 3.17 Å, plus pertuzumab Fab), 6OGE (cryo-EM, 4.36 Å, plus pertuzumab Fab), 22GE (cryo-EM, 3.1 Å, partially modelled HER2). Pertuzumab-only complex 1S78 (X-ray, 3.25 Å) was used for comparison. I computed antibody–antigen contacts (heavy atoms within 4 Å), polar contacts (N/O within 3.5 Å), buried surface area with a Shrake–Rupley implementation on isolated versus complexed chains, and mapped every epitope onto UniProt P04626 numbering by sequence alignment (`20_structure_interface.py`). Chain sequences were extracted and compared across entries (`21_antibody_seq.py`).
+- **GSE141352** as above.
+
+### Evidence for binding (direct measurement)
+The trastuzumab Fab–HER2 interface is directly observed in six structures from different laboratories. It is the same interface in each: the epitope lies in HER2 residues 579–627 (UniProt numbering, within the extracellular region 23–652, near its C-terminus), with 14–18 HER2 residues and 14–21 antibody residues within 4 Å, 7–13 polar contacts under 3.5 Å, and 1,440–1,860 Å² of buried surface (22GE, with an incompletely modelled HER2, shows a smaller 7-residue interface). The two X-ray structures share 84% of epitope residues (Jaccard 0.84); the cryo-EM structures share 45–78% with them, which is the expected agreement at 3–4 Å. The heavy and light chain sequences are identical in 1N8Z, 7MN8, 8PWH and 6OGE (6BGT is an engineered Fab mutant).
+
+Two specificity checks follow from the structures themselves. First, the pertuzumab epitope in 1S78 covers HER2 residues 52–123 and shares **zero** residues with the trastuzumab epitope; in 8PWH both Fabs bind HER2 simultaneously without touching each other. Second, in 7MN8 trastuzumab Fab is bound to HER2 while HER2 is dimerised with HER3, with only one Fab residue within 4 Å of HER3, so the antibody does not have to occlude that dimer interface in order to bind.
+
+### Evidence on whether the antitumour effect is attributable to engagement
+- **For:** binding is a direct structural measurement on the same HER2 region in every entry, and HER2 is the gene on which ERBB2-high breast cells depend (Link 1). Together these establish that the drug physically engages the protein whose activity the subset relies on.
+- **Against:** in GSE141352 trastuzumab on its own produced no transcriptional change in any of the four lines at 4 h or 24 h, including the two with high ERBB2 (fraction of genes with p < 0.01: 0.1–0.3%; mean |log2FC| 0.05–0.09; no gene at FDR < 0.05 with |log2FC| > 0.5), whereas afatinib in the same lines and time points changed 17–35% of genes and cetuximab and EGF changed 0.1–10%. In this assay there is therefore no cell-intrinsic transcriptional effect that could be attributed to HER2 engagement; the result does not exclude effects on growth, receptor down-regulation or immune recruitment, none of which the dataset measures.
+- An isogenic control series (GSE110189, CHO cells with or without HER2, ± trastuzumab) has one sample per condition and could not be analysed statistically. The RPPA series GSE50104–50106 (phospho-protein response to trastuzumab in BT-474, SK-BR-3 and HCC1954) could not be used because the deposited GenePix files carry no spot annotations and the array layout file is missing. The FinHER trial series GSE47994 contains only laboratory QC fields, so no randomised comparison of trastuzumab benefit was possible from public raw data.
+
+### What remains uncertain and what would be needed
+- **Affinity.** No public raw dataset found reports a measured dissociation constant for trastuzumab–HER2; the structures prove binding but not its strength. Needed: raw SPR/BLI sensorgrams or ITC curves for trastuzumab Fab or IgG against HER2 ECD.
+- **Attribution of the antitumour effect.** Needed: a perturbation dataset with growth or signalling readouts in isogenic HER2-positive and HER2-negative cells, with an irrelevant-antibody control and dose–response (none with raw data was found), or a randomised clinical dataset with HER2 status, treatment assignment and outcomes. Until then the chain rests on "the drug binds the dependency's protein", not on "engagement causes regression".
+- **Mechanism.** The structural data show trastuzumab bound to an actively dimerised HER2 (7MN8), which argues against a purely steric blockade of dimerisation in that configuration, but says nothing about Fc-mediated effects.
+
+## Reproduction
+Scripts (in order): `00`–`00b` GDC manifests; `01_gdc_download_par.py` expression download; `03_tcga_matrix.py`, `03b_tcga_cn.py`, `04_tcga_erbb2.py`, `04a_tcga_expr.py`, `07_tcga_her2_programme.py` (TCGA); `02_pget.py`, `05_depmap_erbb2.py`, `08_depmap_alt_grouping.py` (DepMap); `06_gtex.py`; `10_geo_trastuzumab_perturbation.py` (GSE141352); `20_structure_interface.py`, `21_antibody_seq.py` (structures); `30_figures.py` (figures). Key outputs: `tables/tcga_erbb2_summary.json`, `tables/depmap_erbb2_summary.json`, `tables/geo_de_summary.csv`, `tables/struct_interface_summary.csv`, `tables/struct_epitope_jaccard.csv`.

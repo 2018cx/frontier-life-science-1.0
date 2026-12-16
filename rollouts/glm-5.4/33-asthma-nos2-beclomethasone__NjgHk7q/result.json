@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "33-asthma-nos2-beclomethasone",
+  "trial_name": "33-asthma-nos2-beclomethasone__NjgHk7q",
+  "task_checksum": "d95d8920f507a3d808ca03af6e7b9cfd46417c5e345f592111bd61a29974a921",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T00:48:14.851089Z",
+  "finished_at": "2026-12-15T02:49:48.519456Z",
+  "duration_sec": 7293.67,
+  "agent_result": {
+    "n_input_tokens": 19358326,
+    "n_cache_tokens": 19248064,
+    "n_output_tokens": 68377
+  },
+  "exception_info": {
+    "exception_type": "AgentTimeoutError",
+    "exception_message": "Agent execution timed out after 7200.0 seconds"
+  },
+  "verifier_disabled": true
+}

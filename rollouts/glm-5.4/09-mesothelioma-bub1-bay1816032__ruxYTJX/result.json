@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__ruxYTJX",
+  "task_checksum": "36adc8daebc2a6c986fbb08912bbc14e072e1e62909d840e6c7b7d1ee30a47aa",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T20:40:53.984121Z",
+  "finished_at": "2026-12-14T21:13:14.537815Z",
+  "duration_sec": 1940.55,
+  "agent_result": {
+    "n_input_tokens": 10060481,
+    "n_cache_tokens": 9971776,
+    "n_output_tokens": 82411
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

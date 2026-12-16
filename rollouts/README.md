@@ -41,3 +41,9 @@ are reproducible but are not shipped.
   public buckets, not to this project.
 
 Rebuild with `python3 bench/build_rollouts_bundle.py`.
+
+## Contributed runs (`glm-5.4` & `minimax-m4`)
+
+- `rollouts/glm-5.4/<trial>/`: **33 runs** on `dev0.1` (`GLM-5.4`, `reasoning_effort=medium`, Codex CLI). Tasks `10` and `33` hit the 7200s agent timeout (`report.md` absent, trajectories and scripts preserved); Task `26` ran inline without separate `.py` files under `/app/analysis`.
+- `rollouts/minimax-m4/<trial>/`: **33 runs** on `dev0.1` (`MiniMax-M4`, `reasoning_effort=medium`, Codex CLI). All 33 runs produced `report.md`, analysis scripts under `code/`, and full `trajectory.json` logs (Task `08` finished with `ApiRateLimitError` recorded after writing its 25 KB report).
+- Each contributed directory includes `trajectory.json`, `report.md` (when produced), `code/`, and a sanitized Harbor `result.json` (token counts, timing, and exception metadata; internal endpoints and local paths stripped). Offline judge scoring (`reward` / `dims`) has not been run yet (`reward: null` in `INDEX.json`).

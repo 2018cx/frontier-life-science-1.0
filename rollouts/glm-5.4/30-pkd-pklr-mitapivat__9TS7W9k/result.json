@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__9TS7W9k",
+  "task_checksum": "243237d9c781cb1c3f5f1febd2d6a5d62caebc338e86621d9a847e9786a0a6d8",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T00:17:00.305200Z",
+  "finished_at": "2026-12-15T01:04:20.631051Z",
+  "duration_sec": 2840.33,
+  "agent_result": {
+    "n_input_tokens": 3120545,
+    "n_cache_tokens": 3097984,
+    "n_output_tokens": 34759
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

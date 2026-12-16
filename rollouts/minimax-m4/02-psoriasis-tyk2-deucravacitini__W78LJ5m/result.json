@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "02-psoriasis-tyk2-deucravacitinib",
+  "trial_name": "02-psoriasis-tyk2-deucravacitini__W78LJ5m",
+  "task_checksum": "be773a547a45bc981fde06745b1d3fa5c28b92cbdabb00d4f412bbdae2534b25",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T05:13:18.947787Z",
+  "finished_at": "2026-12-15T06:16:04.854120Z",
+  "duration_sec": 3765.91,
+  "agent_result": {
+    "n_input_tokens": 60388019,
+    "n_cache_tokens": 59499624,
+    "n_output_tokens": 123377
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

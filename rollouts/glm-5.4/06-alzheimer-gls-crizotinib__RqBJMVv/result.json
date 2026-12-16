@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "06-alzheimer-gls-crizotinib",
+  "trial_name": "06-alzheimer-gls-crizotinib__RqBJMVv",
+  "task_checksum": "b702e7f9e05bd92a6bf444274754c4ed90259a0b4e2dea281e6bb13cf4075fa9",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T19:56:44.338532Z",
+  "finished_at": "2026-12-14T20:57:12.106267Z",
+  "duration_sec": 3627.77,
+  "agent_result": {
+    "n_input_tokens": 21776093,
+    "n_cache_tokens": 21451520,
+    "n_output_tokens": 91573
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

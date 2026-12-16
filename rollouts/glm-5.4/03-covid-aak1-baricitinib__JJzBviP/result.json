@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "03-covid-aak1-baricitinib",
+  "trial_name": "03-covid-aak1-baricitinib__JJzBviP",
+  "task_checksum": "5d176e84b6e26cbe015cbb973363b2756baf409285b69b905d216401441ceec6",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T18:07:00.099320Z",
+  "finished_at": "2026-12-14T19:55:32.318903Z",
+  "duration_sec": 6512.22,
+  "agent_result": {
+    "n_input_tokens": 18387656,
+    "n_cache_tokens": 18095872,
+    "n_output_tokens": 85945
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

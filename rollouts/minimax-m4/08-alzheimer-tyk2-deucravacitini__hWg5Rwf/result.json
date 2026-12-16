@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "08-alzheimer-tyk2-deucravacitinib",
+  "trial_name": "08-alzheimer-tyk2-deucravacitini__hWg5Rwf",
+  "task_checksum": "bb0ddda0be881c85befb265a802c0b9606fd8eff41bb144d53da710abffc6de7",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T21:33:42.687032Z",
+  "finished_at": "2026-12-15T22:31:39.980026Z",
+  "duration_sec": 3477.29,
+  "agent_result": {
+    "n_input_tokens": 98506175,
+    "n_cache_tokens": 96063009,
+    "n_output_tokens": 134430
+  },
+  "exception_info": {
+    "exception_type": "ApiRateLimitError",
+    "exception_message": "Command failed (exit 1): if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; CODEX_API_KEY= codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --model MiniMax-M4-baidu-oneapi --json --enable unified_exec -c model_reasoning_effort=medium -c model_reasoning_summary=auto -c web_search=disabled -- - 2>&1 </tmp/codex-instruction-8303f4a6f3184df99bf77f0a3635ef1e.txt | tee /logs/agent/codex.txt\nstdout: 2026-12-15T21:41:12.591878Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: \"Rejected(\\\"`/bin/sh -lc \\\\\\\"cd /app/data/raw && rm -rf mathys_repo && git clone --filter=blob:none --no-checkout --depth 1 https://github.com/mathyslab7/ROSMAP_snRNAseq_PFC.git mathys_repo 2>&1 | tail -5 && cd mathys_repo && git ls-tree -r --name-only HEAD | wc -l && git ls-tree -r --name-only HEAD | rg -i 'tdp|metadata|clinical|phenotype|README|pathology' | head -100\\\\\\\"` rejected: rm -f style commands are not permitted. Use a safer approach\\\")\" }\n{\"type\":\"error\",\"message\":\"exceeded retry limit, last status: 429 Too Many Requests\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"exceeded retry limit, last status: 429 Too Many Requests\"}}\nstderr: None"
+  },
+  "verifier_disabled": true
+}

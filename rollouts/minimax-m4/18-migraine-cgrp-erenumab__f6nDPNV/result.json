@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "18-migraine-cgrp-erenumab",
+  "trial_name": "18-migraine-cgrp-erenumab__f6nDPNV",
+  "task_checksum": "05120817df59f712b17645e14ed370f392c9e583d7f48795d0624787865d6e89",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T11:31:37.895546Z",
+  "finished_at": "2026-12-15T12:31:44.757609Z",
+  "duration_sec": 3606.86,
+  "agent_result": {
+    "n_input_tokens": 61682110,
+    "n_cache_tokens": 59985059,
+    "n_output_tokens": 122942
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

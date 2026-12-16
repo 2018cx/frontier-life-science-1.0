@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__UJ4aC6t",
+  "task_checksum": "6986923f1fe33e9f746d12d4471e952a8a9c3bac93cf4e45cc3ef39e45eda57c",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T23:23:21.166513Z",
+  "finished_at": "2026-12-16T00:58:14.589560Z",
+  "duration_sec": 5693.42,
+  "agent_result": {
+    "n_input_tokens": 101772899,
+    "n_cache_tokens": 100281613,
+    "n_output_tokens": 151156
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

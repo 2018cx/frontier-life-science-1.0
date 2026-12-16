@@ -1,0 +1,16 @@
+import pandas as pd, numpy as np, json, os
+base='/app/analysis/geo'
+m=pd.read_csv(base+'/model_23q2.csv',low_memory=False)
+cr=pd.read_csv(base+'/crispr_gene_effect_23q2.csv',usecols=['ModelID','ERBB2 (2064)']).rename(columns={'ERBB2 (2064)':'crispr_gene_effect'})
+dep=pd.read_csv(base+'/crispr_gene_dependency_23q2.csv',usecols=['ModelID','ERBB2 (2064)']).rename(columns={'ERBB2 (2064)':'crispr_dependency'})
+cn=pd.read_csv(base+'/omics_cn_gene_23q2.csv',usecols=['Unnamed: 0','ERBB2 (2064)']).rename(columns={'Unnamed: 0':'ModelID','ERBB2 (2064)':'cn_log2'})
+ex=pd.read_csv(base+'/omics_expr_tpm_23q2.csv',usecols=['Unnamed: 0','ERBB2 (2064)']).rename(columns={'Unnamed: 0':'ModelID','ERBB2 (2064)':'expr_log2_tpm'})
+d=m.merge(cr,on='ModelID',how='left').merge(dep,on='ModelID',how='left').merge(cn,on='ModelID',how='left').merge(ex,on='ModelID',how='left')
+d['is_breast']=d['OncotreeLineage'].eq('Breast')
+b=d[d.is_breast].copy()
+print('breast models',len(b),'with CRISPR',b.crispr_gene_effect.notna().sum(),'CN',b.cn_log2.notna().sum(),'expr',b.expr_log2_tpm.notna().sum())
+print(b[['ModelID','CellLineName','LegacyMolecularSubtype','OncotreeSubtype','cn_log2','expr_log2_tpm','crispr_gene_effect','crispr_dependency']].sort_values('cn_log2',ascending=False).to_string(index=False))
+print('\nall breast CN quantiles',b.cn_log2.quantile([0,.1,.25,.5,.75,.9,.95,.99,1]).to_dict())
+print('expr quantiles',b.expr_log2_tpm.quantile([0,.1,.25,.5,.75,.9,.95,.99,1]).to_dict())
+print('effect quantiles',b.crispr_gene_effect.quantile([0,.1,.25,.5,.75,.9,.95,.99,1]).to_dict())
+b.to_csv('/app/analysis/depmap_breast_erbb2.tsv',sep='\t',index=False)

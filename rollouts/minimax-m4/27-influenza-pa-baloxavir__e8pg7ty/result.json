@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__e8pg7ty",
+  "task_checksum": "99b5d6b8fc44f1cf3dcfbfea9a6712850f60c8e326c7c70da1bc988d98416ed5",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T01:21:44.908253Z",
+  "finished_at": "2026-12-16T02:15:02.592779Z",
+  "duration_sec": 3197.68,
+  "agent_result": {
+    "n_input_tokens": 49180252,
+    "n_cache_tokens": 48725248,
+    "n_output_tokens": 116415
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
