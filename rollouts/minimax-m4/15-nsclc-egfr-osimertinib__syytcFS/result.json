@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "15-nsclc-egfr-osimertinib",
+  "trial_name": "15-nsclc-egfr-osimertinib__syytcFS",
+  "task_checksum": "20ab6159564279fa5cccd0f88c54558237ef68ca235fbd723844737d36032833",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T10:55:50.412969Z",
+  "finished_at": "2026-12-15T11:31:31.194019Z",
+  "duration_sec": 2140.78,
+  "agent_result": {
+    "n_input_tokens": 14477840,
+    "n_cache_tokens": 14016154,
+    "n_output_tokens": 128794
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

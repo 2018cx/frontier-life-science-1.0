@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "01-ipf-tnik-rentosertib",
+  "trial_name": "01-ipf-tnik-rentosertib__7AzyzBo",
+  "task_checksum": "f5c19c6fefba358c5d915bba39dbdd93e5276516a38233c1e60d9f23e132a2f7",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T18:06:59.962443Z",
+  "finished_at": "2026-12-14T19:36:50.791335Z",
+  "duration_sec": 5390.83,
+  "agent_result": {
+    "n_input_tokens": 19822712,
+    "n_cache_tokens": 19731136,
+    "n_output_tokens": 107719
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

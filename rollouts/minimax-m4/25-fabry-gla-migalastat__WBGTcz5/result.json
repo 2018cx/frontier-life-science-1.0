@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "25-fabry-gla-migalastat",
+  "trial_name": "25-fabry-gla-migalastat__WBGTcz5",
+  "task_checksum": "e30e75555aeda2ecb240ef11a2fdbf5fdbac5630d9dbfd784a694b961aefe71b",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T16:38:18.198620Z",
+  "finished_at": "2026-12-15T17:39:10.971020Z",
+  "duration_sec": 3652.77,
+  "agent_result": {
+    "n_input_tokens": 42010808,
+    "n_cache_tokens": 41407272,
+    "n_output_tokens": 119414
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

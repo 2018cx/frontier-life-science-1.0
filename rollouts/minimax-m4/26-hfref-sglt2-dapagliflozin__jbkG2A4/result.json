@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "26-hfref-sglt2-dapagliflozin",
+  "trial_name": "26-hfref-sglt2-dapagliflozin__jbkG2A4",
+  "task_checksum": "416752cfc35030b3a7922ba95bacd19e04802b043d6461921834ddac2618d961",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T16:38:18.215933Z",
+  "finished_at": "2026-12-15T18:32:16.153433Z",
+  "duration_sec": 6837.94,
+  "agent_result": {
+    "n_input_tokens": 45226589,
+    "n_cache_tokens": 44545552,
+    "n_output_tokens": 212479
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

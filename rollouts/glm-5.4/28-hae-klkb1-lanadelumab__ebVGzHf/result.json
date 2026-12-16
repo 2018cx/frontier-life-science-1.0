@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__ebVGzHf",
+  "task_checksum": "eff6095064dddb3ad8ce4002056a8983751c09ff6e57c6873513fad481c452db",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T23:57:11.615624Z",
+  "finished_at": "2026-12-15T00:48:14.825482Z",
+  "duration_sec": 3063.21,
+  "agent_result": {
+    "n_input_tokens": 2805401,
+    "n_cache_tokens": 2767104,
+    "n_output_tokens": 21249
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

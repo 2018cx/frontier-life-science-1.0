@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__ECioBK2",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T22:49:15.050379Z",
+  "finished_at": "2026-12-16T00:48:45.436856Z",
+  "duration_sec": 7170.39,
+  "agent_result": {
+    "n_input_tokens": 43966453,
+    "n_cache_tokens": 42826858,
+    "n_output_tokens": 249011
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

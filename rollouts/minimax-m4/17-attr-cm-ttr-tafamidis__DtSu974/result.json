@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "17-attr-cm-ttr-tafamidis",
+  "trial_name": "17-attr-cm-ttr-tafamidis__DtSu974",
+  "task_checksum": "5bf800ef492752f3f4bbdb7cc76a9f0bfb0285663c31d422ab654125af74932c",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T10:55:50.553051Z",
+  "finished_at": "2026-12-15T12:20:41.080194Z",
+  "duration_sec": 5090.53,
+  "agent_result": {
+    "n_input_tokens": 112442567,
+    "n_cache_tokens": 109928942,
+    "n_output_tokens": 131282
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

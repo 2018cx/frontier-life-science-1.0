@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "20-gerd-atp4a-omeprazole",
+  "trial_name": "20-gerd-atp4a-omeprazole__gn47bQP",
+  "task_checksum": "c06ac83012af2914f55fa3b80f5cf6443977be1acb207791024c4364dabea339",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T12:20:41.765244Z",
+  "finished_at": "2026-12-15T13:16:32.050737Z",
+  "duration_sec": 3350.29,
+  "agent_result": {
+    "n_input_tokens": 22978591,
+    "n_cache_tokens": 22649228,
+    "n_output_tokens": 176392
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

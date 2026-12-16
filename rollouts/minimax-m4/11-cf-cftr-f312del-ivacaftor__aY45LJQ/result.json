@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "11-cf-cftr-f312del-ivacaftor",
+  "trial_name": "11-cf-cftr-f312del-ivacaftor__aY45LJQ",
+  "task_checksum": "b283a6aa99b11f05f1aa4efd139f6fdd5a4120482efa80ebabe3d3ed4b34708b",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T08:47:51.927294Z",
+  "finished_at": "2026-12-15T09:04:11.480183Z",
+  "duration_sec": 979.55,
+  "agent_result": {
+    "n_input_tokens": 6886149,
+    "n_cache_tokens": 6782184,
+    "n_output_tokens": 57706
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

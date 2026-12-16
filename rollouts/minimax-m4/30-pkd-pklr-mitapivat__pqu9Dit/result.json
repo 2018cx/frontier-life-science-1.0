@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__pqu9Dit",
+  "task_checksum": "243237d9c781cb1c3f5f1febd2d6a5d62caebc338e86621d9a847e9786a0a6d8",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T18:36:36.836964Z",
+  "finished_at": "2026-12-15T19:16:10.669417Z",
+  "duration_sec": 2373.83,
+  "agent_result": {
+    "n_input_tokens": 54845687,
+    "n_cache_tokens": 53403372,
+    "n_output_tokens": 112820
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

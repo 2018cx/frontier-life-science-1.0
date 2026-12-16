@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial_name": "19-allergic-rhinitis-hrh1-chlorp__KHg7C97",
+  "task_checksum": "5268cfab2deba32d26c9d87d8554328066bc124096db8678c8776456e7edeb47",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T12:08:22.515161Z",
+  "finished_at": "2026-12-15T13:25:23.161722Z",
+  "duration_sec": 4620.65,
+  "agent_result": {
+    "n_input_tokens": 47354164,
+    "n_cache_tokens": 46282360,
+    "n_output_tokens": 108680
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__5YWDPxW",
+  "task_checksum": "6986923f1fe33e9f746d12d4471e952a8a9c3bac93cf4e45cc3ef39e45eda57c",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T21:12:50.863849Z",
+  "finished_at": "2026-12-14T22:04:43.835144Z",
+  "duration_sec": 3112.97,
+  "agent_result": {
+    "n_input_tokens": 17231477,
+    "n_cache_tokens": 17111040,
+    "n_output_tokens": 79456
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

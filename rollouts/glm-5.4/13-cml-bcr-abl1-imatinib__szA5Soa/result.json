@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__szA5Soa",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T20:59:33.274132Z",
+  "finished_at": "2026-12-14T22:23:16.365208Z",
+  "duration_sec": 5023.09,
+  "agent_result": {
+    "n_input_tokens": 20166861,
+    "n_cache_tokens": 20069184,
+    "n_output_tokens": 90509
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "12-ccrcc-hif2a-belzutifan",
+  "trial_name": "12-ccrcc-hif2a-belzutifan__FC324SH",
+  "task_checksum": "b2d2b6780c5767c1b2a79f0128dc10ca0af053e7373c779a885f0e2a94beb606",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T20:57:12.204477Z",
+  "finished_at": "2026-12-14T21:12:50.828932Z",
+  "duration_sec": 938.62,
+  "agent_result": {
+    "n_input_tokens": 6404101,
+    "n_cache_tokens": 6068224,
+    "n_output_tokens": 56413
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

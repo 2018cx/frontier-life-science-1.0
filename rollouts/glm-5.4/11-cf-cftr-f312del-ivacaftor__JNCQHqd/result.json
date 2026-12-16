@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "11-cf-cftr-f312del-ivacaftor",
+  "trial_name": "11-cf-cftr-f312del-ivacaftor__JNCQHqd",
+  "task_checksum": "71cecd6dca22f7748a2926893cae3e18cd10ed527c9c35194a016f8971bb1f75",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T20:45:55.122095Z",
+  "finished_at": "2026-12-14T20:59:33.239475Z",
+  "duration_sec": 818.12,
+  "agent_result": {
+    "n_input_tokens": 2476757,
+    "n_cache_tokens": 2402112,
+    "n_output_tokens": 42706
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

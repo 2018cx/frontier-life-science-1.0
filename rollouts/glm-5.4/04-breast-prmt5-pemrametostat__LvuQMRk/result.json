@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "04-breast-prmt5-pemrametostat",
+  "trial_name": "04-breast-prmt5-pemrametostat__LvuQMRk",
+  "task_checksum": "d3bd58bea22be1becf2b3bec44641aacfc37a51f1f73e218a10fa2cdb9913861",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T19:56:44.182939Z",
+  "finished_at": "2026-12-14T20:42:30.152178Z",
+  "duration_sec": 2745.97,
+  "agent_result": {
+    "n_input_tokens": 15167885,
+    "n_cache_tokens": 15016832,
+    "n_output_tokens": 96858
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

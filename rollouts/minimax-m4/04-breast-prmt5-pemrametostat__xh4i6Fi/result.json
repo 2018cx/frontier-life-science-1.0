@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "04-breast-prmt5-pemrametostat",
+  "trial_name": "04-breast-prmt5-pemrametostat__xh4i6Fi",
+  "task_checksum": "d3bd58bea22be1becf2b3bec44641aacfc37a51f1f73e218a10fa2cdb9913861",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T06:18:32.121980Z",
+  "finished_at": "2026-12-15T07:28:55.922927Z",
+  "duration_sec": 4223.8,
+  "agent_result": {
+    "n_input_tokens": 51539907,
+    "n_cache_tokens": 50300452,
+    "n_output_tokens": 122722
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

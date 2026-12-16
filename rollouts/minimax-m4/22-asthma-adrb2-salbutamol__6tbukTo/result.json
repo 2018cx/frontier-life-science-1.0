@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "minimax-m4",
+  "task_name": "22-asthma-adrb2-salbutamol",
+  "trial_name": "22-asthma-adrb2-salbutamol__6tbukTo",
+  "task_checksum": "714771d905c9d45df0f3cbf16be062e213f51d23e42fe16af0e63a96d8ba5523",
+  "agent": {
+    "name": "codex",
+    "model_name": "minimax-m4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-15T13:16:32.760492Z",
+  "finished_at": "2026-12-15T14:07:52.908463Z",
+  "duration_sec": 3080.15,
+  "agent_result": {
+    "n_input_tokens": 47242380,
+    "n_cache_tokens": 46795888,
+    "n_output_tokens": 106469
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

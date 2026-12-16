@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "glm-5.4",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__bcnCUVk",
+  "task_checksum": "99b5d6b8fc44f1cf3dcfbfea9a6712850f60c8e326c7c70da1bc988d98416ed5",
+  "agent": {
+    "name": "codex",
+    "model_name": "glm-5.4",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-14T23:56:01.920235Z",
+  "finished_at": "2026-12-15T00:17:00.281829Z",
+  "duration_sec": 1258.36,
+  "agent_result": {
+    "n_input_tokens": 1053821,
+    "n_cache_tokens": 1038400,
+    "n_output_tokens": 22210
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
