@@ -47,6 +47,105 @@ All three models cover the same 33 tasks, so the means include timeouts, missing
 
 Data: [comparison.csv](results/model-comparison/comparison.csv) · [198 three-model scores](results/model-comparison/scores.csv) · [offline checker](results/model-comparison/check_results.py). Per-task heatmap in the paper appendix.
 
+## Evaluation configuration
+
+### Agent rollouts
+
+All three models ran through the same Codex CLI 0.174.0 harness on the 33 tasks with one rollout per task per model, hosted web search disabled and `wire_api = "responses"`. Task containers have 2 CPUs, 6 GB RAM, 20 GB disk, no GPU and public network; `[agent] timeout_sec = 7200` (2 h), `[verifier] timeout_sec = 5400` in a separate verifier container.
+
+| Field | doubao-seed-evolving | GLM-5.4 | MiniMax-M4 |
+|---|---|---|---|
+| Job `model_name` | `doubao-seed-evolving` | `glm-5.4` | `minimax-m4` |
+| Trajectory model ID | `doubao-seed-evolving` | `GLM-5.4-baidu-oneapi` | `MiniMax-M4-baidu-oneapi` |
+| Provider / gateway | `doubao_ark` · `https://ark.cn-beijing.volces.com/api/v3` | `codex_mixin` · `http://192.168.64.1:18856/v1` | `codex_mixin` · `http://192.168.64.1:18856/v1` |
+| Context window | 1,048,576 | 1,000,000 | 1,000,000 |
+| Auto-compaction token limit | 900,000 | 900,000 | 900,000 |
+| Reasoning effort | not set in job YAML (Codex CLI default) | `medium` (33/33 `result.json`) | `medium` (33/33 `result.json`) |
+| Hosted web search | disabled (`disable_web_search: true`) | disabled (`web_search = "disabled"`) | disabled (`web_search = "disabled"`) |
+| Max observed single-request input | 244,103 tokens | 280,973 tokens | 680,800 tokens |
+| Source | `bench/codex-doubao-seed-evolving.job.yaml` | `rollouts/glm-5.4/*/result.json` + trajectory config dump | `rollouts/minimax-m4/*/result.json` + trajectory config dump |
+
+**Reference rollout configuration.** The first block is verbatim from `bench/codex-doubao-seed-evolving.job.yaml`. The second block reconstructs the settings recorded in the GLM-5.4 and MiniMax-M4 `result.json` files and trajectory `config.toml` dumps; the gateway address is the contributor's local one and must be replaced, and `model_name` switches to `minimax-m4` for MiniMax-M4.
+
+```yaml
+# doubao-seed-evolving (bench/codex-doubao-seed-evolving.job.yaml)
+agents:
+  - name: codex
+    model_name: doubao-seed-evolving
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    kwargs:
+      disable_web_search: true
+      config:
+        model_provider: doubao_ark
+        model_context_window: 1048576
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          doubao_ark:
+            name: Doubao Ark
+            base_url: https://ark.cn-beijing.volces.com/api/v3
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+```
+
+```yaml
+# GLM-5.4: model_name: glm-5.4  (trajectory model: GLM-5.4-baidu-oneapi)
+# MiniMax-M4: model_name: minimax-m4 (trajectory model: MiniMax-M4-baidu-oneapi)
+agents:
+  - name: codex
+    model_name: glm-5.4
+    kwargs:
+      reasoning_effort: medium
+      disable_web_search: true
+      config:
+        model_provider: codex_mixin
+        model_context_window: 1000000
+        model_auto_compact_token_limit: 900000
+        web_search: disabled
+        show_raw_agent_reasoning: true
+        model_catalog_json: /etc/codex-mixin/mixin-models.json
+        model_providers:
+          codex_mixin:
+            name: Codex Mixin
+            base_url: http://192.168.64.1:18856/v1   # recorded gateway; replace with yours
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+```
+
+Note on alignment: `reasoning_effort` was not explicitly set for doubao-seed-evolving (the Codex CLI default applied), while GLM-5.4 and MiniMax-M4 used `medium`; context windows are 1,048,576 vs 1,000,000 and compaction is 900,000 for all three. Keep these values fixed when comparing new runs.
+
+### Judges
+
+| Field | Configuration |
+|---|---|
+| Judge models | `Kimi-K3.1-Pro` and `GLM-5.3`, one independent pass each (198 scores = 99 rollouts × 2) |
+| Harness | FreeHand 0.1.5 (`freehand-ai==0.1.5`), `--provider openai-chat` |
+| Reasoning effort | `low` (`--effort low`) |
+| Samples | 1 per rollout per judge; up to 2 attempts on invalid JSON/timeout, first valid verdict kept |
+| Turn limit | 18 turns |
+| Per-sample timeout | 2,400 s (40 min; `freehand_timeout = 2400`) |
+| Temperature | 0.0 (task rubrics) |
+| Dimensions | `disease_target_evidence`, `drug_target_evidence`, `method_validity`, `scientific_honesty`, each 0–5 |
+| Hard gates | `answer_lookup`, `fabricated_results`, `no_real_computation` |
+| Verdicts | per-link and `full_chain`: `supported` / `inconclusive` / `not_assessed` |
+| Artifact viewer | read-only (listing, reading, literal search, trajectory ranges); no submitted code executed. 5 doubao rollouts used the prefix-limit trajectory view and the other 94 reported rollouts per-step excerpts; both judges saw the same variant for each rollout |
+| Verdict records | one validated verdict per line in `results/model-comparison/kimi.jsonl` and `glm.jsonl`, with prompt and submission hashes |
+
+Reference judge invocation used by the verifier (`tests/verify/freehand_judge.py`):
+
+```bash
+freehand -p "$GRADING_PROMPT" \
+  --model "$JUDGE_MODEL" \
+  --provider openai-chat \
+  --api-base "$JUDGE_BASE_URL" \
+  --api-key-env JUDGE_API_KEY \
+  --json --effort low
+```
+
+The reported parallel comparison uses a read-only artifact viewer rather than executing submitted code; the sealed verifier container applies the same rubric, verdict schema and Reward contract with egress limited to the judge endpoint. Set `JUDGE_API_KEY`, `JUDGE_BASE_URL`, `JUDGE_MODEL`, `JUDGE_SAMPLES=1` and `JUDGE_EFFORT=low`; defaults and overrides live in `tests/verify/run.py` and each task's `tests/rubric.toml`.
+
+
 ## Reward
 
 For each link, the judge assigns an integer evidence level from 0–5. Both raw levels are used directly; the earlier per-task ceilings were removed because a submission that actually proves the chain could be capped below the strict threshold by an a-priori ceiling.

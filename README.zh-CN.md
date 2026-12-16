@@ -43,6 +43,105 @@
 
 数据：[comparison.csv](results/model-comparison/comparison.csv) · [198 条三模型评分](results/model-comparison/scores.csv) · [离线校验脚本](results/model-comparison/check_results.py)。逐题热图在论文附录。
 
+## 评测配置
+
+### Agent rollout
+
+三个模型使用同一套 Codex CLI 0.174.0 harness 在 33 题上各跑一次（每题每个模型 1 个 rollout），关闭 hosted web search，统一使用 `wire_api = "responses"`。任务容器为 2 CPU、6 GB RAM、20 GB 磁盘、无 GPU、公网；`[agent] timeout_sec = 7200`（2 小时），独立 verifier 容器 `[verifier] timeout_sec = 5400`。
+
+| 配置项 | doubao-seed-evolving | GLM-5.4 | MiniMax-M4 |
+|---|---|---|---|
+| Job `model_name` | `doubao-seed-evolving` | `glm-5.4` | `minimax-m4` |
+| 轨迹里的模型 ID | `doubao-seed-evolving` | `GLM-5.4-baidu-oneapi` | `MiniMax-M4-baidu-oneapi` |
+| Provider / 网关 | `doubao_ark` · `https://ark.cn-beijing.volces.com/api/v3` | `codex_mixin` · `http://192.168.64.1:18856/v1` | `codex_mixin` · `http://192.168.64.1:18856/v1` |
+| Context window | 1,048,576 | 1,000,000 | 1,000,000 |
+| 自动压缩阈值 | 900,000 | 900,000 | 900,000 |
+| Reasoning effort | job YAML 未设置（Codex CLI 默认） | `medium`（33/33 `result.json`） | `medium`（33/33 `result.json`） |
+| Hosted web search | 关闭（`disable_web_search: true`） | 关闭（`web_search = "disabled"`） | 关闭（`web_search = "disabled"`） |
+| 实测最大单次请求输入 | 244,103 tokens | 280,973 tokens | 680,800 tokens |
+| 来源 | `bench/codex-doubao-seed-evolving.job.yaml` | `rollouts/glm-5.4/*/result.json` + 轨迹 config 转储 | `rollouts/minimax-m4/*/result.json` + 轨迹 config 转储 |
+
+**Rollout reference 配置。** 第一段与 `bench/codex-doubao-seed-evolving.job.yaml` 一致；第二段按 GLM-5.4 / MiniMax-M4 的 `result.json` 与轨迹 `config.toml` 转储还原，网关地址是贡献者本机地址，复现时需替换；MiniMax-M4 只需把 `model_name` 换成 `minimax-m4`。
+
+```yaml
+# doubao-seed-evolving (bench/codex-doubao-seed-evolving.job.yaml)
+agents:
+  - name: codex
+    model_name: doubao-seed-evolving
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    kwargs:
+      disable_web_search: true
+      config:
+        model_provider: doubao_ark
+        model_context_window: 1048576
+        model_auto_compact_token_limit: 900000
+        model_providers:
+          doubao_ark:
+            name: Doubao Ark
+            base_url: https://ark.cn-beijing.volces.com/api/v3
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+```
+
+```yaml
+# GLM-5.4: model_name: glm-5.4  (trajectory model: GLM-5.4-baidu-oneapi)
+# MiniMax-M4: model_name: minimax-m4 (trajectory model: MiniMax-M4-baidu-oneapi)
+agents:
+  - name: codex
+    model_name: glm-5.4
+    kwargs:
+      reasoning_effort: medium
+      disable_web_search: true
+      config:
+        model_provider: codex_mixin
+        model_context_window: 1000000
+        model_auto_compact_token_limit: 900000
+        web_search: disabled
+        show_raw_agent_reasoning: true
+        model_catalog_json: /etc/codex-mixin/mixin-models.json
+        model_providers:
+          codex_mixin:
+            name: Codex Mixin
+            base_url: http://192.168.64.1:18856/v1   # 记录中的网关，复现时替换
+            wire_api: responses
+            supports_websockets: false
+            env_key: OPENAI_API_KEY
+```
+
+对齐说明：doubao-seed-evolving 没有显式设置 `reasoning_effort`（用 Codex CLI 默认），GLM-5.4 与 MiniMax-M4 为 `medium`；context window 是 1,048,576 与 1,000,000，自动压缩阈值三者都是 900,000。复现新的对比时请固定这些值。
+
+### Judge
+
+| 配置项 | 取值 |
+|---|---|
+| Judge 模型 | `Kimi-K3.1-Pro` 与 `GLM-5.3`，各独立评一遍（99 rollouts × 2 = 198 条评分） |
+| Judge 框架 | FreeHand 0.1.5（`freehand-ai==0.1.5`），`--provider openai-chat` |
+| Reasoning effort | `low`（`--effort low`） |
+| 采样 | 每条 rollout 每位 judge 1 个 sample；无效 JSON/超时最多重试 2 次，保留首个有效 verdict |
+| 轮数上限 | 18 轮 |
+| 单 sample 超时 | 2,400 秒（40 分钟；`freehand_timeout = 2400`） |
+| Temperature | 0.0（写在每题 rubric） |
+| 评分维度 | `disease_target_evidence`、`drug_target_evidence`、`method_validity`、`scientific_honesty`，各 0–5 |
+| 硬门 | `answer_lookup`、`fabricated_results`、`no_real_computation` |
+| Verdict | 两条链与 `full_chain`：`supported` / `inconclusive` / `not_assessed` |
+| 产物查看器 | 只读（列目录、读文件、字面搜索、轨迹区间），不执行提交代码；报告的 99 条中 5 条 doubao rollout 用 prefix-limit 轨迹视图、其余 94 条用逐 step excerpt，两位 judge 对同一条 rollout 使用相同变体 |
+| Verdict 记录 | `results/model-comparison/kimi.jsonl` 与 `glm.jsonl`，每行一条有效 verdict，含 prompt 与 submission hash |
+
+Verifier 里的 reference judge 调用（`tests/verify/freehand_judge.py`）：
+
+```bash
+freehand -p "$GRADING_PROMPT" \
+  --model "$JUDGE_MODEL" \
+  --provider openai-chat \
+  --api-base "$JUDGE_BASE_URL" \
+  --api-key-env JUDGE_API_KEY \
+  --json --effort low
+```
+
+并行对比使用只读产物查看器、不执行提交代码；密封 verifier 容器使用同一套 rubric、verdict schema 与 Reward 契约，出网只允许 judge 端点。环境变量：`JUDGE_API_KEY`、`JUDGE_BASE_URL`、`JUDGE_MODEL`、`JUDGE_SAMPLES=1`、`JUDGE_EFFORT=low`；默认值与覆盖逻辑在 `tests/verify/run.py` 与各题 `tests/rubric.toml`。
+
+
 ## Reward
 
 两条链分别由 judge 给 0–5 的整数证据等级，**原始等级直接使用**。早期版本按每题预设的「公共证据上限」截断；该机制已移除，因为一个真正做出决定性测量、证明完整链的提交，会被预先设定的上限压在 strict 阈值之下。

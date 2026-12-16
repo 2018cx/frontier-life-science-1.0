@@ -261,20 +261,36 @@ restricted to the judge endpoint, and pins \code{freehand-ai==0.1.5}.
 
 \textbf{Agents.} We evaluate three Codex-CLI agent models on all 33 tasks:
 doubao-seed-evolving (the model identifier passed to the API; 33 rollouts), GLM-5.4 (33)
-and MiniMax-M4 (33), 99 rollouts in total. GLM-5.4 and MiniMax-M4 ran at medium reasoning effort; GLM-5.4 timed out without
-a report on tasks 10 and 33, and MiniMax-M4 recorded a rate-limit error after writing
-its report on task 08. The doubao-seed-evolving rollout on task 20 has a reconstructed
-trajectory without separate analysis files. All 99 rollouts are released under
-\code{rollouts/} with an index.
+and MiniMax-M4 (33), 99 rollouts in total. GLM-5.4 timed out without a report on tasks 10
+and 33, and MiniMax-M4 recorded a rate-limit error after writing its report on task 08.
+The doubao-seed-evolving rollout on task 20 has a reconstructed trajectory without
+separate analysis files. All 99 rollouts are released under \code{rollouts/} with an
+index.
+
+\textbf{Rollout configuration.} All three models ran through Codex CLI 0.174.0 with
+hosted web search disabled and one rollout per task; task containers had 2 CPUs, 6 GB
+RAM, 20 GB disk and a 7,200 s agent timeout. doubao-seed-evolving used the Ark Responses
+API with a 1,048,576-token context window and auto-compaction at 900,000 tokens; its job
+file did not set a reasoning effort, so the Codex CLI default applied. GLM-5.4 and
+MiniMax-M4 (trajectory model IDs \code{GLM-5.4-baidu-oneapi} and
+\code{MiniMax-M4-baidu-oneapi}) used a 1,000,000-token window, auto-compaction at
+900,000 tokens and \code{medium} reasoning effort. The configuration asymmetry is
+therefore explicit: a 4.6\% larger context window for doubao-seed-evolving and an unset
+versus medium reasoning-effort field. Exact job files, recorded result metadata and
+trajectory configuration dumps are released in the repository, and the README lists the
+settings and reference YAML.
 
 \textbf{Judges.} Every rollout is scored once by two independent judges, Kimi-K3.1-Pro
-and GLM-5.3, with FreeHand 0.1.5, low reasoning effort and an 18-turn limit under the
-repository's task rubrics, verdict validation and Reward. The judge adapter replaced
-shell execution with a read-only artifact viewer (listing, reading, literal search and
-trajectory ranges); no submitted code was executed. Submitted files were masked
-identically for both judges and previous judge outputs were excluded. A small number of
-runs were retried (task 02 after a turn limit, task 29 after an invalid score for Kimi;
-task 28 after malformed JSON for GLM); we keep the first valid verdict.
+and GLM-5.3, with FreeHand 0.1.5, low reasoning effort, one sample, temperature 0, a
+2,400 s per-sample timeout and an 18-turn limit under the repository's task rubrics,
+verdict validation and Reward. The judge adapter replaced shell execution with a
+read-only artifact viewer (listing, reading, literal search and trajectory ranges); no
+submitted code was executed. Five doubao-seed-evolving rollouts used the prefix-limit
+trajectory view and the other 94 reported rollouts used per-step excerpts; both judges
+saw the same viewer variant for a given rollout. Submitted files were masked identically
+for both judges and previous judge outputs were excluded. Invalid or timed-out samples
+were retried (for example task 02 after a turn limit, task 29 after an invalid score for
+Kimi and task 28 after malformed JSON for GLM); we keep the first valid verdict.
 
 \textbf{Denominators.} Both judges covered all 99 rollouts, giving 198 scores. Every
 model has one rollout on each of the 33 tasks, so the reported means use the same 33
