@@ -1,0 +1,7 @@
+judge,scope,n,reward,js_reward,strict,js_positive,js_strict,js_open,report_read,trajectory_read,script_read,gated
+Kimi-K3.1-Pro,all,33,0.19267,0.23206,0,0,0,12,33,33,33,7
+Kimi-K3.1-Pro,without_27,32,0.19525,0.23431,0,0,0,12,32,32,32,7
+Kimi-K3.1-Pro,original_scope,30,0.20827,0.24993,0,0,0,12,30,30,30,5
+GLM-5.3,all,33,0.30558,0.348,0,0,0,15,32,33,26,5
+GLM-5.3,without_27,32,0.31512,0.35887,0,0,0,15,31,32,26,4
+GLM-5.3,original_scope,30,0.31907,0.3624,0,0,0,15,29,30,24,4
