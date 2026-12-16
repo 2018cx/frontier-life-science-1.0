@@ -19,6 +19,8 @@
 
 ## 结果
 
+### 原始 24 题：密封 verifier + 同一 judge
+
 两个 Codex agent，同一套 harness、同一个 judge：step-5（23 题）与 doubao-seed-evolving（24 题）。两次评测都用 FreeHand + 同一 judge 模型、去 ceiling 的 **Reward v7**、每题一次采样。
 
 | 结局 | step-5（23 题） | doubao（24 题） |
@@ -39,6 +41,25 @@ step-5 没有任何一题闭合。doubao 的两例闭合是 **13**（CML / BCR-A
 ![同一 judge，两个 agent](docs/assets/model-comparison-v8-paper.png)
 
 协议说明。step-5 完成 24 题中的 23 题，07 因 API rate limit 打断而不在该列。01 超过默认 2 小时预算，用 4 小时上限重跑，实际用时 3h29m，说明默认 2 小时对部分题偏紧。doubao 的 20 号在 artifact 采集阶段丢了分析树（只剩报告，`/app/analysis` 与 `trajectory.json` 缺失），0.098 是采集故障、不是模型科学结论，配对均值已剔除。论文第 6 节写明哪些改动会改变这些数字：更多 judge、重复采样、以及在 strict 边界附近做人工裁决。
+
+### 扩展任务与四模型独立复评
+
+题库现有 **33 题**。新增的 25–33 共 9 题已按同一套密封 FreeHand / doubao-seed-evolving 协议完成 Doubao 跑分与判分：平均 reward **0.852**，**9/9 为双链 partial**，没有 strict 闭合，也没有硬门或过度声称扣分。这 9 题使用独立分母，不并入原始 24 题均值。
+
+另外，社区贡献了 **GLM-5.4** 与 **MiniMax-M4** 各 33 个 rollout（Codex CLI，medium reasoning effort）。加上 23 个 step-5 和 33 个 Doubao run，共 **122 个 rollout**。每个 rollout 又由 **Kimi-K3.1-Pro** 与 **GLM-5.3** 两位独立 judge 各评一次；它们使用 FreeHand 0.1.5 和只读产物查看器，**不执行提交代码**。这是独立复评，**不是**密封 verifier 容器协议，也不是原始 Doubao judge 主榜。
+
+| Agent | Kimi · 23 共同题 | GLM · 23 共同题 | Kimi · 全量 | GLM · 全量 |
+|---|---:|---:|---:|---:|
+| Step-5 | 0.764 | 0.824 | 0.764（n=23） | 0.824（n=23） |
+| Doubao | 0.799 | **0.877** | 0.765（n=33） | 0.869（n=33） |
+| GLM-5.4 | 0.659 | 0.729 | 0.529（n=33） | 0.589（n=33） |
+| MiniMax-M4 | **0.845** | 0.868 | 0.815（n=33） | **0.870**（n=33） |
+
+共同题口径只使用八项模型/judge 分数齐全的 23 题（01–24 除 07）；全量均值包含超时、缺报告和采集故障。两位 judge 在 **122 个 full-chain verdict 中一致 104 个（85.2%）**，但硬门或证据档变化时，精确 reward 可能大幅不同。以上均为单次采样，Doubao 与 MiniMax-M4 的小幅差距不能视为稳定排名。
+
+![四模型共同题均值](results/model-comparison-2026-12-16/figures/01-shared-task-means.png)
+
+数据：[四模型对照](results/rejudge-kimi-glm-v7/comparison.csv) · [244 条详细评分](results/rejudge-kimi-glm-v7/scores.csv) · [可视化报告](results/model-comparison-2026-12-16/index.html)。GLM-5.4/MiniMax-M4 的 66 个 rollout 尚未跑官方密封协议；`rollouts/INDEX.json` 中它们的 reward 为 null，仅指尚无该官方分数。
 
 ## Reward v7（去 ceiling）
 
@@ -145,7 +166,7 @@ docker run --rm \
 | 32 | 阿尔茨海默病 | MAPT | sildenafil |
 | 33 | 哮喘 | NOS2 | beclomethasone |
 
-25–33 题是在上述 24 题已发布跑分之后新增的：它们采用同一套去 ceiling 的 Reward v7 契约，但尚未计入已发布的结果表与图表。
+25–33 题是原始 24 题跑分之后新增的扩展集，同样采用去 ceiling 的 Reward v7 契约。它们已有独立的 Doubao 分数与 rollout，并在上文单独报告；不进入原始 24 题结局表和配对统计。
 
 ## 运行
 
@@ -163,8 +184,11 @@ cp .env.example .env
 
 ## 结果文件
 
-- `results/frontier-doubao-judge-v8.json` 与 `.csv`：两次评测的聚合结果（47 份判分），由 `bench/aggregate_doubao_judge.py` 生成。
-- `results/rejudge-doubao-v8/`：逐题 `verifier/score_breakdown.json`。
+- `results/frontier-doubao-judge-v8.json` 与 `.csv`：原始 24 题两次评测的聚合结果（47 份判分），由 `bench/aggregate_doubao_judge.py` 生成。
+- `results/frontier-doubao-judge-v8-25-33.json` 与 `.csv`：9 题 Doubao 扩展集结果（独立分母），由 `bench/aggregate_extension_v8.py` 生成。
+- `results/rejudge-doubao-v8/` 与 `results/rejudge-doubao-v8-25-33/`：原始集与扩展集的逐题 `verifier/score_breakdown.json`。
+- `results/rejudge-kimi-glm-v7/`：244 条 Kimi/GLM 独立评分、对照表、verdict 文件与离线校验脚本。
+- `rollouts/`：122 个已发布 rollout 及 `INDEX.json`；GLM-5.4/MiniMax-M4 在官方密封判分前 reward 为 null。
 - `docs/assets/trajectory-analysis.csv` 与 `docs/assets/trajectory-gaps.json`：23 条 step-5 轨迹与逐题缺口编码。
 
 ## 目录与贡献

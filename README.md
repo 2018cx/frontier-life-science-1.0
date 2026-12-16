@@ -4,7 +4,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
-[![Harbor](https://img.shields.io/badge/Harbor-24%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
+[![Harbor](https://img.shields.io/badge/Harbor-33%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 
 [English](README.md) | [中文](README.zh-CN.md)
 
@@ -22,6 +22,8 @@ The benchmark has **no `expected_verdict` field and no points for guessing a lab
 ![Reward-v7 workflow](docs/assets/paper-pipeline-v7.png)
 
 ## Results
+
+### Original 24-task sweep under the sealed judge
 
 Two Codex agents under one harness and one judge: step-5 (23 tasks) and doubao-seed-evolving (24 tasks). Both runs use FreeHand with the same judge model, ceiling-free **Reward v7**, one sample per task.
 
@@ -43,6 +45,25 @@ No step-5 submission closes the chain. The two doubao closures are **13** (CML /
 ![Same judge, two agents](docs/assets/model-comparison-v8-paper.png)
 
 Protocol notes. Step-5 completed 23 of 24 tasks; task 07 was interrupted by an API rate limit and is absent from its column. Task 01 exceeded the default two-hour budget and was re-run with a four-hour cap, finishing in 3h29m. In the doubao run, task 20 lost its analysis tree during artifact collection (report retained, `/app/analysis` and `trajectory.json` missing); its 0.098 is a collection failure, not the agent's scientific result, and it is excluded from the paired mean. Section 6 of the paper lists what would move these numbers: more judge models, repeated samples and human adjudication near the strict boundary.
+
+### Extension tasks and independent multi-model comparison
+
+The suite now contains **33 tasks**. For the nine extension tasks 25–33, Doubao-seed-evolving was run and judged under the same sealed FreeHand / doubao-seed-evolving protocol: mean reward **0.852**, with **9/9 two-link partial**, no strict closure, and no hard gate or overclaim penalty. These tasks use a separate denominator and are not folded into the original 24-task means.
+
+Sixty-six contributed rollouts add **GLM-5.4** and **MiniMax-M4** (33 each, Codex CLI, medium reasoning effort). Together with the 23 step-5 and 33 Doubao runs, this gives **122 rollouts**. Every rollout was then scored once by two independent judges, **Kimi-K3.1-Pro** and **GLM-5.3**, using FreeHand 0.1.5 with a read-only artifact viewer; no submitted code was executed. This is an independent re-evaluation, **not** the sealed verifier-container protocol and not the original doubao-judge sweep.
+
+| Agent | Kimi, 23 shared | GLM, 23 shared | Kimi, all available | GLM, all available |
+|---|---:|---:|---:|---:|
+| Step-5 | 0.764 | 0.824 | 0.764 (n=23) | 0.824 (n=23) |
+| Doubao | 0.799 | **0.877** | 0.765 (n=33) | 0.869 (n=33) |
+| GLM-5.4 | 0.659 | 0.729 | 0.529 (n=33) | 0.589 (n=33) |
+| MiniMax-M4 | **0.845** | 0.868 | 0.815 (n=33) | **0.870** (n=33) |
+
+The shared columns use the 23 tasks with all eight model/judge scores (01–24 except 07); all-available means include timeouts, missing reports and collection failures. The two judges agree on **104/122 full-chain verdicts (85.2%)**, but exact rewards can differ sharply when a hard gate or evidence level changes. These are single samples, so the small gap between Doubao and MiniMax-M4 is not a stable ranking.
+
+![Four-model shared-task means](results/model-comparison-2026-12-16/figures/01-shared-task-means.png)
+
+Data: [four-model comparison](results/rejudge-kimi-glm-v7/comparison.csv) · [244 detailed scores](results/rejudge-kimi-glm-v7/scores.csv) · [visual report](results/model-comparison-2026-12-16/index.html). The 66 GLM-5.4/MiniMax-M4 rollouts remain unjudged by the official sealed protocol; their null reward rows in `rollouts/INDEX.json` refer only to that official sweep.
 
 ## Reward v7 (ceiling-free)
 
@@ -149,7 +170,7 @@ Two reproducibility caveats:
 | 32 | Alzheimer's disease | MAPT | sildenafil |
 | 33 | Asthma | NOS2 | beclomethasone |
 
-Tasks 25–33 were added after the scored 24-task release described above; they use the same ceiling-free Reward v7 contract but are not yet included in the published result tables and figures.
+Tasks 25–33 are the extension set added after the original 24-task sweep. They use the same ceiling-free Reward v7 contract and now have their own Doubao scores and rollouts, reported separately above; they are not included in the original 24-task outcome table or paired statistics.
 
 ## Run a task
 
@@ -167,8 +188,11 @@ To pilot one task, copy `bench/codex-step5.job.yaml` and retain only that task. 
 
 ## Results files
 
-- `results/frontier-doubao-judge-v8.json` and `.csv`: the aggregate for both runs (47 verdicts), produced by `bench/aggregate_doubao_judge.py`.
-- `results/rejudge-doubao-v8/`: per-task `verifier/score_breakdown.json` for every run.
+- `results/frontier-doubao-judge-v8.json` and `.csv`: the original 24-task aggregate (47 verdicts), produced by `bench/aggregate_doubao_judge.py`.
+- `results/frontier-doubao-judge-v8-25-33.json` and `.csv`: the nine-task Doubao extension table (separate denominator), produced by `bench/aggregate_extension_v8.py`.
+- `results/rejudge-doubao-v8/` and `results/rejudge-doubao-v8-25-33/`: per-task `verifier/score_breakdown.json` for the original and extension sweeps.
+- `results/rejudge-kimi-glm-v7/`: 244 independent Kimi/GLM scores, comparison table, verdict files and offline checker.
+- `rollouts/`: 122 published rollout bundles with `INDEX.json`; GLM-5.4/MiniMax-M4 rewards are null until an official sealed judging pass.
 - `docs/assets/trajectory-analysis.csv` and `docs/assets/trajectory-gaps.json`: the 23 step-5 trajectories and the task-level gap coding.
 
 ## Repository layout

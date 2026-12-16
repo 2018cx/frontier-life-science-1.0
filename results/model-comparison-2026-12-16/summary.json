@@ -1,0 +1,184 @@
+{
+ "source": "results/rejudge-kimi-glm-v7/scores.csv",
+ "n_scores": 244,
+ "shared_tasks": [
+  "01-ipf-tnik-rentosertib",
+  "02-psoriasis-tyk2-deucravacitinib",
+  "03-covid-aak1-baricitinib",
+  "04-breast-prmt5-pemrametostat",
+  "05-asthma-il4r-dupilumab",
+  "06-alzheimer-gls-crizotinib",
+  "08-alzheimer-tyk2-deucravacitinib",
+  "09-mesothelioma-bub1-bay1816032",
+  "10-covid-parp1-cvl218",
+  "11-cf-cftr-f312del-ivacaftor",
+  "12-ccrcc-hif2a-belzutifan",
+  "13-cml-bcr-abl1-imatinib",
+  "14-breast-her2-trastuzumab",
+  "15-nsclc-egfr-osimertinib",
+  "16-melanoma-braf-vemurafenib",
+  "17-attr-cm-ttr-tafamidis",
+  "18-migraine-cgrp-erenumab",
+  "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "20-gerd-atp4a-omeprazole",
+  "21-pain-fever-ptgs-ibuprofen",
+  "22-asthma-adrb2-salbutamol",
+  "23-hypertension-cacna1c-nifedipine",
+  "24-gout-xdh-allopurinol"
+ ],
+ "means": {
+  "shared": {
+   "kimi": {
+    "step5": {
+     "n": 23,
+     "mean": 0.76409
+    },
+    "doubao": {
+     "n": 23,
+     "mean": 0.79878
+    },
+    "glm-5.4": {
+     "n": 23,
+     "mean": 0.65887
+    },
+    "minimax-m4": {
+     "n": 23,
+     "mean": 0.84496
+    }
+   },
+   "glm": {
+    "step5": {
+     "n": 23,
+     "mean": 0.82426
+    },
+    "doubao": {
+     "n": 23,
+     "mean": 0.8767
+    },
+    "glm-5.4": {
+     "n": 23,
+     "mean": 0.72887
+    },
+    "minimax-m4": {
+     "n": 23,
+     "mean": 0.86774
+    }
+   }
+  },
+  "all": {
+   "kimi": {
+    "step5": {
+     "n": 23,
+     "mean": 0.76409
+    },
+    "doubao": {
+     "n": 33,
+     "mean": 0.76473
+    },
+    "glm-5.4": {
+     "n": 33,
+     "mean": 0.52909
+    },
+    "minimax-m4": {
+     "n": 33,
+     "mean": 0.81455
+    }
+   },
+   "glm": {
+    "step5": {
+     "n": 23,
+     "mean": 0.82426
+    },
+    "doubao": {
+     "n": 33,
+     "mean": 0.86873
+    },
+    "glm-5.4": {
+     "n": 33,
+     "mean": 0.58927
+    },
+    "minimax-m4": {
+     "n": 33,
+     "mean": 0.86982
+    }
+   }
+  }
+ },
+ "outcomes": {
+  "kimi:step5": {
+   "strict": 1,
+   "partial": 14,
+   "open": 5,
+   "neither": 3
+  },
+  "kimi:doubao": {
+   "strict": 3,
+   "partial": 23,
+   "open": 2,
+   "neither": 5
+  },
+  "kimi:glm-5.4": {
+   "strict": 1,
+   "partial": 12,
+   "open": 7,
+   "neither": 13
+  },
+  "kimi:minimax-m4": {
+   "strict": 1,
+   "partial": 28,
+   "open": 3,
+   "neither": 1
+  },
+  "glm:step5": {
+   "strict": 4,
+   "partial": 15,
+   "open": 1,
+   "neither": 3
+  },
+  "glm:doubao": {
+   "strict": 5,
+   "partial": 26,
+   "open": 1,
+   "neither": 1
+  },
+  "glm:glm-5.4": {
+   "strict": 2,
+   "partial": 17,
+   "open": 3,
+   "neither": 11
+  },
+  "glm:minimax-m4": {
+   "strict": 6,
+   "partial": 27,
+   "open": 0,
+   "neither": 0
+  }
+ },
+ "agreement": {
+  "step5": {
+   "n": 23,
+   "pearson": 0.6678,
+   "verdict_agreement": 0.8696,
+   "verdict_agree_n": 20
+  },
+  "doubao": {
+   "n": 33,
+   "pearson": 0.3221,
+   "verdict_agreement": 0.8182,
+   "verdict_agree_n": 27
+  },
+  "glm-5.4": {
+   "n": 33,
+   "pearson": 0.9696,
+   "verdict_agreement": 0.8788,
+   "verdict_agree_n": 29
+  },
+  "minimax-m4": {
+   "n": 33,
+   "pearson": 0.2823,
+   "verdict_agreement": 0.8485,
+   "verdict_agree_n": 28
+  }
+ },
+ "protocol": "Independent read-only FreeHand-0.1.5 viewer re-score by Kimi-K3.1-Pro and GLM-5.3; no submitted code executed; not the sealed verifier-container protocol."
+}

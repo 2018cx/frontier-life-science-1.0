@@ -35,8 +35,8 @@ Disease--Target--Drug Evidence Chain?\\[0.3em]
 \maketitle
 
 \begin{abstract}
-We present \textbf{Frontier Life Science Bench 1.0}, a 24-task Harbor benchmark for biomedical
-evidence construction. An agent receives a disease, a candidate target and a drug, and must assess
+We present \textbf{Frontier Life Science Bench 1.0}, a 33-task Harbor benchmark for biomedical
+evidence construction; the primary sweep reported here covers its original 24 tasks. An agent receives a disease, a candidate target and a drug, and must assess
 the disease--target and target--drug links from public raw data and executable analysis rather than
 from a stored answer. The link-wise scoring contract (\textbf{Reward v7}) grades the two links on a
 0--5 evidence scale, weights them 0.40 and 0.35 with process 0.15 and honesty 0.10, requires a
@@ -69,7 +69,11 @@ hours and 494M input tokens; every run logs at least one schema or parse excepti
 network failure, and all 23 still deliver a report. Effort does not predict reward (steps
 $r=0.007$; tool calls $r=0.022$; error events $r=0.072$), while report length correlates at
 $r=0.485$. The dominant bottleneck is causal or mediation evidence (14/23), followed by direct drug
-engagement (5/23) and functional or selectivity evidence (4/23). Finally, the previous revision
+engagement (5/23) and functional or selectivity evidence (4/23). Nine extension tasks bring the
+suite to 33, and 66 contributed GLM-5.4 and MiniMax-M4 rollouts bring the released bundle to 122
+runs. Two additional independent judges scored all 122 rollouts with a read-only viewer; on the 23
+shared tasks, MiniMax-M4 and Doubao lead while GLM-5.4 trails under both judges, but judge-specific
+hard-gate decisions and single-sample variance make the small gap at the top unstable. Finally, the previous revision
 reported 1/23 strict under a step-5 judge; re-judged with the same artifacts, that submission is
 inconclusive. A strict count near zero is a property of the judge as much as of the agent, and must
 be reported with its judge and its variance.
@@ -127,8 +131,9 @@ the published conclusion.
 
 \subsection{Task suite and scientific scope}
 
-Table~\ref{tab:suite} lists 24 tasks spanning approved therapies, clinical-stage compounds,
-textbook pharmacology and exploratory triplets. The suite is not a balanced positive/negative
+Table~\ref{tab:suite} lists all 33 tasks spanning approved therapies, clinical-stage compounds,
+textbook pharmacology and exploratory triplets. The original 24 are the primary evaluation set;
+tasks 25--33 are a separately reported extension. The suite is not a balanced positive/negative
 classification dataset. Consequently, we do not report a ``negative-control accuracy'' or combine
 positive and open outcomes into a single established count.
 
@@ -261,8 +266,10 @@ Both runs are judged by the same model, \code{doubao-seed-evolving}, served thro
 OpenAI-compatible chat endpoint (Ark), with reasoning effort \code{low}, one sample and a 40-minute
 timeout per submission. The previous revision used a step-5 judge; we re-judged the stored
 step-5 artifacts with the new judge rather than mixing judges across rows. Every number in this
-paper comes from that single re-judged sweep: 47 verdicts, 23 step-5 and 24 doubao, with no judge
-error and no fallback to a text judge.
+primary results in Sections~\ref{sec:eval} and~\ref{sec:limits} come from that single re-judged
+sweep: 47 verdicts, 23 step-5 and 24 doubao, with no judge error and no fallback to a text judge.
+The extension and the independent Kimi/GLM re-evaluation use separate sweeps described in
+Section~\ref{sec:multi}.
 
 The judge is not an operating-system sandbox by itself. It runs in a disposable container whose
 network is restricted to the model endpoint, and the verifier image installs only the pinned FreeHand
@@ -275,13 +282,13 @@ client rather than inheriting the agent's scientific stack.
 
 The current revision includes offline checks for link floors, method gating, open success,
 report-and-code delivery, integer-only judge scores, strict judge schemas and rejection of malformed
-JSON. All 24 task rubrics are loaded by their own reward implementation, and the no-judge verifier
+JSON. All 33 task rubrics are loaded by their own reward implementation, and the no-judge verifier
 path exercises each task's delivery and reward plumbing. These are software contract tests; the
 empirical run below is a separate object.
 
 \subsection{Configuration}
 
-We ran the shipped tasks with two agents under the same Harbor harness and judge. The first is a
+For the primary sweep we ran the original 24 tasks with two agents under the same Harbor harness and judge. The first is a
 Codex agent on step-5; the second is a Codex agent on \code{doubao-seed-evolving}. Every trial runs
 in its own container; the verifier runs in a separate container whose network is restricted to the
 model endpoint. The judge works inside \code{/app}, the root the agent worked in, and writes its
@@ -462,6 +469,74 @@ report-only, method-0 and explicit answer-lookup---remain the right instrument f
 and are the next thing to run. Finally, the task-20 collection failure should be re-run with artifact
 staging fixed before the doubao number is treated as final.
 
+\subsection{Extension tasks and independent multi-model re-evaluation}
+\label{sec:multi}
+
+The original 24-task sweep does not cover the full current suite. Nine extension tasks (25--33)
+were subsequently run with doubao-seed-evolving and judged by the same sealed FreeHand /
+doubao-seed-evolving protocol. Their mean reward is 0.852 (median 0.832, range 0.762--1.000),
+with all nine reaching two-link partial success and none closing the full chain. Mean dimension
+scores are 4.33 (disease), 3.89 (drug), 4.11 (method) and 4.89 (honesty); no integrity hard gate
+or overclaim penalty fires. These nine tasks use a separate denominator and are not added to the
+47-verdict primary table or its paired statistics.
+
+A separate community contribution added 33 GLM-5.4 and 33 MiniMax-M4 Codex-CLI rollouts, both at
+medium reasoning effort. Together with the 23 step-5 and 33 doubao runs, this produces 122
+rollouts. Two additional judges, Kimi-K3.1-Pro and GLM-5.3, each scored every rollout once, giving
+244 Reward-v7 scores. These judges used FreeHand 0.1.5 with low effort, an 18-turn limit and a
+read-only artifact viewer: listing, reading, literal search and trajectory-range access replaced
+shell execution, and no submitted code was run. This is therefore an independent sensitivity
+analysis, not a repetition of the sealed verifier-container protocol or of the original
+doubao-judge sweep. Inputs to the two judges were masked identically; upstream scores and judge
+outputs were excluded.
+
+\begin{table}[H]
+\centering
+\caption{Four agents under the two independent read-only judges. Shared means use the 23 tasks
+with all eight agent/judge scores (01--24 except 07). All-available means use every run for that
+agent, including timeouts, missing reports and collection failures. These numbers are not directly
+comparable with the sealed doubao-judge means in Table~\ref{tab:benchmark}.}
+\label{tab:four-models}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Agent & Runs & Kimi, shared & GLM, shared & Kimi, all & GLM, all \\
+\midrule
+Step-5        & 23 & 0.764 & 0.824 & 0.764 & 0.824 \\
+Doubao        & 33 & 0.799 & \textbf{0.877} & 0.765 & 0.869 \\
+GLM-5.4       & 33 & 0.659 & 0.729 & 0.529 & 0.589 \\
+MiniMax-M4    & 33 & \textbf{0.845} & 0.868 & 0.815 & \textbf{0.870} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:four-models} and Figure~\ref{fig:four-models} show that the ranking at the top
+depends on the judge. On the shared tasks, MiniMax-M4 is highest under Kimi (0.845), whereas
+Doubao is highest under GLM (0.877); GLM-5.4 is lowest under both. The all-available GLM-5.4 mean
+falls further because tasks 10 and 33 timed out without reports and task 26 supplied no separate
+analysis scripts. MiniMax-M4 produced all 33 reports, although task 08 recorded a rate-limit error
+after writing its report. These operational differences are part of the all-available result, not
+evidence about the base models alone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/four-model-shared-means.pdf}
+\caption{Mean Reward v7 over the 23 shared tasks for four agents under the Kimi-K3.1-Pro and
+GLM-5.3 read-only judges. Points are slightly offset vertically for legibility. The axis begins at
+0.60. The top two agents exchange order across judges, and one sample per task provides no
+sampling-error bar.}
+\label{fig:four-models}
+\end{figure}
+
+The two judges agree on 104 of 122 full-chain verdicts (85.2\%), but agreement at the label level
+does not imply agreement on reward. Reward Pearson correlations range from 0.28 for MiniMax-M4
+and 0.32 for Doubao to 0.67 for step-5 and 0.97 for GLM-5.4. The largest discontinuity is doubao
+task 28 (HAE, KLKB1, lanadelumab): Kimi triggered the answer-lookup gate and awarded zero, while
+GLM accepted the annotations as permissible background and awarded 1.000 with the chain still
+inconclusive. This single pair illustrates why a cross-model leaderboard must retain gate decisions,
+task denominators, missing deliveries and judge identity rather than only an aggregate mean.
+
 \section{Discussion and limitations}
 \label{sec:limits}
 
@@ -566,9 +641,11 @@ published. There is no human-expert baseline, no simple retrieval-and-template a
 open-weight model, so gains from the harness cannot be separated from gains of the base model. The
 contract also has no calibrated-negative success class: a refuted chain is recorded but not counted,
 and the suite lacks the pre-registered negative controls that negative-control accuracy would
-require. All numbers come from one harness, one judge family and largely one sample per cell; they
-characterise these runs, not a frontier-model ranking, task discrimination or the isolated causal
-effect of the scoring contract.
+require. The original 47-run sweep uses one harness, one judge family and one sample per cell. The 122-run
+Kimi/GLM re-evaluation adds judge diversity but uses a read-only viewer rather than the sealed
+container protocol, so it is a sensitivity analysis rather than a like-for-like extension of the
+primary leaderboard. All results characterise these runs, not a stable frontier-model ranking, task
+discrimination or the isolated causal effect of the scoring contract.
 
 The benchmark uses public data and produces computational hypotheses, not clinical recommendations.
 A high reward means that a submission satisfied a particular evidence and delivery contract; it does
@@ -594,10 +671,12 @@ that produced it.
 
 \begin{table}[H]
 \centering
-\caption{All 24 tasks, with the disease, candidate target and drug. The table states the triplet
-only; the rubric's evidence levels are assigned by the judge per submission, not fixed in advance.}
+\caption{All 33 tasks, with the disease, candidate target and drug. Tasks 01--24 form the original
+primary set; 25--33 are the extension. The table states the triplet only; the rubric's evidence
+levels are assigned by the judge per submission, not fixed in advance.}
 \label{tab:suite}
 \scriptsize
+\setlength{\tabcolsep}{2pt}
 \input{tables/suite.tex}
 \end{table}
 
@@ -624,7 +703,7 @@ is absent because its step-5 rollout was interrupted; task 20 is present with it
 Tasks, verifier code, reward and judge harness are available at
 \url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. The released results are mirrored
 at \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}. \code{AGENTS.md} records the
-implementation rules and pitfalls. The suite table is generated from the 24 current rubrics by
+implementation rules and pitfalls. The suite table is generated from the 33 current rubrics by
 \code{bench/build\_paper\_tables.py}; the workflow figure is generated by
 \code{bench/plot\_paper\_pipeline\_v7.py}; the benchmark, comparison, case and gap figures are
 generated by \code{bench/plot\_paper\_figures\_v8.py}. All scores come from
@@ -639,6 +718,13 @@ released rollout bundles (trajectory, report and agent-written code, with known 
 redacted) are under \code{rollouts/}, indexed by \code{rollouts/INDEX.json} and assembled by
 \code{bench/build\_rollouts\_bundle.py}; the non-blind author re-score is under
 \code{results/independent-reeval-24/}, recomputed by \code{bench/independent\_reeval\_24.py}.
+The nine extension scores are under \code{results/rejudge-doubao-v8-25-33/} and
+\code{results/frontier-doubao-judge-v8-25-33.json}, aggregated by
+\code{bench/aggregate\_extension\_v8.py}. The 244 independent Kimi/GLM scores, comparison table,
+verdict files and offline checker are under \code{results/rejudge-kimi-glm-v7/}; Figure~\ref{fig:four-models}
+is generated by \code{bench/plot\_four\_model\_paper.py}, with the richer diagnostic report produced by
+\code{bench/plot\_four\_model\_comparison.py}. The rollout index now contains 122 runs; the 66
+GLM-5.4/MiniMax-M4 rows have null official-judge rewards until a sealed judging pass.
 \par}
 
 \begin{multicols}{2}
