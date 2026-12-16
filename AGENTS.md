@@ -121,7 +121,8 @@ python3 bench/plot_paper_pipeline.py
 
 ## 11. 论文与结果纪律
 
-- 已发布的 step-5 / doubao 跑分覆盖原始 24 题；25–33 题是之后新增、采用同一 Reward v7 契约但**尚未计入**已发布结果表与图。引用历史数字时不得把新题混入分母。
+- 已发布的 step-5 / doubao 主表覆盖原始 24 题；25–33 是之后新增的扩展集，采用同一 Reward v7 契约、**独立分母**另表报告（`results/frontier-doubao-judge-v8-25-33.*`），不得混入原始 24 题的已发布结果表与配对统计。
+- 四模型 × 两 judge 的独立复评（`results/rejudge-kimi-glm-v7/`）是只读 viewer 协议，不是密封 verifier 容器成绩，不能与主表混排。
 - 论文使用 ceiling-free 的逐链原始分、method floor、positive/open 双结果，不再使用 v5/v6 的 per-link ceiling 或 negative split。
 - 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；流程图由 `bench/plot_paper_pipeline.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。

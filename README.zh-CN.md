@@ -168,19 +168,54 @@ docker run --rm \
 
 25–33 题是原始 24 题跑分之后新增的扩展集，同样采用去 ceiling 的 Reward v7 契约。它们已有独立的 Doubao 分数与 rollout，并在上文单独报告；不进入原始 24 题结局表和配对统计。
 
-## 运行
+## 运行评估
 
-需要 Harbor 0.26+、Docker、agent 端点和 judge 端点。Agent 镜像含 RDKit、Biopython、pandas、SciPy、openpyxl；minimal verifier 不含这些科学计算包。
+需要 Harbor 0.26+、Docker、agent 端点和 judge 端点。Agent 镜像含 RDKit、Biopython、pandas、SciPy、openpyxl；每题 verifier 镜像只安装 `freehand-ai==0.1.5`（见 `<task>/tests/Dockerfile`）并执行 `tests/test.sh`。凭据只从环境变量读取，不写入镜像或 verdict。
+
+| 变量 | 谁用 | 含义 |
+|---|---|---|
+| `OPENAI_API_KEY` | agent | job YAML 里模型端点的 key |
+| `JUDGE_API_KEY` | verifier | FreeHand judge 端点的 key |
+| `JUDGE_BASE_URL` | verifier | 提供 judge 模型的 OpenAI 兼容 base URL |
+| `JUDGE_MODEL` | verifier | judge 模型，例如 `doubao-seed-evolving`（可选 `JUDGE_SAMPLES`，默认 1） |
+
+### 端到端：Harbor 跑 agent + judge
 
 ```bash
 git clone https://github.com/scalingx666-ai/frontier-life-science-1.0.git
 cd frontier-life-science-1.0
-cp .env.example .env
-# 在 .env 设置 OPENAI_API_KEY 和 JUDGE_API_KEY
-./bench/run.sh
+cp .env.example .env        # 填上面四个变量
+harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
+# 只跑一题：复制这份 job YAML，tasks 列表只留一个任务
 ```
 
-单题试跑时复制 `bench/codex-step5.job.yaml`，只保留目标任务。Judge 凭据只从环境读取，不写入镜像或 verdict。
+每个 trial 先在独立容器里跑 agent；随后 Harbor 启动该题单独的 verifier 容器，挂载 `/app`（`proof/`、`analysis/`）和 `/logs/agent/trajectory.json`，运行 FreeHand judge，在 trial 目录写出 `verifier/score_breakdown.json` 和 `verifier/reward.json`。`task.toml` 白名单只放行 judge host；换网关不必改题目，运行时覆盖即可：`--allow-verifier-host <host> --verifier-env JUDGE_BASE_URL=https://<host>/api/v3`。`bench/` 下其它 job YAML 是已发布各批次所用的配置，换子集就复制一份改 `tasks:` 列表。
+
+### 重判已保存的 trial（不重跑 agent）
+
+`bench/rejudge_all_v7x3.py` 只对本地 `jobs/` 里保存的 trial 重新跑 verifier（该目录含下载的原始数据，已 git-ignore）：
+
+```bash
+set -a; source .env; set +a
+python3 bench/rejudge_all_v7x3.py --workers 1 --samples 1 --runs doubao \
+    --only 25-,26-,27-,28-,29-,30-,31-,32-,33- \
+    --out results/rejudge-doubao-v8-25-33
+python3 bench/aggregate_extension_v8.py --dir results/rejudge-doubao-v8-25-33 \
+    --out results/frontier-doubao-judge-v8-25-33.json
+```
+
+原始 24 题的聚合用 `bench/aggregate_doubao_judge.py`。若没有 `jobs/`、只有已发布 rollout，就用上面「从已发布 rollout 复现 judge 评分」的 verifier 容器流程。`results/rejudge-kimi-glm-v7/check_results.py` 是 Kimi/GLM 独立评分的离线校验脚本，不调用模型。
+
+### 离线检查（不调 judge）
+
+```bash
+python3 -m compileall -q bench */tests/verify
+python3 -m unittest discover -s bench -p 'test_*.py'
+python3 bench/build_paper_tables.py
+(cd <task>/tests && python3 -m verify.run --workspace <app> --logs <logs> --tests . --no-judge)
+```
+
+最后一条只跑确定性的交付、来源审计和 reward gate；没有 LLM judge 时写出 `reward: 0`，这是契约测试，不是模型成绩。
 
 ## 结果文件
 

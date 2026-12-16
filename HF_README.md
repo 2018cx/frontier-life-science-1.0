@@ -106,10 +106,11 @@ FreeHand is the only judge: if the binary is missing or the API fails, the verif
 ```bash
 git clone https://github.com/scalingx666-ai/frontier-life-science-1.0.git
 cd frontier-life-science-1.0
-cp .env.example .env
-# Set OPENAI_API_KEY and JUDGE_API_KEY.
-./bench/run.sh
+cp .env.example .env   # fill OPENAI_API_KEY, JUDGE_API_KEY, JUDGE_BASE_URL, JUDGE_MODEL
+harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
 ```
+
+Each trial runs the agent in its own container; Harbor then starts that task's separate verifier container, which reads `/app` and `/logs/agent/trajectory.json`, runs the FreeHand judge, and writes `verifier/score_breakdown.json` and `verifier/reward.json`. To re-judge trials already saved under the git-ignored local `jobs/` tree without re-running the agent, use `bench/rejudge_all_v7x3.py`; to reproduce a score from a published rollout without `jobs/`, follow the verifier-container recipe in the GitHub README. The verifier image installs only `freehand-ai==0.1.5` and allowlists the judge host via `task.toml`; credentials come from the environment only.
 
 Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. Design rules and pitfalls are in `AGENTS.md`; contribution checks are in `CONTRIBUTING.md`.
 

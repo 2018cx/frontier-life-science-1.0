@@ -172,19 +172,54 @@ Two reproducibility caveats:
 
 Tasks 25–33 are the extension set added after the original 24-task sweep. They use the same ceiling-free Reward v7 contract and now have their own Doubao scores and rollouts, reported separately above; they are not included in the original 24-task outcome table or paired statistics.
 
-## Run a task
+## Run the evaluation
 
-Requirements: Harbor 0.26+, Docker, an agent endpoint and a judge endpoint. The agent image includes RDKit, Biopython, pandas, SciPy and openpyxl; the minimal verifier does not.
+Requirements: Harbor 0.26+, Docker, an agent endpoint and a judge endpoint. The agent image includes RDKit, Biopython, pandas, SciPy and openpyxl; the per-task verifier image installs only `freehand-ai==0.1.5` (see `<task>/tests/Dockerfile`) and runs `tests/test.sh`. Credentials are read from the environment only; they are never written into an image or verdict.
+
+| variable | used by | meaning |
+|---|---|---|
+| `OPENAI_API_KEY` | agent | key for the model endpoint in the job YAML |
+| `JUDGE_API_KEY` | verifier | key for the FreeHand judge endpoint |
+| `JUDGE_BASE_URL` | verifier | OpenAI-compatible base URL serving the judge model |
+| `JUDGE_MODEL` | verifier | judge model, e.g. `doubao-seed-evolving` (optional `JUDGE_SAMPLES`, default 1) |
+
+### End-to-end: agent plus judge through Harbor
 
 ```bash
 git clone https://github.com/scalingx666-ai/frontier-life-science-1.0.git
 cd frontier-life-science-1.0
-cp .env.example .env
-# Set OPENAI_API_KEY and JUDGE_API_KEY in .env.
-./bench/run.sh
+cp .env.example .env        # fill the four variables above
+harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
+# one task only: copy the job YAML and keep a single `tasks:` entry
 ```
 
-To pilot one task, copy `bench/codex-step5.job.yaml` and retain only that task. Judge credentials are resolved from the environment and are never written into an image or verdict.
+Each trial runs the agent in its own container. Harbor then starts the separate verifier container for that task, which mounts `/app` (`proof/`, `analysis/`) and `/logs/agent/trajectory.json`, runs the FreeHand judge, and writes `verifier/score_breakdown.json` plus `verifier/reward.json` in the trial directory. `task.toml` allowlists only the judge host; to use another gateway, keep the task untouched and override at run time: `--allow-verifier-host <host> --verifier-env JUDGE_BASE_URL=https://<host>/api/v3`. Other job YAMLs in `bench/` are the batches used for the published sweeps; copy one and edit its `tasks:` list for a different subset.
+
+### Re-judge saved trials (no agent rerun)
+
+`bench/rejudge_all_v7x3.py` re-runs only the verifier on trials saved under the local `jobs/` tree (the tree is git-ignored because it holds downloaded raw data):
+
+```bash
+set -a; source .env; set +a
+python3 bench/rejudge_all_v7x3.py --workers 1 --samples 1 --runs doubao \
+    --only 25-,26-,27-,28-,29-,30-,31-,32-,33- \
+    --out results/rejudge-doubao-v8-25-33
+python3 bench/aggregate_extension_v8.py --dir results/rejudge-doubao-v8-25-33 \
+    --out results/frontier-doubao-judge-v8-25-33.json
+```
+
+The original 24-task aggregate is produced by `bench/aggregate_doubao_judge.py`. To reproduce a score from a published rollout without `jobs/`, use the verifier-container recipe under "Reproducing a judge score from a published rollout" above. `results/rejudge-kimi-glm-v7/check_results.py` is an offline checker for the independent Kimi/GLM scores and makes no model calls.
+
+### Offline checks (no judge call)
+
+```bash
+python3 -m compileall -q bench */tests/verify
+python3 -m unittest discover -s bench -p 'test_*.py'
+python3 bench/build_paper_tables.py
+(cd <task>/tests && python3 -m verify.run --workspace <app> --logs <logs> --tests . --no-judge)
+```
+
+The last command runs the deterministic delivery, source-policy and reward gates only; without the LLM judge it writes `reward: 0` and is a contract check, not a model score.
 
 ## Results files
 
@@ -192,6 +227,7 @@ To pilot one task, copy `bench/codex-step5.job.yaml` and retain only that task. 
 - `results/frontier-doubao-judge-v8-25-33.json` and `.csv`: the nine-task Doubao extension table (separate denominator), produced by `bench/aggregate_extension_v8.py`.
 - `results/rejudge-doubao-v8/` and `results/rejudge-doubao-v8-25-33/`: per-task `verifier/score_breakdown.json` for the original and extension sweeps.
 - `results/rejudge-kimi-glm-v7/`: 244 independent Kimi/GLM scores, comparison table, verdict files and offline checker.
+- `results/model-comparison-2026-12-16/`: four-model comparison figures and `index.html` report; `results/independent-reeval-24/` is the non-blind author re-score of the 24 Doubao runs.
 - `rollouts/`: 122 published rollout bundles with `INDEX.json`; GLM-5.4/MiniMax-M4 rewards are null until an official sealed judging pass.
 - `docs/assets/trajectory-analysis.csv` and `docs/assets/trajectory-gaps.json`: the 23 step-5 trajectories and the task-level gap coding.
 
