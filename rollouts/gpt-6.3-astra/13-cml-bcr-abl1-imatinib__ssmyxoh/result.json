@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__ssmyxoh",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T09:57:45.108241Z",
+  "finished_at": "2026-12-16T10:01:33.099128Z",
+  "duration_sec": 227.99,
+  "agent_result": {
+    "n_input_tokens": 141030,
+    "n_cache_tokens": 130062,
+    "n_output_tokens": 3619
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

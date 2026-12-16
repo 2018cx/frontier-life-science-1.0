@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra",
+  "task_name": "01-ipf-tnik-rentosertib",
+  "trial_name": "01-ipf-tnik-rentosertib__YgjyZPG",
+  "task_checksum": "a6cc33e3d53c26dd2fe51f2576a66be82a6ca31c22d4a5091aba1a9f60eb2bb8",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T08:52:11.620898Z",
+  "finished_at": "2026-12-16T09:29:28.916270Z",
+  "duration_sec": 2237.3,
+  "agent_result": {
+    "n_input_tokens": 2082242,
+    "n_cache_tokens": 1703025,
+    "n_output_tokens": 20902
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

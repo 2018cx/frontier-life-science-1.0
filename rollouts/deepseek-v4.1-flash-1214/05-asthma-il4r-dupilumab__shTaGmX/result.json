@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "05-asthma-il4r-dupilumab",
+  "trial_name": "05-asthma-il4r-dupilumab__shTaGmX",
+  "task_checksum": "6de9d47d53ad5d7b23206868bc4b7f73779f45ff3974e122ee144d3d9367c1d3",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T02:59:22.206273Z",
+  "finished_at": "2026-12-16T03:25:18.033822Z",
+  "duration_sec": 1555.83,
+  "agent_result": {
+    "n_input_tokens": 12018760,
+    "n_cache_tokens": 11941632,
+    "n_output_tokens": 76585
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

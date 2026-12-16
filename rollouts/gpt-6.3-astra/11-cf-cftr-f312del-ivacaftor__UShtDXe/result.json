@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra",
+  "task_name": "11-cf-cftr-f312del-ivacaftor",
+  "trial_name": "11-cf-cftr-f312del-ivacaftor__UShtDXe",
+  "task_checksum": "71cecd6dca22f7748a2926893cae3e18cd10ed527c9c35194a016f8971bb1f75",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T09:54:31.043793Z",
+  "finished_at": "2026-12-16T09:58:05.086981Z",
+  "duration_sec": 214.04,
+  "agent_result": {
+    "n_input_tokens": 185048,
+    "n_cache_tokens": 161644,
+    "n_output_tokens": 3338
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

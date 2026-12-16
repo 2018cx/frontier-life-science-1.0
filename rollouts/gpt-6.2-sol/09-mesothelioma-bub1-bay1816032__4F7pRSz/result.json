@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__4F7pRSz",
+  "task_checksum": "36adc8daebc2a6c986fbb08912bbc14e072e1e62909d840e6c7b7d1ee30a47aa",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:49:44.234786Z",
+  "finished_at": "2026-12-16T12:04:34.628440Z",
+  "duration_sec": 890.39,
+  "agent_result": {
+    "n_input_tokens": 3649243,
+    "n_cache_tokens": 3216232,
+    "n_output_tokens": 27924
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

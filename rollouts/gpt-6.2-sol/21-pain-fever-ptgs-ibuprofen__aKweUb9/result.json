@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "21-pain-fever-ptgs-ibuprofen",
+  "trial_name": "21-pain-fever-ptgs-ibuprofen__aKweUb9",
+  "task_checksum": "4af8c74a2cd178f689be130d495d68f57f0910e6fe4af98fa9d42c11038ae5c9",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:36:30.704865Z",
+  "finished_at": "2026-12-16T12:56:20.090319Z",
+  "duration_sec": 1189.39,
+  "agent_result": {
+    "n_input_tokens": 10604858,
+    "n_cache_tokens": 10429874,
+    "n_output_tokens": 45048
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

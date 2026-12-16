@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "22-asthma-adrb2-salbutamol",
+  "trial_name": "22-asthma-adrb2-salbutamol__ATJw6e4",
+  "task_checksum": "714771d905c9d45df0f3cbf16be062e213f51d23e42fe16af0e63a96d8ba5523",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:43:20.383169Z",
+  "finished_at": "2026-12-16T12:59:22.422696Z",
+  "duration_sec": 962.04,
+  "agent_result": {
+    "n_input_tokens": 10022086,
+    "n_cache_tokens": 9834063,
+    "n_output_tokens": 37670
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

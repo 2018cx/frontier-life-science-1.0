@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "29-ascvd-acly-bempedoic-acid",
+  "trial_name": "29-ascvd-acly-bempedoic-acid__XcjuP8g",
+  "task_checksum": "c9a216f52d5472bc4bb834f3e305927ecb81f99435d927ceba67ac5ccdd689a7",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T06:45:57.166435Z",
+  "finished_at": "2026-12-16T08:45:02.772550Z",
+  "duration_sec": 7145.61,
+  "agent_result": {
+    "n_input_tokens": 79033705,
+    "n_cache_tokens": 78728192,
+    "n_output_tokens": 199420
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

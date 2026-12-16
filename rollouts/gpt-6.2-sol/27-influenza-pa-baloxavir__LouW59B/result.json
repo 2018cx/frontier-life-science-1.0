@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__LouW59B",
+  "task_checksum": "99b5d6b8fc44f1cf3dcfbfea9a6712850f60c8e326c7c70da1bc988d98416ed5",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T13:04:51.829210Z",
+  "finished_at": "2026-12-16T13:11:25.580702Z",
+  "duration_sec": 393.75,
+  "agent_result": {
+    "n_input_tokens": 709918,
+    "n_cache_tokens": 667449,
+    "n_output_tokens": 15243
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

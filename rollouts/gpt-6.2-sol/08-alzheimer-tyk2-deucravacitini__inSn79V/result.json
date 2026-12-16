@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "08-alzheimer-tyk2-deucravacitinib",
+  "trial_name": "08-alzheimer-tyk2-deucravacitini__inSn79V",
+  "task_checksum": "bb0ddda0be881c85befb265a802c0b9606fd8eff41bb144d53da710abffc6de7",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:34:54.792040Z",
+  "finished_at": "2026-12-16T11:53:11.582914Z",
+  "duration_sec": 1096.79,
+  "agent_result": {
+    "n_input_tokens": 4691097,
+    "n_cache_tokens": 4434060,
+    "n_output_tokens": 21434
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

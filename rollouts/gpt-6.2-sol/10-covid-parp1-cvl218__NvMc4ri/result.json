@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "10-covid-parp1-cvl218",
+  "trial_name": "10-covid-parp1-cvl218__NvMc4ri",
+  "task_checksum": "88f4ac8f0a3d07623de8ddb27db5b705aba9938f7bc019e40037676f9bf35a5c",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:50:03.768605Z",
+  "finished_at": "2026-12-16T12:07:50.677269Z",
+  "duration_sec": 1066.91,
+  "agent_result": {
+    "n_input_tokens": 5312416,
+    "n_cache_tokens": 5204550,
+    "n_output_tokens": 33009
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

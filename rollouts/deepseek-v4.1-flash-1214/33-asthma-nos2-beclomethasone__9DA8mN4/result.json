@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "33-asthma-nos2-beclomethasone",
+  "trial_name": "33-asthma-nos2-beclomethasone__9DA8mN4",
+  "task_checksum": "d95d8920f507a3d808ca03af6e7b9cfd46417c5e345f592111bd61a29974a921",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T07:55:54.458496Z",
+  "finished_at": "2026-12-16T09:20:49.764368Z",
+  "duration_sec": 5095.31,
+  "agent_result": {
+    "n_input_tokens": 87741758,
+    "n_cache_tokens": 87441920,
+    "n_output_tokens": 138329
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

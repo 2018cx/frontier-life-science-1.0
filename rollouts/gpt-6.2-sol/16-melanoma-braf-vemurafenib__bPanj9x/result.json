@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "16-melanoma-braf-vemurafenib",
+  "trial_name": "16-melanoma-braf-vemurafenib__bPanj9x",
+  "task_checksum": "72e9e22eefcff910acdade8af8bb7ab3ae6714b5a056a8498229603c9044e023",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:07:50.765070Z",
+  "finished_at": "2026-12-16T12:36:30.644571Z",
+  "duration_sec": 1719.88,
+  "agent_result": {
+    "n_input_tokens": 7170126,
+    "n_cache_tokens": 6389248,
+    "n_output_tokens": 37786
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "20-gerd-atp4a-omeprazole",
+  "trial_name": "20-gerd-atp4a-omeprazole__nc4v2Nc",
+  "task_checksum": "c06ac83012af2914f55fa3b80f5cf6443977be1acb207791024c4364dabea339",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:33:42.967245Z",
+  "finished_at": "2026-12-16T12:54:02.471327Z",
+  "duration_sec": 1219.5,
+  "agent_result": {
+    "n_input_tokens": 10364153,
+    "n_cache_tokens": 10187248,
+    "n_output_tokens": 44147
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

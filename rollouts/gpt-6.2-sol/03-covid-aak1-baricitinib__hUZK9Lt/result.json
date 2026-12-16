@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "03-covid-aak1-baricitinib",
+  "trial_name": "03-covid-aak1-baricitinib__hUZK9Lt",
+  "task_checksum": "c6b6e6709525d1827f270cc93861727c323e18d8bea2c31922b1f857c5071fca",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:02:08.462825Z",
+  "finished_at": "2026-12-16T11:13:41.325064Z",
+  "duration_sec": 692.86,
+  "agent_result": {
+    "n_input_tokens": 2688715,
+    "n_cache_tokens": 2602741,
+    "n_output_tokens": 24151
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

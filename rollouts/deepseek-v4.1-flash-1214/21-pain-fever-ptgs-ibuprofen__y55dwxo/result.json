@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "21-pain-fever-ptgs-ibuprofen",
+  "trial_name": "21-pain-fever-ptgs-ibuprofen__y55dwxo",
+  "task_checksum": "4af8c74a2cd178f689be130d495d68f57f0910e6fe4af98fa9d42c11038ae5c9",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T05:21:53.626603Z",
+  "finished_at": "2026-12-16T05:58:52.487996Z",
+  "duration_sec": 2218.86,
+  "agent_result": {
+    "n_input_tokens": 22334429,
+    "n_cache_tokens": 22122752,
+    "n_output_tokens": 120964
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

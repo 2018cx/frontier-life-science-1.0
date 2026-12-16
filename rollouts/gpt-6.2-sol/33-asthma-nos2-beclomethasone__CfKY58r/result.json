@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "33-asthma-nos2-beclomethasone",
+  "trial_name": "33-asthma-nos2-beclomethasone__CfKY58r",
+  "task_checksum": "d95d8920f507a3d808ca03af6e7b9cfd46417c5e345f592111bd61a29974a921",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T13:31:01.149159Z",
+  "finished_at": "2026-12-16T13:48:23.029713Z",
+  "duration_sec": 1041.88,
+  "agent_result": {
+    "n_input_tokens": 2669090,
+    "n_cache_tokens": 2505187,
+    "n_output_tokens": 22382
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

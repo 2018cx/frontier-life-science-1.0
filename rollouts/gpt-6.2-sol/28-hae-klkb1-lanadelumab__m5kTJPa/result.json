@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__m5kTJPa",
+  "task_checksum": "eff6095064dddb3ad8ce4002056a8983751c09ff6e57c6873513fad481c452db",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T13:11:13.247662Z",
+  "finished_at": "2026-12-16T13:29:25.803395Z",
+  "duration_sec": 1092.56,
+  "agent_result": {
+    "n_input_tokens": 5469922,
+    "n_cache_tokens": 5353224,
+    "n_output_tokens": 34288
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

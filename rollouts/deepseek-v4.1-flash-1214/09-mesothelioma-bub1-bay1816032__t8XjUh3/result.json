@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__t8XjUh3",
+  "task_checksum": "36adc8daebc2a6c986fbb08912bbc14e072e1e62909d840e6c7b7d1ee30a47aa",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T04:22:36.097179Z",
+  "finished_at": "2026-12-16T04:45:19.720041Z",
+  "duration_sec": 1363.62,
+  "agent_result": {
+    "n_input_tokens": 9443318,
+    "n_cache_tokens": 9355904,
+    "n_output_tokens": 58016
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

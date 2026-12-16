@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "01-ipf-tnik-rentosertib",
+  "trial_name": "01-ipf-tnik-rentosertib__SvzArnh",
+  "task_checksum": "a6cc33e3d53c26dd2fe51f2576a66be82a6ca31c22d4a5091aba1a9f60eb2bb8",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:02:08.261290Z",
+  "finished_at": "2026-12-16T11:17:08.565276Z",
+  "duration_sec": 900.3,
+  "agent_result": {
+    "n_input_tokens": 5867899,
+    "n_cache_tokens": 5734070,
+    "n_output_tokens": 36620
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
