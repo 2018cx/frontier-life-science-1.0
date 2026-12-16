@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "02-psoriasis-tyk2-deucravacitinib",
+  "trial_name": "02-psoriasis-tyk2-deucravacitini__ukWQ72s",
+  "task_checksum": "be773a547a45bc981fde06745b1d3fa5c28b92cbdabb00d4f412bbdae2534b25",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:02:08.433478Z",
+  "finished_at": "2026-12-16T11:25:47.037228Z",
+  "duration_sec": 1418.6,
+  "agent_result": {
+    "n_input_tokens": 4939168,
+    "n_cache_tokens": 3146214,
+    "n_output_tokens": 33663
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

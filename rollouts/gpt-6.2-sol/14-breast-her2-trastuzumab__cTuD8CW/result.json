@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__cTuD8CW",
+  "task_checksum": "6986923f1fe33e9f746d12d4471e952a8a9c3bac93cf4e45cc3ef39e45eda57c",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:58:47.204524Z",
+  "finished_at": "2026-12-16T12:16:33.547849Z",
+  "duration_sec": 1066.34,
+  "agent_result": {
+    "n_input_tokens": 8166281,
+    "n_cache_tokens": 8035757,
+    "n_output_tokens": 39677
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

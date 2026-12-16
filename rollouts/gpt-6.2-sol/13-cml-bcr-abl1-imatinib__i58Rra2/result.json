@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__i58Rra2",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:57:57.734377Z",
+  "finished_at": "2026-12-16T12:17:50.510028Z",
+  "duration_sec": 1192.78,
+  "agent_result": {
+    "n_input_tokens": 4832107,
+    "n_cache_tokens": 4722298,
+    "n_output_tokens": 30012
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

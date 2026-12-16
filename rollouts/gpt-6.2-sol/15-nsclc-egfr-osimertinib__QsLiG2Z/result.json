@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "15-nsclc-egfr-osimertinib",
+  "trial_name": "15-nsclc-egfr-osimertinib__QsLiG2Z",
+  "task_checksum": "20ab6159564279fa5cccd0f88c54558237ef68ca235fbd723844737d36032833",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:04:34.733480Z",
+  "finished_at": "2026-12-16T12:22:33.948112Z",
+  "duration_sec": 1079.21,
+  "agent_result": {
+    "n_input_tokens": 8040503,
+    "n_cache_tokens": 7888490,
+    "n_output_tokens": 40224
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "06-alzheimer-gls-crizotinib",
+  "trial_name": "06-alzheimer-gls-crizotinib__4gBhbyw",
+  "task_checksum": "b702e7f9e05bd92a6bf444274754c4ed90259a0b4e2dea281e6bb13cf4075fa9",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:19:57.547406Z",
+  "finished_at": "2026-12-16T11:49:44.126578Z",
+  "duration_sec": 1786.58,
+  "agent_result": {
+    "n_input_tokens": 8718683,
+    "n_cache_tokens": 5705679,
+    "n_output_tokens": 34279
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

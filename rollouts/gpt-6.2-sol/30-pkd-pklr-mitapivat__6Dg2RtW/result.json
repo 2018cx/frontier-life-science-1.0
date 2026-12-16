@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__6Dg2RtW",
+  "task_checksum": "243237d9c781cb1c3f5f1febd2d6a5d62caebc338e86621d9a847e9786a0a6d8",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T13:23:48.882040Z",
+  "finished_at": "2026-12-16T14:29:20.143459Z",
+  "duration_sec": 3931.26,
+  "agent_result": {
+    "n_input_tokens": 14509332,
+    "n_cache_tokens": 12945568,
+    "n_output_tokens": 24195
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

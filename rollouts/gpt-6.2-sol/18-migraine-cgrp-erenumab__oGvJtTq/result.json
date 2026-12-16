@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "18-migraine-cgrp-erenumab",
+  "trial_name": "18-migraine-cgrp-erenumab__oGvJtTq",
+  "task_checksum": "05120817df59f712b17645e14ed370f392c9e583d7f48795d0624787865d6e89",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:17:50.924764Z",
+  "finished_at": "2026-12-16T12:43:20.314471Z",
+  "duration_sec": 1529.39,
+  "agent_result": {
+    "n_input_tokens": 7642587,
+    "n_cache_tokens": 7112275,
+    "n_output_tokens": 36850
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

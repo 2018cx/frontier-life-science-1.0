@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "29-ascvd-acly-bempedoic-acid",
+  "trial_name": "29-ascvd-acly-bempedoic-acid__HmuyRFY",
+  "task_checksum": "c9a216f52d5472bc4bb834f3e305927ecb81f99435d927ceba67ac5ccdd689a7",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T13:11:25.620269Z",
+  "finished_at": "2026-12-16T13:31:01.036672Z",
+  "duration_sec": 1175.42,
+  "agent_result": {
+    "n_input_tokens": 6764502,
+    "n_cache_tokens": 6626490,
+    "n_output_tokens": 40187
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

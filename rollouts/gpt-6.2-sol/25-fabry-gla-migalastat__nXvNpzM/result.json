@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "25-fabry-gla-migalastat",
+  "trial_name": "25-fabry-gla-migalastat__nXvNpzM",
+  "task_checksum": "e30e75555aeda2ecb240ef11a2fdbf5fdbac5630d9dbfd784a694b961aefe71b",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:56:20.161953Z",
+  "finished_at": "2026-12-16T13:25:09.638449Z",
+  "duration_sec": 1729.48,
+  "agent_result": {
+    "n_input_tokens": 4200327,
+    "n_cache_tokens": 4088347,
+    "n_output_tokens": 28447
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "23-hypertension-cacna1c-nifedipine",
+  "trial_name": "23-hypertension-cacna1c-nifedipi__yjMUBCk",
+  "task_checksum": "ce8be34fc8a72cb164678fb878a61dd3d287acd97d8e3410812ec0530b7dfb0f",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T06:01:41.139225Z",
+  "finished_at": "2026-12-16T06:38:48.644694Z",
+  "duration_sec": 2227.51,
+  "agent_result": {
+    "n_input_tokens": 14742709,
+    "n_cache_tokens": 14660096,
+    "n_output_tokens": 82707
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

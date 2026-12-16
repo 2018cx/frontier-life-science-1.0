@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "04-breast-prmt5-pemrametostat",
+  "trial_name": "04-breast-prmt5-pemrametostat__8FrCDZc",
+  "task_checksum": "d3bd58bea22be1becf2b3bec44641aacfc37a51f1f73e218a10fa2cdb9913861",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T02:58:37.151381Z",
+  "finished_at": "2026-12-16T03:27:19.533482Z",
+  "duration_sec": 1722.38,
+  "agent_result": {
+    "n_input_tokens": 14580495,
+    "n_cache_tokens": 14462976,
+    "n_output_tokens": 75399
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

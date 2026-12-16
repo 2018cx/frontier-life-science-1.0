@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "01-ipf-tnik-rentosertib",
+  "trial_name": "01-ipf-tnik-rentosertib__xXvLuCF",
+  "task_checksum": "a6cc33e3d53c26dd2fe51f2576a66be82a6ca31c22d4a5091aba1a9f60eb2bb8",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T02:34:54.562911Z",
+  "finished_at": "2026-12-16T03:02:06.046641Z",
+  "duration_sec": 1631.48,
+  "agent_result": {
+    "n_input_tokens": 14306195,
+    "n_cache_tokens": 14109312,
+    "n_output_tokens": 81838
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

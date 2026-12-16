@@ -1,0 +1,10 @@
+from coloc import *
+from pyliftover import LiftOver
+from scipy.stats import norm
+l=LiftOver(str(P/'hg38ToHg19.over.chain.gz'));p=pd.read_csv(P/'panukb_asthma.locus.tsv.gz',sep='\t',low_memory=False);p=p[(p.low_confidence_EUR==False)&p.af_controls_EUR.between(.005,.995)].copy(); print('Pan UKB Phecode 495 region',len(p),'filtered EUR variant rows');g=fg(ends[0]);g=g[g.af_alt.between(.01,.99)&(g.pos.between(27063462,27615558))&g.ref.str.len().eq(1)&g.alt.str.len().eq(1)].copy();
+def lift(pos):
+ m=l.convert_coordinate('chr16',pos-1);return m[0][1]+1 if len(m)==1 and m[0][0]=='chr16' and m[0][2]=='+' else -1
+g['pos37']=[lift(pos) for pos in g.pos]; a=g.merge(p,left_on=['pos37','ref','alt'],right_on=['pos','ref','alt'],suffixes=('_38','_37'),validate='one_to_one');print('exact harmonized SNV overlap',len(a));print('lead UK',a.nlargest(6,'neglog10_pval_EUR')[['pos_38','rsid','beta_EUR','se_EUR','neglog10_pval_EUR']].to_string(index=False));
+y=a[a.rsid.isin(['rs144651842','rs74630264','rs117304401','rs76715626','rs2283563','rs3024560','rs1805010','rs1801275','rs6498011','rs8060025','rs2239348'])].copy();y['p_EUR']=10.**-y.neglog10_pval_EUR;y['OR_EUR']=np.exp(y.beta_EUR);y['L95']=np.exp(y.beta_EUR-1.96*y.se_EUR);y['U95']=np.exp(y.beta_EUR+1.96*y.se_EUR);print(y[['rsid','pos_38','pos37','alt','pvalue','beta','p_EUR','beta_EUR','se_EUR','af_controls_EUR','OR_EUR','L95','U95']].to_string(index=False));y.to_csv(T/'panukb_replication.tsv',sep='\t',index=False)
+for qn in eqids:
+ q=qt(qn);q=q[q.gene_id.str.split('.').str[0]==G].copy();q=q[q.ref.str.len().eq(1)&q.alt.str.len().eq(1)&q.maf.ge(.01)&q.pos.between(27063462,27615558)];q['pos37']=[lift(v) for v in q.pos]; m=q.merge(p,left_on=['pos37','ref','alt'],right_on=['pos','ref','alt'],suffixes=('_38','_37'),validate='one_to_one'); m=m[m.se_EUR.gt(0)&m.beta_EUR.notna()]; h=coloc(abf(m.beta,m.se,.15**2),abf(m.beta_EUR,m.se_EUR,.2**2));print(qn,'Pan-UKB ±250kb',len(m),'H0-4',np.round(h,5),'top SNP trait Q and EUR',m.loc[m.pvalue.idxmin(),'rsid'],m.loc[m.neglog10_pval_EUR.idxmax(),'rsid'])

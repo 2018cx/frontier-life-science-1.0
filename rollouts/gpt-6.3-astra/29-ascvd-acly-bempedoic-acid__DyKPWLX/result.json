@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra",
+  "task_name": "29-ascvd-acly-bempedoic-acid",
+  "trial_name": "29-ascvd-acly-bempedoic-acid__DyKPWLX",
+  "task_checksum": "c9a216f52d5472bc4bb834f3e305927ecb81f99435d927ceba67ac5ccdd689a7",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T10:43:37.581115Z",
+  "finished_at": "2026-12-16T10:51:46.156532Z",
+  "duration_sec": 488.58,
+  "agent_result": {
+    "n_input_tokens": 1308849,
+    "n_cache_tokens": 1116323,
+    "n_output_tokens": 11907
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

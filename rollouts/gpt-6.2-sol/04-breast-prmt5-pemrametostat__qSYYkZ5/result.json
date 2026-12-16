@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "04-breast-prmt5-pemrametostat",
+  "trial_name": "04-breast-prmt5-pemrametostat__qSYYkZ5",
+  "task_checksum": "d3bd58bea22be1becf2b3bec44641aacfc37a51f1f73e218a10fa2cdb9913861",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:19:57.386354Z",
+  "finished_at": "2026-12-16T11:50:03.699815Z",
+  "duration_sec": 1806.31,
+  "agent_result": {
+    "n_input_tokens": 8476636,
+    "n_cache_tokens": 8258888,
+    "n_output_tokens": 36847
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

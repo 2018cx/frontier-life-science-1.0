@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra",
+  "task_name": "31-hcm-myh7-mavacamten",
+  "trial_name": "31-hcm-myh7-mavacamten__LmhVMRW",
+  "task_checksum": "7783d4c780857ae49d88fc5d29fa297b8d6f6d92ac1507843933b1f03b185b4a",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T10:49:02.166867Z",
+  "finished_at": "2026-12-16T10:55:47.908942Z",
+  "duration_sec": 405.74,
+  "agent_result": {
+    "n_input_tokens": 179316,
+    "n_cache_tokens": 162384,
+    "n_output_tokens": 3910
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

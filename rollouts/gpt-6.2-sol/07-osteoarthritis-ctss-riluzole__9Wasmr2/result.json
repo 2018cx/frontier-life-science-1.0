@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "07-osteoarthritis-ctss-riluzole",
+  "trial_name": "07-osteoarthritis-ctss-riluzole__9Wasmr2",
+  "task_checksum": "ce50e5197b1ea2fc8d153b42f3fcb55b480bb5b9bdc82169ff1b48616c5f4e40",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:19:57.564274Z",
+  "finished_at": "2026-12-16T11:34:54.577227Z",
+  "duration_sec": 897.01,
+  "agent_result": {
+    "n_input_tokens": 6602633,
+    "n_cache_tokens": 6457722,
+    "n_output_tokens": 34041
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

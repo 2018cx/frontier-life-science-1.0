@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "12-ccrcc-hif2a-belzutifan",
+  "trial_name": "12-ccrcc-hif2a-belzutifan__FCX4g7U",
+  "task_checksum": "b2d2b6780c5767c1b2a79f0128dc10ca0af053e7373c779a885f0e2a94beb606",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:53:11.648014Z",
+  "finished_at": "2026-12-16T11:58:47.150342Z",
+  "duration_sec": 335.5,
+  "agent_result": {
+    "n_input_tokens": 1360534,
+    "n_cache_tokens": 1284949,
+    "n_output_tokens": 14548
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

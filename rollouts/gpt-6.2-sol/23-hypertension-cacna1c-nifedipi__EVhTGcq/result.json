@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "23-hypertension-cacna1c-nifedipine",
+  "trial_name": "23-hypertension-cacna1c-nifedipi__EVhTGcq",
+  "task_checksum": "ce8be34fc8a72cb164678fb878a61dd3d287acd97d8e3410812ec0530b7dfb0f",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T12:50:37.765404Z",
+  "finished_at": "2026-12-16T13:04:51.766469Z",
+  "duration_sec": 854.0,
+  "agent_result": {
+    "n_input_tokens": 7842879,
+    "n_cache_tokens": 7686982,
+    "n_output_tokens": 30715
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

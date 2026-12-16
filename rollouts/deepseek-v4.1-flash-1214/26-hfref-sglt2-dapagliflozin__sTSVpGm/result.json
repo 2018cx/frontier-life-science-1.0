@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "26-hfref-sglt2-dapagliflozin",
+  "trial_name": "26-hfref-sglt2-dapagliflozin__sTSVpGm",
+  "task_checksum": "416752cfc35030b3a7922ba95bacd19e04802b043d6461921834ddac2618d961",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T06:45:56.990477Z",
+  "finished_at": "2026-12-16T07:54:34.859277Z",
+  "duration_sec": 4117.87,
+  "agent_result": {
+    "n_input_tokens": 116136006,
+    "n_cache_tokens": 115792384,
+    "n_output_tokens": 166727
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

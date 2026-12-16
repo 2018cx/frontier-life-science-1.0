@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.2-sol",
+  "task_name": "05-asthma-il4r-dupilumab",
+  "trial_name": "05-asthma-il4r-dupilumab__azAFhjB",
+  "task_checksum": "6de9d47d53ad5d7b23206868bc4b7f73779f45ff3974e122ee144d3d9367c1d3",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T11:19:57.529904Z",
+  "finished_at": "2026-12-16T11:51:03.686028Z",
+  "duration_sec": 1866.16,
+  "agent_result": {
+    "n_input_tokens": 9839343,
+    "n_cache_tokens": 6278917,
+    "n_output_tokens": 38457
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

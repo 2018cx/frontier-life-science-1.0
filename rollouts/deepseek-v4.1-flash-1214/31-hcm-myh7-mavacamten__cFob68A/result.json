@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214",
+  "task_name": "31-hcm-myh7-mavacamten",
+  "trial_name": "31-hcm-myh7-mavacamten__cFob68A",
+  "task_checksum": "7783d4c780857ae49d88fc5d29fa297b8d6f6d92ac1507843933b1f03b185b4a",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T07:29:38.882540Z",
+  "finished_at": "2026-12-16T08:50:59.793751Z",
+  "duration_sec": 4880.91,
+  "agent_result": {
+    "n_input_tokens": 36096608,
+    "n_cache_tokens": 35801600,
+    "n_output_tokens": 134327
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

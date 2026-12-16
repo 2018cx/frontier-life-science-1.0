@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra",
+  "task_name": "17-attr-cm-ttr-tafamidis",
+  "trial_name": "17-attr-cm-ttr-tafamidis__C5gHFdE",
+  "task_checksum": "5bf800ef492752f3f4bbdb7cc76a9f0bfb0285663c31d422ab654125af74932c",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "started_at": "2026-12-16T10:08:49.242343Z",
+  "finished_at": "2026-12-16T10:15:22.814639Z",
+  "duration_sec": 393.57,
+  "agent_result": {
+    "n_input_tokens": 257123,
+    "n_cache_tokens": 218936,
+    "n_output_tokens": 5117
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
