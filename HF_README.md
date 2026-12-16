@@ -187,7 +187,7 @@ Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. D
 ```bibtex
 @misc{scaling2026frontier,
   title  = {Can Frontier Models and Agent Harnesses Prove the Disease--Target--Drug Evidence Chain?},
-  author = {Scaling},
+  author = {Scaling and Jincheng Wang and YaxuanHu and zqxie and 2018cx and Haodong Li},
   year   = {2026},
   note   = {Frontier Life Science Bench 1.0. Independent Researcher},
   url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}
