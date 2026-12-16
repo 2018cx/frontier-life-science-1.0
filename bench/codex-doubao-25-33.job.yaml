@@ -1,6 +1,6 @@
 schema_version: 1
 
-# Doubao Seed Evolving on the tasks added in dev0.1 (25-33), graded with the
+# doubao-seed-evolving on the tasks added in dev0.1 (25-33), graded with the
 # Reward contract and the same judge protocol as the
 # published 24-task run: FreeHand, judge model doubao-seed-evolving, 1 sample.
 #

@@ -24,30 +24,29 @@ tags:
 
 [GitHub](https://github.com/scalingx666-ai/frontier-life-science-1.0) · [Paper PDF](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [LaTeX](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex)
 
-This dataset contains **33 self-contained Harbor tasks**, all scored in one parallel four-model comparison (see Results below). Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06 and 07 explicitly allow an open or contradicting result when direct engagement is unsupported.
+This dataset contains **33 self-contained Harbor tasks**, all scored in one parallel three-model comparison (see Results below). Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06 and 07 explicitly allow an open or contradicting result when direct engagement is unsupported.
 
 ![Reward workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-pipeline.png)
 
 ## Results
 
-Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 244 Reward scores on identical inputs.
+Three Codex-CLI agent models are compared in parallel across 99 rollouts on all 33 tasks: doubao-seed-evolving (the model identifier passed to the API), GLM-5.4 and MiniMax-M4. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 198 Reward scores on identical inputs.
 
-| Agent | Rollouts | Kimi · 23 shared | GLM · 23 shared | Kimi · all | GLM · all |
+| Agent | Rollouts | Kimi · 33 tasks | GLM · 33 tasks | Mean | Strict K/G |
 |---|---:|---:|---:|---:|---:|
-| MiniMax-M4 | 33 | **0.845** | 0.868 | 0.815 | **0.870** |
-| Doubao Seed Evolving | 33 | 0.799 | **0.877** | 0.765 | 0.869 |
-| Step-5 | 23 | 0.764 | 0.824 | 0.764 | 0.824 |
-| GLM-5.4 | 33 | 0.659 | 0.729 | 0.529 | 0.589 |
+| MiniMax-M4 | 33 | **0.815** | **0.870** | **0.842** | 1 / 6 |
+| doubao-seed-evolving | 33 | 0.765 | 0.869 | 0.817 | 3 / 5 |
+| GLM-5.4 | 33 | 0.529 | 0.589 | 0.559 | 1 / 2 |
 
-Shared uses the 23 tasks where all eight agent–judge combinations exist (01–24 except 07); all-available uses every rollout and includes timeouts, missing reports and collection failures. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 104 of 122 full-chain verdicts (85.2%), but exact-reward correlations for Doubao and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls.
+All three models cover the same 33 tasks, so the means include timeouts, missing reports and collection failures; Mean is the average of the two judge means and Strict K/G counts strict full-chain successes under Kimi / GLM. MiniMax-M4 ranks first under both judges, doubao-seed-evolving second and GLM-5.4 third, but the top gap is 0.050 under Kimi and only 0.001 under GLM. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 84 of 99 full-chain verdicts (84.8%), but exact-reward correlations for doubao-seed-evolving and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls; all 13 no-real-computation gates fall on GLM-5.4.
 
-![Benchmark ranking on the 23 shared tasks](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-leaderboard.png)
+![Benchmark ranking on the 33 tasks](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-leaderboard.png)
 
-*Ranking on the 23 shared tasks under each judge; bars are sorted, with rank and mean Reward printed.*
+*Ranking on all 33 tasks under each judge; bars are sorted, with rank and mean Reward printed.*
 
 ![Outcome composition](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-outcome-mix.png)
 
-Files: [comparison.csv](results/model-comparison/comparison.csv) · [244 scores](results/model-comparison/scores.csv) · [rollout index](rollouts/INDEX.json).
+Files: [comparison.csv](results/model-comparison/comparison.csv) · [198 three-model scores](results/model-comparison/scores.csv) · [rollout index](rollouts/INDEX.json).
 
 ## Deliverables and reward
 
@@ -74,7 +73,7 @@ The suite is not a negative-control set; positive and calibrated-open outcomes a
 
 Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted. The judge walks whatever formats the agent produced, reads the trajectory, and returns per-angle rubric scores, three hard gates and per-link plus full-chain verdicts as strict JSON — no file list is handed to it.
 
-The parallel comparison scores all 122 rollouts with two independent judges, `Kimi-K3.1-Pro` and `GLM-5.3`, using FreeHand 0.1.5, low reasoning effort, one sample per rollout and a read-only artifact viewer (no submitted code executed). The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container.
+The parallel comparison scores all 99 rollouts with two independent judges, `Kimi-K3.1-Pro` and `GLM-5.3`, using FreeHand 0.1.5, low reasoning effort, one sample per rollout and a read-only artifact viewer (no submitted code executed). The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container.
 
 FreeHand is the only judge: if the binary is missing or the API fails, the verifier raises instead of grading with another protocol. The verifier image is minimal and its egress is allowlisted to the judge endpoint, so a submission cannot fetch an answer while being graded.
 
@@ -93,8 +92,8 @@ Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. D
 
 ## Released results
 
-- [scores.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/model-comparison/scores.csv) · [comparison.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/model-comparison/comparison.csv): all 244 parallel scores and the task-level pairs.
-- [rollouts/INDEX.json](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/rollouts/INDEX.json): the 122 released rollout bundles.
+- [scores.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/model-comparison/scores.csv) · [comparison.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/model-comparison/comparison.csv): all 198 reported three-model scores and the task-level pairs.
+- [rollouts/INDEX.json](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/rollouts/INDEX.json): the released rollout bundles.
 - [paper.pdf](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [paper.tex](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex).
 
 ## Citation and provenance

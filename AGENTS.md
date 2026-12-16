@@ -89,7 +89,7 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 
 ## 8. 旧离线判分工具已移除
 
-旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。报告的 244 条评分由 `results/model-comparison/check_results.py` 离线重算校验。
+旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。报告的 198 条三模型评分由 `results/model-comparison/check_results.py` 离线重算校验。
 
 ## 9. 密钥与发布纪律
 
@@ -106,7 +106,7 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 python3 -m compileall -q bench */tests/verify
 python3 -m unittest discover -s bench -p 'test_*.py'
 python3 bench/build_paper_tables.py
-python3 bench/plot_paper_pipeline.py
+python3 bench/plot_paper_figures.py
 ```
 
 还要用 `--no-judge` 跑全部任务（当前 33 题）的 delivery/reward 通路，并检查 shared verifier 文件在所有任务间逐字节一致。离线样例只能写“契约测试通过”，不能写成模型 benchmark 成绩。
@@ -115,7 +115,7 @@ python3 bench/plot_paper_pipeline.py
 
 ## 11. 论文与结果纪律
 
-- 唯一报告口径是四模型 × 两 judge 的并行对比（`results/model-comparison/`，122 rollouts / 244 scores）：Step-5、Doubao Seed Evolving、GLM-5.4、MiniMax-M4 由 Kimi-K3.1-Pro 与 GLM-5.3 两位只读 judge 评分；shared 分母是八个组合齐全的 23 题（01–24 除 07）。
+- 唯一报告口径是三模型 × 两 judge 的并行对比（`results/model-comparison/`，99 rollouts / 198 scores）：doubao-seed-evolving、GLM-5.4、MiniMax-M4 在全部 33 题上由 Kimi-K3.1-Pro 与 GLM-5.3 两位只读 judge 评分。旧 23-rollout 配置只保留在原始数据目录，不进入论文、README、图表与统计口径。
 - 论文使用逐链原始分、method floor、positive/open 双结果，不设 per-link ceiling 或 negative split。
 - 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；论文图由 `bench/plot_paper_figures.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。

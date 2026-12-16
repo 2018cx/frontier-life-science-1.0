@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Paper figures for the parallel four-model, two-judge evaluation.
+"""Paper figures for the parallel three-model, two-judge evaluation.
 
-All numbers come from results/model-comparison/scores.csv (244 scores:
-4 agents x 33 tasks x 2 judges, with step-5 having 23 tasks).
+All numbers come from results/model-comparison/scores.csv. The evaluated
+three models are doubao-seed-evolving, GLM-5.4 and MiniMax-M4, each on all
+33 tasks under both judges (99 rollouts, 198 scores).
+
 Style follows the Terminal-Bench family: no in-figure titles, muted palette,
 small panel letters, captions carry the takeaway.
 """
@@ -22,12 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
-AGENTS = ["step5", "doubao", "glm-5.4", "minimax-m4"]
-ALABEL = {"step5": "Step-5", "doubao": "Doubao", "glm-5.4": "GLM-5.4", "minimax-m4": "MiniMax-M4"}
+AGENTS = ["doubao", "glm-5.4", "minimax-m4"]
+ALABEL = {"doubao": "doubao-seed-evolving", "glm-5.4": "GLM-5.4", "minimax-m4": "MiniMax-M4"}
 JUDGES = ["kimi", "glm"]
 JLABEL = {"kimi": "Kimi-K3.1-Pro", "glm": "GLM-5.3"}
 JCOLOR = {"kimi": "#2f7ea8", "glm": "#c9783a"}
-ACOLOR = {"step5": "#8c96a1", "doubao": "#2f7ea8", "glm-5.4": "#c9783a", "minimax-m4": "#4e9a7a"}
+ACOLOR = {"doubao": "#2f7ea8", "glm-5.4": "#c9783a", "minimax-m4": "#4e9a7a"}
 OUT = {"strict": "#2c7a5a", "partial": "#a9c6dc", "open": "#d9b25c", "neither": "#d6d8dc"}
 OUT_LABEL = {"strict": "strict", "partial": "partial", "open": "calibrated open", "neither": "neither"}
 INK = "#1b1f24"; MUTED = "#5c6470"; GRID = "#e6e8eb"
@@ -50,7 +52,7 @@ def clean(ax, axis="x"):
 
 
 def panel(ax, text):
-    ax.text(-0.01, 1.05, text, transform=ax.transAxes, ha="left", va="bottom",
+    ax.text(-0.01, 1.04, text, transform=ax.transAxes, ha="left", va="bottom",
             fontsize=8.5, fontweight="bold")
 
 
@@ -62,6 +64,7 @@ def save(fig, out):
 
 
 df = pd.read_csv(DATA)
+df = df[df.agent.isin(AGENTS)].copy()
 
 
 def outcomes(frame):
@@ -78,11 +81,7 @@ def outcomes(frame):
 
 df["outcome"] = outcomes(df)
 pivot = df.pivot_table(index="task", columns=["judge", "agent"], values="reward", aggfunc="first")
-
-
-def shared_tasks():
-    ok = pivot.notna().all(axis=1)
-    return pivot.index[ok].tolist()
+TASKS = sorted(df.task.unique())
 
 
 # ------------------------------------------------------------------ pipeline
@@ -121,10 +120,9 @@ def fig_pipeline(out):
 
 # ------------------------------------------------------------------ leaderboard
 def fig_leaderboard(out):
-    tasks = shared_tasks()
-    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.45), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.8, 1.95), sharex=True)
     for ax, j, letter in zip(axes, JUDGES, ("a", "b")):
-        vals = {a: pivot.loc[tasks, (j, a)].mean() for a in AGENTS}
+        vals = {a: pivot.loc[TASKS, (j, a)].mean() for a in AGENTS}
         order = sorted(AGENTS, key=lambda a: -vals[a])
         y = np.arange(len(order))
         ax.barh(y, [vals[a] for a in order], height=0.62, color=JCOLOR[j],
@@ -132,24 +130,24 @@ def fig_leaderboard(out):
         for i, a in enumerate(order):
             ax.text(vals[a] + 0.014, i, f"{vals[a]:.3f}", va="center", ha="left",
                     fontsize=7.0, color=INK, fontweight="bold")
-        ax.set_yticks(y, [f"#{i + 1}  {ALABEL[a]}" for i, a in enumerate(order)], fontsize=7.6)
+        ax.set_yticks(y, [f"#{i + 1}  {ALABEL[a]}" for i, a in enumerate(order)], fontsize=7.4)
         ax.set_ylim(len(order) - 0.45, -0.55)
         ax.set_xlim(0, 1.08)
         ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
         ax.set_xticklabels(["0", "0.25", "0.50", "0.75", "1.00"], fontsize=6.3)
-        ax.set_xlabel("mean Reward on 23 shared tasks", fontsize=7.0)
+        ax.set_xlabel("mean Reward on 33 tasks", fontsize=7.0)
         ax.tick_params(axis="y", length=0)
         clean(ax, "x")
         panel(ax, letter)
         ax.text(0.5, 1.045, JLABEL[j], transform=ax.transAxes, ha="center", va="bottom",
-                fontsize=8.0, fontweight="bold")
-    fig.subplots_adjust(left=0.16, right=0.985, top=0.87, bottom=0.21, wspace=0.62)
+                fontsize=7.8, fontweight="bold")
+    fig.subplots_adjust(left=0.20, right=0.985, top=0.85, bottom=0.24, wspace=0.68)
     save(fig, out)
 
 
 # ------------------------------------------------------------------ outcome mix
 def fig_outcomes(out):
-    fig, ax = plt.subplots(figsize=(6.6, 3.1))
+    fig, ax = plt.subplots(figsize=(6.6, 2.55))
     rows = [(j, a) for j in JUDGES for a in AGENTS]
     for i, (j, a) in enumerate(rows):
         g = df[(df.judge == j) & (df.agent == a)]
@@ -166,46 +164,50 @@ def fig_outcomes(out):
                 ax.text(left + n / 2, i - 0.36, str(n), ha="center", va="bottom", fontsize=5.8,
                         color=INK)
             left += n
-    ax.set_yticks(range(len(rows)), [f"{ALABEL[a]} · {JLABEL[j].split('-')[0]}" for j, a in rows], fontsize=7.0)
+    ax.set_yticks(range(len(rows)),
+                  [f"{ALABEL[a]} · {JLABEL[j].split('-')[0]}" for j, a in rows], fontsize=6.8)
     ax.invert_yaxis(); ax.set_xlim(0, 33.6)
     ax.set_xlabel("rollouts", fontsize=7.2); ax.tick_params(axis="x", labelsize=6.4)
     clean(ax, "x")
     handles = [Patch(facecolor=OUT[k], label=OUT_LABEL[k]) for k in ("strict", "partial", "open", "neither")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4,
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=4,
               frameon=False, fontsize=6.6, handlelength=0.9)
-    fig.subplots_adjust(left=0.20, right=0.985, top=0.96, bottom=0.24)
+    fig.subplots_adjust(left=0.245, right=0.985, top=0.96, bottom=0.26)
     save(fig, out)
 
 
 # ------------------------------------------------------------------ agreement
 def fig_agreement(out):
-    fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.2))
-    for ax, a in zip(axes.ravel(), AGENTS):
+    fig, axes = plt.subplots(1, 3, figsize=(6.9, 2.35))
+    for ax, a, letter in zip(axes, AGENTS, ("a", "b", "c")):
         g = df[df.agent == a]
         rw = g.pivot_table(index="task", columns="judge", values="reward", aggfunc="first").dropna()
         vv = g.pivot_table(index="task", columns="judge", values="full_chain_verdict", aggfunc="first").dropna()
         r = rw.kimi.corr(rw.glm)
         agree = (vv.kimi == vv.glm).mean()
         ax.plot([0, 1], [0, 1], ls="--", lw=0.7, color="#c2c6ca", zorder=1)
-        ax.scatter(rw.kimi, rw.glm, s=16, color=ACOLOR[a], alpha=0.85, zorder=2, linewidth=0)
+        ax.scatter(rw.kimi, rw.glm, s=14, color=ACOLOR[a], alpha=0.85, zorder=2, linewidth=0)
         t = (rw.glm - rw.kimi).abs().idxmax()
         ax.annotate(t.split("-")[0], (rw.loc[t, "kimi"], rw.loc[t, "glm"]), xytext=(4, -7),
-                    textcoords="offset points", fontsize=6.2, color=MUTED)
+                    textcoords="offset points", fontsize=6.0, color=MUTED)
         ax.set_xlim(-0.03, 1.05); ax.set_ylim(-0.03, 1.05)
         ax.set_xticks([0, .5, 1]); ax.set_yticks([0, .5, 1])
-        ax.set_xlabel("Kimi reward", fontsize=6.8); ax.set_ylabel("GLM reward", fontsize=6.8)
-        ax.tick_params(labelsize=6.2)
+        ax.set_xlabel("Kimi reward", fontsize=6.6); ax.set_ylabel("GLM reward", fontsize=6.6)
+        ax.tick_params(labelsize=6.0)
         ax.set_aspect("equal", adjustable="box")
         clean(ax, "both")
-        ax.text(0.96, 0.04, f"{ALABEL[a]}\n$r$={r:.2f}  agree {agree:.0%}", transform=ax.transAxes,
-                va="bottom", ha="right", fontsize=6.8, color=INK)
-    fig.subplots_adjust(left=0.09, right=0.985, top=0.97, bottom=0.08, hspace=0.32, wspace=0.3)
+        panel(ax, letter)
+        ax.text(0.5, 1.04, ALABEL[a], transform=ax.transAxes, ha="center", va="bottom",
+                fontsize=7.2, fontweight="bold")
+        ax.text(0.96, 0.04, f"$r$={r:.2f}  agree {agree:.0%}", transform=ax.transAxes,
+                va="bottom", ha="right", fontsize=6.4, color=INK)
+    fig.subplots_adjust(left=0.075, right=0.99, top=0.85, bottom=0.20, wspace=0.42)
     save(fig, out)
 
 
 # ------------------------------------------------------------------ heatmap
 def fig_heatmap(out):
-    tasks = sorted(df.task.unique())
+    tasks = TASKS
     cols = [(j, a) for j in JUDGES for a in AGENTS]
     mat = np.full((len(tasks), len(cols)), np.nan)
     for ti, t in enumerate(tasks):
@@ -214,23 +216,26 @@ def fig_heatmap(out):
             mat[ti, ci] = v
     cmap = LinearSegmentedColormap.from_list("g", ["#f5f2ea", "#c7dbd0", "#5f9a86", "#2c6b54"])
     cmap.set_bad("#ece9e1")
-    fig, ax = plt.subplots(figsize=(6.9, 9.0))
+    fig, ax = plt.subplots(figsize=(6.9, 7.6))
     im = ax.imshow(np.ma.masked_invalid(mat), aspect="auto", cmap=cmap, vmin=0, vmax=1)
-    ax.set_xticks(range(len(cols)), [f"{ALABEL[a]}\n{JLABEL[j].split('-')[0]}" for j, a in cols], fontsize=6.6)
+    def col_label(a):
+        return "doubao-seed-\nevolving" if a == "doubao" else ALABEL[a]
+    ax.set_xticks(range(len(cols)),
+                  [f"{col_label(a)}\n{JLABEL[j].split('-')[0]}" for j, a in cols], fontsize=6.0)
     ax.set_yticks(range(len(tasks)), tasks, fontsize=5.8)
     for ti in range(len(tasks)):
         for ci in range(len(cols)):
             v = mat[ti, ci]
             if np.isfinite(v):
-                ax.text(ci, ti, f"{v:.2f}", ha="center", va="center", fontsize=5.0,
+                ax.text(ci, ti, f"{v:.2f}", ha="center", va="center", fontsize=5.2,
                         color="white" if v >= 0.78 else "#26332e")
             else:
                 ax.text(ci, ti, "–", ha="center", va="center", fontsize=6, color="#a6a196")
-    ax.axvline(3.5, color=INK, lw=0.9)
+    ax.axvline(2.5, color=INK, lw=0.9)
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
-    cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.03)
+    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.03)
     cb.set_label("reward", rotation=90, fontsize=6.6); cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=6.0)
     fig.tight_layout()

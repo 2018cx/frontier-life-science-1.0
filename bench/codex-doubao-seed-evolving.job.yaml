@@ -1,6 +1,6 @@
 schema_version: 1
 
-# Doubao Seed Evolving on the suite. Run from the repository root:
+# doubao-seed-evolving on the suite. Run from the repository root:
 #   ARK_API_KEY=... harbor run -c bench/codex-doubao-seed-evolving.job.yaml \
 #       --env-file ~/.config/harbor/doubao.env
 # Pilot one task first:

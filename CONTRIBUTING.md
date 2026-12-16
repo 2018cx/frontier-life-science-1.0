@@ -63,7 +63,7 @@ Do not change the reward while comparing judges. A judge ablation changes only t
 
 ## Judging runs
 
-The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The reported parallel comparison is checked offline by `python3 results/model-comparison/check_results.py`, which recomputes all 244 rewards without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
+The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The reported parallel comparison is checked offline by `python3 results/model-comparison/check_results.py`, which recomputes every reported reward without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
 
 ## Validation before a pull request
 

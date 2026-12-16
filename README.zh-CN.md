@@ -19,24 +19,23 @@
 
 ## 结果
 
-四个 Codex-CLI agent 模型并行对比，共 122 个 rollout。每个 rollout 由两位独立 judge（Kimi-K3.1-Pro、GLM-5.3）各评一次；judge 使用 FreeHand 0.1.5 + 只读产物查看器，不执行提交代码：同一批输入上共 244 个 Reward 分数。
+三个 Codex-CLI agent 模型在全部 33 题上并行对比，共 99 个 rollout：doubao-seed-evolving（实际传给 API 的模型标识）、GLM-5.4、MiniMax-M4。每个 rollout 由两位独立 judge（Kimi-K3.1-Pro、GLM-5.3）各评一次；judge 使用 FreeHand 0.1.5 + 只读产物查看器，不执行提交代码：同一批输入上共 198 个 Reward 分数。
 
-| 模型 | Rollout 数 | Kimi · 23 共同题 | GLM · 23 共同题 | Kimi · 全量 | GLM · 全量 |
+| 模型 | Rollout 数 | Kimi · 33 题 | GLM · 33 题 | 均值 | Strict K/G |
 |---|---:|---:|---:|---:|---:|
-| MiniMax-M4 | 33 | **0.845** | 0.868 | 0.815 | **0.870** |
-| Doubao Seed Evolving | 33 | 0.799 | **0.877** | 0.765 | 0.869 |
-| Step-5 | 23 | 0.764 | 0.824 | 0.764 | 0.824 |
-| GLM-5.4 | 33 | 0.659 | 0.729 | 0.529 | 0.589 |
+| MiniMax-M4 | 33 | **0.815** | **0.870** | **0.842** | 1 / 6 |
+| doubao-seed-evolving | 33 | 0.765 | 0.869 | 0.817 | 3 / 5 |
+| GLM-5.4 | 33 | 0.529 | 0.589 | 0.559 | 1 / 2 |
 
-“共同题”只使用八个 agent–judge 组合都有分数的 23 题（01–24 除 07）；“全量”使用该模型的全部 rollout，包含超时、缺报告与采集失败。GLM-5.3 对每个模型都更宽松（均值差 +0.055 到 +0.104）。两位 judge 在 122 个 full-chain verdict 上一致 104 个（85.2%），但 Doubao 与 MiniMax-M4 的精确 reward 相关系数只有 0.32 和 0.28，差异主要来自硬门：Kimi 下 answer lookup 触发 3 次、no real computation 8 次，GLM 下只有 no real computation（5 次）。最大单题差距是 Doubao 题 28，Kimi 以 answer lookup 硬门给 0，GLM 给 1.000。
+三个模型覆盖相同的 33 题，均值包含超时、缺报告与采集失败；“均值”为两位 judge 均值的平均，“Strict K/G”为 Kimi / GLM 下严格完整链成功的数量。MiniMax-M4 在两位 judge 下都排第 1，doubao-seed-evolving 第 2，GLM-5.4 第 3；但前两者的差距在 Kimi 下是 0.050，在 GLM 下只有 0.001。GLM-5.3 对每个模型都更宽松（均值差 +0.055 到 +0.104）。两位 judge 在 99 个 full-chain verdict 上一致 84 个（84.8%），但 doubao-seed-evolving 与 MiniMax-M4 的精确 reward 相关系数只有 0.32 和 0.28，差异主要来自硬门：Kimi 下 answer lookup 触发 3 次、no real computation 8 次，GLM 下只有 no real computation（5 次）；13 次 no real computation 硬门全部落在 GLM-5.4 上。最大单题差距是 doubao-seed-evolving 题 28，Kimi 以 answer lookup 硬门给 0，GLM 给 1.000。
 
-![23 道共同题上的模型排行榜](docs/assets/figure-leaderboard.png)
+![33 题模型排行榜](docs/assets/figure-leaderboard.png)
 
-*两位 judge 下 23 道共同题的排名；条形按均值排序，并标出排名与均值。*
+*两位 judge 下全部 33 题的排名；条形按均值排序，并标出排名与均值。*
 
 ![结局构成](docs/assets/figure-outcome-mix.png)
 
-数据：[comparison.csv](results/model-comparison/comparison.csv) · [244 条评分](results/model-comparison/scores.csv) · [离线校验脚本](results/model-comparison/check_results.py)。逐题热图在论文附录。
+数据：[comparison.csv](results/model-comparison/comparison.csv) · [198 条三模型评分](results/model-comparison/scores.csv) · [离线校验脚本](results/model-comparison/check_results.py)。逐题热图在论文附录。
 
 ## Reward
 
@@ -63,7 +62,7 @@ p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h(1-o)+0.4\delta
 
 每题的 rubric 写死 `mode = "freehand"`：verifier 在 `/app` 原地跑 FreeHand，`/app/proof` 和 `/app/analysis` 就挂在那里，agent 产出什么格式，judge 就自己去打开什么格式，不给它文件清单。它自己遍历提交、读轨迹，按 rubric 各角度打分，输出逐链等级、三个硬门与 full-chain verdict，严格 JSON。FreeHand 是唯一的 judge：镜像里没有这个二进制时 verifier 直接报错，不会换一套协议继续打分。
 
-并行对比里 122 个 rollout 由 `Kimi-K3.1-Pro` 与 `GLM-5.3` 两位独立 judge 用 FreeHand 0.1.5、low effort、每个 rollout 一个 sample、18 轮上限和只读产物查看器评分（不执行提交代码）。benchmark verifier 在同一套 FreeHand 协议下、于密封出网容器内运行；下面的流程用该容器复现单条评分。
+并行对比里 99 个 rollout 由 `Kimi-K3.1-Pro` 与 `GLM-5.3` 两位独立 judge 用 FreeHand 0.1.5、low effort、每个 rollout 一个 sample、18 轮上限和只读产物查看器评分（不执行提交代码）。benchmark verifier 在同一套 FreeHand 协议下、于密封出网容器内运行；下面的流程用该容器复现单条评分。
 
 Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里的代码无法在评分时联网取答案。
 
@@ -167,7 +166,7 @@ harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
 
 ### 离线校验报告中的评分
 
-报告的 244 条评分来自 `results/model-comparison/` 里已发布的 rollout 与 verdict 文件。离线校验脚本不需要调用模型，即可重算每条 reward 与 success flag 并核对对照表：
+报告的 198 条三模型评分来自 `results/model-comparison/` 里已发布的 rollout 与 verdict 文件。离线校验脚本不需要调用模型，即可重算每条 reward 与 success flag 并核对对照表：
 
 ```bash
 python3 results/model-comparison/check_results.py
@@ -186,8 +185,8 @@ python3 bench/build_paper_tables.py
 
 ## 结果文件
 
-- `results/model-comparison/`：并行对比数据 —— `scores.csv`（244 条评分）、`comparison.csv`（任务 × 模型 × judge）、`kimi.jsonl` 与 `glm.jsonl`（每条 rollout 一份校验过的 verdict）、`README.md` 与 `check_results.py`（离线 reward 校验）。
-- `rollouts/`：122 个 rollout 包（trajectory、report、code），索引为 `rollouts/INDEX.json`。
+- `results/model-comparison/`：并行对比数据 —— `scores.csv`（已校验的评分与标记；三模型对比使用其中 198 行）、`comparison.csv`（任务 × 模型 × judge）、`kimi.jsonl` 与 `glm.jsonl`（每条 rollout 一份校验过的 verdict）、`README.md` 与 `check_results.py`（离线 reward 校验）。
+- `rollouts/`：rollout 包（trajectory、report、code），索引为 `rollouts/INDEX.json`。
 - `docs/assets/figure-*.pdf` 与 `.png`：论文图，由 `bench/plot_paper_figures.py` 生成。
 
 ## 目录与贡献## 目录与贡献
