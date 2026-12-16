@@ -1,11 +1,11 @@
 schema_version: 1
 
-# Doubao Seed Evolving on the v6 suite. Run from the repository root:
+# Doubao Seed Evolving on the suite. Run from the repository root:
 #   ARK_API_KEY=... harbor run -c bench/codex-doubao-seed-evolving.job.yaml \
 #       --env-file ~/.config/harbor/doubao.env
 # Pilot one task first:
 #   ... -c bench/codex-doubao-seed-evolving.job.yaml -t 01-ipf-tnik-rentosertib
-job_name: frontier-codex-doubao-seed-evolving-v6
+job_name: frontier-codex-doubao-seed-evolving
 jobs_dir: jobs
 n_attempts: 1
 n_concurrent_trials: 3

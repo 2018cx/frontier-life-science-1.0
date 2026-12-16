@@ -19,11 +19,11 @@ The submission must include executable analysis and a Markdown report at **`/app
 
 The benchmark has **no `expected_verdict` field and no points for guessing a label**. Most triplets are established or plausible claims to reconstruct. Tasks 06 and 07 deliberately permit an open or contradicting result when direct engagement is not supported. The public source policy is **audited**, not a claim of perfect network isolation.
 
-![Reward-v7 workflow](docs/assets/figure-pipeline.png)
+![Reward workflow](docs/assets/figure-pipeline.png)
 
 ## Results
 
-Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 244 Reward v7 scores on identical inputs.
+Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 244 Reward scores on identical inputs.
 
 | Agent | Rollouts | Kimi · 23 shared | GLM · 23 shared | Kimi · all | GLM · all |
 |---|---:|---:|---:|---:|---:|
@@ -34,13 +34,15 @@ Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every 
 
 Shared uses the 23 tasks where all eight agent–judge combinations exist (01–24 except 07); all-available uses every rollout and includes timeouts, missing reports and collection failures. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 104 of 122 full-chain verdicts (85.2%), but exact-reward correlations for Doubao and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls: under Kimi the answer-lookup gate fires three times and no-real-computation eight times, under GLM only no-real-computation fires (five times). The largest single gap is Doubao task 28, scored 0 by Kimi under its answer-lookup gate and 1.000 by GLM.
 
-![Four-model shared-task means](docs/assets/figure-shared-means.png)
+![Benchmark ranking on the 23 shared tasks](docs/assets/figure-leaderboard.png)
+
+*Ranking on the 23 shared tasks under each judge; bars are sorted, with rank and mean Reward printed.*
 
 ![Outcome composition](docs/assets/figure-outcome-mix.png)
 
-Data: [comparison.csv](results/rejudge-kimi-glm-v7/comparison.csv) · [244 scores](results/rejudge-kimi-glm-v7/scores.csv) · [offline checker](results/rejudge-kimi-glm-v7/check_results.py). Per-task heatmap in the paper appendix.
+Data: [comparison.csv](results/model-comparison/comparison.csv) · [244 scores](results/model-comparison/scores.csv) · [offline checker](results/model-comparison/check_results.py). Per-task heatmap in the paper appendix.
 
-## Reward v7 (ceiling-free)
+## Reward
 
 For each link, the judge assigns an integer evidence level from 0–5. Both raw levels are used directly; the earlier per-task ceilings were removed because a submission that actually proves the chain could be capped below the strict threshold by an a-priori ceiling.
 
@@ -142,7 +144,7 @@ Each cell is a single judge sample on a single rollout; a re-judge can move an e
 | 32 | Alzheimer's disease | MAPT | sildenafil |
 | 33 | Asthma | NOS2 | beclomethasone |
 
-All 33 tasks are scored in the parallel comparison above; tasks 25–33 were added after the original 24 and use the same ceiling-free Reward v7 contract.
+All 33 tasks are scored in the parallel comparison above; tasks 25–33 were added after the original 24 and use the same Reward contract.
 
 ## Run the evaluation
 
@@ -169,10 +171,10 @@ Each trial runs the agent in its own container. Harbor then starts the separate 
 
 ### Offline verification of the reported scores
 
-The 244 reported scores come from the released rollouts and verdict files in `results/rejudge-kimi-glm-v7/`. The offline checker reverses every reward and success flag and verifies the comparison table without any model call:
+The 244 reported scores come from the released rollouts and verdict files in `results/model-comparison/`. The offline checker reverses every reward and success flag and verifies the comparison table without any model call:
 
 ```bash
-python3 results/rejudge-kimi-glm-v7/check_results.py
+python3 results/model-comparison/check_results.py
 ```
 
 ```
@@ -190,7 +192,7 @@ The last command runs the deterministic delivery, source-policy and reward gates
 
 ## Results files
 
-- `results/rejudge-kimi-glm-v7/`: the parallel comparison — `scores.csv` (244 scores), `comparison.csv` (task × agent × judge), `kimi.jsonl` and `glm.jsonl` (one validated verdict per rollout), `README.md` and `check_results.py` (offline reward checker).
+- `results/model-comparison/`: the parallel comparison — `scores.csv` (244 scores), `comparison.csv` (task × agent × judge), `kimi.jsonl` and `glm.jsonl` (one validated verdict per rollout), `README.md` and `check_results.py` (offline reward checker).
 - `rollouts/`: 122 rollout bundles (trajectory, report, code) indexed by `rollouts/INDEX.json`.
 - `docs/assets/figure-*.pdf` and `.png`: paper figures generated by `bench/plot_paper_figures.py`.
 
@@ -201,7 +203,7 @@ NN-disease-target-drug/
   instruction.md          # public task statement and fixed deliverables
   task.toml               # resources, artifacts and network configuration
   environment/            # agent image
-  tests/                  # rubric, gates, source audit, judge, reward v7
+  tests/                  # rubric, gates, source audit, judge, reward
 bench/                    # Harbor jobs, agentic judge, rescoring, plotting, tests
 docs/                     # LaTeX paper, PDF and generated assets
 AGENTS.md                 # implementation rules and pitfalls

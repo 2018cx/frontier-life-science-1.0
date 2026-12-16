@@ -2,7 +2,7 @@ schema_version: 1
 
 # One job, one agent, one judge. Run from the repository root:
 #   harbor run -c bench/codex-step5.job.yaml --env-file .env
-job_name: frontier-codex-step5-v6
+job_name: frontier-codex-step5
 jobs_dir: jobs
 n_attempts: 1
 # The 6 GB / 4 GB figures are container limits, not reservations: a live agent

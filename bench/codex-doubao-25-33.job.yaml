@@ -1,22 +1,21 @@
 schema_version: 1
 
 # Doubao Seed Evolving on the tasks added in dev0.1 (25-33), graded with the
-# ceiling-free Reward v7 contract and the same judge protocol as the
+# Reward contract and the same judge protocol as the
 # published 24-task run: FreeHand, judge model doubao-seed-evolving, 1 sample.
 #
 # Run from the repository root:
 #   harbor run -c bench/codex-doubao-25-33.job.yaml \
-#       --env-file ~/.config/harbor/doubao-v8-judge.env
+#       --env-file ~/.config/harbor/doubao-judge.env
 #
-# The job name matches the glob in bench/rejudge_all_v7x3.py, so these trials
-# are picked up by the same offline re-judge and aggregation path.
+# Batch job for tasks 25-33.
 #
 # Judge endpoint: the co.air-outer.com gateway stopped serving
 # doubao-seed-evolving for this account (HTTP 403, 2026-12-14) and now exposes
 # step-5 only, so JUDGE_BASE_URL/JUDGE_API_KEY must point at the Ark endpoint,
 # which serves the same doubao-seed-evolving model. Point the judge at Ark and
 # record that in the result metadata: same model, different gateway.
-job_name: frontier-codex-doubao-seed-evolving-v6-25-33
+job_name: frontier-codex-doubao-seed-evolving-25-33
 jobs_dir: jobs
 n_attempts: 1
 n_concurrent_trials: 3

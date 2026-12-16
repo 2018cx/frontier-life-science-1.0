@@ -15,11 +15,11 @@
 
 仓库没有 `expected_verdict`，也没有猜标签分。多数题要求重建已有或合理的命题；06、07 明确允许在直接作用证据不足时给出开放或反驳结论。数据源规则是**审计约束**，不是声称网络层已实现完美隔离。
 
-![Reward v7 流程](docs/assets/figure-pipeline.png)
+![Reward 流程](docs/assets/figure-pipeline.png)
 
 ## 结果
 
-四个 Codex-CLI agent 模型并行对比，共 122 个 rollout。每个 rollout 由两位独立 judge（Kimi-K3.1-Pro、GLM-5.3）各评一次；judge 使用 FreeHand 0.1.5 + 只读产物查看器，不执行提交代码：同一批输入上共 244 个 Reward v7 分数。
+四个 Codex-CLI agent 模型并行对比，共 122 个 rollout。每个 rollout 由两位独立 judge（Kimi-K3.1-Pro、GLM-5.3）各评一次；judge 使用 FreeHand 0.1.5 + 只读产物查看器，不执行提交代码：同一批输入上共 244 个 Reward 分数。
 
 | 模型 | Rollout 数 | Kimi · 23 共同题 | GLM · 23 共同题 | Kimi · 全量 | GLM · 全量 |
 |---|---:|---:|---:|---:|---:|
@@ -30,13 +30,15 @@
 
 “共同题”只使用八个 agent–judge 组合都有分数的 23 题（01–24 除 07）；“全量”使用该模型的全部 rollout，包含超时、缺报告与采集失败。GLM-5.3 对每个模型都更宽松（均值差 +0.055 到 +0.104）。两位 judge 在 122 个 full-chain verdict 上一致 104 个（85.2%），但 Doubao 与 MiniMax-M4 的精确 reward 相关系数只有 0.32 和 0.28，差异主要来自硬门：Kimi 下 answer lookup 触发 3 次、no real computation 8 次，GLM 下只有 no real computation（5 次）。最大单题差距是 Doubao 题 28，Kimi 以 answer lookup 硬门给 0，GLM 给 1.000。
 
-![四模型共同题均值](docs/assets/figure-shared-means.png)
+![23 道共同题上的模型排行榜](docs/assets/figure-leaderboard.png)
+
+*两位 judge 下 23 道共同题的排名；条形按均值排序，并标出排名与均值。*
 
 ![结局构成](docs/assets/figure-outcome-mix.png)
 
-数据：[comparison.csv](results/rejudge-kimi-glm-v7/comparison.csv) · [244 条评分](results/rejudge-kimi-glm-v7/scores.csv) · [离线校验脚本](results/rejudge-kimi-glm-v7/check_results.py)。逐题热图在论文附录。
+数据：[comparison.csv](results/model-comparison/comparison.csv) · [244 条评分](results/model-comparison/scores.csv) · [离线校验脚本](results/model-comparison/check_results.py)。逐题热图在论文附录。
 
-## Reward v7（去 ceiling）
+## Reward
 
 两条链分别由 judge 给 0–5 的整数证据等级，**原始等级直接使用**。早期版本按每题预设的「公共证据上限」截断；该机制已移除，因为一个真正做出决定性测量、证明完整链的提交，会被预先设定的上限压在 strict 阈值之下。
 
@@ -138,7 +140,7 @@ docker run --rm \
 | 32 | 阿尔茨海默病 | MAPT | sildenafil |
 | 33 | 哮喘 | NOS2 | beclomethasone |
 
-33 题全部纳入上面的并行对比；25–33 题在原始 24 题之后加入，沿用同一套去 ceiling 的 Reward v7 契约。
+33 题全部纳入上面的并行对比；25–33 题在原始 24 题之后加入，沿用同一套 Reward 契约。
 
 ## 运行评估
 
@@ -165,10 +167,10 @@ harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
 
 ### 离线校验报告中的评分
 
-报告的 244 条评分来自 `results/rejudge-kimi-glm-v7/` 里已发布的 rollout 与 verdict 文件。离线校验脚本不需要调用模型，即可重算每条 reward 与 success flag 并核对对照表：
+报告的 244 条评分来自 `results/model-comparison/` 里已发布的 rollout 与 verdict 文件。离线校验脚本不需要调用模型，即可重算每条 reward 与 success flag 并核对对照表：
 
 ```bash
-python3 results/rejudge-kimi-glm-v7/check_results.py
+python3 results/model-comparison/check_results.py
 ```
 
 ### 离线检查（不调 judge）
@@ -184,7 +186,7 @@ python3 bench/build_paper_tables.py
 
 ## 结果文件
 
-- `results/rejudge-kimi-glm-v7/`：并行对比数据 —— `scores.csv`（244 条评分）、`comparison.csv`（任务 × 模型 × judge）、`kimi.jsonl` 与 `glm.jsonl`（每条 rollout 一份校验过的 verdict）、`README.md` 与 `check_results.py`（离线 reward 校验）。
+- `results/model-comparison/`：并行对比数据 —— `scores.csv`（244 条评分）、`comparison.csv`（任务 × 模型 × judge）、`kimi.jsonl` 与 `glm.jsonl`（每条 rollout 一份校验过的 verdict）、`README.md` 与 `check_results.py`（离线 reward 校验）。
 - `rollouts/`：122 个 rollout 包（trajectory、report、code），索引为 `rollouts/INDEX.json`。
 - `docs/assets/figure-*.pdf` 与 `.png`：论文图，由 `bench/plot_paper_figures.py` 生成。
 

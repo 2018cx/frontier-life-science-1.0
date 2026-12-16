@@ -1,4 +1,4 @@
-"""Reward v7: per-link evidence, method quality, delivery and calibration.
+"""Reward: per-link evidence, method quality, delivery and calibration.
 
 The rubric no longer owns a per-task evidence ceiling. The judge scores what
 the submitted evidence actually establishes, and the reward uses that raw link

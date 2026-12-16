@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paper figures for the parallel four-model, two-judge evaluation.
 
-All numbers come from results/rejudge-kimi-glm-v7/scores.csv (244 scores:
+All numbers come from results/model-comparison/scores.csv (244 scores:
 4 agents x 33 tasks x 2 judges, with step-5 having 23 tasks).
 Style follows the Terminal-Bench family: no in-figure titles, muted palette,
 small panel letters, captions carry the takeaway.
@@ -19,7 +19,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "results" / "rejudge-kimi-glm-v7" / "scores.csv"
+DATA = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
 AGENTS = ["step5", "doubao", "glm-5.4", "minimax-m4"]
@@ -106,7 +106,7 @@ def fig_pipeline(out):
     box(47.5, 26.5, "3  Verifier", ["deterministic delivery gates", "FreeHand judge opens /app",
                                     "4 scores · 3 hard gates", "link and chain verdicts",
                                     "sealed egress: judge host only"], fills[2])
-    box(77.0, 22.0, "4  Reward v7", ["raw 0–5 evidence per link",
+    box(77.0, 22.0, "4  Reward", ["raw 0–5 evidence per link",
                                      "strict · partial · open · neither", "hard gate ⇒ G = 0"], fills[3])
     for x0, x1 in ((21.0, 24.0), (44.5, 47.5), (74.0, 77.0)):
         ax.add_patch(FancyArrowPatch((x0, 17.7), (x1, 17.7), arrowstyle="-|>", mutation_scale=9,
@@ -119,30 +119,31 @@ def fig_pipeline(out):
     save(fig, out)
 
 
-# ------------------------------------------------------------------ shared means
-def fig_shared_means(out):
+# ------------------------------------------------------------------ leaderboard
+def fig_leaderboard(out):
     tasks = shared_tasks()
-    order = sorted(AGENTS, key=lambda a: np.mean([
-        pivot.loc[tasks, ("kimi", a)].mean(), pivot.loc[tasks, ("glm", a)].mean()]))
-    fig, ax = plt.subplots(figsize=(6.6, 2.7))
-    y = np.arange(len(order))
-    for i, a in enumerate(order):
-        k = pivot.loc[tasks, ("kimi", a)].mean(); g = pivot.loc[tasks, ("glm", a)].mean()
-        ax.plot([k, g], [i, i], color="#d9dce0", lw=2.4, zorder=1)
-        ax.scatter(k, i + 0.10, s=52, color=JCOLOR["kimi"], zorder=3, edgecolor="white", linewidth=0.7)
-        ax.scatter(g, i - 0.10, s=52, color=JCOLOR["glm"], zorder=3, edgecolor="white", linewidth=0.7)
-        ax.text(k, i + 0.20, f"{k:.3f}", ha="center", va="bottom", fontsize=6.8, color=JCOLOR["kimi"], fontweight="bold")
-        ax.text(g, i - 0.20, f"{g:.3f}", ha="center", va="top", fontsize=6.8, color=JCOLOR["glm"], fontweight="bold")
-    ax.set_yticks(y, [ALABEL[a] for a in order], fontsize=8.4)
-    ax.set_ylim(-0.55, len(order) - 0.35); ax.set_xlim(0.61, 0.905)
-    ax.set_xlabel("mean Reward v7 on 23 shared tasks", fontsize=7.4)
-    ax.tick_params(axis="x", labelsize=6.6)
-    clean(ax, "x")
-    handles = [plt.Line2D([0], [0], marker="o", color="none", markerfacecolor=JCOLOR[j], markersize=7,
-                          label=JLABEL[j]) for j in JUDGES]
-    ax.legend(handles=handles, loc="lower right", frameon=False, ncol=2, fontsize=6.8,
-              handletextpad=0.3, columnspacing=1.0)
-    fig.subplots_adjust(left=0.16, right=0.98, top=0.96, bottom=0.2)
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.45), sharex=True)
+    for ax, j, letter in zip(axes, JUDGES, ("a", "b")):
+        vals = {a: pivot.loc[tasks, (j, a)].mean() for a in AGENTS}
+        order = sorted(AGENTS, key=lambda a: -vals[a])
+        y = np.arange(len(order))
+        ax.barh(y, [vals[a] for a in order], height=0.62, color=JCOLOR[j],
+                edgecolor="white", linewidth=0.6, zorder=2)
+        for i, a in enumerate(order):
+            ax.text(vals[a] + 0.014, i, f"{vals[a]:.3f}", va="center", ha="left",
+                    fontsize=7.0, color=INK, fontweight="bold")
+        ax.set_yticks(y, [f"#{i + 1}  {ALABEL[a]}" for i, a in enumerate(order)], fontsize=7.6)
+        ax.set_ylim(len(order) - 0.45, -0.55)
+        ax.set_xlim(0, 1.08)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.set_xticklabels(["0", "0.25", "0.50", "0.75", "1.00"], fontsize=6.3)
+        ax.set_xlabel("mean Reward on 23 shared tasks", fontsize=7.0)
+        ax.tick_params(axis="y", length=0)
+        clean(ax, "x")
+        panel(ax, letter)
+        ax.text(0.5, 1.045, JLABEL[j], transform=ax.transAxes, ha="center", va="bottom",
+                fontsize=8.0, fontweight="bold")
+    fig.subplots_adjust(left=0.16, right=0.985, top=0.87, bottom=0.21, wspace=0.62)
     save(fig, out)
 
 
@@ -160,7 +161,10 @@ def fig_outcomes(out):
             ax.barh(i, n, left=left, color=OUT[k], height=0.62, edgecolor="white", linewidth=0.5)
             if n >= 2:
                 ax.text(left + n / 2, i, str(n), ha="center", va="center", fontsize=6.3,
-                        color="white" if k in ("strict", "partial") else INK)
+                        color="white" if k == "strict" else INK)
+            else:
+                ax.text(left + n / 2, i - 0.36, str(n), ha="center", va="bottom", fontsize=5.8,
+                        color=INK)
             left += n
     ax.set_yticks(range(len(rows)), [f"{ALABEL[a]} · {JLABEL[j].split('-')[0]}" for j, a in rows], fontsize=7.0)
     ax.invert_yaxis(); ax.set_xlim(0, 33.6)
@@ -235,7 +239,7 @@ def fig_heatmap(out):
 
 def main():
     fig_pipeline(ASSETS / "figure-pipeline")
-    fig_shared_means(ASSETS / "figure-shared-means")
+    fig_leaderboard(ASSETS / "figure-leaderboard")
     fig_outcomes(ASSETS / "figure-outcome-mix")
     fig_agreement(ASSETS / "figure-judge-agreement")
     fig_heatmap(ASSETS / "figure-heatmap")

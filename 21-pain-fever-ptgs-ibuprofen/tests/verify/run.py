@@ -206,7 +206,6 @@ def main() -> int:
 
     payload: dict[str, float | int | str | bool | dict] = {
         "reward": float(reward),
-        "reward_version": "v7",
         "legacy_reward": float(legacy_reward),
         "success": success,
         "positive_success": positive_success,

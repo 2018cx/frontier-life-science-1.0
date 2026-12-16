@@ -17,7 +17,7 @@ schema_version: 1
 # Run from the repository root:
 #   harbor run -c bench/codex-doubao-25-33-retry2.job.yaml \
 #       --env-file ~/.config/harbor/doubao.env --agent-timeout-multiplier 2
-job_name: frontier-codex-doubao-seed-evolving-v6-25-33-retry2
+job_name: frontier-codex-doubao-seed-evolving-25-33-retry2
 jobs_dir: jobs
 n_attempts: 1
 n_concurrent_trials: 1

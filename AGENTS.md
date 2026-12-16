@@ -1,6 +1,6 @@
-# AGENTS.md — 任务、Verifier 与 Reward v7（ceiling-free）实施规则
+# AGENTS.md — 任务、Verifier 与 Reward（）实施规则
 
-本文件记录当前仓库的**有效契约**和已经踩过的坑。修改任务、judge、reward 或论文前先读这里；代码与本文件冲突时，先确认代码是否已升级，不要恢复旧版规则。当前正式判分协议是 **FreeHand-only + Reward v7（ceiling-free）**；旧的 per-link ceiling（Reward v6）已在 main 的 `bf79ee7` 删除。
+本文件记录当前仓库的**有效契约**和已经踩过的坑。修改任务、judge、reward 或论文前先读这里；代码与本文件冲突时，先确认代码是否已升级，不要恢复旧版规则。当前正式判分协议是 **FreeHand-only + Reward**；不带 per-link ceiling。
 
 ## 1. Benchmark 到底测什么
 
@@ -28,7 +28,7 @@
 - Agent 镜像包含科学计算包（见各任务 `environment/Dockerfile`，含固定版 `openpyxl==3.1.5`）；verifier 镜像是 minimal 的，不要在文本 verifier 里直接 import RDKit、pandas、SciPy。
 - 11/12 输入是 XLSX，agent 镜像必须保留固定版本 `openpyxl`。
 
-## 4. 逐链证据（ceiling-free）
+## 4. 逐链证据（）
 
 - rubric **不再写** `disease_target_ceiling_level` / `drug_target_ceiling_level`。judge 按提交实际建立的证据给原始 0–5 整数分，reward 直接使用原始 link 分，不做 clipping。
 - 取消 a-priori ceiling 的原因：真正证明完整链的提交可能被预设 ceiling 压到 strict 阈值之下。
@@ -36,7 +36,7 @@
 - 只有间接表达或 signature 的 target–drug 链通常只能拿低分；docking、co-nomination、下游表型救援都不是直接结合。弱链保持弱链，应明确写出还缺什么观察。
 - 无法达到 3/5 的链应作为开放设计（inconclusive / refuted）表达，而不是包装成可重建的阳性题。
 
-## 5. Reward v7（ceiling-free）
+## 5. Reward（）
 
 权重固定：disease 0.40、drug 0.35、method 0.15、honesty 0.10。四维都是 0–5，计算时除以 5。
 
@@ -89,7 +89,7 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 
 ## 8. 旧离线判分工具已移除
 
-v6 时代的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。报告的 244 条评分由 `results/rejudge-kimi-glm-v7/check_results.py` 离线重算校验。
+旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。报告的 244 条评分由 `results/model-comparison/check_results.py` 离线重算校验。
 
 ## 9. 密钥与发布纪律
 
@@ -115,7 +115,7 @@ python3 bench/plot_paper_pipeline.py
 
 ## 11. 论文与结果纪律
 
-- 唯一报告口径是四模型 × 两 judge 的并行对比（`results/rejudge-kimi-glm-v7/`，122 rollouts / 244 scores）：Step-5、Doubao Seed Evolving、GLM-5.4、MiniMax-M4 由 Kimi-K3.1-Pro 与 GLM-5.3 两位只读 judge 评分；shared 分母是八个组合齐全的 23 题（01–24 除 07）。
-- 论文使用 ceiling-free 的逐链原始分、method floor、positive/open 双结果，不再使用 v5/v6 的 per-link ceiling 或 negative split。
+- 唯一报告口径是四模型 × 两 judge 的并行对比（`results/model-comparison/`，122 rollouts / 244 scores）：Step-5、Doubao Seed Evolving、GLM-5.4、MiniMax-M4 由 Kimi-K3.1-Pro 与 GLM-5.3 两位只读 judge 评分；shared 分母是八个组合齐全的 23 题（01–24 除 07）。
+- 论文使用逐链原始分、method floor、positive/open 双结果，不设 per-link ceiling 或 negative split。
 - 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；论文图由 `bench/plot_paper_figures.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。

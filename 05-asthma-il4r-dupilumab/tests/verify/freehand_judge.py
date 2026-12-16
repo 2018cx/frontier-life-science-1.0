@@ -5,7 +5,7 @@ into the verifier container. This module hands a writable copy of that tree to
 FreeHand - a shell-using agent - together with the rubric, and lets it open the
 files itself: report, tables, figures, code, xlsx/docx/pdf, logs. FreeHand
 writes ``VERDICT.json`` in the copy; the verifier validates that object and
-turns it into the judge result used by reward v6.
+turns it into the judge result used by the reward.
 
 A directory copy is not a security boundary on its own; the shell runs inside
 the verifier container, which has no route except the judge endpoint, and the

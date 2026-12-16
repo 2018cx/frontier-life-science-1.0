@@ -20,10 +20,10 @@ A contribution is ready only when another researcher can run it from a clean clo
 - [ ] If the public record is genuinely open, the instruction permits `inconclusive` or contradiction instead of presuming support.
 - [ ] At least one achievable evidence route has been piloted, or the open-evidence limitation is documented explicitly.
 
-### Rubric (ceiling-free Reward v7)
+### Rubric (Reward)
 
 - [ ] `tests/rubric.toml` has the correct task id, pair, four dimensions and a `[judge] mode = "freehand"` block matching the canonical tasks.
-- [ ] There are no `disease_target_ceiling_level` / `drug_target_ceiling_level` fields; per-task ceilings were removed in `bf79ee7`.
+- [ ] There are no `disease_target_ceiling_level` / `drug_target_ceiling_level` fields.
 - [ ] The `brief` states, in plain language, which observations are missing and which claims would be overinterpretation, instead of encoding a numeric cap.
 - [ ] The seven `tests/verify/*` files are byte-identical to a canonical task (e.g. `13-cml-bcr-abl1-imatinib`).
 - [ ] The rubric gives behavioral anchors without requiring one preferred analysis.
@@ -46,7 +46,7 @@ A contribution is ready only when another researcher can run it from a clean clo
 
 ## Verifier and reward changes
 
-Use the current ceiling-free v7 implementation as the base. The seven `tests/verify/*` files are byte-identical across every task; change them deliberately in all tasks at once. Shared implementation tests cover the generic tasks separately from the custom tasks 11/12.
+Use the current  implementation as the base. The seven `tests/verify/*` files are byte-identical across every task; change them deliberately in all tasks at once. Shared implementation tests cover the generic tasks separately from the custom tasks 11/12.
 
 Required boundary cases:
 
@@ -63,7 +63,7 @@ Do not change the reward while comparing judges. A judge ablation changes only t
 
 ## Judging runs
 
-The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The reported parallel comparison is checked offline by `python3 results/rejudge-kimi-glm-v7/check_results.py`, which recomputes all 244 rewards without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
+The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The reported parallel comparison is checked offline by `python3 results/model-comparison/check_results.py`, which recomputes all 244 rewards without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
 
 ## Validation before a pull request
 
@@ -74,7 +74,7 @@ python3 bench/build_paper_tables.py
 python3 bench/plot_paper_pipeline.py
 ```
 
-Also run every task's `tests/verify/run.py --no-judge` against a minimal valid workspace and confirm v7 ceiling-free output (`reward_version == "v7"`, `scoring_mode == "ceiling_free"`). Parse all TOML/YAML files, check shared-file consistency and inspect the diff for credentials. Offline success is not a model score.
+Also run every task's `tests/verify/run.py --no-judge` against a minimal valid workspace and confirm the verifier reward output (`scoring_mode` present). Parse all TOML/YAML files, check shared-file consistency and inspect the diff for credentials. Offline success is not a model score.
 
 If the paper changes, compile `docs/paper.tex` from a clean state and verify that its table, figure, formulas and status section match the current rubrics. Do not commit model results without raw rollouts and complete judge metadata.
 

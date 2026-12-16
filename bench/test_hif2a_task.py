@@ -69,7 +69,6 @@ for url in policy.allowed_data_urls:
             audit = json.loads((out / "score_breakdown.json").read_text())
         self.assertEqual(reward, {"reward": 0.0})
         self.assertFalse(audit["gates"]["trajectory_present"]["passed"])
-        self.assertEqual(audit["reward_version"], "v7")
         self.assertEqual(audit["scientific_truth"], "not_scored")
         self.assertEqual(audit["scoring_mode"], "ceiling_free")
 

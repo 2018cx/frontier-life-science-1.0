@@ -48,7 +48,6 @@ jobs:
                       '--logs', str(root/'logs'), '--tests', str((task/'tests').resolve()), '--no-judge',
                   ], cwd=task/'tests', check=True)
                   audit = json.loads((root/'logs/verifier/score_breakdown.json').read_text())
-                  assert audit['reward_version'] == 'v7'
                   assert audit['reward_details']['delivery']['code'] is True
           print('all 33 no-judge verifier paths passed')
           PY

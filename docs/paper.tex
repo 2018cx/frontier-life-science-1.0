@@ -39,7 +39,7 @@ Disease--Target--Drug Evidence Chain?\\[0.3em]
 \noindent\fcolorbox{black!12}{tldrbox}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
 \textbf{TL;DR.}\\[0.15em]
 \begin{enumerate}[leftmargin=1.5em,itemsep=0.12em,topsep=0.1em]
-\item \textbf{Four models, one parallel comparison.} 122 rollouts from Step-5, Doubao Seed Evolving, GLM-5.4 and MiniMax-M4 are scored by the same two independent judges, Kimi-K3.1-Pro and GLM-5.3, under Reward v7: 244 scores in one table.
+\item \textbf{Four models, one parallel comparison.} 122 rollouts from Step-5, Doubao Seed Evolving, GLM-5.4 and MiniMax-M4 are scored by the same two independent judges, Kimi-K3.1-Pro and GLM-5.3, under Reward: 244 scores in one table.
 \item \textbf{The top depends on the judge.} On the 23 shared tasks MiniMax-M4 and Doubao lead, but their order swaps between judges (0.845 vs 0.868; 0.799 vs 0.877); GLM-5.4 trails under both (0.659, 0.729).
 \item \textbf{Verdicts agree more than scores.} The judges agree on 104 of 122 full-chain verdicts (85.2\%), yet correlations on exact reward are as low as $r=0.28$, and one hard-gate call on task 28 separates 0 from 1.000.
 \end{enumerate}}}
@@ -49,7 +49,7 @@ Disease--Target--Drug Evidence Chain?\\[0.3em]
 We present \textbf{Frontier Life Science Bench 1.0}, a 33-task Harbor benchmark for biomedical
 evidence construction. Each task gives an agent a disease, a candidate target and a drug, and
 requires it to rebuild the disease--target and target--drug links from public raw data and
-executable analysis under the ceiling-free \textbf{Reward v7} contract. We evaluate four frontier
+executable analysis under the \textbf{Reward} contract. We evaluate four frontier
 agent models in parallel---Step-5, Doubao Seed Evolving, GLM-5.4 and MiniMax-M4---over 122
 rollouts, each scored once by two independent judges, Kimi-K3.1-Pro and GLM-5.3, for 244 scores.
 On the 23 tasks shared by all eight model--judge combinations, MiniMax-M4 (0.845 under Kimi, 0.868
@@ -89,14 +89,14 @@ contradictory conclusions when direct engagement is unsupported.
 
 We evaluate four agent models in one parallel design: Step-5, Doubao Seed Evolving, GLM-5.4 and
 MiniMax-M4, 122 rollouts in total. Every rollout is judged by the same two independent read-only
-judges, Kimi-K3.1-Pro and GLM-5.3, giving 244 Reward v7 scores on identical inputs. Comparing all
+judges, Kimi-K3.1-Pro and GLM-5.3, giving 244 Reward scores on identical inputs. Comparing all
 models in one table, rather than in stages, makes the dependence on judge identity and task
 denominator explicit.
 
 Our contributions are:
 \begin{itemize}
 \item a 33-task Harbor suite in which each task is a disease--target--drug triplet rebuilt from raw public data with a fixed report-plus-code deliverable;
-\item Reward v7, a ceiling-free link-wise scoring contract that separates strict closure, two-link partial success, calibrated-open uncertainty and refutation;
+\item Reward, a link-wise scoring contract that separates strict closure, two-link partial success, calibrated-open uncertainty and refutation;
 \item a FreeHand agent judge that opens the submitted tree in place inside a sealed-egress verifier container, alongside deterministic delivery and source-policy gates;
 \item a parallel four-model, two-judge evaluation over 122 rollouts and 244 scores, with released rollouts, verdicts and an offline checker.
 \end{itemize}
@@ -142,7 +142,7 @@ policy is audited from the trajectory: using a curated target or activity databa
 conclusion is a hard gate, while fetching raw records, compound or sequence identity metadata and
 failed requests are permitted.
 
-\section{Reward v7}
+\section{Reward}
 
 Figure~\ref{fig:pipeline} gives the evaluation pipeline. Each link is scored from 0 to 5 by the
 judge on the evidence actually submitted; the raw level is used directly, with no per-task ceiling.
@@ -160,7 +160,7 @@ code, 0.5 for report only), $o$ is the overclaim penalty and $G$ is the hard-gat
 \includegraphics[width=\textwidth]{assets/figure-pipeline.pdf}
 \caption{The evaluation pipeline. A task supplies a disease, a target and a drug; an agent runs in
 an isolated container and writes a report and an analysis tree; the verifier applies deterministic
-gates and a FreeHand judge inside a sealed-egress container; Reward v7 maps the judge scores and
+gates and a FreeHand judge inside a sealed-egress container; Reward maps the judge scores and
 verdicts to the reported outcomes. No per-task ceiling is applied; the full-chain verdict, not a
 weighted sum, decides closure.}
 \label{fig:pipeline}
@@ -198,7 +198,7 @@ its report on task 08. All 122 rollouts are released under \code{rollouts/} with
 
 \textbf{Judges.} Every rollout is scored once by two independent judges, Kimi-K3.1-Pro and
 GLM-5.3, with FreeHand 0.1.5, low reasoning effort and an 18-turn limit under the repository's task
-rubrics, verdict validation and Reward v7. The judge adapter replaced shell execution with a
+rubrics, verdict validation and Reward. The judge adapter replaced shell execution with a
 read-only artifact viewer (listing, reading, literal search and trajectory ranges); no submitted
 code was executed. Submitted files were masked identically for both judges and previous judge
 outputs were excluded. A small number of runs were retried (task 02 after a turn limit, task 29
@@ -215,7 +215,7 @@ timeouts, missing reports and collection failures.
 
 \subsection{Overall comparison}
 
-Table~\ref{tab:four-models} and Figure~\ref{fig:shared} give the parallel comparison. On the 23
+Table~\ref{tab:four-models} and Figure~\ref{fig:leaderboard} give the parallel comparison. On the 23
 shared tasks MiniMax-M4 is highest under Kimi (0.845) and second under GLM (0.868), whereas Doubao
 is second under Kimi (0.799) and highest under GLM (0.877); the gap between them is 0.046 under
 Kimi and 0.009 under GLM. GLM-5.4 trails under both judges (0.659 and 0.729), about 0.10--0.19
@@ -226,7 +226,7 @@ $+0.104$.
 \begin{table}[H]
 \centering
 \caption{Parallel comparison of four agent models scored by two independent judges (FreeHand
-0.1.5, low effort, one sample, Reward v7). Shared means use the 23 tasks where all eight
+0.1.5, low effort, one sample, Reward). Shared means use the 23 tasks where all eight
 agent--judge combinations exist; all-available means use every rollout (n in parentheses).}
 \label{tab:four-models}
 \small
@@ -245,11 +245,11 @@ GLM-5.4    & 33 & 0.659 & 0.729 & 0.529 / 0.589 \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/figure-shared-means.pdf}
-\caption{Mean Reward v7 over the 23 shared tasks for the four agents under the two judges. Points
-are slightly offset vertically; the axis begins at 0.61. MiniMax-M4 and Doubao lead but exchange
-order across judges, and GLM-5.4 trails under both.}
-\label{fig:shared}
+\includegraphics[width=\textwidth]{assets/figure-leaderboard.pdf}
+\caption{Benchmark ranking on the 23 shared tasks under each judge. Bars are sorted by mean
+Reward within each judge, with rank on the left and the score at the bar end. MiniMax-M4 and
+Doubao lead and exchange \#1 across judges, while GLM-5.4 ranks \#4 under both.}
+\label{fig:leaderboard}
 \end{figure}
 
 Over all available rollouts the ordering at the top is similar (MiniMax-M4 0.815/0.870, Doubao
@@ -315,7 +315,7 @@ human adjudication near the strict boundary are the obvious next steps.
 \paragraph{Protocol differences.} The two judges scored the submissions through a read-only
 artifact viewer rather than by executing submitted code; the sealed verifier container used for
 benchmark runs has a stricter egress contract. Both paths use FreeHand 0.1.5, the same rubrics,
-verdict schema and Reward v7 arithmetic, so the scores are comparable as an evaluation, not as a
+verdict schema and Reward arithmetic, so the scores are comparable as an evaluation, not as a
 container-isolation experiment.
 
 \paragraph{Operational noise.} GLM-5.4 timed out on tasks 10 and 33 without a report, and
@@ -333,7 +333,7 @@ nearly saturated.
 \section{Conclusion}
 
 Frontier Life Science Bench 1.0 evaluates the disease--target and target--drug evidence links
-without a hidden answer label. Its Reward v7 contract keeps the two links, the method floor and
+without a hidden answer label. Its Reward contract keeps the two links, the method floor and
 the delivery requirement explicit, and separates strict closure, partial success, calibrated-open
 uncertainty and refutation. In the parallel comparison of four agent models over 122 rollouts and
 two independent judges, MiniMax-M4 and Doubao lead on the 23 shared tasks while GLM-5.4 trails
@@ -361,7 +361,7 @@ only; the rubric's evidence levels are assigned by the judge per submission, not
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-heatmap.pdf}
-\caption{Reward v7 for every task, agent and judge. The vertical rule separates the two judges
+\caption{Reward for every task, agent and judge. The vertical rule separates the two judges
 (columns 1--4 Kimi-K3.1-Pro, columns 5--8 GLM-5.3). Blank cells are missing rollouts (Step-5 on
 task 07).}
 \label{fig:heatmap}
@@ -376,7 +376,7 @@ Tasks, verifier code, reward and judge harness are available at
 \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}. \code{AGENTS.md} records
 the implementation rules and pitfalls. The suite table is generated from the 33 rubrics by
 \code{bench/build\_paper\_tables.py}. All figures are generated by
-\code{bench/plot\_paper\_figures.py} from \code{results/rejudge-kimi-glm-v7/scores.csv}; the same
+\code{bench/plot\_paper\_figures.py} from \code{results/model-comparison/scores.csv}; the same
 directory holds \code{comparison.csv} (all 244 task-level pairs), \code{kimi.jsonl} and
 \code{glm.jsonl} (one validated verdict per rollout), and \code{check\_results.py}, an offline
 checker that recomputes every reward and success flag without model calls. The 122 rollout bundles

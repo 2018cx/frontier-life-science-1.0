@@ -26,11 +26,11 @@ tags:
 
 This dataset contains **33 self-contained Harbor tasks**, all scored in one parallel four-model comparison (see Results below). Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06 and 07 explicitly allow an open or contradicting result when direct engagement is unsupported.
 
-![Reward-v7 workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-pipeline.png)
+![Reward workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-pipeline.png)
 
 ## Results
 
-Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 244 Reward v7 scores on identical inputs.
+Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every rollout is scored once by each of two independent judges, Kimi-K3.1-Pro and GLM-5.3, using FreeHand 0.1.5 with a read-only artifact viewer (no submitted code executed): 244 Reward scores on identical inputs.
 
 | Agent | Rollouts | Kimi · 23 shared | GLM · 23 shared | Kimi · all | GLM · all |
 |---|---:|---:|---:|---:|---:|
@@ -41,13 +41,15 @@ Four Codex-CLI agent models are compared in parallel across 122 rollouts. Every 
 
 Shared uses the 23 tasks where all eight agent–judge combinations exist (01–24 except 07); all-available uses every rollout and includes timeouts, missing reports and collection failures. GLM-5.3 is more generous on every agent (mean difference +0.055 to +0.104). The judges agree on 104 of 122 full-chain verdicts (85.2%), but exact-reward correlations for Doubao and MiniMax-M4 are only 0.32 and 0.28, driven by hard-gate calls.
 
-![Four-model shared-task means](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-shared-means.png)
+![Benchmark ranking on the 23 shared tasks](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-leaderboard.png)
+
+*Ranking on the 23 shared tasks under each judge; bars are sorted, with rank and mean Reward printed.*
 
 ![Outcome composition](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-outcome-mix.png)
 
-Files: [comparison.csv](results/rejudge-kimi-glm-v7/comparison.csv) · [244 scores](results/rejudge-kimi-glm-v7/scores.csv) · [rollout index](rollouts/INDEX.json).
+Files: [comparison.csv](results/model-comparison/comparison.csv) · [244 scores](results/model-comparison/scores.csv) · [rollout index](rollouts/INDEX.json).
 
-## Deliverables and reward v7
+## Deliverables and reward
 
 The agent must write executable analysis and **`/app/proof/report.md`**, a Markdown report of at least 200 bytes. Code belongs in `/app/analysis` or `/app/proof`; report-only submissions cannot succeed.
 
@@ -91,7 +93,7 @@ Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. D
 
 ## Released results
 
-- [scores.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/rejudge-kimi-glm-v7/scores.csv) · [comparison.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/rejudge-kimi-glm-v7/comparison.csv): all 244 parallel scores and the task-level pairs.
+- [scores.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/model-comparison/scores.csv) · [comparison.csv](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/model-comparison/comparison.csv): all 244 parallel scores and the task-level pairs.
 - [rollouts/INDEX.json](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/rollouts/INDEX.json): the 122 released rollout bundles.
 - [paper.pdf](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [paper.tex](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex).
 

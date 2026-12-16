@@ -1,6 +1,6 @@
 # Four models scored by two judges
 
-[Open the task comparison](comparison.csv) for all 244 Reward v7 scores.
+[Open the task comparison](comparison.csv) for all 244 Reward scores.
 Each row covers one task. Each column suffix identifies the judge, either
 Kimi-K3.1-Pro (`kimi`) or GLM-5.3 (`glm`). A blank means no rollout.
 A zero is a scored result and counts toward the mean.
@@ -37,7 +37,7 @@ submission once. They agreed on 47 of 56 full-chain decisions.
 
 ### All available Step-5 and Doubao tasks
 
-| Judge | Agent | Runs | Mean Reward v7 | Positive | Strict | Calibrated open |
+| Judge | Agent | Runs | Mean Reward | Positive | Strict | Calibrated open |
 |---|---|---:|---:|---:|---:|---:|
 | Kimi-K3.1-Pro | Step-5 | 23 | 0.76409 | 15 | 1 | 5 |
 | Kimi-K3.1-Pro | Doubao Seed Evolving | 33 | 0.76473 | 26 | 3 | 2 |
@@ -49,7 +49,7 @@ comparisons. The all-run means include the incomplete Doubao task 20.
 
 ### Results on 22 matched tasks
 
-| Judge | Agent | Mean Reward v7 | Positive | Strict | Calibrated open | Wins / ties / losses |
+| Judge | Agent | Mean Reward | Positive | Strict | Calibrated open | Wins / ties / losses |
 |---|---|---:|---:|---:|---:|---:|
 | Kimi-K3.1-Pro | Step-5 | 0.76418 | 14 | 1 | 5 | 5 / 1 / 16 |
 | Kimi-K3.1-Pro | Doubao Seed Evolving | 0.80227 | 19 | 3 | 2 | 16 / 1 / 5 |
@@ -97,7 +97,7 @@ strict success since GLM marked the full chain inconclusive.
 
 Each judge produced one valid sample per rollout using FreeHand 0.1.5
 with low reasoning effort, an 18-turn limit and the repository's task
-rubrics, verdict validation and ceiling-free Reward v7. The Python adapter
+rubrics, verdict validation and Reward. The Python adapter
 replaced shell execution with a read-only viewer for listing, reading,
 literal search and trajectory ranges. It returned verdict JSON directly.
 No submitted code was executed. This adaptation differs from the container
@@ -142,12 +142,12 @@ validates all verdicts, recomputes 244 rewards and success flags, checks paired 
 all-run means and matched win counts without making model calls.
 
 ```sh
-python results/rejudge-kimi-glm-v7/check_results.py
+python results/model-comparison/check_results.py
 ```
 
 To check the Doubao extension against a separate checkout, supply
 the rollouts directory from the pinned dev0.1 checkout.
 
 ```sh
-python results/rejudge-kimi-glm-v7/check_results.py --rollouts /path/to/dev-checkout/rollouts
+python results/model-comparison/check_results.py --rollouts /path/to/dev-checkout/rollouts
 ```
