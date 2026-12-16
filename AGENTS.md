@@ -89,7 +89,7 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 
 ## 8. 旧离线判分工具已移除
 
-旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。报告的 198 条三模型评分由 `results/model-comparison/check_results.py` 离线重算校验。
+旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。统一的 198 条六模型 DeepSeek FreeHand 评分由 `results/deepseek-judge/check_results.py` 离线重算校验；三模型双 judge 子集由 `results/model-comparison/check_results.py` 校验。
 
 ## 9. 密钥与发布纪律
 
@@ -115,7 +115,7 @@ python3 bench/plot_paper_figures.py
 
 ## 11. 论文与结果纪律
 
-- 唯一报告口径是三模型 × 两 judge 的并行对比（`results/model-comparison/`，99 rollouts / 198 scores）：doubao-seed-evolving、GLM-5.4、MiniMax-M4 在全部 33 题上由 Kimi-K3.1-Pro 与 GLM-5.3 两位只读 judge 评分。旧 23-rollout 配置只保留在原始数据目录，不进入论文、README、图表与统计口径。
+- 唯一报告口径是六模型 × 33 题的统一对比（`results/deepseek-judge/`，198 rollouts / 198 scores）：doubao-seed-evolving、GLM-5.4、MiniMax-M4、DeepSeek-V4.1-Flash-1214、gpt-6.3-astra、gpt-6.2-sol 由 DeepSeek-V4.1-Flash-1214 走官方 FreeHand verifier 路径评分；三模型 Kimi-K3.1-Pro / GLM-5.3 双 judge 子集（`results/model-comparison/`，99 rollouts / 198 scores）只用于 judge 依赖分析。旧 23-rollout 配置只保留在原始数据目录，不进入论文、README、图表与统计口径。
 - 论文使用逐链原始分、method floor、positive/open 双结果，不设 per-link ceiling 或 negative split。
 - 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；论文图由 `bench/plot_paper_figures.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。
