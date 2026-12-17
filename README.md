@@ -2,7 +2,7 @@
 
 **Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
-**Authors:** Scaling\* (corresponding), Jincheng Wang, YaxuanHu, zqxie, 2018cx, Haodong Li. \*Contact: scalingx666@gmail.com. Author order follows contribution; contributions are listed in the paper.
+**Authors:** Scaling\* (corresponding), Jincheng Wang, YaxuanHu, zqxie, Xiao Cui, Haodong Li. \*Contact: scalingx666@gmail.com. Author order follows contribution; contributions are listed in the paper.
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
@@ -331,7 +331,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow and [AGENTS.md](A
 ```bibtex
 @misc{scaling2026frontier,
   title  = {Can Frontier Models and Agent Harnesses Prove the Disease--Target--Drug Evidence Chain?},
-  author = {Scaling and Jincheng Wang and YaxuanHu and zqxie and 2018cx and Haodong Li},
+  author = {Scaling and Jincheng Wang and YaxuanHu and zqxie and Xiao Cui and Haodong Li},
   year   = {2026},
   note   = {Frontier Life Science Bench 1.0. Independent Researcher},
   url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}
