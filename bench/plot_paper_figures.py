@@ -252,10 +252,11 @@ def fig_insights(out):
 
     # b: mean reward vs strict closures
     ax = axes[0, 1]
-    short = {"minimax-m4": "MiniMax", "doubao": "doubao", "gpt-6.2-sol": "gpt-6.2-sol",
+    short = {"minimax-m4": "MiniMax", "doubao": "doubao-seed-\nevolving",
+             "gpt-6.2-sol": "gpt-6.2-sol",
              "gpt-6.3-astra-xhigh": "astra-xhigh",
              "deepseek-v4.1-flash-1214": "DeepSeek", "glm-5.4": "GLM-5.4"}
-    offsets = {"minimax-m4": (5, 2), "doubao": (-30, -11), "gpt-6.2-sol": (4, 3),
+    offsets = {"minimax-m4": (5, 2), "doubao": (-58, -14), "gpt-6.2-sol": (4, 3),
                "gpt-6.3-astra-xhigh": (5, -4),
                "deepseek-v4.1-flash-1214": (-44, -1), "glm-5.4": (4, 3)}
     for a in AGENTS:
@@ -290,7 +291,7 @@ def fig_insights(out):
     ax = axes[1, 1]
     grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
     x = np.arange(len(AGENTS)); w = 0.34
-    labels = ["gpt-6.2", "MiniMax", "doubao", "xhigh", "DeepSeek", "GLM-5.4"]
+    labels = ["gpt-6.2", "MiniMax", "doubao-seed-\nevolving", "xhigh", "DeepSeek", "GLM-5.4"]
     for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
         vals = [df[(df.agent == a) & (grp == g)].reward.mean() for a in AGENTS]
         ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,

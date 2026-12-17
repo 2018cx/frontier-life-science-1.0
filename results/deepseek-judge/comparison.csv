@@ -1,4 +1,4 @@
-task,gpt-6.2-sol,minimax-m4,doubao,gpt-6.3-astra-xhigh,deepseek-v4.1-flash-1214,glm-5.4
+task,gpt-6.2-sol,minimax-m4,doubao-seed-evolving,gpt-6.3-astra-xhigh,deepseek-v4.1-flash-1214,glm-5.4
 01-ipf-tnik-rentosertib,0.85,0.832,0.752,0.832,0.682,0.822
 02-psoriasis-tyk2-deucravacitinib,0.832,0.832,0.832,0.752,0.832,0.832
 03-covid-aak1-baricitinib,0.752,0.672,0.832,0.832,0.682,0.832
