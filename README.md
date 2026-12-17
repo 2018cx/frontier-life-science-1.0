@@ -2,7 +2,7 @@
 
 **Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
-**Authors:** Scaling\* (corresponding), Jincheng Wang, YaxuanHu, zqxie, 2018cx, Haodong Li. \*Contact: scalingx666@gmail.com. Author order follows contribution; contributions are listed in the paper.
+**Authors:** Scaling\*† (project leader, corresponding author; Independent Researcher), Jincheng Wang\* (Anhui University), Xiao Cui (University of Science and Technology of China), Yaxuan Hu (Harbin Institute of Technology, Shenzhen), Haodong Li (The Chinese University of Hong Kong), zequn xie (Zhejiang University), Ziqi Liu (Carnegie Mellon University). \*These authors contributed equally to this work. †Project leader and corresponding author: scalingx666@gmail.com. Author order follows contribution. Contributions are listed in the paper.
 
 [![GitHub](https://img.shields.io/badge/GitHub-scalingx666--ai%2Ffrontier--life--science--1.0-181717?logo=github)](https://github.com/scalingx666-ai/frontier-life-science-1.0)
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
@@ -25,38 +25,39 @@ The benchmark has **no `expected_verdict` field and no points for guessing a lab
 
 ## Results
 
-Six Codex-CLI agent models are compared in one unified run across 198 rollouts on all 33 tasks: doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.3-astra and gpt-6.2-sol. Every rollout is scored once with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (FreeHand 0.1.5, low effort, one sample): 198 Reward scores.
+Seven Codex-CLI agent configurations are compared in one unified run across 231 rollouts on all 33 tasks: six base models (doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.3-astra and gpt-6.2-sol) plus gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort). Every rollout is scored once with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (FreeHand 0.1.5, low effort, one sample): 231 Reward scores.
 
 | Rank | Agent | Rollouts | Mean | Strict | Partial | Open | Neither |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
 | 2 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
 | 3 | gpt-6.2-sol | 33 | 0.788 | 9 | 18 | 4 | 2 |
-| 4 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
-| 5 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
-| 6 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
+| 4 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
+| 5 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
+| 6 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 7 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
 
-All six models cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. MiniMax-M4 ranks first (0.819), doubao-seed-evolving second (0.798) and gpt-6.2-sol third (0.788); the top three are separated by only 0.021–0.031. DeepSeek-V4.1-Flash-1214 follows at 0.726, gpt-6.3-astra at 0.616 and GLM-5.4 at 0.547. The mean and strict endpoints disagree: gpt-6.2-sol has the most strict closures (9/33) while ranking third by mean. The DeepSeek judge is identical to one evaluated entry; a three-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (99 rollouts, 198 scores) reproduces the same top-three order and bounds judge dependence (see results/model-comparison).
+All seven configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. MiniMax-M4 ranks first (0.819), doubao-seed-evolving second (0.798), gpt-6.2-sol third (0.788) and gpt-6.3-astra-xhigh fourth (0.778); the top three are separated by only 0.021–0.031 and the top four span 0.041. DeepSeek-V4.1-Flash-1214 follows at 0.726, gpt-6.3-astra at 0.616 and GLM-5.4 at 0.547. The mean and strict endpoints disagree: gpt-6.2-sol has the most strict closures (9/33) while ranking third by mean. The DeepSeek judge is identical to one evaluated entry; a three-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (99 rollouts, 198 scores) reproduces the same top-three order and bounds judge dependence (see results/model-comparison).
 
-**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 3.77 and honesty 4.85 out of 5 (175/198 honesty scores are 5), against 3.28 for disease–target and 3.42 for target–drug evidence; only 27 of 198 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 72 scores versus 41 for target–drug (85 ties), and every model scores target–drug above disease–target; in the two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.58 on method validity and 0.34 on disease–target evidence but only 0.09 on target–drug evidence. (iii) Task identity explains 21.2% of reward variance and model 22.6%; excluding eight hard-gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra from 0.616 to 0.655 while the top two are unchanged. (iv) Tasks 25–33 average 0.660 versus 0.736 on tasks 01–24 (within-task model range 0.665 versus 0.358); GLM-5.4 falls from 0.668 to 0.224 on 25–33.
+**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 3.85 and honesty 4.85 out of 5 (203/231 honesty scores are 5), against 3.35 for disease–target and 3.47 for target–drug evidence; only 30 of 231 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 82 scores versus 48 for target–drug (101 ties), and six of seven configurations score target–drug above disease–target (the xhigh row ties at 3.76); in the two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.58 on method validity and 0.34 on disease–target evidence but only 0.09 on target–drug evidence. (iii) Task identity explains 20.3% of reward variance and configuration 21.0%; excluding nine hard-gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra from 0.616 to 0.655 while the top two are unchanged. (iv) Tasks 25–33 average 0.681 versus 0.741 on tasks 01–24 (within-task configuration range 0.689 versus 0.403); GLM-5.4 falls from 0.668 to 0.224 on 25–33.
 
 ![Final benchmark ranking on the 33 tasks](docs/assets/figure-leaderboard.png)
 
-*Final benchmark ranking of six models on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars are sorted by mean, with strict closures shown on the right.*
+*Final benchmark ranking of seven configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars are sorted by mean, with strict closures shown on the right.*
 
 ![Outcome composition](docs/assets/figure-outcome-mix.png)
 
-![Four findings from the 198 scores](docs/assets/figure-insights.png)
+![Four findings from the 231 scores](docs/assets/figure-insights.png)
 
 *Four findings: rubric-score profile, mean versus strict closures, gate-adjusted gains and task-group means.*
 
-Data: [comparison.csv](results/deepseek-judge/comparison.csv) · [198 six-model scores](results/deepseek-judge/scores.csv) · [offline checker](results/deepseek-judge/check_results.py) · [three-model two-judge subset](results/model-comparison/README.md). Per-task heatmap in the paper appendix.
+Data: [comparison.csv](results/deepseek-judge/comparison.csv) · [231 seven-configuration scores](results/deepseek-judge/scores.csv) · [offline checker](results/deepseek-judge/check_results.py) · [three-model two-judge subset](results/model-comparison/README.md). Per-task heatmap in the paper appendix.
 
 ## Evaluation configuration
 
 ### Agent rollouts
 
-All six models ran through the same Codex CLI 0.174.0 harness on the 33 tasks with one rollout per task per model, hosted web search disabled and `wire_api = "responses"`. Task containers have 2 CPUs, 6 GB RAM, 20 GB disk, no GPU and public network; `[agent] timeout_sec = 7200` (2 h), `[verifier] timeout_sec = 5400` in a separate verifier container.
+All seven configurations ran through the same Codex CLI 0.174.0 harness on the 33 tasks with one rollout per task per configuration, hosted web search disabled and `wire_api = "responses"`. Task containers have 2 CPUs, 6 GB RAM, 20 GB disk, no GPU and public network; `[agent] timeout_sec = 7200` (2 h), `[verifier] timeout_sec = 5400` in a separate verifier container.
 
 | Field | doubao-seed-evolving | GLM-5.4 | MiniMax-M4 |
 |---|---|---|---|
@@ -70,7 +71,7 @@ All six models ran through the same Codex CLI 0.174.0 harness on the 33 tasks wi
 | Max observed single-request input | 244,103 tokens | 280,973 tokens | 680,800 tokens |
 | Source | `bench/codex-doubao-seed-evolving.job.yaml` | `rollouts/glm-5.4/*/result.json` + trajectory config dump | `rollouts/minimax-m4/*/result.json` + trajectory config dump |
 
-The three newer models (`deepseek-v4.1-flash-1214`, `gpt-6.3-astra`, `gpt-6.2-sol`) ran 33 rollouts each through the same Codex CLI 0.174.0 harness; their `result.json` records `reasoning_effort: medium`, and their trajectory model IDs are `DeepSeek-V4.1-Flash-1214-baidu-oneapi`, `gpt-6.3-astra-baidu-oneapi` and `gpt-6.2-sol-baidu-oneapi`. Context-window and compaction fields were not dumped in those trajectories; the recorded rollout metadata is under `rollouts/<model>/*/result.json`.
+The three newer base models (`deepseek-v4.1-flash-1214`, `gpt-6.3-astra`, `gpt-6.2-sol`) ran 33 rollouts each through the same Codex CLI 0.174.0 harness; their `result.json` records `reasoning_effort: medium`, and their trajectory model IDs are `DeepSeek-V4.1-Flash-1214-baidu-oneapi`, `gpt-6.3-astra-baidu-oneapi` and `gpt-6.2-sol-baidu-oneapi`. `gpt-6.3-astra-xhigh` used the same base model and harness at `reasoning_effort: xhigh`, recorded in `rollouts/gpt-6.3-astra-xhigh/*/result.json`. Context-window and compaction fields were not dumped in those trajectories; the recorded rollout metadata is under `rollouts/<model>/*/result.json`.
 
 **Reference rollout configuration.** The first block is verbatim from `bench/codex-doubao-seed-evolving.job.yaml`. The second block reconstructs the settings recorded in the GLM-5.4 and MiniMax-M4 `result.json` files and trajectory `config.toml` dumps; the gateway address is the contributor's local one and must be replaced, and `model_name` switches to `minimax-m4` for MiniMax-M4.
 
@@ -120,14 +121,14 @@ agents:
             env_key: OPENAI_API_KEY
 ```
 
-Note on alignment: `reasoning_effort` was not explicitly set for doubao-seed-evolving (the Codex CLI default applied), while the other five models used `medium`; context windows are 1,048,576 for doubao-seed-evolving and 1,000,000 for GLM-5.4/MiniMax-M4, with compaction 900,000. Keep these values fixed when comparing new runs.
+Note on alignment: `reasoning_effort` was not explicitly set for doubao-seed-evolving (the Codex CLI default applied), while the other five base models used `medium` and gpt-6.3-astra-xhigh used `xhigh`; context windows are 1,048,576 for doubao-seed-evolving and 1,000,000 for GLM-5.4/MiniMax-M4, with compaction 900,000. Keep these values fixed when comparing new runs.
 
 ### Judges
 
 | Field | Primary unified judge | Three-model judge subset |
 |---|---|---|
 | Judge models | `DeepSeek-V4.1-Flash-1214` (API model `deepseek-v4-1-flash-1214-261214`, Ark API) | `Kimi-K3.1-Pro` and `GLM-5.3` |
-| Coverage | all 198 rollouts (6 models × 33), 198 scores | 99 rollouts (3 models × 33), 198 scores |
+| Coverage | all 231 rollouts (7 configurations × 33), 231 scores | 99 rollouts (3 models × 33), 198 scores |
 | Harness | official `tests/verify/run.py` FreeHand path, FreeHand 0.1.5 (`freehand-ai==0.1.5`), `--provider openai-chat` | FreeHand 0.1.5, read-only artifact viewer |
 | Reasoning effort | `low` (`--effort low`) | `low` |
 | Samples | 1 per rollout | 1 per rollout per judge; up to 2 attempts on invalid JSON/timeout, first valid verdict kept |
@@ -179,7 +180,7 @@ Strict, partial, calibrated-open and refuted outcomes are reported separately. T
 
 Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads the trajectory, and returns per-angle rubric scores, three hard gates and per-link plus full-chain verdicts as strict JSON. FreeHand is the only judge: if the binary is not installed the verifier raises instead of grading with a different protocol.
 
-The unified six-model comparison scores all 198 rollouts once with the official FreeHand verifier path and `DeepSeek-V4.1-Flash-1214` as judge (198 scores). On the three-model subset, `Kimi-K3.1-Pro` and `GLM-5.3` scored the same 99 rollouts (198 extra scores) with a read-only artifact viewer, an 18-turn limit and low effort to measure judge dependence. The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container; the recipe below reproduces a score with that container.
+The unified seven-configuration comparison scores all 231 rollouts once with the official FreeHand verifier path and `DeepSeek-V4.1-Flash-1214` as judge (231 scores). On the three-model subset, `Kimi-K3.1-Pro` and `GLM-5.3` scored the same 99 rollouts (198 extra scores) with a read-only artifact viewer, an 18-turn limit and low effort to measure judge dependence. The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container; the recipe below reproduces a score with that container.
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
@@ -283,7 +284,7 @@ Each trial runs the agent in its own container. Harbor then starts the separate 
 
 ### Offline verification of the reported scores
 
-The 198 unified six-model scores come from the released rollouts and verdict files in `results/deepseek-judge/`; the three-model two-judge subset is in `results/model-comparison/`. Both offline checkers reverse every reward and success flag without any model call:
+The 231 unified seven-configuration scores come from the released rollouts and verdict files in `results/deepseek-judge/`; the three-model two-judge subset is in `results/model-comparison/`. Both offline checkers reverse every reward and success flag without any model call:
 
 ```bash
 python3 results/deepseek-judge/check_results.py
@@ -303,7 +304,7 @@ The last command runs the deterministic delivery, source-policy and reward gates
 
 ## Results files
 
-- `results/deepseek-judge/`: the unified six-model comparison — `scores.csv` (198 scores with flags and gates), `comparison.csv` (task × model), `deepseek.jsonl` (full validated verdicts), `README.md` and `check_results.py`.
+- `results/deepseek-judge/`: the unified seven-configuration comparison — `scores.csv` (231 scores with flags and gates), `comparison.csv` (task × configuration), `deepseek.jsonl` (full validated verdicts), `README.md` and `check_results.py`.
 - `results/model-comparison/`: the earlier three-model two-judge subset — `scores.csv` (198 rows), `comparison.csv` (task × agent × judge), `kimi.jsonl`, `glm.jsonl`, `README.md` and `check_results.py`.
 - `rollouts/`: rollout bundles (trajectory, report, code) indexed by `rollouts/INDEX.json`.
 - `docs/assets/figure-*.pdf` and `.png`: paper figures generated by `bench/plot_paper_figures.py`.
@@ -331,7 +332,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow and [AGENTS.md](A
 ```bibtex
 @misc{scaling2026frontier,
   title  = {Can Frontier Models and Agent Harnesses Prove the Disease--Target--Drug Evidence Chain?},
-  author = {Scaling and Jincheng Wang and YaxuanHu and zqxie and 2018cx and Haodong Li},
+  author = {Scaling and Jincheng Wang and Xiao Cui and Yaxuan Hu and Haodong Li and zequn xie and Ziqi Liu},
   year   = {2026},
   note   = {Frontier Life Science Bench 1.0. Independent Researcher},
   url    = {https://github.com/scalingx666-ai/frontier-life-science-1.0}

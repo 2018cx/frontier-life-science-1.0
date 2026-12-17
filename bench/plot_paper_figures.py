@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Final paper figures for the unified six-model, DeepSeek-judge evaluation.
+"""Final paper figures for the unified seven-configuration, DeepSeek-judge evaluation.
 
-Main data: results/deepseek-judge/scores.csv (6 models x 33 tasks = 198 scores,
+Main data: results/deepseek-judge/scores.csv (7 configurations x 33 tasks = 231 scores,
 one FreeHand judge: DeepSeek-V4.1-Flash-1214 under the official verify.run path).
 The three-model two-judge Kimi/GLM subset in results/model-comparison/ is used
 only for the judge-dependence agreement figure.
@@ -23,12 +23,13 @@ DATA = ROOT / "results" / "deepseek-judge" / "scores.csv"
 DATA_OLD = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
-AGENTS = ["minimax-m4", "doubao", "gpt-6.2-sol", "deepseek-v4.1-flash-1214",
-          "gpt-6.3-astra", "glm-5.4"]
+AGENTS = ["minimax-m4", "doubao", "gpt-6.2-sol", "gpt-6.3-astra-xhigh",
+          "deepseek-v4.1-flash-1214", "gpt-6.3-astra", "glm-5.4"]
 ALABEL = {
     "minimax-m4": "MiniMax-M4",
     "doubao": "doubao-seed-evolving",
     "gpt-6.2-sol": "gpt-6.2-sol",
+    "gpt-6.3-astra-xhigh": "gpt-6.3-astra-xhigh",
     "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-Flash-1214",
     "gpt-6.3-astra": "gpt-6.3-astra",
     "glm-5.4": "GLM-5.4",
@@ -37,6 +38,7 @@ HEAT_LABEL = {
     "minimax-m4": "MiniMax-M4",
     "doubao": "doubao-seed-\nevolving",
     "gpt-6.2-sol": "gpt-6.2-sol",
+    "gpt-6.3-astra-xhigh": "gpt-6.3-astra-\nxhigh",
     "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-\nFlash-1214",
     "gpt-6.3-astra": "gpt-6.3-astra",
     "glm-5.4": "GLM-5.4",
@@ -45,6 +47,7 @@ ACOLOR = {
     "minimax-m4": "#4e9a7a",
     "doubao": "#2f7ea8",
     "gpt-6.2-sol": "#7d6aa8",
+    "gpt-6.3-astra-xhigh": "#a85b7f",
     "deepseek-v4.1-flash-1214": "#c9783a",
     "gpt-6.3-astra": "#b08b4f",
     "glm-5.4": "#8a8f98",
@@ -148,7 +151,7 @@ def fig_pipeline(out):
 
 # ------------------------------------------------------------------ final leaderboard
 def fig_leaderboard(out):
-    fig, ax = plt.subplots(figsize=(6.7, 2.65))
+    fig, ax = plt.subplots(figsize=(6.9, 3.05))
     y = np.arange(len(ORDER))
     vals = [pivot[a].mean() for a in ORDER]
     strict = [int(df[df.agent == a].strict.sum()) for a in ORDER]
@@ -167,13 +170,13 @@ def fig_leaderboard(out):
     ax.set_xlabel("mean Reward on 33 tasks (DeepSeek-V4.1-Flash-1214 judge)", fontsize=7.0)
     ax.tick_params(axis="y", length=0)
     clean(ax, "x")
-    fig.subplots_adjust(left=0.29, right=0.985, top=0.96, bottom=0.24)
+    fig.subplots_adjust(left=0.305, right=0.985, top=0.96, bottom=0.22)
     save(fig, out)
 
 
 # ------------------------------------------------------------------ outcome mix
 def fig_outcomes(out):
-    fig, ax = plt.subplots(figsize=(6.6, 2.55))
+    fig, ax = plt.subplots(figsize=(6.8, 2.95))
     for i, a in enumerate(ORDER):
         g = df[df.agent == a]
         left = 0
@@ -229,16 +232,16 @@ def fig_agreement(out):
     save(fig, out)
 
 
-# ------------------------------------------------------------------ insights (6-model DeepSeek)
+# ------------------------------------------------------------------ insights (7-configuration DeepSeek)
 def fig_insights(out):
-    fig, axes = plt.subplots(2, 2, figsize=(6.9, 4.6))
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.8))
 
     # a: overall rubric profile
     ax = axes[0, 0]
-    dims = [("dim_disease_target_evidence", "disease→target", 3.28),
-            ("dim_drug_target_evidence", "target→drug", 3.42),
-            ("dim_method_validity", "method", 3.77),
-            ("dim_scientific_honesty", "honesty", 4.85)]
+    dims = [("dim_disease_target_evidence", "disease→target", df.dim_disease_target_evidence.mean()),
+            ("dim_drug_target_evidence", "target→drug", df.dim_drug_target_evidence.mean()),
+            ("dim_method_validity", "method", df.dim_method_validity.mean()),
+            ("dim_scientific_honesty", "honesty", df.dim_scientific_honesty.mean())]
     vals = [d[2] for d in dims]
     ax.bar(range(4), vals, color=["#6c8fab", "#8fb0c4", "#a9c6dc", "#2c7a5a"], width=0.62)
     for i, v in enumerate(vals):
@@ -246,22 +249,25 @@ def fig_insights(out):
     ax.set_xticks(range(4), [d[1] for d in dims], fontsize=6.3)
     ax.set_ylim(0, 5.8); ax.set_yticks([0, 1, 2, 3, 4, 5])
     ax.set_ylabel("mean rubric score (0–5)", fontsize=6.4)
-    ax.text(3, 5.35, "175/198 = 5", ha="center", va="bottom", fontsize=5.8, color=INK)
+    ax.text(3, 5.35, f"{int((df.dim_scientific_honesty == 5).sum())}/{len(df)} = 5",
+            ha="center", va="bottom", fontsize=5.8, color=INK)
     clean(ax, "y"); panel(ax, "a")
 
     # b: mean reward vs strict closures
     ax = axes[0, 1]
     short = {"minimax-m4": "MiniMax", "doubao": "doubao", "gpt-6.2-sol": "gpt-6.2-sol",
+             "gpt-6.3-astra-xhigh": "astra-xhigh",
              "deepseek-v4.1-flash-1214": "DeepSeek", "gpt-6.3-astra": "gpt-6.3-astra",
              "glm-5.4": "GLM-5.4"}
-    offsets = {"minimax-m4": (4, 3), "doubao": (-6, -11), "gpt-6.2-sol": (4, 3),
-               "deepseek-v4.1-flash-1214": (4, -9), "gpt-6.3-astra": (4, 3), "glm-5.4": (4, 3)}
+    offsets = {"minimax-m4": (5, 2), "doubao": (-30, -11), "gpt-6.2-sol": (4, 3),
+               "gpt-6.3-astra-xhigh": (5, -4),
+               "deepseek-v4.1-flash-1214": (-44, -1), "gpt-6.3-astra": (4, 3), "glm-5.4": (4, 3)}
     for a in AGENTS:
         m = pivot[a].mean(); s = int(df[df.agent == a].strict.sum())
         ax.scatter(m, s, s=38, color=ACOLOR[a], zorder=3, edgecolor="white", linewidth=0.6)
         ax.annotate(short[a], (m, s), xytext=offsets[a], textcoords="offset points",
                     fontsize=5.6, color=INK)
-    ax.set_xlim(0.51, 0.86); ax.set_ylim(-0.4, 10.2)
+    ax.set_xlim(0.50, 0.88); ax.set_ylim(-0.4, 10.2)
     ax.set_xlabel("mean Reward", fontsize=6.4); ax.set_ylabel("strict closures (/33)", fontsize=6.4)
     ax.tick_params(labelsize=5.8)
     clean(ax, "both"); panel(ax, "b")
@@ -288,25 +294,23 @@ def fig_insights(out):
     ax = axes[1, 1]
     grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
     x = np.arange(len(AGENTS)); w = 0.34
-    labels = ["MiniMax", "doubao", "gpt-6.2", "DeepSeek", "gpt-6.3", "GLM-5.4"]
+    labels = ["MiniMax", "doubao", "gpt-6.2", "xhigh", "DeepSeek", "gpt-6.3", "GLM-5.4"]
     for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
         vals = [df[(df.agent == a) & (grp == g)].reward.mean() for a in AGENTS]
         ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,
                edgecolor="white", linewidth=0.4)
-        for xi, v in zip(x + (k - 0.5) * w, vals):
-            ax.text(xi, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=4.6, color=INK)
-    ax.set_xticks(x, labels, fontsize=5.7)
+    ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=5.0, rotation=22, ha="right")
     ax.set_ylim(0, 1.18); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.tick_params(axis="y", labelsize=5.8)
     ax.set_ylabel("mean reward", fontsize=6.2)
     ax.legend(fontsize=5.2, frameon=False, loc="upper right", handlelength=0.8)
     clean(ax, "y"); panel(ax, "d")
 
-    fig.subplots_adjust(left=0.12, right=0.99, top=0.955, bottom=0.13, wspace=0.42, hspace=0.52)
+    fig.subplots_adjust(left=0.12, right=0.99, top=0.955, bottom=0.17, wspace=0.46, hspace=0.52)
     save(fig, out)
 
 
-# ------------------------------------------------------------------ heatmap (6 models)
+# ------------------------------------------------------------------ heatmap (7 configurations)
 def fig_heatmap(out):
     tasks = TASKS
     cols = ORDER
@@ -316,7 +320,7 @@ def fig_heatmap(out):
             mat[ti, ci] = pivot.loc[t, a] if a in pivot.columns else np.nan
     cmap = LinearSegmentedColormap.from_list("g", ["#f5f2ea", "#c7dbd0", "#5f9a86", "#2c6b54"])
     cmap.set_bad("#ece9e1")
-    fig, ax = plt.subplots(figsize=(6.9, 7.6))
+    fig, ax = plt.subplots(figsize=(7.3, 7.6))
     im = ax.imshow(np.ma.masked_invalid(mat), aspect="auto", cmap=cmap, vmin=0, vmax=1)
     ax.set_xticks(range(len(cols)), [HEAT_LABEL[a] for a in cols], fontsize=6.0)
     ax.set_yticks(range(len(tasks)), tasks, fontsize=5.8)

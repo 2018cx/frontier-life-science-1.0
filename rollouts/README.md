@@ -3,14 +3,18 @@
 Raw rollout bundles, one directory per run.
 
 ```
-rollouts/doubao/<trial>/     # doubao-seed-evolving, 33 runs
-rollouts/step5/<trial>/      # archived 23-run configuration (raw data only; not reported in the paper or READMEs)
-rollouts/glm-5.4/<trial>/    # GLM-5.4, 33 runs
-rollouts/minimax-m4/<trial>/ # MiniMax-M4, 33 runs
+rollouts/doubao/<trial>/                    # doubao-seed-evolving, 33 runs
+rollouts/glm-5.4/<trial>/                   # GLM-5.4, 33 runs
+rollouts/minimax-m4/<trial>/                # MiniMax-M4, 33 runs
+rollouts/deepseek-v4.1-flash-1214/<trial>/  # DeepSeek-V4.1-Flash-1214, 33 runs
+rollouts/gpt-6.2-sol/<trial>/               # gpt-6.2-sol, 33 runs
+rollouts/gpt-6.3-astra/<trial>/             # gpt-6.3-astra, 33 runs
+rollouts/gpt-6.3-astra-xhigh/<trial>/       # gpt-6.3-astra at xhigh reasoning effort, 33 runs
+rollouts/step5/<trial>/                     # archived 23-run configuration (raw data only; outside the paper)
 ```
 
-The reported three-model comparison uses the 99 runs for doubao-seed-evolving, GLM-5.4
-and MiniMax-M4; the 23 archived step5 runs are retained here as raw data and are outside
+The unified seven-configuration comparison uses the 231 runs for the seven model/configuration
+directories above; the 23 archived step5 runs are retained here as raw data and are outside
 the paper figures, tables and statistics.
 
 Each directory holds
@@ -38,6 +42,10 @@ reproducible but are not shipped.
   rebuilt from the codex log; `code_files` is 0 because the analysis tree is missing.
 - **10-covid-parp1-cvl218 and 33-asthma-nos2-beclomethasone (glm-5.4)**: the runs hit the
   7200s agent timeout without a `report.md`; trajectories and scripts are preserved.
+- **13-cml-bcr-abl1-imatinib and 15-nsclc-egfr-osimertinib (gpt-6.3-astra-xhigh)**: both
+  hit the 7200s agent timeout; task 13 has no `report.md`, while task 15 kept its report.
+  Task 20-gerd-atp4a-omeprazole also has no `report.md` (no timeout recorded). Trajectories
+  and scripts are preserved.
 - **08-alzheimer-tyk2-deucravacitinib (minimax-m4)**: the run finished with an
   `ApiRateLimitError` recorded after writing its 25 KB report.
 - **07-osteoarthritis-ctss-riluzole**: one 130 MB `miniforge.sh` installer the agent
