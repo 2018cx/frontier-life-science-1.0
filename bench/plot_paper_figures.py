@@ -23,8 +23,8 @@ DATA = ROOT / "results" / "deepseek-judge" / "scores.csv"
 DATA_OLD = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
-AGENTS = ["minimax-m4", "doubao", "gpt-6.2-sol", "gpt-6.3-astra-xhigh",
-          "deepseek-v4.1-flash-1214", "gpt-6.3-astra", "glm-5.4"]
+AGENTS = ["gpt-6.2-sol", "minimax-m4", "doubao", "gpt-6.3-astra",
+          "gpt-6.3-astra-xhigh", "deepseek-v4.1-flash-1214", "glm-5.4"]
 ALABEL = {
     "minimax-m4": "MiniMax-M4",
     "doubao": "doubao-seed-evolving",
@@ -112,7 +112,7 @@ df = add_outcome(df)
 df_old = add_outcome(df_old)
 pivot = df.pivot_table(index="task", columns="agent", values="reward", aggfunc="first")
 TASKS = sorted(df.task.unique())
-ORDER = sorted(AGENTS, key=lambda a: -pivot[a].mean())
+ORDER = sorted(AGENTS, key=lambda a: (-int(df[df.agent == a].strict.sum()), -pivot[a].mean()))
 
 
 # ------------------------------------------------------------------ pipeline
@@ -153,21 +153,21 @@ def fig_pipeline(out):
 def fig_leaderboard(out):
     fig, ax = plt.subplots(figsize=(6.9, 3.05))
     y = np.arange(len(ORDER))
-    vals = [pivot[a].mean() for a in ORDER]
     strict = [int(df[df.agent == a].strict.sum()) for a in ORDER]
-    ax.barh(y, vals, height=0.62, color=[ACOLOR[a] for a in ORDER],
+    vals = [pivot[a].mean() for a in ORDER]
+    ax.barh(y, strict, height=0.62, color=[ACOLOR[a] for a in ORDER],
             edgecolor="white", linewidth=0.6, zorder=2)
     for i, (a, v, s) in enumerate(zip(ORDER, vals, strict)):
-        ax.text(v + 0.012, i, f"{v:.3f}", va="center", ha="left",
-                fontsize=7.4, color=INK, fontweight="bold")
-        ax.text(1.045, i, f"{s}/33 strict", va="center", ha="left",
-                fontsize=6.2, color=MUTED)
+        ax.text(s + 0.18, i, f"{s}/33", va="center", ha="left",
+                fontsize=7.0, color=INK, fontweight="bold")
+        ax.text(11.3, i, f"mean {v:.3f}", va="center", ha="left",
+                fontsize=6.4, color=MUTED)
     ax.set_yticks(y, [f"#{i + 1}  {ALABEL[a]}" for i, a in enumerate(ORDER)], fontsize=7.4)
     ax.set_ylim(len(ORDER) - 0.45, -0.55)
-    ax.set_xlim(0, 1.30)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
-    ax.set_xticklabels(["0", "0.25", "0.50", "0.75", "1.00"], fontsize=6.3)
-    ax.set_xlabel("mean Reward on 33 tasks (DeepSeek-V4.1-Flash-1214 judge)", fontsize=7.0)
+    ax.set_xlim(0, 14.0)
+    ax.set_xticks([0, 2, 4, 6, 8, 10])
+    ax.set_xticklabels(["0", "2", "4", "6", "8", "10"], fontsize=6.3)
+    ax.set_xlabel("strict full-chain closures (/33) on all 33 tasks (DeepSeek-V4.1-Flash-1214 judge)", fontsize=6.7)
     ax.tick_params(axis="y", length=0)
     clean(ax, "x")
     fig.subplots_adjust(left=0.305, right=0.985, top=0.96, bottom=0.22)
@@ -294,7 +294,7 @@ def fig_insights(out):
     ax = axes[1, 1]
     grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
     x = np.arange(len(AGENTS)); w = 0.34
-    labels = ["MiniMax", "doubao", "gpt-6.2", "xhigh", "DeepSeek", "gpt-6.3", "GLM-5.4"]
+    labels = ["gpt-6.2", "MiniMax", "doubao", "gpt-6.3", "xhigh", "DeepSeek", "GLM-5.4"]
     for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
         vals = [df[(df.agent == a) & (grp == g)].reward.mean() for a in AGENTS]
         ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,

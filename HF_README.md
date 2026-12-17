@@ -36,21 +36,21 @@ Seven Codex-CLI agent configurations are compared in one unified run across 231 
 
 | Rank | Agent | Rollouts | Mean | Strict | Partial | Open | Neither |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
-| 2 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
-| 3 | gpt-6.2-sol | 33 | 0.788 | 9 | 18 | 4 | 2 |
-| 4 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
-| 5 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
-| 6 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 1 | gpt-6.2-sol | 33 | 0.788 | **9** | 18 | 4 | 2 |
+| 2 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
+| 3 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
+| 4 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 5 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
+| 6 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
 | 7 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
 
-All seven configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. MiniMax-M4 ranks first (0.819), doubao-seed-evolving second (0.798), gpt-6.2-sol third (0.788) and gpt-6.3-astra-xhigh fourth (0.778); the top three are separated by only 0.021–0.031 and the top four span 0.041. DeepSeek-V4.1-Flash-1214 follows at 0.726, gpt-6.3-astra at 0.616 and GLM-5.4 at 0.547. The mean and strict endpoints disagree: gpt-6.2-sol has the most strict closures (9/33) while ranking third by mean. The DeepSeek judge is identical to one evaluated entry; a three-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset reproduces the same top-three order and bounds judge dependence.
+All seven configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. Ranked by strict full-chain closure (ties broken by mean Reward), gpt-6.2-sol ranks first (9/33 strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214 sixth (3; 0.726) and GLM-5.4 seventh (1; 0.547). The mean and strict endpoints disagree: gpt-6.2-sol ranks first by strict closures while third by mean, whereas MiniMax-M4 has the highest mean (0.819); the four highest means span only 0.041. The DeepSeek judge is identical to one evaluated entry; a three-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset reproduces the same top-three order and bounds judge dependence.
 
 **Four findings beyond the ranking.** Models are methodologically fluent but evidentially weak (method 3.85 and honesty 4.85 vs 3.35/3.47 for the two links; only 30/231 scores strict); disease–target is the weaker link (82 vs 48, 101 ties) and six of seven configurations score target–drug above disease–target (xhigh ties at 3.76); task identity explains 20.3% of variance versus 21.0% for configuration, while excluding 9 gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra from 0.616 to 0.655; and model separation concentrates in tasks 25–33 (0.681 vs 0.741 on 01–24, within-task range 0.689 vs 0.403).
 
 ![Final benchmark ranking on the 33 tasks](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-leaderboard.png)
 
-*Final benchmark ranking of seven configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars are sorted by mean, with strict closures shown on the right.*
+*Final benchmark ranking of seven configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars show strict full-chain closures (/33), ordered by strict count with ties broken by mean Reward, and mean Reward is printed at the right.*
 
 ![Outcome composition](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-outcome-mix.png)
 

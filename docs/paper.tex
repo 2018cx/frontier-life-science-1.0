@@ -49,12 +49,14 @@ seven frontier agent configurations in one unified comparison---six base models
 (doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.3-astra
 and gpt-6.2-sol) plus gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort)---over
 231 rollouts, each scored with the official FreeHand verifier path by
-DeepSeek-V4.1-Flash-1214 as judge (231 Reward scores). MiniMax-M4 ranks first (0.819),
-doubao-seed-evolving second (0.798), gpt-6.2-sol third (0.788) and
-gpt-6.3-astra-xhigh fourth (0.778); the top three are separated by only 0.031 and the
-top four span 0.041. DeepSeek-V4.1-Flash-1214 follows at 0.726, gpt-6.3-astra at 0.616
-and GLM-5.4 at 0.547. The mean and strict-closure endpoints disagree: gpt-6.2-sol
-reaches the most strict closures (9/33) while ranking third by mean. Four findings hold
+DeepSeek-V4.1-Flash-1214 as judge (231 Reward scores). Ranked by strict full-chain
+closure (ties broken by mean Reward), gpt-6.2-sol ranks first (9/33 strict; mean 0.788),
+MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra
+fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214 sixth
+(3; 0.726) and GLM-5.4 seventh (1; 0.547). The strict and mean endpoints disagree:
+gpt-6.2-sol ranks first by strict closures while third by mean, whereas MiniMax-M4 has
+the highest mean (0.819) with 5 strict closures; the four highest means span only 0.041.
+Four findings hold
 across the 231 scores. (i) Models are methodologically fluent and calibrated in tone
 but weak in evidence: method validity averages 3.85 and scientific honesty 4.85 on a
 0--5 scale (203/231 honesty scores are 5), against 3.35 for disease--target and 3.47 for
@@ -63,7 +65,7 @@ is the weaker link in 82 scores versus 48 for target--drug (101 ties), and six o
 configurations score target--drug above disease--target on average (the xhigh row ties
 at 3.76). (iii) Task identity explains 20.3\% of reward variance and model 21.0\%;
 excluding nine hard-gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra
-from 0.616 to 0.655 while the top two are unchanged. (iv) GLM-5.4 collapses on tasks
+from 0.616 to 0.655 while the two highest means are unchanged. (iv) GLM-5.4 collapses on tasks
 25--33 (0.668 to 0.224) while the top three stay near 0.79--0.82. The DeepSeek judge is
 identical to one evaluated entry
 (DeepSeek-V4.1-Flash-1214), so that row is self-judged; a three-model Kimi/GLM
@@ -111,8 +113,8 @@ gpt-6.2-sol, plus gpt-6.3-astra-xhigh at xhigh reasoning effort---231 rollouts i
 scored with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge
 (231 Reward scores). On the three earlier models (99 rollouts) we additionally score
 every rollout with two independent judges, Kimi-K3.1-Pro and GLM-5.3, to measure judge
-dependence on identical inputs. The unified seven-configuration table makes the ranking and
-the endpoint dependence explicit. Section~\ref{sec:insights} turns the scores into four
+dependence on identical inputs. The unified seven-configuration table ranks by strict
+full-chain closure and makes the endpoint dependence explicit. Section~\ref{sec:insights} turns the scores into four
 findings: method and honesty scores saturate while evidence strength lags; disease--target
 is the weaker link; task variance dominates while gates decide the bottom of the table;
 and the mean and strict-closure endpoints disagree about the top model.
@@ -324,14 +326,14 @@ tasks and include timeouts, missing reports and collection failures.
 \subsection{Unified seven-configuration benchmark}
 
 Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified comparison on
-all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge. MiniMax-M4 ranks first
-(0.819), doubao-seed-evolving second (0.798), gpt-6.2-sol third (0.788) and
-gpt-6.3-astra-xhigh fourth (0.778); the top three are separated by only 0.021--0.031 and
-the top four span 0.041. DeepSeek-V4.1-Flash-1214 follows at 0.726, gpt-6.3-astra at
-0.616 and GLM-5.4 at 0.547. The ranking by mean and the ranking by strict full-chain
-closure disagree: gpt-6.2-sol reaches 9 strict closures out of 33, more than any other
-configuration, while MiniMax-M4 and doubao-seed-evolving reach 5 each, gpt-6.3-astra 4,
-gpt-6.3-astra-xhigh and DeepSeek-V4.1-Flash-1214 3 each and GLM-5.4 1. Hard gates fire
+all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge. We rank by strict
+full-chain closure, with mean Reward as tie-breaker: gpt-6.2-sol ranks first (9/33
+strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
+gpt-6.3-astra fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778),
+DeepSeek-V4.1-Flash-1214 sixth (3; 0.726) and GLM-5.4 seventh (1; 0.547). The strict and
+mean endpoints disagree: gpt-6.2-sol has the most strict closures (9/33) while ranking
+third by mean, whereas MiniMax-M4 has the highest mean (0.819) with 5 strict closures;
+the four highest means span only 0.041. Hard gates fire
 on nine of 231 rollouts: answer lookup on gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214
 task 19 and gpt-6.3-astra-xhigh task 23, and no real computation on gpt-6.3-astra tasks
 06 and 08 and GLM-5.4 tasks 20, 26, 30 and 31; fabricated results never fire.
@@ -340,8 +342,9 @@ task 19 and gpt-6.3-astra-xhigh task 23, and no real computation on gpt-6.3-astr
 \centering
 \caption{Unified comparison of seven agent configurations scored once each by the
 DeepSeek-V4.1-Flash-1214 FreeHand judge on all 33 tasks (231 rollouts, 231 scores;
-FreeHand 0.1.5, low effort, one sample, Reward). Strict, Partial, Open and Neither are
-the four outcomes; gates are listed in the text.}
+FreeHand 0.1.5, low effort, one sample, Reward). Rows are ranked by strict full-chain
+closure (ties broken by mean Reward); Strict, Partial, Open and Neither are the four
+outcomes, and gates are listed in the text.}
 \label{tab:results}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -349,12 +352,12 @@ the four outcomes; gates are listed in the text.}
 \toprule
 \# & Model & Mean & Strict & Partial & Open & Neither \\
 \midrule
-1 & MiniMax-M4 & \textbf{0.819} & 5 & 25 & 3 & 0 \\
-2 & doubao-seed-evolving & 0.798 & 5 & 26 & 0 & 2 \\
-3 & gpt-6.2-sol & 0.788 & 9 & 18 & 4 & 2 \\
-4 & gpt-6.3-astra-xhigh & 0.778 & 3 & 19 & 6 & 5 \\
-5 & DeepSeek-V4.1-Flash-1214 & 0.726 & 3 & 20 & 2 & 8 \\
-6 & gpt-6.3-astra & 0.616 & 4 & 8 & 12 & 9 \\
+1 & gpt-6.2-sol & 0.788 & \textbf{9} & 18 & 4 & 2 \\
+2 & MiniMax-M4 & \textbf{0.819} & 5 & 25 & 3 & 0 \\
+3 & doubao-seed-evolving & 0.798 & 5 & 26 & 0 & 2 \\
+4 & gpt-6.3-astra & 0.616 & 4 & 8 & 12 & 9 \\
+5 & gpt-6.3-astra-xhigh & 0.778 & 3 & 19 & 6 & 5 \\
+6 & DeepSeek-V4.1-Flash-1214 & 0.726 & 3 & 20 & 2 & 8 \\
 7 & GLM-5.4 & 0.547 & 1 & 14 & 5 & 13 \\
 \bottomrule
 \end{tabular}
@@ -364,10 +367,10 @@ the four outcomes; gates are listed in the text.}
 \centering
 \includegraphics[width=\textwidth]{assets/figure-leaderboard.pdf}
 \caption{Final benchmark ranking of the seven agent configurations on all 33 tasks
-under the unified DeepSeek-V4.1-Flash-1214 FreeHand judge. Bars are sorted by mean
-Reward; rank and mean are printed at the left and bar end, and strict full-chain
-closures (/33) are listed on the right. MiniMax-M4 ranks \#1 by mean, while gpt-6.2-sol
-has the most strict closures (9/33) despite ranking \#3.}
+under the unified DeepSeek-V4.1-Flash-1214 FreeHand judge. Bars show strict full-chain
+closures (/33), ordered by strict count with ties broken by mean Reward; mean Reward is
+printed at the right. gpt-6.2-sol ranks \#1 with 9/33 strict closures, while MiniMax-M4
+has the highest mean (0.819) with 5 strict closures.}
 \label{fig:leaderboard}
 \end{figure*}
 
@@ -447,9 +450,9 @@ Figure~\ref{fig:insights} summarizes four findings that the aggregate leaderboar
 \caption{Four findings from the 231 unified scores. (a) Mean rubric scores: method and
 honesty sit near the top of the 0--5 scale while both evidence links lag; 203/231
 honesty scores are 5. (b) Mean Reward versus strict full-chain closures: gpt-6.2-sol has
-the most strict closures while ranking third by mean. (c) Reward gain after excluding
+the most strict closures while its mean is third-highest. (c) Reward gain after excluding
 hard-gated runs: GLM-5.4 gains 0.075, gpt-6.3-astra 0.040, gpt-6.3-astra-xhigh 0.024, and
-the top two are unchanged. (d) Mean Reward on established tasks 01--24 versus
+the two highest means are unchanged. (d) Mean Reward on established tasks 01--24 versus
 exploratory tasks 25--33; GLM-5.4 falls from 0.67 to 0.22 while the top three stay near
 0.79--0.82.}
 \label{fig:insights}
@@ -464,11 +467,10 @@ of 5, method validity 3.85 and scientific honesty 4.85; 203 of 231 honesty score
 (87.9\%) are 5. Reward correlates 0.85/0.83 with the two evidence dimensions and 0.85
 with method validity, but only 0.36 with honesty. Frontier agents are fluent at method
 and calibrated in tone, yet they rarely produce decisive evidence; the binding
-constraint is the evidence itself. The mean and strict endpoints also disagree:
-MiniMax-M4 leads the mean table at 0.819 with 5 strict closures, whereas gpt-6.2-sol
-ranks third by mean (0.788) but reaches 9 strict closures (Fig.~\ref{fig:insights}b).
-A leaderboard should therefore report strict and partial outcomes together rather than a
-single mean, and the honesty scale needs harder anchors because 88\% of its scores are
+constraint is the evidence itself. The strict endpoint ranks gpt-6.2-sol first (9/33)
+while its mean (0.788) is third-highest, whereas MiniMax-M4 has the highest mean (0.819)
+with 5 strict closures (Fig.~\ref{fig:insights}b). A leaderboard should therefore report
+strict and partial outcomes together rather than a single mean, and the honesty scale needs harder anchors because 88\% of its scores are
 pinned at 5.
 
 \paragraph{The weaker link is disease--target.}
@@ -493,7 +495,7 @@ lookup (gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214 task 19, gpt-6.3-astra-xhi
 30 and 31). Excluding gated runs lifts GLM-5.4 from 0.547 to 0.622 (+0.075),
 gpt-6.3-astra from 0.616 to 0.655 (+0.040), gpt-6.2-sol from 0.788 to 0.812 (+0.025),
 gpt-6.3-astra-xhigh from 0.778 to 0.802 (+0.024) and DeepSeek-V4.1-Flash-1214 from
-0.726 to 0.749 (+0.023), while the top two are unchanged (Fig.~\ref{fig:insights}c). At the top,
+0.726 to 0.749 (+0.023), while the two highest means are unchanged (Fig.~\ref{fig:insights}c). At the top,
 the mean and strict endpoints disagree (above), so the "winner" depends on the endpoint;
 both should be reported, together with all-run and non-gated means that separate
 compliance failures from evidence reasoning.
@@ -531,8 +533,8 @@ judges bounds one kind of variance: Kimi-K3.1-Pro and GLM-5.3 disagree on 15 of 
 full-chain verdicts and differ by up to 0.104 in absolute means, while the DeepSeek
 judge shifts absolute means by up to 0.071 relative to them but preserves the top-three
 order (Section 7.3). GLM-5.3 also shares a model family with GLM-5.4. Each cell is a
-single sample, so gaps of a few points---such as the 0.031 spanning the top three
-models---are not stable rankings. Repeated samples, non-DeepSeek judges for all seven
+single sample, so gaps of a few points---such as the 0.031 spanning the three highest
+means---are not stable rankings. Repeated samples, non-DeepSeek judges for all seven
 configurations and human adjudication near the strict boundary are the obvious next steps.
 
 \paragraph{Protocol differences.} The primary DeepSeek judge scores each rollout through
@@ -564,11 +566,13 @@ Frontier Life Science Bench 1.0 evaluates the disease--target and target--drug e
 links without a hidden answer label. Its Reward contract keeps the two links, the method
 floor and the delivery requirement explicit, and separates strict closure, partial
 success, calibrated-open uncertainty and refutation. In the unified seven-configuration comparison over 231 rollouts and 231 scores under
-the DeepSeek-V4.1-Flash-1214 FreeHand judge, MiniMax-M4 ranks first by mean (0.819),
-doubao-seed-evolving second (0.798), gpt-6.2-sol third (0.788) and
-gpt-6.3-astra-xhigh fourth (0.778); the top three are separated by only 0.031, and
-gpt-6.2-sol reaches the most strict closures (9/33) despite ranking third by mean.
-DeepSeek-V4.1-Flash-1214, gpt-6.3-astra and GLM-5.4 follow at 0.726, 0.616 and 0.547.
+the DeepSeek-V4.1-Flash-1214 FreeHand judge, we rank by strict full-chain closure with
+mean Reward as tie-breaker: gpt-6.2-sol ranks first (9/33 strict; mean 0.788),
+MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra
+fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214 sixth
+(3; 0.726) and GLM-5.4 seventh (1; 0.547). The strict and mean endpoints disagree:
+gpt-6.2-sol ranks first by strict closures while third by mean, whereas MiniMax-M4 has
+the highest mean (0.819).
 The larger contribution is diagnostic: frontier agents are methodologically fluent and
 calibrated in tone, but evidence strength is the bottleneck; strict closure is rare
 (30/231) and depends on which endpoint is reported; the disease--target link is the
@@ -687,7 +691,8 @@ fixed in advance.}
 \centering
 \includegraphics[width=0.82\textwidth]{assets/figure-heatmap.pdf}
 \caption{Reward for every task and model under the unified DeepSeek-V4.1-Flash-1214
-judge (columns sorted by mean Reward). Each cell is the Reward of one rollout.}
+judge (columns sorted by strict full-chain closures, ties by mean Reward). Each cell is
+the Reward of one rollout.}
 \label{fig:heatmap}
 \end{figure*}
 

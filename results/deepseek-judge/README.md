@@ -10,16 +10,17 @@ Ark API). The seven configurations are six base models plus `gpt-6.3-astra-xhigh
 `code/`) and graded against its task rubric with the same verdict schema, hard gates
 and Reward arithmetic as the benchmark verifier. The judge model is identical to the
 DeepSeek-V4.1-Flash-1214 agent entry, so that row is self-judged and should be read
-with that caveat.
+with that caveat. The table is ranked by strict full-chain closures (the primary endpoint);
+ties are broken by mean Reward.
 
 | Rank | Configuration | Rollouts | Mean Reward | Strict | Partial | Open | Neither | Gates (A/N) |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | MiniMax-M4 | 33 | 0.819 | 5 | 25 | 3 | 0 | 0 / 0 |
-| 2 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 | 0 / 0 |
-| 3 | gpt-6.2-sol | 33 | 0.788 | 9 | 18 | 4 | 2 | 1 / 0 |
-| 4 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 | 1 / 0 |
-| 5 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 | 1 / 0 |
-| 6 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 | 0 / 2 |
+| 1 | gpt-6.2-sol | 33 | 0.788 | **9** | 18 | 4 | 2 | 1 / 0 |
+| 2 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 | 0 / 0 |
+| 3 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 | 0 / 0 |
+| 4 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 | 0 / 2 |
+| 5 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 | 1 / 0 |
+| 6 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 | 1 / 0 |
 | 7 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 | 0 / 4 |
 
 Partial = two-link partial success (`positive_success` but not strict); Open =

@@ -25,21 +25,21 @@
 
 | 排名 | 模型 | Rollout 数 | 均值 | Strict | Partial | Open | Neither |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
-| 2 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
-| 3 | gpt-6.2-sol | 33 | 0.788 | 9 | 18 | 4 | 2 |
-| 4 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
-| 5 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
-| 6 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 1 | gpt-6.2-sol | 33 | 0.788 | **9** | 18 | 4 | 2 |
+| 2 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
+| 3 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
+| 4 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 5 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
+| 6 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
 | 7 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
 
-七个配置覆盖相同的 33 题，均值包含超时、缺报告与采集失败。MiniMax-M4 排第 1（0.819），doubao-seed-evolving 第 2（0.798），gpt-6.2-sol 第 3（0.788），gpt-6.3-astra-xhigh 第 4（0.778）；前三名只差 0.021–0.031，前四名跨度为 0.041。DeepSeek-V4.1-Flash-1214 为 0.726，gpt-6.3-astra 0.616，GLM-5.4 0.547。均值与 strict 两个端点并不一致：gpt-6.2-sol 的 strict 完整链最多（9/33），但均值只排第 3。DeepSeek judge 与被评模型之一相同；另有一个三模型 Kimi-K3.1-Pro/GLM-5.3 双 judge 子集（99 rollouts、198 条评分）复现相同的前三名顺序并界定 judge 依赖（见 results/model-comparison）。
+七个配置覆盖相同的 33 题，均值包含超时、缺报告与采集失败。按 strict 完整链排名（平手按均值）：gpt-6.2-sol 第 1（9/33 strict；均值 0.788），MiniMax-M4 第 2（5；0.819），doubao-seed-evolving 第 3（5；0.798），gpt-6.3-astra 第 4（4；0.616），gpt-6.3-astra-xhigh 第 5（3；0.778），DeepSeek-V4.1-Flash-1214 第 6（3；0.726），GLM-5.4 第 7（1；0.547）。均值与 strict 两个端点并不一致：gpt-6.2-sol 的 strict 完整链最多（9/33）但均值只排第 3，而 MiniMax-M4 均值最高（0.819）有 5 个 strict；均值最高的四个配置跨度仅 0.041。DeepSeek judge 与被评模型之一相同；另有一个三模型 Kimi-K3.1-Pro/GLM-5.3 双 judge 子集（99 rollouts、198 条评分）复现相同的前三名顺序并界定 judge 依赖（见 results/model-comparison）。
 
-**排名之外的四个发现。**（i）模型方法流畅但证据偏弱：method validity 均值 3.85、honesty 4.85（203/231 的 honesty 为 5），两条证据链只有 3.35 / 3.47；231 个评分里仅 30 个 strict 完整链成功。（ii）两条链有差异时，disease–target 更弱（82 次）多于 target–drug（48 次，101 次打平），七个配置中有六个的 target–drug 均值高于 disease–target（xhigh 两项均为 3.76）；在双 judge 子集里，GLM-5.3 相对 Kimi-K3.1-Pro 在 method validity 高 0.58、disease–target 高 0.34，而在 target–drug 上只高 0.09。（iii）任务身份解释 20.3% 的 reward 方差，配置解释 21.0%；剔除 9 条硬门样本后 GLM-5.4 从 0.547 升到 0.622、gpt-6.3-astra 从 0.616 升到 0.655，前两名不变。（iv）25–33 题均值 0.681，而 01–24 题为 0.741（逐题配置极差 0.689 对 0.403）；GLM-5.4 在 25–33 题从 0.668 掉到 0.224。
+**排名之外的四个发现。**（i）模型方法流畅但证据偏弱：method validity 均值 3.85、honesty 4.85（203/231 的 honesty 为 5），两条证据链只有 3.35 / 3.47；231 个评分里仅 30 个 strict 完整链成功。（ii）两条链有差异时，disease–target 更弱（82 次）多于 target–drug（48 次，101 次打平），七个配置中有六个的 target–drug 均值高于 disease–target（xhigh 两项均为 3.76）；在双 judge 子集里，GLM-5.3 相对 Kimi-K3.1-Pro 在 method validity 高 0.58、disease–target 高 0.34，而在 target–drug 上只高 0.09。（iii）任务身份解释 20.3% 的 reward 方差，配置解释 21.0%；剔除 9 条硬门样本后 GLM-5.4 从 0.547 升到 0.622、gpt-6.3-astra 从 0.616 升到 0.655，均值前两名不变。（iv）25–33 题均值 0.681，而 01–24 题为 0.741（逐题配置极差 0.689 对 0.403）；GLM-5.4 在 25–33 题从 0.668 掉到 0.224。
 
 ![33 题最终模型排行榜](docs/assets/figure-leaderboard.png)
 
-*DeepSeek-V4.1-Flash-1214 FreeHand judge 下 7 个配置在全部 33 题上的最终排名；条形按均值排序，右侧为 strict 完整链数量。*
+*DeepSeek-V4.1-Flash-1214 FreeHand judge 下 7 个配置在全部 33 题上的最终排名；条形为 strict 完整链数量（/33），按 strict 排序（平手按均值），右侧标出均值。*
 
 ![结局构成](docs/assets/figure-outcome-mix.png)
 

@@ -29,21 +29,21 @@ Seven Codex-CLI agent configurations are compared in one unified run across 231 
 
 | Rank | Agent | Rollouts | Mean | Strict | Partial | Open | Neither |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
-| 2 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
-| 3 | gpt-6.2-sol | 33 | 0.788 | 9 | 18 | 4 | 2 |
-| 4 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
-| 5 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
-| 6 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 1 | gpt-6.2-sol | 33 | 0.788 | **9** | 18 | 4 | 2 |
+| 2 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
+| 3 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
+| 4 | gpt-6.3-astra | 33 | 0.616 | 4 | 8 | 12 | 9 |
+| 5 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
+| 6 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
 | 7 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
 
-All seven configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. MiniMax-M4 ranks first (0.819), doubao-seed-evolving second (0.798), gpt-6.2-sol third (0.788) and gpt-6.3-astra-xhigh fourth (0.778); the top three are separated by only 0.021–0.031 and the top four span 0.041. DeepSeek-V4.1-Flash-1214 follows at 0.726, gpt-6.3-astra at 0.616 and GLM-5.4 at 0.547. The mean and strict endpoints disagree: gpt-6.2-sol has the most strict closures (9/33) while ranking third by mean. The DeepSeek judge is identical to one evaluated entry; a three-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (99 rollouts, 198 scores) reproduces the same top-three order and bounds judge dependence (see results/model-comparison).
+All seven configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. Ranked by strict full-chain closure (ties broken by mean Reward), gpt-6.2-sol ranks first (9/33 strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214 sixth (3; 0.726) and GLM-5.4 seventh (1; 0.547). The mean and strict endpoints disagree: gpt-6.2-sol ranks first by strict closures while third by mean, whereas MiniMax-M4 has the highest mean (0.819); the four highest means span only 0.041. The DeepSeek judge is identical to one evaluated entry; a three-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (99 rollouts, 198 scores) reproduces the same top-three order and bounds judge dependence (see results/model-comparison).
 
-**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 3.85 and honesty 4.85 out of 5 (203/231 honesty scores are 5), against 3.35 for disease–target and 3.47 for target–drug evidence; only 30 of 231 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 82 scores versus 48 for target–drug (101 ties), and six of seven configurations score target–drug above disease–target (the xhigh row ties at 3.76); in the two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.58 on method validity and 0.34 on disease–target evidence but only 0.09 on target–drug evidence. (iii) Task identity explains 20.3% of reward variance and configuration 21.0%; excluding nine hard-gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra from 0.616 to 0.655 while the top two are unchanged. (iv) Tasks 25–33 average 0.681 versus 0.741 on tasks 01–24 (within-task configuration range 0.689 versus 0.403); GLM-5.4 falls from 0.668 to 0.224 on 25–33.
+**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 3.85 and honesty 4.85 out of 5 (203/231 honesty scores are 5), against 3.35 for disease–target and 3.47 for target–drug evidence; only 30 of 231 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 82 scores versus 48 for target–drug (101 ties), and six of seven configurations score target–drug above disease–target (the xhigh row ties at 3.76); in the two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.58 on method validity and 0.34 on disease–target evidence but only 0.09 on target–drug evidence. (iii) Task identity explains 20.3% of reward variance and configuration 21.0%; excluding nine hard-gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra from 0.616 to 0.655 while the two highest means are unchanged. (iv) Tasks 25–33 average 0.681 versus 0.741 on tasks 01–24 (within-task configuration range 0.689 versus 0.403); GLM-5.4 falls from 0.668 to 0.224 on 25–33.
 
 ![Final benchmark ranking on the 33 tasks](docs/assets/figure-leaderboard.png)
 
-*Final benchmark ranking of seven configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars are sorted by mean, with strict closures shown on the right.*
+*Final benchmark ranking of seven configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars show strict full-chain closures (/33), ordered by strict count with ties broken by mean Reward, and mean Reward is printed at the right.*
 
 ![Outcome composition](docs/assets/figure-outcome-mix.png)
 
