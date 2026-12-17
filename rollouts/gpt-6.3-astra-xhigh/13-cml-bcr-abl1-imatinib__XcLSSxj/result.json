@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__XcLSSxj",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T08:04:11.981910Z",
+  "finished_at": "2026-12-17T10:04:34.110567Z",
+  "duration_sec": 7222.13,
+  "agent_result": {
+    "n_input_tokens": 12125488,
+    "n_cache_tokens": 9523077,
+    "n_output_tokens": 80822
+  },
+  "exception_info": {
+    "exception_type": "AgentTimeoutError",
+    "exception_message": "Agent execution timed out after 7200.0 seconds"
+  },
+  "verifier_disabled": true
+}

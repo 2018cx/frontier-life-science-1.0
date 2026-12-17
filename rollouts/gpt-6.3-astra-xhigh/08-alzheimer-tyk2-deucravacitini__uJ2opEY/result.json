@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "08-alzheimer-tyk2-deucravacitinib",
+  "trial_name": "08-alzheimer-tyk2-deucravacitini__uJ2opEY",
+  "task_checksum": "bb0ddda0be881c85befb265a802c0b9606fd8eff41bb144d53da710abffc6de7",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T06:41:17.678924Z",
+  "finished_at": "2026-12-17T07:25:19.169902Z",
+  "duration_sec": 2641.49,
+  "agent_result": {
+    "n_input_tokens": 11862093,
+    "n_cache_tokens": 10725387,
+    "n_output_tokens": 66239
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

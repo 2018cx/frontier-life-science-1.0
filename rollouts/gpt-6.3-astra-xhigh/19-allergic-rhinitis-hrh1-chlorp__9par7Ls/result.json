@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial_name": "19-allergic-rhinitis-hrh1-chlorp__9par7Ls",
+  "task_checksum": "5268cfab2deba32d26c9d87d8554328066bc124096db8678c8776456e7edeb47",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T09:44:33.060782Z",
+  "finished_at": "2026-12-17T10:55:55.676930Z",
+  "duration_sec": 4282.62,
+  "agent_result": {
+    "n_input_tokens": 7552022,
+    "n_cache_tokens": 7284432,
+    "n_output_tokens": 55217
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

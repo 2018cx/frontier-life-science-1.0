@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "23-hypertension-cacna1c-nifedipine",
+  "trial_name": "23-hypertension-cacna1c-nifedipi__uAx3ff8",
+  "task_checksum": "ce8be34fc8a72cb164678fb878a61dd3d287acd97d8e3410812ec0530b7dfb0f",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T10:52:06.904148Z",
+  "finished_at": "2026-12-17T11:59:15.452079Z",
+  "duration_sec": 4028.55,
+  "agent_result": {
+    "n_input_tokens": 10805324,
+    "n_cache_tokens": 10301483,
+    "n_output_tokens": 67889
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

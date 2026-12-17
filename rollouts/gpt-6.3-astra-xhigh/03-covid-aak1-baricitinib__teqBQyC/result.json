@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "03-covid-aak1-baricitinib",
+  "trial_name": "03-covid-aak1-baricitinib__teqBQyC",
+  "task_checksum": "c6b6e6709525d1827f270cc93861727c323e18d8bea2c31922b1f857c5071fca",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T05:47:47.126595Z",
+  "finished_at": "2026-12-17T06:16:08.271921Z",
+  "duration_sec": 1701.15,
+  "agent_result": {
+    "n_input_tokens": 10458605,
+    "n_cache_tokens": 10285508,
+    "n_output_tokens": 42940
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

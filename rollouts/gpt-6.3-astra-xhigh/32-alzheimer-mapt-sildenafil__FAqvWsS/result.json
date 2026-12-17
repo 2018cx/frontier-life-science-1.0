@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "32-alzheimer-mapt-sildenafil",
+  "trial_name": "32-alzheimer-mapt-sildenafil__FAqvWsS",
+  "task_checksum": "c1d93670f0a8733157a49082c7dc52f20ccf981c2cb59101353fbdb1c81892e4",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T12:32:01.423041Z",
+  "finished_at": "2026-12-17T13:02:50.102038Z",
+  "duration_sec": 1848.68,
+  "agent_result": {
+    "n_input_tokens": 7506650,
+    "n_cache_tokens": 7338806,
+    "n_output_tokens": 44043
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

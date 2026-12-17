@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "33-asthma-nos2-beclomethasone",
+  "trial_name": "33-asthma-nos2-beclomethasone__yanBa2N",
+  "task_checksum": "d95d8920f507a3d808ca03af6e7b9cfd46417c5e345f592111bd61a29974a921",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T12:46:35.865765Z",
+  "finished_at": "2026-12-17T13:20:40.058539Z",
+  "duration_sec": 2044.19,
+  "agent_result": {
+    "n_input_tokens": 15287621,
+    "n_cache_tokens": 15040194,
+    "n_output_tokens": 64633
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
