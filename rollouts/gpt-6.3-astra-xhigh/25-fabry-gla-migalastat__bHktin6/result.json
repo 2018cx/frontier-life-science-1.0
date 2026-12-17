@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "25-fabry-gla-migalastat",
+  "trial_name": "25-fabry-gla-migalastat__bHktin6",
+  "task_checksum": "e30e75555aeda2ecb240ef11a2fdbf5fdbac5630d9dbfd784a694b961aefe71b",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T11:26:59.794348Z",
+  "finished_at": "2026-12-17T12:23:31.411247Z",
+  "duration_sec": 3391.62,
+  "agent_result": {
+    "n_input_tokens": 10124184,
+    "n_cache_tokens": 9768571,
+    "n_output_tokens": 110195
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

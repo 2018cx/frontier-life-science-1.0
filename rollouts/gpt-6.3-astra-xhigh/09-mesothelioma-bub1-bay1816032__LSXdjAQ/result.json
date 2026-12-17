@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__LSXdjAQ",
+  "task_checksum": "36adc8daebc2a6c986fbb08912bbc14e072e1e62909d840e6c7b7d1ee30a47aa",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T07:06:45.208079Z",
+  "finished_at": "2026-12-17T07:56:26.384941Z",
+  "duration_sec": 2981.18,
+  "agent_result": {
+    "n_input_tokens": 19731664,
+    "n_cache_tokens": 19361065,
+    "n_output_tokens": 70155
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

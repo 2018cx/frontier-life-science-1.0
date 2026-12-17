@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "05-asthma-il4r-dupilumab",
+  "trial_name": "05-asthma-il4r-dupilumab__biHhQme",
+  "task_checksum": "6de9d47d53ad5d7b23206868bc4b7f73779f45ff3974e122ee144d3d9367c1d3",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T06:16:08.414287Z",
+  "finished_at": "2026-12-17T07:44:08.046174Z",
+  "duration_sec": 5279.63,
+  "agent_result": {
+    "n_input_tokens": 24514728,
+    "n_cache_tokens": 22917423,
+    "n_output_tokens": 110961
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

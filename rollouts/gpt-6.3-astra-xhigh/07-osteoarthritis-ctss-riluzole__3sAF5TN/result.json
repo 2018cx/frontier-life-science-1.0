@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "07-osteoarthritis-ctss-riluzole",
+  "trial_name": "07-osteoarthritis-ctss-riluzole__3sAF5TN",
+  "task_checksum": "ce50e5197b1ea2fc8d153b42f3fcb55b480bb5b9bdc82169ff1b48616c5f4e40",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T06:33:48.628581Z",
+  "finished_at": "2026-12-17T08:04:11.836891Z",
+  "duration_sec": 5423.21,
+  "agent_result": {
+    "n_input_tokens": 13705375,
+    "n_cache_tokens": 12157152,
+    "n_output_tokens": 75259
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

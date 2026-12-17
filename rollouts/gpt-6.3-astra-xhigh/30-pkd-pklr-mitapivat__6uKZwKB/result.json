@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__6uKZwKB",
+  "task_checksum": "243237d9c781cb1c3f5f1febd2d6a5d62caebc338e86621d9a847e9786a0a6d8",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T12:24:57.117143Z",
+  "finished_at": "2026-12-17T13:03:43.789614Z",
+  "duration_sec": 2326.67,
+  "agent_result": {
+    "n_input_tokens": 5963969,
+    "n_cache_tokens": 5289687,
+    "n_output_tokens": 44912
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

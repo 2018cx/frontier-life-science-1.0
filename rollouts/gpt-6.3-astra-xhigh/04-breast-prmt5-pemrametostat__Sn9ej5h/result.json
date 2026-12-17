@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "04-breast-prmt5-pemrametostat",
+  "trial_name": "04-breast-prmt5-pemrametostat__Sn9ej5h",
+  "task_checksum": "d3bd58bea22be1becf2b3bec44641aacfc37a51f1f73e218a10fa2cdb9913861",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T05:47:47.148172Z",
+  "finished_at": "2026-12-17T06:41:17.531278Z",
+  "duration_sec": 3210.38,
+  "agent_result": {
+    "n_input_tokens": 10491280,
+    "n_cache_tokens": 9582944,
+    "n_output_tokens": 66747
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

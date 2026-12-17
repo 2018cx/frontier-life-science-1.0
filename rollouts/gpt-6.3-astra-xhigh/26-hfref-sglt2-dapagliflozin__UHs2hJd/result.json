@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "26-hfref-sglt2-dapagliflozin",
+  "trial_name": "26-hfref-sglt2-dapagliflozin__UHs2hJd",
+  "task_checksum": "416752cfc35030b3a7922ba95bacd19e04802b043d6461921834ddac2618d961",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T11:50:57.732509Z",
+  "finished_at": "2026-12-17T12:27:54.938801Z",
+  "duration_sec": 2217.21,
+  "agent_result": {
+    "n_input_tokens": 11944890,
+    "n_cache_tokens": 11336336,
+    "n_output_tokens": 53751
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

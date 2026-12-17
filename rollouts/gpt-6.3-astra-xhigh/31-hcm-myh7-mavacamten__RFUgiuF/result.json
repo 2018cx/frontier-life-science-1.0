@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "31-hcm-myh7-mavacamten",
+  "trial_name": "31-hcm-myh7-mavacamten__RFUgiuF",
+  "task_checksum": "7783d4c780857ae49d88fc5d29fa297b8d6f6d92ac1507843933b1f03b185b4a",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T12:27:55.032337Z",
+  "finished_at": "2026-12-17T12:46:35.725078Z",
+  "duration_sec": 1120.69,
+  "agent_result": {
+    "n_input_tokens": 2152938,
+    "n_cache_tokens": 2031381,
+    "n_output_tokens": 34874
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

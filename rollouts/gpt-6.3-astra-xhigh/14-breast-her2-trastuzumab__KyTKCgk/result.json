@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__KyTKCgk",
+  "task_checksum": "6986923f1fe33e9f746d12d4471e952a8a9c3bac93cf4e45cc3ef39e45eda57c",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T08:24:06.248843Z",
+  "finished_at": "2026-12-17T09:01:49.444791Z",
+  "duration_sec": 2263.2,
+  "agent_result": {
+    "n_input_tokens": 13258481,
+    "n_cache_tokens": 12826961,
+    "n_output_tokens": 52732
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__p9iRAJ4",
+  "task_checksum": "eff6095064dddb3ad8ce4002056a8983751c09ff6e57c6873513fad481c452db",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T12:03:52.360462Z",
+  "finished_at": "2026-12-17T12:32:01.283592Z",
+  "duration_sec": 1688.92,
+  "agent_result": {
+    "n_input_tokens": 5902128,
+    "n_cache_tokens": 5428065,
+    "n_output_tokens": 48812
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
