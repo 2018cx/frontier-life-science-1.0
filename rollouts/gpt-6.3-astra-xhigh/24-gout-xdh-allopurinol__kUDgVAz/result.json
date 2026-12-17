@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "24-gout-xdh-allopurinol",
+  "trial_name": "24-gout-xdh-allopurinol__kUDgVAz",
+  "task_checksum": "b447cf8d749c1d5a0f668b7f709dd4582e05df952434b84f2f91ad70753c82e3",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T10:55:55.738543Z",
+  "finished_at": "2026-12-17T12:03:52.129355Z",
+  "duration_sec": 4076.39,
+  "agent_result": {
+    "n_input_tokens": 9055875,
+    "n_cache_tokens": 7206944,
+    "n_output_tokens": 75626
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

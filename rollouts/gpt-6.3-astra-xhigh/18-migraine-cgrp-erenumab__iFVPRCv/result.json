@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "18-migraine-cgrp-erenumab",
+  "trial_name": "18-migraine-cgrp-erenumab__iFVPRCv",
+  "task_checksum": "05120817df59f712b17645e14ed370f392c9e583d7f48795d0624787865d6e89",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T09:42:20.668304Z",
+  "finished_at": "2026-12-17T10:17:32.108906Z",
+  "duration_sec": 2111.44,
+  "agent_result": {
+    "n_input_tokens": 2649215,
+    "n_cache_tokens": 2311845,
+    "n_output_tokens": 48023
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

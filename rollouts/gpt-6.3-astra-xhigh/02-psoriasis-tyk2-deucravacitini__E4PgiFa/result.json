@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "02-psoriasis-tyk2-deucravacitinib",
+  "trial_name": "02-psoriasis-tyk2-deucravacitini__E4PgiFa",
+  "task_checksum": "be773a547a45bc981fde06745b1d3fa5c28b92cbdabb00d4f412bbdae2534b25",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T05:47:47.096340Z",
+  "finished_at": "2026-12-17T06:33:48.528013Z",
+  "duration_sec": 2761.43,
+  "agent_result": {
+    "n_input_tokens": 4941702,
+    "n_cache_tokens": 4386820,
+    "n_output_tokens": 63529
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

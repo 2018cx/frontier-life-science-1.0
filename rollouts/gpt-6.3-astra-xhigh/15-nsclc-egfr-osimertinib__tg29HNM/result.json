@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "15-nsclc-egfr-osimertinib",
+  "trial_name": "15-nsclc-egfr-osimertinib__tg29HNM",
+  "task_checksum": "20ab6159564279fa5cccd0f88c54558237ef68ca235fbd723844737d36032833",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T08:31:13.481624Z",
+  "finished_at": "2026-12-17T10:31:25.805582Z",
+  "duration_sec": 7212.32,
+  "agent_result": {
+    "n_input_tokens": 14628479,
+    "n_cache_tokens": 12812308,
+    "n_output_tokens": 67089
+  },
+  "exception_info": {
+    "exception_type": "AgentTimeoutError",
+    "exception_message": "Agent execution timed out after 7200.0 seconds"
+  },
+  "verifier_disabled": true
+}

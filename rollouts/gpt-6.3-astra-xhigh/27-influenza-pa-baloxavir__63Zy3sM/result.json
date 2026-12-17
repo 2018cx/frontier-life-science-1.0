@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "gpt-6.3-astra-xhigh",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__63Zy3sM",
+  "task_checksum": "99b5d6b8fc44f1cf3dcfbfea9a6712850f60c8e326c7c70da1bc988d98416ed5",
+  "agent": {
+    "name": "codex",
+    "model_name": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "started_at": "2026-12-17T11:59:15.530001Z",
+  "finished_at": "2026-12-17T12:24:57.066070Z",
+  "duration_sec": 1541.54,
+  "agent_result": {
+    "n_input_tokens": 2887565,
+    "n_cache_tokens": 2722493,
+    "n_output_tokens": 53816
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
