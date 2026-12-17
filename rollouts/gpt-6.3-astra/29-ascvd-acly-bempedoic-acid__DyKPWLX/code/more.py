@@ -1,4 +1,0 @@
-from get import *
-base='https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/'
-urls={k:base+b+'/GCST'+a+'/harmonised/' for k,b,a in [('L','GCST90239001-GCST90240000','90239658'),('C','GCST90132001-GCST90133000','90132314')]}
-if __name__=='__main__':run({**urls,'gene':'https://grch37.rest.ensembl.org/lookup/symbol/homo_sapiens/ACLY?content-type=application/json','W1K.sdf':'https://files.rcsb.org/ligands/download/W1K_ideal.sdf','gtex.zip':'https://www.proteinatlas.org/download/tsv/rna_tissue_gtex.tsv.zip','hpa.zip':'https://www.proteinatlas.org/download/tsv/normal_tissue.tsv.zip','genes.gz':'https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz','eq':'https://storage.googleapis.com/gtex_analysis_v8/single_tissue_qtl_data/GTEx_Analysis_v8_eQTL/Liver.v8.signif_variant_gene_pairs.txt.gz'})

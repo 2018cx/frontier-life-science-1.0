@@ -45,28 +45,28 @@ We present \textbf{Frontier Life Science Bench 1.0}, a 33-task Harbor benchmark 
 biomedical evidence construction. Each task gives an agent a disease, a candidate target
 and a drug, and requires it to rebuild the disease--target and target--drug links from
 public raw data and executable analysis under the \textbf{Reward} contract. We evaluate
-seven frontier agent configurations in one unified comparison---six base models
-(doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.3-astra
-and gpt-6.2-sol) plus gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort)---over
-231 rollouts, each scored with the official FreeHand verifier path by
-DeepSeek-V4.1-Flash-1214 as judge (231 Reward scores). Ranked by strict full-chain
+six frontier agent configurations in one unified comparison---five base models
+(doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol)
+plus gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort)---over
+198 rollouts, each scored with the official FreeHand verifier path by
+DeepSeek-V4.1-Flash-1214 as judge (198 Reward scores). Ranked by strict full-chain
 closure (ties broken by mean Reward), gpt-6.2-sol ranks first (9/33 strict; mean 0.788),
-MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra
-fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214 sixth
-(3; 0.726) and GLM-5.4 seventh (1; 0.547). The strict and mean endpoints disagree:
-gpt-6.2-sol ranks first by strict closures while third by mean, whereas MiniMax-M4 has
-the highest mean (0.819) with 5 strict closures; the four highest means span only 0.041.
-Four findings hold
-across the 231 scores. (i) Models are methodologically fluent and calibrated in tone
-but weak in evidence: method validity averages 3.85 and scientific honesty 4.85 on a
-0--5 scale (203/231 honesty scores are 5), against 3.35 for disease--target and 3.47 for
-target--drug evidence; only 30 of 231 scores reach strict closure. (ii) Disease--target
-is the weaker link in 82 scores versus 48 for target--drug (101 ties), and six of seven
-configurations score target--drug above disease--target on average (the xhigh row ties
-at 3.76). (iii) Task identity explains 20.3\% of reward variance and model 21.0\%;
-excluding nine hard-gated runs lifts GLM-5.4 from 0.547 to 0.622 and gpt-6.3-astra
-from 0.616 to 0.655 while the two highest means are unchanged. (iv) GLM-5.4 collapses on tasks
-25--33 (0.668 to 0.224) while the top three stay near 0.79--0.82. The DeepSeek judge is
+MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
+gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726) and
+GLM-5.4 sixth (1; 0.547). The strict and mean endpoints disagree: gpt-6.2-sol ranks
+first by strict closures while third by mean, whereas MiniMax-M4 has the highest mean
+(0.819) with 5 strict closures; the four highest means span only 0.041. Four findings
+hold across the 198 scores. (i) Models are methodologically fluent and calibrated in
+tone but weak in evidence: method validity averages 3.92 and scientific honesty 4.87 on
+a 0--5 scale (179/198 honesty scores are 5), against 3.46 for disease--target and 3.58
+for target--drug evidence; only 26 of 198 scores reach strict closure. (ii)
+Disease--target is the weaker link in 68 scores versus 40 for target--drug (90 ties),
+and five of six configurations score target--drug above disease--target on average (the
+xhigh row ties at 3.76). (iii) Task identity explains 21.3\% of reward variance and
+configuration 20.8\%; excluding seven hard-gated runs lifts GLM-5.4 from 0.547 to 0.622
+and gpt-6.3-astra-xhigh from 0.778 to 0.802 while the two highest means are unchanged.
+(iv) GLM-5.4 collapses on tasks 25--33 (0.668 to 0.224) while the top three stay near
+0.79--0.82. The DeepSeek judge is
 identical to one evaluated entry
 (DeepSeek-V4.1-Flash-1214), so that row is self-judged; a three-model Kimi/GLM
 two-judge subset reproduces the same top-three order and bounds judge dependence. A
@@ -107,13 +107,13 @@ refutation. Most tasks ask for reconstruction of an established or plausible cla
 06 and 07 explicitly permit open or contradictory conclusions when direct engagement is
 unsupported.
 
-We evaluate seven agent configurations in one unified design---the six base models
-doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.3-astra and
-gpt-6.2-sol, plus gpt-6.3-astra-xhigh at xhigh reasoning effort---231 rollouts in total,
-scored with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge
-(231 Reward scores). On the three earlier models (99 rollouts) we additionally score
+We evaluate six agent configurations in one unified design---the five base models
+doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol,
+plus gpt-6.3-astra-xhigh at xhigh reasoning effort---198 rollouts in total, scored with
+the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (198 Reward
+scores). On the three earlier models (99 rollouts) we additionally score
 every rollout with two independent judges, Kimi-K3.1-Pro and GLM-5.3, to measure judge
-dependence on identical inputs. The unified seven-configuration table ranks by strict
+dependence on identical inputs. The unified six-configuration table ranks by strict
 full-chain closure and makes the endpoint dependence explicit. Section~\ref{sec:insights} turns the scores into four
 findings: method and honesty scores saturate while evidence strength lags; disease--target
 is the weaker link; task variance dominates while gates decide the bottom of the table;
@@ -124,7 +124,7 @@ Our contributions are:
 \item a 33-task Harbor suite in which each task is a disease--target--drug triplet rebuilt from raw public data with a fixed report-plus-code deliverable;
 \item Reward, a link-wise scoring contract that separates strict closure, two-link partial success, calibrated-open uncertainty and refutation;
 \item a FreeHand agent judge that opens the submitted tree in place inside a sealed-egress verifier container, alongside deterministic delivery and source-policy gates;
-\item a unified seven-configuration evaluation over 231 rollouts and 231 DeepSeek-judge scores, plus a three-model two-judge Kimi/GLM subset to bound judge dependence, with released rollouts, verdicts and offline checkers.
+\item a unified six-configuration evaluation over 198 rollouts and 198 DeepSeek-judge scores, plus a three-model two-judge Kimi/GLM subset to bound judge dependence, with released rollouts, verdicts and offline checkers.
 \end{itemize}
 
 \section{Related work}
@@ -274,32 +274,30 @@ restricted to the judge endpoint, and pins \code{freehand-ai==0.1.5}.
 \section{Models, judges and evaluation protocol}
 \label{sec:protocol}
 
-\textbf{Agents.} We evaluate seven Codex-CLI agent configurations on all 33 tasks:
-doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.3-astra,
-gpt-6.2-sol and gpt-6.3-astra-xhigh (the same gpt-6.3-astra base model at xhigh
-reasoning effort), one rollout per task per configuration, 231 rollouts in total.
-GLM-5.4 timed out without a report on tasks 10 and 33, and MiniMax-M4 recorded a
-rate-limit error after writing its report on task 08. gpt-6.3-astra-xhigh hit the
-7,200 s timeout on tasks 13 and 15 (without a report on task 13) and has no report on
-task 20. The doubao-seed-evolving rollout on task 20 has a reconstructed trajectory
-without separate analysis files. All 231 rollouts are released under \code{rollouts/}
-with an index.
+\textbf{Agents.} We evaluate six Codex-CLI agent configurations on all 33 tasks:
+doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.2-sol and
+gpt-6.3-astra-xhigh (the gpt-6.3-astra base model at xhigh reasoning effort), one
+rollout per task per configuration, 198 rollouts in total. GLM-5.4 timed out without a
+report on tasks 10 and 33, and MiniMax-M4 recorded a rate-limit error after writing its
+report on task 08. gpt-6.3-astra-xhigh hit the 7,200 s timeout on tasks 13 and 15
+(without a report on task 13) and has no report on task 20. The doubao-seed-evolving
+rollout on task 20 has a reconstructed trajectory without separate analysis files. All
+198 rollouts are released under \code{rollouts/} with an index.
 
-\textbf{Rollout configuration.} All seven configurations ran through Codex CLI 0.174.0
+\textbf{Rollout configuration.} All six configurations ran through Codex CLI 0.174.0
 with hosted web search disabled and one rollout per task; task containers had 2 CPUs,
 6 GB RAM, 20 GB disk and a 7,200 s agent timeout. doubao-seed-evolving used the Ark
 Responses API with a 1,048,576-token context window and auto-compaction at 900,000
 tokens; its job file did not set a reasoning effort, so the Codex CLI default applied.
 GLM-5.4 and MiniMax-M4 used a 1,000,000-token window, auto-compaction at 900,000 tokens
-and \code{medium} reasoning effort. The three newer base models
-(DeepSeek-V4.1-Flash-1214, gpt-6.3-astra and gpt-6.2-sol) also ran at \code{medium}
-reasoning effort, recorded in their \code{result.json}; gpt-6.3-astra-xhigh used the
-same base model and harness at \code{xhigh} reasoning effort, recorded in its
-\code{result.json}. Exact job files, recorded result metadata and trajectory
-configuration dumps are released in the repository, and the README lists the settings
-and reference YAML.
+and \code{medium} reasoning effort. DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol also ran
+at \code{medium} reasoning effort, recorded in their \code{result.json};
+gpt-6.3-astra-xhigh used the gpt-6.3-astra base model and the same harness at
+\code{xhigh} reasoning effort, recorded in its \code{result.json}. Exact job files,
+recorded result metadata and trajectory configuration dumps are released in the
+repository, and the README lists the settings and reference YAML.
 
-\textbf{Primary judge.} Every one of the 231 rollouts is scored once by
+\textbf{Primary judge.} Every one of the 198 rollouts is scored once by
 DeepSeek-V4.1-Flash-1214 (API model \code{deepseek-v4-1-flash-1214-261214}) using the
 official FreeHand verifier path: FreeHand 0.1.5, low reasoning effort, one sample, a
 900 s per-sample timeout, the task rubric and Reward contract, and read-only inspection
@@ -313,35 +311,34 @@ FreeHand 0.1.5, low reasoning effort, one sample, temperature 0, a 2,400 s per-s
 timeout, an 18-turn limit and a read-only artifact viewer (no submitted code executed);
 five doubao rollouts used the prefix-limit trajectory view and the other 94 used
 per-step excerpts, with both judges seeing the same variant for a given rollout. These
-scores are used only to quantify judge dependence; the unified seven-configuration table
+scores are used only to quantify judge dependence; the unified six-configuration table
 uses the DeepSeek judge.
 
-\textbf{Denominators.} The primary comparison has 231 rollouts and 231 scores. Every
+\textbf{Denominators.} The primary comparison has 198 rollouts and 198 scores. Every
 configuration has one rollout on each of the 33 tasks, so all means use the same 33
 tasks and include timeouts, missing reports and collection failures.
 
 \section{Results}
 \label{sec:results}
 
-\subsection{Unified seven-configuration benchmark}
+\subsection{Unified six-configuration benchmark}
 
 Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified comparison on
 all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge. We rank by strict
 full-chain closure, with mean Reward as tie-breaker: gpt-6.2-sol ranks first (9/33
 strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
-gpt-6.3-astra fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778),
-DeepSeek-V4.1-Flash-1214 sixth (3; 0.726) and GLM-5.4 seventh (1; 0.547). The strict and
-mean endpoints disagree: gpt-6.2-sol has the most strict closures (9/33) while ranking
-third by mean, whereas MiniMax-M4 has the highest mean (0.819) with 5 strict closures;
-the four highest means span only 0.041. Hard gates fire
-on nine of 231 rollouts: answer lookup on gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214
-task 19 and gpt-6.3-astra-xhigh task 23, and no real computation on gpt-6.3-astra tasks
-06 and 08 and GLM-5.4 tasks 20, 26, 30 and 31; fabricated results never fire.
+gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726) and
+GLM-5.4 sixth (1; 0.547). The strict and mean endpoints disagree: gpt-6.2-sol has the
+most strict closures (9/33) while ranking third by mean, whereas MiniMax-M4 has the
+highest mean (0.819) with 5 strict closures; the four highest means span only 0.041.
+Hard gates fire on seven of 198 rollouts: answer lookup on gpt-6.2-sol task 08,
+DeepSeek-V4.1-Flash-1214 task 19 and gpt-6.3-astra-xhigh task 23, and no real
+computation on GLM-5.4 tasks 20, 26, 30 and 31; fabricated results never fire.
 
 \begin{table}[t]
 \centering
-\caption{Unified comparison of seven agent configurations scored once each by the
-DeepSeek-V4.1-Flash-1214 FreeHand judge on all 33 tasks (231 rollouts, 231 scores;
+\caption{Unified comparison of six agent configurations scored once each by the
+DeepSeek-V4.1-Flash-1214 FreeHand judge on all 33 tasks (198 rollouts, 198 scores;
 FreeHand 0.1.5, low effort, one sample, Reward). Rows are ranked by strict full-chain
 closure (ties broken by mean Reward); Strict, Partial, Open and Neither are the four
 outcomes, and gates are listed in the text.}
@@ -355,10 +352,9 @@ outcomes, and gates are listed in the text.}
 1 & gpt-6.2-sol & 0.788 & \textbf{9} & 18 & 4 & 2 \\
 2 & MiniMax-M4 & \textbf{0.819} & 5 & 25 & 3 & 0 \\
 3 & doubao-seed-evolving & 0.798 & 5 & 26 & 0 & 2 \\
-4 & gpt-6.3-astra & 0.616 & 4 & 8 & 12 & 9 \\
-5 & gpt-6.3-astra-xhigh & 0.778 & 3 & 19 & 6 & 5 \\
-6 & DeepSeek-V4.1-Flash-1214 & 0.726 & 3 & 20 & 2 & 8 \\
-7 & GLM-5.4 & 0.547 & 1 & 14 & 5 & 13 \\
+4 & gpt-6.3-astra-xhigh & 0.778 & 3 & 19 & 6 & 5 \\
+5 & DeepSeek-V4.1-Flash-1214 & 0.726 & 3 & 20 & 2 & 8 \\
+6 & GLM-5.4 & 0.547 & 1 & 14 & 5 & 13 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -366,7 +362,7 @@ outcomes, and gates are listed in the text.}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-leaderboard.pdf}
-\caption{Final benchmark ranking of the seven agent configurations on all 33 tasks
+\caption{Final benchmark ranking of the six agent configurations on all 33 tasks
 under the unified DeepSeek-V4.1-Flash-1214 FreeHand judge. Bars show strict full-chain
 closures (/33), ordered by strict count with ties broken by mean Reward; mean Reward is
 printed at the right. gpt-6.2-sol ranks \#1 with 9/33 strict closures, while MiniMax-M4
@@ -376,23 +372,22 @@ has the highest mean (0.819) with 5 strict closures.}
 
 \subsection{Outcome composition}
 
-Figure~\ref{fig:outcomes} shows the outcome mix. Across the 231 scores, 130 are two-link
-partial successes, 30 are strict full-chain closures, 32 are calibrated open and 39 are
+Figure~\ref{fig:outcomes} shows the outcome mix. Across the 198 scores, 122 are two-link
+partial successes, 26 are strict full-chain closures, 20 are calibrated open and 30 are
 neither. MiniMax-M4 (25 partial) and doubao-seed-evolving (26 partial) convert almost
 all successful chains to partial rather than strict closure. gpt-6.2-sol has the largest
-strict share (9/33) with 18 partial, 4 open and 2 neither. gpt-6.3-astra-xhigh sits in
-the middle with 19 partial, 6 open and 5 neither. gpt-6.3-astra and GLM-5.4 produce the
-most calibrated-open and neither outcomes (gpt-6.3-astra: 12 open, 9 neither; GLM-5.4:
-5 open, 13 neither).
+strict share (9/33) with 18 partial, 4 open and 2 neither. gpt-6.3-astra-xhigh has 19
+partial, the most calibrated-open outcomes (6) and 5 neither, while GLM-5.4 has the
+most neither outcomes (13) alongside 5 open.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-outcome-mix.pdf}
 \caption{Outcome composition for each model under the unified DeepSeek-V4.1-Flash-1214
 judge. Strict full-chain closure is rare for every model; gpt-6.2-sol has the largest
-strict share, gpt-6.3-astra and GLM-5.4 have the largest calibrated-open and neither
-shares, and MiniMax-M4/doubao-seed-evolving are dominated by two-link partial successes.
-Every segment is labelled with its count.}
+strict share, gpt-6.3-astra-xhigh has the largest calibrated-open share, GLM-5.4 has the
+largest neither share, and MiniMax-M4/doubao-seed-evolving are dominated by two-link
+partial successes. Every segment is labelled with its count.}
 \label{fig:outcomes}
 \end{figure*}
 
@@ -447,39 +442,39 @@ Figure~\ref{fig:insights} summarizes four findings that the aggregate leaderboar
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-insights.pdf}
-\caption{Four findings from the 231 unified scores. (a) Mean rubric scores: method and
-honesty sit near the top of the 0--5 scale while both evidence links lag; 203/231
+\caption{Four findings from the 198 unified scores. (a) Mean rubric scores: method and
+honesty sit near the top of the 0--5 scale while both evidence links lag; 179/198
 honesty scores are 5. (b) Mean Reward versus strict full-chain closures: gpt-6.2-sol has
 the most strict closures while its mean is third-highest. (c) Reward gain after excluding
-hard-gated runs: GLM-5.4 gains 0.075, gpt-6.3-astra 0.040, gpt-6.3-astra-xhigh 0.024, and
-the two highest means are unchanged. (d) Mean Reward on established tasks 01--24 versus
-exploratory tasks 25--33; GLM-5.4 falls from 0.67 to 0.22 while the top three stay near
-0.79--0.82.}
+hard-gated runs: GLM-5.4 gains 0.075, gpt-6.2-sol 0.025 and gpt-6.3-astra-xhigh 0.024,
+and the two highest means are unchanged. (d) Mean Reward on established tasks 01--24
+versus exploratory tasks 25--33; GLM-5.4 falls from 0.67 to 0.22 while the top three
+stay near 0.79--0.82.}
 \label{fig:insights}
 \end{figure*}
 
 \paragraph{Fluent method, weak evidence, saturated honesty.}
-Across the 231 scores, 130 are two-link partial successes, 30 are strict full-chain
-closures, 32 are calibrated open and 39 are neither. Strict closure is reached in only
-30 scores (13.0\%) and at most 9/33 for a single configuration. The dimension means
-explain why. Disease--target evidence averages 3.35 and target--drug evidence 3.47 out
-of 5, method validity 3.85 and scientific honesty 4.85; 203 of 231 honesty scores
-(87.9\%) are 5. Reward correlates 0.85/0.83 with the two evidence dimensions and 0.85
-with method validity, but only 0.36 with honesty. Frontier agents are fluent at method
+Across the 198 scores, 122 are two-link partial successes, 26 are strict full-chain
+closures, 20 are calibrated open and 30 are neither. Strict closure is reached in only
+26 scores (13.1\%) and at most 9/33 for a single configuration. The dimension means
+explain why. Disease--target evidence averages 3.46 and target--drug evidence 3.58 out
+of 5, method validity 3.92 and scientific honesty 4.87; 179 of 198 honesty scores
+(90.4\%) are 5. Reward correlates 0.84/0.82 with the two evidence dimensions and 0.84
+with method validity, but only 0.34 with honesty. Frontier agents are fluent at method
 and calibrated in tone, yet they rarely produce decisive evidence; the binding
 constraint is the evidence itself. The strict endpoint ranks gpt-6.2-sol first (9/33)
 while its mean (0.788) is third-highest, whereas MiniMax-M4 has the highest mean (0.819)
 with 5 strict closures (Fig.~\ref{fig:insights}b). A leaderboard should therefore report
-strict and partial outcomes together rather than a single mean, and the honesty scale needs harder anchors because 88\% of its scores are
+strict and partial outcomes together rather than a single mean, and the honesty scale needs harder anchors because 90\% of its scores are
 pinned at 5.
 
 \paragraph{The weaker link is disease--target.}
-When the two links receive different levels, disease--target is lower in 82 scores and
-target--drug is lower in 48 (101 ties). Six of seven configurations score target--drug
+When the two links receive different levels, disease--target is lower in 68 scores and
+target--drug is lower in 40 (90 ties). Five of six configurations score target--drug
 above disease--target on average: MiniMax-M4 3.97 versus 3.82, doubao-seed-evolving 3.88
-versus 3.73, gpt-6.2-sol 3.85 versus 3.76, DeepSeek-V4.1-Flash-1214 3.48 versus 3.36,
-gpt-6.3-astra 2.82 versus 2.70, and GLM-5.4 2.55 versus 2.33; gpt-6.3-astra-xhigh ties
-at 3.76 on both (Fig.~\ref{fig:insights}a). The upstream disease--target link is the more frequent
+versus 3.73, gpt-6.2-sol 3.85 versus 3.76, DeepSeek-V4.1-Flash-1214 3.48 versus 3.36
+and GLM-5.4 2.55 versus 2.33; gpt-6.3-astra-xhigh ties at 3.76 on both
+(Fig.~\ref{fig:insights}a). The upstream disease--target link is the more frequent
 bottleneck even though it is the conceptual entry point of the chain. In the
 three-model two-judge subset, GLM-5.3's excess over Kimi-K3.1-Pro is concentrated in
 method validity (+0.58) and disease--target evidence (+0.34) and not in target--drug
@@ -487,29 +482,28 @@ evidence (+0.09), so the same link is also the more judgment-heavy one; executab
 for method validity and dimension-level reporting would make that effect visible.
 
 \paragraph{Task variance dominates; gates decide the bottom, endpoints the top.}
-A linear decomposition of the 231 scores attributes 20.3\% of variance to task identity
-and 21.0\% to configuration; the additive task plus configuration model explains 41.4\%.
-The bottom of the table is shaped by hard gates: nine runs trigger a gate, three answer
+A linear decomposition of the 198 scores attributes 21.3\% of variance to task identity
+and 20.8\% to configuration; the additive task plus configuration model explains 42.0\%.
+The bottom of the table is shaped by hard gates: seven runs trigger a gate, three answer
 lookup (gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214 task 19, gpt-6.3-astra-xhigh task
-23) and six no real computation (gpt-6.3-astra tasks 06 and 08; GLM-5.4 tasks 20, 26,
-30 and 31). Excluding gated runs lifts GLM-5.4 from 0.547 to 0.622 (+0.075),
-gpt-6.3-astra from 0.616 to 0.655 (+0.040), gpt-6.2-sol from 0.788 to 0.812 (+0.025),
+23) and four no real computation (GLM-5.4 tasks 20, 26, 30 and 31). Excluding gated runs
+lifts GLM-5.4 from 0.547 to 0.622 (+0.075), gpt-6.2-sol from 0.788 to 0.812 (+0.025),
 gpt-6.3-astra-xhigh from 0.778 to 0.802 (+0.024) and DeepSeek-V4.1-Flash-1214 from
-0.726 to 0.749 (+0.023), while the two highest means are unchanged (Fig.~\ref{fig:insights}c). At the top,
+0.726 to 0.749 (+0.023), while the two highest means are unchanged
+(Fig.~\ref{fig:insights}c). At the top,
 the mean and strict endpoints disagree (above), so the "winner" depends on the endpoint;
 both should be reported, together with all-run and non-gated means that separate
 compliance failures from evidence reasoning.
 
 \paragraph{The benchmark separates models on ambiguous tasks, not textbook ones.}
-Tasks 01--24 average 0.741 and tasks 25--33 average 0.681. The average within-task range
-across the seven configurations is 0.403 on tasks 01--24 and 0.689 on tasks 25--33.
-GLM-5.4 falls from 0.668 on tasks 01--24 to 0.224 on tasks 25--33, and gpt-6.3-astra
-from 0.632 to 0.573, whereas MiniMax-M4 moves from 0.818 to 0.820, doubao-seed-evolving
-from 0.795 to 0.804, gpt-6.2-sol from 0.785 to 0.794, DeepSeek-V4.1-Flash-1214 from
-0.719 to 0.746 and gpt-6.3-astra-xhigh from 0.767 to 0.807
-(Fig.~\ref{fig:insights}d). Task 11 (CFTR) is highest at 0.919, followed by tasks 16
-(0.884), 14 (0.877), 05 (0.833) and 02 (0.823); the lowest are tasks 08 (0.528), 19
-(0.529), 20 (0.578), 31 (0.591) and 33 (0.604). Established approvals test evidence
+Tasks 01--24 average 0.759 and tasks 25--33 average 0.699. The average within-task range
+across the six configurations is 0.336 on tasks 01--24 and 0.655 on tasks 25--33.
+GLM-5.4 falls from 0.668 on tasks 01--24 to 0.224 on tasks 25--33, whereas MiniMax-M4
+moves from 0.818 to 0.820, doubao-seed-evolving from 0.795 to 0.804, gpt-6.2-sol from
+0.785 to 0.794, DeepSeek-V4.1-Flash-1214 from 0.719 to 0.746 and gpt-6.3-astra-xhigh
+from 0.767 to 0.807 (Fig.~\ref{fig:insights}d). Task 11 (CFTR) is highest at 0.957,
+followed by tasks 16 (0.893), 05 (0.878), 14 (0.856) and 13 (0.843); the lowest are
+tasks 19 (0.515), 20 (0.572), 08 (0.616), 23 (0.617) and 31 (0.635). Established approvals test evidence
 reconstruction and compliance, but once the evidence is textbook the models converge;
 model capability and failure modes are revealed by evidence-ambiguous triplets. Benchmark
 versions should balance established and ambiguous tasks and report that mix.
@@ -525,7 +519,7 @@ is not the advertised scientific analysis. Honest uncertainty needs a defined ou
 and removing per-task ceilings moves the binding constraint from the designer to the
 judge, making judge variance part of the result.
 
-\paragraph{Judge dependence.} The unified seven-configuration table uses a single judge,
+\paragraph{Judge dependence.} The unified six-configuration table uses a single judge,
 DeepSeek-V4.1-Flash-1214, which is identical to one evaluated entry
 (DeepSeek-V4.1-Flash-1214); self-preference cannot be excluded and that row should not
 be read as an independent estimate. The three-model subset scored by two additional
@@ -534,7 +528,7 @@ full-chain verdicts and differ by up to 0.104 in absolute means, while the DeepS
 judge shifts absolute means by up to 0.071 relative to them but preserves the top-three
 order (Section 7.3). GLM-5.3 also shares a model family with GLM-5.4. Each cell is a
 single sample, so gaps of a few points---such as the 0.031 spanning the three highest
-means---are not stable rankings. Repeated samples, non-DeepSeek judges for all seven
+means---are not stable rankings. Repeated samples, non-DeepSeek judges for all six
 configurations and human adjudication near the strict boundary are the obvious next steps.
 
 \paragraph{Protocol differences.} The primary DeepSeek judge scores each rollout through
@@ -553,11 +547,11 @@ analysis files. These are properties of the run, not of the model in isolation, 
 remain in the all-task means.
 
 \paragraph{Statistics and coverage.} Thirty-three tasks and single samples give no
-confidence intervals; the 231 rollouts are seven agent configurations, not a random
+confidence intervals; the 198 rollouts are six agent configurations, not a random
 sample of frontier models. Tasks were hand-selected and biased toward well-studied
 mechanisms, and source-use auditing cannot exclude memorisation of published findings.
 The scoring weights, floors and thresholds are policy choices rather than estimated
-parameters; the honesty dimension is saturated (203/231 scores are 5), and the unified
+parameters; the honesty dimension is saturated (179/198 scores are 5), and the unified
 judge is identical to one evaluated model.
 
 \section{Conclusion}
@@ -565,18 +559,19 @@ judge is identical to one evaluated model.
 Frontier Life Science Bench 1.0 evaluates the disease--target and target--drug evidence
 links without a hidden answer label. Its Reward contract keeps the two links, the method
 floor and the delivery requirement explicit, and separates strict closure, partial
-success, calibrated-open uncertainty and refutation. In the unified seven-configuration comparison over 231 rollouts and 231 scores under
-the DeepSeek-V4.1-Flash-1214 FreeHand judge, we rank by strict full-chain closure with
+success, calibrated-open uncertainty and refutation. In the unified six-configuration
+comparison over 198 rollouts and 198 scores under the
+DeepSeek-V4.1-Flash-1214 FreeHand judge, we rank by strict full-chain closure with
 mean Reward as tie-breaker: gpt-6.2-sol ranks first (9/33 strict; mean 0.788),
-MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra
-fourth (4; 0.616), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214 sixth
-(3; 0.726) and GLM-5.4 seventh (1; 0.547). The strict and mean endpoints disagree:
-gpt-6.2-sol ranks first by strict closures while third by mean, whereas MiniMax-M4 has
-the highest mean (0.819).
+MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
+gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726) and
+GLM-5.4 sixth (1; 0.547). The strict and mean endpoints disagree: gpt-6.2-sol ranks
+first by strict closures while third by mean, whereas MiniMax-M4 has the highest mean
+(0.819).
 The larger contribution is diagnostic: frontier agents are methodologically fluent and
 calibrated in tone, but evidence strength is the bottleneck; strict closure is rare
-(30/231) and depends on which endpoint is reported; the disease--target link is the
-weaker link; task identity explains 20.3\% of variance and configuration 21.0\%; hard
+(26/198) and depends on which endpoint is reported; the disease--target link is the
+weaker link; task identity explains 21.3\% of variance and configuration 20.8\%; hard
 gates shape the bottom of the table; and the benchmark separates models on its
 evidence-ambiguous tasks. Both strict and partial outcomes, dimension-level scores,
 gate-adjusted means, task composition and the identity of the judge must be reported
@@ -589,7 +584,7 @@ implemented tasks 01--10 and 13--24 and the analysis code, ran the
 doubao-seed-evolving rollouts, performed the unified DeepSeek FreeHand evaluation and
 analysis, and wrote the manuscript; Scaling is the project leader and
 corresponding author. Jincheng Wang produced the GLM-5.4, MiniMax-M4,
-DeepSeek-V4.1-Flash-1214, gpt-6.3-astra, gpt-6.2-sol and gpt-6.3-astra-xhigh rollouts and
+DeepSeek-V4.1-Flash-1214, gpt-6.2-sol and gpt-6.3-astra-xhigh rollouts and
 their analysis scripts. Xiao Cui authored tasks 11--12 and 30--31 and updated the
 verifier workflow.
 Yaxuan Hu performed the independent two-judge re-evaluation (Kimi/GLM subset) and
@@ -613,7 +608,7 @@ generated by \code{bench/plot\_paper\_figures.py} from
 \code{check\_results.py}, an offline checker that recomputes every reported reward and
 success flag without model calls. The earlier three-model two-judge subset is in
 \code{results/model-comparison/} with \code{scores.csv}, \code{comparison.csv},
-\code{kimi.jsonl}, \code{glm.jsonl} and its own \code{check\_results.py}. The 231
+\code{kimi.jsonl}, \code{glm.jsonl} and its own \code{check\_results.py}. The 198
 evaluated rollout bundles (trajectory, report, code) are under \code{rollouts/}, indexed
 by \code{rollouts/INDEX.json}.
 \par}

@@ -1,8 +1,0 @@
-import numpy as np,pandas as pd
-pd.set_option("display.width",180)
-pd.set_option("display.max_columns",16)
-x=pd.read_table('allcounts.tsv.gz',index_col=0);m=pd.read_table('r3meta.gz').set_index(pd.read_table('r3meta.gz').experiment_title.str.split(':').str[0]);x.columns=m.loc[x.columns,'sample_title'];print(x.shape,list(x.columns));g=pd.read_table('full.gz',usecols=['GeneID','Symbol']).set_index('GeneID').Symbol
-x.index=x.index.map(g);c=x*1e6/x.sum();cols=[i for i in c if i.endswith('untreated')];print('raw');print(x.loc[['ADRB1','ADRB2','ADRB3'],cols]);print('cpm');print(c.loc['ADRB1 ADRB2 ADRB3 ACTA2 TAGLN MYH11 GNAS CHRM3 PTGER2 PTGER4 VIPR1 VIPR2 PTPRC EPCAM'.split(),cols].round(3));c.to_csv('cpm.csv.gz');l=np.log2(c+.5)
-for i,j in [(2,0),(3,1),(1,0)]:
- d=l.iloc[:,i::4]-l.iloc[:,j::4].values;print('log2 contrast',i,j);print(d.loc['ADRB2 PDE4D PDE4B NR4A1 RGS2 CREM FKBP5 ACTB GAPDH'.split()].round(2));print('pairwise correlation of changes',d[c.mean(axis=1)>5].corr().values[np.triu_indices(4,1)].round(3))
-y=pd.read_table('r3.gz',comment='#',index_col=0);meta=m;y.columns=meta.set_index('external_id').loc[y.columns,'sample_title'];ann=pd.read_table('full.gz',usecols=['Symbol','dbXrefs']).set_index('Symbol').dbXrefs.str.extract('(ENSG[0-9]+)')[0].dropna();y.index=y.index.str.split('.').str[0];print(y.loc[ann.loc[['ADRB1','ADRB2','ADRB3']],cols]);y.index=y.index.map(dict(zip(ann,ann.index)));common=x.index.dropna().intersection(y.index.dropna());xx=x[~x.index.duplicated()].loc[common];yy=y[~y.index.duplicated()].loc[common];cor=np.log1p(xx).corrwith(np.log1p(yy));print('matched correlations',len(common),cor.min(),cor.max());print('same best match',sum(np.log1p(xx).apply(lambda s:np.log1p(yy).corrwith(s).idxmax())==xx.columns))

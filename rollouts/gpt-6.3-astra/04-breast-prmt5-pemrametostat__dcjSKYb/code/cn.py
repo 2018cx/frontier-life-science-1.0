@@ -1,3 +1,0 @@
-import pandas as pd,io
-with open('cna') as f:cn=pd.read_csv(io.StringIO(next(f)+next(x for x in f if x.startswith('RB1\t'))),sep='\t',index_col=0).T
-cn=cn.join(pd.read_csv('clinical_sample',sep='\t',comment='#',index_col=0).DEPMAPID).set_index('DEPMAPID').rename(columns={'RB1':'cn'});cn.to_csv('copy.csv');meta=pd.read_csv('Model.csv',index_col=0);a=meta.query('OncotreeLineage=="Breast"').join(cn).join(pd.read_csv('lfc.csv',index_col=0).raw);print(a[a.raw.notna()].groupby([a.LegacySubSubtype.str[:5],'cn'],dropna=False).raw.agg(['size','median']));print(a[a.cn==-2][['CellLineName','LegacySubSubtype','raw']])

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Final paper figures for the unified seven-configuration, DeepSeek-judge evaluation.
+"""Final paper figures for the unified six-configuration, DeepSeek-judge evaluation.
 
-Main data: results/deepseek-judge/scores.csv (7 configurations x 33 tasks = 231 scores,
+Main data: results/deepseek-judge/scores.csv (6 configurations x 33 tasks = 198 scores,
 one FreeHand judge: DeepSeek-V4.1-Flash-1214 under the official verify.run path).
 The three-model two-judge Kimi/GLM subset in results/model-comparison/ is used
 only for the judge-dependence agreement figure.
@@ -23,15 +23,14 @@ DATA = ROOT / "results" / "deepseek-judge" / "scores.csv"
 DATA_OLD = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
-AGENTS = ["gpt-6.2-sol", "minimax-m4", "doubao", "gpt-6.3-astra",
-          "gpt-6.3-astra-xhigh", "deepseek-v4.1-flash-1214", "glm-5.4"]
+AGENTS = ["gpt-6.2-sol", "minimax-m4", "doubao", "gpt-6.3-astra-xhigh",
+          "deepseek-v4.1-flash-1214", "glm-5.4"]
 ALABEL = {
     "minimax-m4": "MiniMax-M4",
     "doubao": "doubao-seed-evolving",
     "gpt-6.2-sol": "gpt-6.2-sol",
     "gpt-6.3-astra-xhigh": "gpt-6.3-astra-xhigh",
     "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-Flash-1214",
-    "gpt-6.3-astra": "gpt-6.3-astra",
     "glm-5.4": "GLM-5.4",
 }
 HEAT_LABEL = {
@@ -40,7 +39,6 @@ HEAT_LABEL = {
     "gpt-6.2-sol": "gpt-6.2-sol",
     "gpt-6.3-astra-xhigh": "gpt-6.3-astra-\nxhigh",
     "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-\nFlash-1214",
-    "gpt-6.3-astra": "gpt-6.3-astra",
     "glm-5.4": "GLM-5.4",
 }
 ACOLOR = {
@@ -49,7 +47,6 @@ ACOLOR = {
     "gpt-6.2-sol": "#7d6aa8",
     "gpt-6.3-astra-xhigh": "#a85b7f",
     "deepseek-v4.1-flash-1214": "#c9783a",
-    "gpt-6.3-astra": "#b08b4f",
     "glm-5.4": "#8a8f98",
 }
 OLD_AGENTS = ["doubao", "glm-5.4", "minimax-m4"]
@@ -232,7 +229,7 @@ def fig_agreement(out):
     save(fig, out)
 
 
-# ------------------------------------------------------------------ insights (7-configuration DeepSeek)
+# ------------------------------------------------------------------ insights (6-configuration DeepSeek)
 def fig_insights(out):
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.8))
 
@@ -257,11 +254,10 @@ def fig_insights(out):
     ax = axes[0, 1]
     short = {"minimax-m4": "MiniMax", "doubao": "doubao", "gpt-6.2-sol": "gpt-6.2-sol",
              "gpt-6.3-astra-xhigh": "astra-xhigh",
-             "deepseek-v4.1-flash-1214": "DeepSeek", "gpt-6.3-astra": "gpt-6.3-astra",
-             "glm-5.4": "GLM-5.4"}
+             "deepseek-v4.1-flash-1214": "DeepSeek", "glm-5.4": "GLM-5.4"}
     offsets = {"minimax-m4": (5, 2), "doubao": (-30, -11), "gpt-6.2-sol": (4, 3),
                "gpt-6.3-astra-xhigh": (5, -4),
-               "deepseek-v4.1-flash-1214": (-44, -1), "gpt-6.3-astra": (4, 3), "glm-5.4": (4, 3)}
+               "deepseek-v4.1-flash-1214": (-44, -1), "glm-5.4": (4, 3)}
     for a in AGENTS:
         m = pivot[a].mean(); s = int(df[df.agent == a].strict.sum())
         ax.scatter(m, s, s=38, color=ACOLOR[a], zorder=3, edgecolor="white", linewidth=0.6)
@@ -294,7 +290,7 @@ def fig_insights(out):
     ax = axes[1, 1]
     grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
     x = np.arange(len(AGENTS)); w = 0.34
-    labels = ["gpt-6.2", "MiniMax", "doubao", "gpt-6.3", "xhigh", "DeepSeek", "GLM-5.4"]
+    labels = ["gpt-6.2", "MiniMax", "doubao", "xhigh", "DeepSeek", "GLM-5.4"]
     for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
         vals = [df[(df.agent == a) & (grp == g)].reward.mean() for a in AGENTS]
         ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,
@@ -310,7 +306,7 @@ def fig_insights(out):
     save(fig, out)
 
 
-# ------------------------------------------------------------------ heatmap (7 configurations)
+# ------------------------------------------------------------------ heatmap (6 configurations)
 def fig_heatmap(out):
     tasks = TASKS
     cols = ORDER
