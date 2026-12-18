@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "23-hypertension-cacna1c-nifedipine",
+  "trial_name": "23-hypertension-cacna1c-nifedipi__p4kKbTy",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 11979970,
+    "n_output_tokens": 78213,
+    "n_cache_tokens": 10424832
+  },
+  "duration_sec": 4657.67,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "5199a5442490ed76218fc0dd7f194141e8e12a2a12f63dc03ebf83e3ac6203d5"
+}

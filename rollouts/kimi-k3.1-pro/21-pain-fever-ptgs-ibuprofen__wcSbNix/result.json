@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "21-pain-fever-ptgs-ibuprofen",
+  "trial_name": "21-pain-fever-ptgs-ibuprofen__wcSbNix",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 12145331,
+    "n_output_tokens": 70648,
+    "n_cache_tokens": 10920960
+  },
+  "duration_sec": 4109.89,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "7a5a69b534e00359ca8e93da94f6bc79a15f46213a14ececf24ac169bf31d1a4"
+}

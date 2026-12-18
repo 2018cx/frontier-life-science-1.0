@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "31-hcm-myh7-mavacamten",
+  "trial_name": "31-hcm-myh7-mavacamten__QtkHmwH",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 9387184,
+    "n_output_tokens": 60144,
+    "n_cache_tokens": 9128448
+  },
+  "duration_sec": 2854.3,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "acb6a1ac1e957107c180f403d79d5a9cfcd080c6ca9f9b5964755c84733b4779"
+}

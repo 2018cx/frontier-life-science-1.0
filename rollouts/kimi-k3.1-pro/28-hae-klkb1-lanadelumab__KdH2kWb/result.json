@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__KdH2kWb",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 12031968,
+    "n_output_tokens": 75748,
+    "n_cache_tokens": 11056128
+  },
+  "duration_sec": 4194.1,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "4f9fefa91861a513b20f9c509fc11a758a02c81464efc8b23ec747c1e53bf56b"
+}

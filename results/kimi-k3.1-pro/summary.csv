@@ -1,0 +1,7 @@
+scope,judge,n,mean_reward,strict,positive,calibrated_open,report
+all,Kimi-K3.1-Pro,33,0.72885,0,21,6,33
+all,GLM-5.3,33,0.80152,1,26,5,33
+standard_scope,Kimi-K3.1-Pro,30,0.74353,0,19,6,30
+standard_scope,GLM-5.3,30,0.82847,1,25,4,30
+standard_scope_7200s,Kimi-K3.1-Pro,15,0.74867,0,9,3,15
+standard_scope_7200s,GLM-5.3,15,0.80973,0,13,2,15

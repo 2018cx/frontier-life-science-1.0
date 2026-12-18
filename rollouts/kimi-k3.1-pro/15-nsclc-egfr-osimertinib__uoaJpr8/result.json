@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "15-nsclc-egfr-osimertinib",
+  "trial_name": "15-nsclc-egfr-osimertinib__uoaJpr8",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 15271765,
+    "n_output_tokens": 94906,
+    "n_cache_tokens": 13521408
+  },
+  "duration_sec": 5598.13,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "b3e0d40f7bf7edf3705a5a39635a5ef89d4d3cdaa35c386598cb20d2bdd7f356"
+}

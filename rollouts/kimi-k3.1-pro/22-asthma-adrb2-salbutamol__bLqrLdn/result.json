@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "22-asthma-adrb2-salbutamol",
+  "trial_name": "22-asthma-adrb2-salbutamol__bLqrLdn",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 7841760,
+    "n_output_tokens": 79891,
+    "n_cache_tokens": 5925888
+  },
+  "duration_sec": 3849.18,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "4abe161748b96fa57e7706a1080c3355904c00aebe6666de4648080bb97197f9"
+}

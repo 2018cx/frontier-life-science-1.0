@@ -1,3 +1,0 @@
-const c=raw.d5; const get=(re)=>(c.match(re)||[])[1]; const counts={};for(const m of c.matchAll(/^HETATM\s+\d+\s+\S+\s+\S+\s+(\S+)\s+(\S+)/gm)){let k=m[1]+':'+m[2];counts[k]=(counts[k]||0)+1;}
-let chem=c.split('#').filter(x=>/_chem_comp\.|GDP|AG-348|GTP|ATP|MGV|ALB/.test(x)).join('#');
-({title:get(/_struct.title\s+'([^']+)/),citation:get(/_citation.title\s+'([^']+)/),entityLines:c.split('\n').filter(x=>/^(3|4|5|6) |KPYR|Pyruvate|AG-348|_entity.pdbx_description|_entity_poly.pdbx_description/.test(x)).slice(0,100),hetCounts:counts,chem:chem.slice(0,10000)})

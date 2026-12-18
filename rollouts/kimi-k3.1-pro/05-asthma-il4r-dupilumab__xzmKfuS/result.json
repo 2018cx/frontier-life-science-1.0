@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "05-asthma-il4r-dupilumab",
+  "trial_name": "05-asthma-il4r-dupilumab__xzmKfuS",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 28111175,
+    "n_output_tokens": 140144,
+    "n_cache_tokens": 27202560
+  },
+  "duration_sec": 6607.03,
+  "agent_timeout_sec": 9000,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "db0b803d229822dfbfc951eb0ea94e2e02710ebb3aab67ab0a468457f76293ba"
+}

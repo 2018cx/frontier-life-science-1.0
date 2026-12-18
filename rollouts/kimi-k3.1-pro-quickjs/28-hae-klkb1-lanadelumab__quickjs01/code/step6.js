@@ -1,2 +1,0 @@
-function sniff(txt){const lines=txt.split("\n"); const keys=["_struct.title","_entity.pdbx_description","_entity_name_com.name","_exptl.method","_refine.ls_d_res_high","_citation.title"];let res={};for(const k of keys){res[k]=lines.filter(l=>l.startsWith(k)).slice(0,20)};res.entity_block=lines.filter(l=>/^(1|2|3|4|5)\s+(polymer|non-polymer)/.test(l)).slice(0,20);res.keyword_lines=lines.filter(l=>/kallikrein|lanadelumab|antibody|immunoglobulin|transglycosylase/i.test(l)).slice(0,40);return res}
-({d4:sniff(raw.d4),d5:sniff(raw.d5)});

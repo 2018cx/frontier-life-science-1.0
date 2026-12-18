@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial_name": "19-allergic-rhinitis-hrh1-chlorp__SEYL76H",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 19031854,
+    "n_output_tokens": 75070,
+    "n_cache_tokens": 18694656
+  },
+  "duration_sec": 4388.75,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "d1897f46a7478d05ecba757b0794b80b78a8b3ad00778e0ea078bfdfbb1f0364"
+}

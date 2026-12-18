@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__XxxA5Mk",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 358741,
+    "n_output_tokens": 19676,
+    "n_cache_tokens": 152064
+  },
+  "duration_sec": 2614.36,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "Drug identity audit with modified task scope.",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "5da6edea4fd2f7d021d7753d40a69cfa06ea40718b17293ad7f95abaa545be27"
+}

@@ -1,8 +1,0 @@
-const L=raw.d1.split('\n'),atoms=L.filter(x=>x.startsWith('ATOM  ')).map(x=>({ch:x[21],res:x.slice(17,20).trim(),rn:+x.slice(22,26),el:x.slice(76,78).trim(),x:+x.slice(30,38),y:+x.slice(38,46),z:+x.slice(46,54)}));
-const C=atoms.filter(a=>a.ch==='C'&&a.el!=='H'),F=atoms.filter(a=>(a.ch==='A'||a.ch==='B')&&a.el!=='H');
-const grid=new Map(),key=(a,b,c)=>a+','+b+','+c;
-for(const a of F){const k=key(Math.floor(a.x/5),Math.floor(a.y/5),Math.floor(a.z/5));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(a);}
-const contacts={},seen=new Set();let dmin=1e9,np=0;
-for(const c of C){const gx=Math.floor(c.x/5),gy=Math.floor(c.y/5),gz=Math.floor(c.z/5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){for(const f of grid.get(key(gx+i,gy+j,gz+k))||[]){const d=Math.hypot(c.x-f.x,c.y-f.y,c.z-f.z);if(d<dmin)dmin=d;if(d<=4.5){np++;contacts['C:'+c.res+c.rn]=1;contacts[f.ch+':'+f.res+f.rn]=1;seen.add(c.res+c.rn+'|'+f.ch+':'+f.res+f.rn);}}}}
-const cr=Object.keys(contacts).filter(x=>x.startsWith('C:')).sort((a,b)=>+a.slice(5)-+b.slice(5));const ar=Object.keys(contacts).filter(x=>x.startsWith('A:'));const br=Object.keys(contacts).filter(x=>x.startsWith('B:'));
-({heavyAtoms:{HER2:C.length,Fab:F.length},minimumHeavyAtomDistance_A:dmin,uniqueResiduePairs_LE_4_5A:seen.size,contactAtomPairs_LE_4_5A:np,HER2_contact_residue_count:cr.length,HER2_contact_residues:cr,lightFab_contact_count:ar.length,heavyFab_contact_count:br.length,lightFab_contacts:ar,heavyFab_contacts:br})

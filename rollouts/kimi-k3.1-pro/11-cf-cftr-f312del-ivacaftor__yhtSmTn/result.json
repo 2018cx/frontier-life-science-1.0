@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "11-cf-cftr-f312del-ivacaftor",
+  "trial_name": "11-cf-cftr-f312del-ivacaftor__yhtSmTn",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 6520942,
+    "n_output_tokens": 65993,
+    "n_cache_tokens": 4905984
+  },
+  "duration_sec": 4653.62,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "b9731ffd09b0999fe63475f70448ef6920a3674ab48db590a5070031e12b3742"
+}

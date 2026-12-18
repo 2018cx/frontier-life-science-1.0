@@ -1,2 +1,0 @@
-function inspect(s){const L=s.split('\n'); let o=[];for(const t of ['_entity.id','_struct.title','_struct_keywords.pdbx_keywords','_exptl.method','_refine.ls_d_res_high','_pdbx_entity_nonpoly.entity_id']){const i=L.findIndex(x=>x.trim()===t);o.push('## '+t+'\n'+(i<0?'absent':L.slice(i,i+28).join('\n')));}const ai=L.findIndex(x=>x.trim()==='_atom_site.group_PDB');o.push('## atoms\n'+L.slice(ai,ai+8).join('\n'));o.push('## ligand text\n'+L.filter(x=>/(nifedipine|dihydropyridine|verapamil|diltiazem|amlodipine)/i.test(x)).join('\n'));return o.join('\n');}
-inspect(raw.d6);

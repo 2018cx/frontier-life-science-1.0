@@ -1,2 +1,0 @@
-const c=raw.d7; const g=re=>(c.match(re)||[])[1];
-({title:g(/_struct.title\s+'([^']+)/),citation:g(/_citation.title\s+'([^']+)/),exptl:g(/_exptl.method\s+'([^']+)/),entities:c.split('#').filter(x=>x.includes('_entity_poly.pdbx_seq_one_letter_code_can')).map(x=>x.slice(0,1500)),chems:c.split('\n').filter(x=>/non-polymer/.test(x)).slice(0,60),ref:s=>s});

@@ -1,1 +1,0 @@
-const L=raw.d7.split('\n');let o=[];for(let i=0;i<L.length;i++){if(/_struct.title|_entity\./.test(L[i]))o.push([i,L.slice(i,i+10).join('\n')]);}JSON.stringify(o.slice(0,80),null,2);

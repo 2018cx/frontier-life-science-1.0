@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__AtKKDAF",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 18936765,
+    "n_output_tokens": 136021,
+    "n_cache_tokens": 16089600
+  },
+  "duration_sec": 6603.79,
+  "agent_timeout_sec": 9000,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "902fec5a18d58e95976142bf4cc1b384ea2519e492e83eebb0f093f871dea4fe"
+}
