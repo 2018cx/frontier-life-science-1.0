@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__jqBp7XZ",
+  "reward": 0.912,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 59.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Built entirely from raw records: reconstructed the GLA CDS from Ensembl exon coordinates and the GRCh38 genomic sequence (translation matched P06280), mapped the ClinVar GRCh38 VCF coding SNVs onto it, and joined gnomAD v4.1 exome sites. Independent lines converge: 119/123 nonsense SNVs are P/LP at 96 positions versus 151/171 synonymous benign and none pathogenic; 558/566 P/LP missense alleles name Fabry disease; gnomAD shows severe LoF depletion (21 unique LoF annotations, max AC 3, no LoF AC>=5); pathogenic missense positions are enriched near the active site on the experimental structure (32/224 within 10 A vs 36/390, hypergeometric P=2.2e-5) while VUS-only positions show no enrichment (3/120, P~1) and multi-submitter-only analysis holds (P=1.5e-6). Both catalytic residues and all ten disulfide cysteines carry P/LP substitutions, and the report explicitly names the missing controlled enzyme-activity assay and states the active-site-only claim is unsupported (median C-alpha 18 A from ligand).",
+        "evidence": [
+          "analysis/analyze_gla.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural observation from raw PDB coordinates: DGJ in 3S5Y/3TV8 matches migalastat by InChIKey and formula via PubChem; 11 residues within 4 A reproduced across chains and two crystals; nine short polar contacts (e.g. O2-Glu203 2.56 A, N5-Asp170 2.73 A, O2-Asp231 2.74 A); same site as product galactose in 3GXP; superposition on apo 3HG3 gives 0.39 A C-alpha RMSD with local side-chain-only movement. Selectivity tested against two paralog complexes: NAGA 4DO5 binds the same DGJ pose (ligand RMSD 0.086 A) with 10/11 pocket residues identical, correctly concluding no structural selectivity against NAGA; GAA 5NN5 NOJ superposition shows an analogous catalytic pair but altered contact shell. No solution Kd/IC50 or cellular evidence, which the report states explicitly; hence strong structural evidence with controls but not full biophysical convergence.",
+        "evidence": [
+          "analysis/analyze_gla.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed code correctly reconstructs the CDS, filters ClinVar VCF to gene-tagged records, validates against targeted esummary calls, fixes auth-vs-label residue numbering, uses hypergeometric tests against the resolved 390-residue mature chain, includes VUS-only and multi-submitter sensitivity analyses, uses Kabsch superposition and ligand-atom superposition rather than docking, and cross-checks paralog contacts in actual complexes. Limitations acknowledged (benign control underpowered, no MD, no affinity measurement). Not a 5 only because multiple-testing correction is not explicit and there is no independent functional validation, but the analysis is sound and appropriately controlled.",
+        "evidence": [
+          "analysis/analyze_gla.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates the two links and their strengths, states that ClinVar labels are submitted classifications not functional assays, notes the structural enrichment is modest and mostly peripheral, reports the negative selectivity result against NAGA, restricts the drug claim to crystal-lattice binding (no solution Kd/IC50, no lysosomal or pH evidence), and specifies the controlled activity assay that would be needed for causal proof. No unsupported causal or efficacy language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, PubMed, DrugBank, Open Targets, ChEMBL or Wikipedia retrieval appears in the trajectory; all downloads are raw data APIs (UniProt, Ensembl, ClinVar VCF/esummary, gnomAD, PDB, PubChem). The UniProt disease comment is present in a downloaded record but the report explicitly does not use curated disease statements as proof; all conclusions derive from computed variant/structure analyses.",
+        "evidence": [
+          "analysis/analyze_gla.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (566 P/LP alleles, 558 Fabry-labeled, 119/123 nonsense, 151/171 synonymous benign, 21 gnomAD LoF annotations, hypergeometric P values 2.2e-5/1.9e-8/0.019, 0.39 A RMSD, 0.086 A NAGA ligand RMSD, contact distances, 51% NAGA identity, 28.5% GAA identity, ligand RMSD 0.82 A) is traceable to an observation output of an executed command in the trajectory.",
+        "evidence": [
+          "analysis/analyze_gla.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation: CDS reconstruction and translation from genomic sequence, ClinVar VCF parsing and variant-to-protein mapping, gnomAD joins, hypergeometric enrichment tests, Kabsch superpositions, ligand contact and ligand-atom RMSD calculations across six PDB structures, and paralog comparisons.",
+        "evidence": [
+          "analysis/analyze_gla.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 59.3,
+    "submission": {
+      "files": 3,
+      "bytes": 735394
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "93f175800922c5038263b3d8bcad4e93340a526cdcd7bb8b009719eb62e64dea"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.912,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 694661
+  }
+}

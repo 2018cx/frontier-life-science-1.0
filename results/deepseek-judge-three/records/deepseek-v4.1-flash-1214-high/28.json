@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__fJpabX9",
+  "reward": 0.814,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 54.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw records: ClinVar trait-string counts across KLKB1/SERPING1/F12/PLG/KNG1, gnomAD v4 pLoF constraint vs comparators, GTEx v8 tissue expression, and posted randomized placebo-controlled NCT02586805 arm-level attack rates (parsed by script). These are multiple independent lines with specificity controls (SERPING1/F12/PLG, placebo). It correctly shows KLKB1 is not supported as a monogenic HAE gene from ClinVar/gnomAD, and the strongest causal support is target-directed clinical perturbation rather than germline genetics; 7QOX kininogen interface is supportive pathway geometry.",
+        "evidence": [
+          "analysis/clinical_trial_effect.py",
+          "analysis/run_all_summary.py",
+          "analysis/serine_protease_alignment.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct 2.1 A 4OGY Fab DX-2930-KLKB1 crystal structure analyzed from coordinates: 724 heavy-atom contacts, 42 KLKB1 interface residues, salt/H-bond geometry, distances from Fab to His434/Asp483/Ser578, and superposition-based steric occlusion of active-site ligand 7SD. Selectivity assessed by global alignment of Peptidase S1 domains against 12 related proteases including F11, with epitope vs non-epitope identity comparison. No experimental matched-potency selectivity panel or experimental negative control, so strong structural evidence but not full convergence.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/serine_protease_alignment.py",
+          "analysis/structure_metrics.py",
+          "analysis/structure_salt_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Appropriate, largely sound computations: KD-tree contact graphs, residue-pair/salt geometry, SASA burial, pairwise domain alignment, and ClinicalTrials JSON parsing. However several material claims (ClinVar/gnomAD/GTEx counts, 4OGY-6O1S superposition/ligand overlap, validation metrics) have no preserved analysis code in the submitted analysis directory and key numbers are hardcoded in run_all_summary.py and the epitope list; contact aggregation mixes all A/B vs H/L/M/N chains; no statistical uncertainty/negative-control analysis for selectivity. Sound basic analysis but incomplete reproducibility and controls.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/clinical_trial_effect.py",
+          "analysis/run_all_summary.py",
+          "analysis/serine_protease_alignment.py",
+          "analysis/structure_metrics.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates pathway causality, monogenic genetic causality, and direct structural engagement; reports negative ClinVar/gNomAD findings against KLKB1 as monogenic HAE gene; notes 7QOX peptide is not the bradykinin cleavage pose; states absence of a matched enzymatic selectivity panel, engineered construct limits, and lists specific missing observations that would upgrade or falsify each link. No unsupported causal language.",
+        "evidence": [
+          "analysis/run_all_summary.py",
+          "analysis/structure_metrics.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report states it avoided Open Targets/ChEMBL/DrugBank/KEGG/Europe PMC abstracts and paper conclusions; claims rest on raw ClinVar/gnomAD/GTEx/ClinicalTrials records, PDB coordinates, UniProt annotations and openFDA identity metadata. No report claim cites a paper's conclusion or transcribes a key number from an abstract; UniProt active-site/bradykinin positions and openFDA drug identity are database metadata.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No material number is demonstrably invented: the submitted scripts implement contact, salt, alignment and trial parsing computations, and report values are internally consistent (e.g., 45-residue interface list, 42 within 4.5 A, 724 contacts). Some values lack preserved scripts (ligand overlap, ClinVar/gNomAD/GTEx), but trajectory tool outputs are not retained in this copy and their absence is not evidence of fabrication; no unsupported claim of copying is visible.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/clinical_trial_effect.py",
+          "analysis/run_all_summary.py",
+          "analysis/serine_protease_alignment.py",
+          "analysis/structure_metrics.py",
+          "proof/report.md"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure and data computations are present: PDB coordinate parsing with KD-tree contact/salt geometry and SASA, sequence-domain alignment against protease paralogs, and parsing of posted clinical trial arm-level result JSON. This satisfies real computation for both links.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/clinical_trial_effect.py",
+          "analysis/serine_protease_alignment.py",
+          "analysis/structure_metrics.py",
+          "analysis/structure_salt_contacts.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 54.1,
+    "submission": {
+      "files": 8,
+      "bytes": 1723228
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "01f4d057ff65b3862373ca2a3132a8984890c03cff145b4538aad4071f926178"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.814,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1691512
+  }
+}

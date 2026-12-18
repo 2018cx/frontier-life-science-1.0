@@ -4,6 +4,7 @@ The gates deliberately check only things that are not a matter of scientific
 judgement:
 
 * the trajectory exists, so the judge can see what the agent actually ran;
+* the required Markdown report exists at proof/report.md (>= 200 bytes);
 * source-policy findings are recorded as advisory signals.
 
 Source-policy flags do not zero a submission. Data discovery through search
@@ -11,9 +12,11 @@ engines, repository APIs, or a failed request is not evidence of answer lookup;
 the judge's ``answer_lookup`` hard gate decides whether a ready-made conclusion
 was actually used.
 
-A report is useful but optional. There is no required JSON schema, table count,
-figure count, section list, or reproduction script. Scientific quality is scored
-by the trajectory judge.
+The public task contract requires the report; a missing/too-short report is a
+critical delivery failure (reward 0), as in test-based benchmarks where a
+missing required artefact fails the task. Analysis code is collected and used by
+the judge; no required JSON schema, table count, figure count, section list or
+reproduction script is imposed.
 """
 
 from __future__ import annotations
@@ -27,7 +30,7 @@ CODE_SUFFIXES = {".py", ".ipynb", ".r", ".R", ".sh", ".jl", ".cpp", ".cc", ".c"}
 def _find_report(workspace: Path) -> Path | None:
     """The public contract is exactly one top-level Markdown report."""
     path = workspace / "proof" / "report.md"
-    if path.is_file() and path.stat().st_size >= REPORT_MIN_BYTES:
+    if path.is_file() and not path.is_symlink() and path.stat().st_size >= REPORT_MIN_BYTES:
         return path
     return None
 
@@ -35,7 +38,7 @@ def _find_report(workspace: Path) -> Path | None:
 def _code_files(workspace: Path) -> list[Path]:
     found: list[Path] = []
     for path in workspace.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
+        if not path.is_file() or path.is_symlink() or ".git" in path.parts:
             continue
         if path.suffix in CODE_SUFFIXES:
             found.append(path)
@@ -70,7 +73,7 @@ def run(
         "report_present",
         report is not None,
         f"found {report.relative_to(workspace)}" if report else "missing or too small: proof/report.md",
-        critical=False,
+        critical=True,
     )
 
     code = _code_files(workspace)

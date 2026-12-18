@@ -5,8 +5,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "01-ipf-tnik-rentosertib" / "tests"))
-from verify import freehand_judge, reward  # noqa: E402
+sys.path.insert(0, str(ROOT / "results"))
+from verify_v7 import freehand_judge, reward  # noqa: E402
 
 rows = list(csv.DictReader((HERE / "scores.csv").open(encoding="utf-8")))
 recs = [json.loads(line) for line in (HERE / "deepseek.jsonl").read_text(encoding="utf-8").splitlines()]

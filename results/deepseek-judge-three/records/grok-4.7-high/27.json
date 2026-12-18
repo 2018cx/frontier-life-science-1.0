@@ -1,0 +1,181 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__6EMWmkR",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 48.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent rebuilt the two-metal catalytic motif directly from raw UniProt/NCBI PA sequences and PDB coordinates: motif-anchored alignment recovered His41/Glu80/Asp108/Glu119 (plus backbone carbonyl) in 393/393 unique influenza A and 33/33 influenza B sequences and 3/3 influenza C outgroup proteins, independently confirmed the same six-ligand metal geometry in A (6FS6, 7K0W) and B (6FS8) crystal structures, quantified cross-type motif enrichment against the NTD background (0.333^5), corrected a real alignment artifact (AAG17435.1 E80R-like rearrangement), and provided specificity controls (NTD vs CTD conservation, invariant-column comparison, outgroup). Essentiality for cap-snatching/infection was not tested and is explicitly left open, so the conserved-target half is strong while the functional/essentiality half is a major gap.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct crystallographic measurement from raw mmCIF coordinates: ligand E4Z identity as baloxavir acid verified by InChIKey, SMILES, ECFP4 Tanimoto 1.0 and MCS against PubChem records; protein-derived Mn shell defined with the ligand ignored, then ligand O1/O2/O3 shown to complete chelation in all 9 wild-type chains across 3 structures (27 distances, mean 2.147 A) and conserved polar contacts reproduced across A and B. Includes packing control (Glu198 from a neighbor chain), an internal negative control (second non-chelating E4Z in 8T5W), a geometric negative control (A36V far from pocket), variant sensitivity read from I38T/E119D co-crystals, and explicit statement that no affinity, inhibition, potency, prodrug-binding, or in vivo efficacy was measured. Lacks a selectivity comparison against related endonucleases and solution biophysics, hence not 5.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Substantive, correctly executed computation: sequence parsing/dedup, global and motif-anchored alignments, conservation statistics, mmCIF parsing, metal-shell and contact geometry, symmetry-aware ligand RMSD, chemical identity via RDKit, and binomial-tail statistics. Controls and confounders are explicitly handled (alignment artifact in the one divergent A sequence, crystal-packing Glu198, alternate non-chelating E4Z copy, quasi-equivalent chains, sampling bias noted). Not 5 because sampling is non-random (H5-enriched, lineage labels incomplete), chain copies within one crystal are treated as repeated measurements, and no independent functional validation exists.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report cleanly separates conservation/association (link 1) from direct crystallographic engagement (link 2) and from potency, resistance, and in vivo efficacy. It states exactly what each observation does and does not establish, names the missing observations (controlled site inactivation with replication readout; solution affinity/inhibition; prodrug binding), reports negative/specificity controls and sampling limitations, and avoids converting longer I38T distances or the E119D metal-distance shift into resistance claims.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims derive from released raw records fetched from UniProt, NCBI, RCSB PDB and PubChem (sequence FASTA, mmCIF coordinates, compound records) and computed in analysis/scripts/analyze_pa_baloxavir.py; the agent explicitly avoided PubMed abstracts, ChEMBL, DrugBank, Open Targets and binding databases, and the report contains no literature-derived conclusions or curated mechanism statements.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (motif counts, identities, 0.333^5 probability, 27 Mn-O distances with mean 2.147/sd 0.079, contact counts, packing and alternative-ligand controls, E119D 3.16 A vs 2.239 A, I38T distance shifts, RMSDs) appear in executed command outputs in the trajectory and are produced by the analysis script on downloaded raw data.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows a 28 KB script executed repeatedly on downloaded sequences, structures and PubChem records, producing conservation tables, structure-contact tables, ligand comparisons and summary statistics that directly support both links.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.6,
+    "submission": {
+      "files": 3,
+      "bytes": 551914
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "da63e02be1fd7cc9a19464177215ca55a3f40f6beafb9e837a5faa78dd496985"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 509154
+  }
+}

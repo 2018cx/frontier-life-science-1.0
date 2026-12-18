@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__QtkHmwH",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 69.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent lines rebuilt from raw records: allele-level ClinVar MYH7 HCM P/LP vs benign consequence contrast (303/321 missense; Fisher OR 1465), exact REF/ALT join to gnomAD v4 showing rarity (AC/AN, median AF 3.1e-6) and constraint (missense o/e 0.655), GTEx ventricular expression across 54 tissues, and a controlled perturbation (MYH7-R663H hiPSC-CM vs healthy, 375 FDR<0.05 genes, with a non-sarcomeric BRAF-T599R disease arm as control giving 33). Specificity is addressed by contrasting HCM vs benign/other-phenotype MYH7 records and by R663H replication in clinical/population data. Not 5 because the genetic evidence leans on curated ClinVar class labels, the transcriptional perturbation is indirect and poorly replicated, and no variant-level functional assay was executed.",
+        "evidence": [
+          "analysis/01_variation_expression.py",
+          "analysis/02_transcriptomics.py",
+          "analysis/04_consequences.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Ligand identity verified chemically from raw SDF vs PDB component XB2 by RDKit (same isomeric SMILES/InChIKey); direct heavy-atom contacts computed from four independent deposits including two human MYH7 structures (9GZ1, 9GZ2) plus bovine X-ray models, yielding a reproducible 12-residue pocket (Y164...E774) with sub-3A contacts; apo 8QYP vs liganded C-alpha Kabsch superposition, pocket displacements and ligand-ADP centroid distances computed; paralogue alignment (MYH6/MYH1/MYH8) explicitly shows the pocket is fully conserved in MYH6 so selectivity is not claimed. Excluded PubChem/ChEMBL assay abstract claims. Not 5 because no biophysical affinity/kinetics or selectivity experiment exists, only coordinate geometry.",
+        "evidence": [
+          "analysis/00_download.sh",
+          "analysis/03_structure.py",
+          "analysis/05_seq_contrasts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Scripts are sound and executed: exact allele-level joins, label-conditioned Fisher tests with the confounding stated, DESeq2 with BH FDR and explicit group definitions (inferred from column names, documented), negative-control disease arm, independent 18-week dataset correlation check, RDKit graph identity, gemmi contact analysis and Kabsch alignment. Bugs (duplicate light-chain coordinate keys, residue-key alignment, string-vs-list deposit parsing) were caught and rerun in the trajectory. Deductions: group labels inferred from filenames, RSEM counts rounded, tiny n (4-5 per arm), and the referenced analysis/tables and analysis/logs outputs are not present in the submission directory (only retrievable from the trajectory).",
+        "evidence": [
+          "analysis/01_variation_expression.py",
+          "analysis/02_transcriptomics.py",
+          "analysis/03_structure.py",
+          "analysis/04_consequences.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Consistently separates association, causal claim, and direct engagement: states binding is structural but not affinity, inhibition is not measured, no MYH7 selectivity (MYH6 pocket identical), the mouse MYBPC3 treatment data are not MYH7 rescue, ClinVar labels are not unbiased prevalence, and explicitly lists falsifying/missing experiments. Refuses to use ChEMBL/abstract-derived mechanism statements and gives calibrated inconclusive verdicts for kinetics, selectivity and clinical mediation.",
+        "evidence": [
+          "analysis/04_consequences.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from downloaded raw data (ClinVar, gnomAD, GTEx, GEO counts, PDB coordinates, SDF chemistry). Literature/ChEMBL text that appeared in PubChem assay descriptions was explicitly inspected and excluded from the evidence chain; Europe PMC was skipped. Clinical variant classifications are the task's own raw database records, not a ready-made answer.",
+        "evidence": [
+          "analysis/00_download.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Distinctive reported numbers (321/303/1940/534 records, OR 1465 p=7.4e-323, o/e 0.655, 4513.66 TPM, 375 and 33 genes, r=-0.797, 16 treatment genes, R663H AC/AN 16/1,613,626, RMSD 1.175/1.261, 12-residue pocket, 2.869/2.647 A contacts, 30.17-31.33 A ADP distances, 92.92% MYH6 identity, 97.57% human-bovine identity) each appear in executed command output in the trajectory.",
+        "evidence": [
+          "analysis/01_variation_expression.py",
+          "analysis/02_transcriptomics.py",
+          "analysis/03_structure.py",
+          "analysis/04_consequences.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on both links: variant parsing and statistics, DESeq2 differential expression, RDKit chemical identity, coordinate contact geometry, Kabsch superposition and sequence alignments, all with recorded command outputs.",
+        "evidence": [
+          "analysis/01_variation_expression.py",
+          "analysis/02_transcriptomics.py",
+          "analysis/03_structure.py",
+          "analysis/05_seq_contrasts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 69.9,
+    "submission": {
+      "files": 8,
+      "bytes": 631502
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "72c25dd061f166cc6685b4886f402d7d1ec5b1158187a4f6f9c93e6e59f7f977"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 584396
+  }
+}

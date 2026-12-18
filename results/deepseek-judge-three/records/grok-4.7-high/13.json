@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__9rmUN7s",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 56.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Link rebuilt from primary records: GSE5550 SOFT sample annotations carry BCR-ABL/G6PDH ratios for 9 chronic-phase CML vs 8 healthy CD34+ controls, array DE (ABL1 probe 202123_s_at rank 11/8746, FDR 1.2e-4, complete separation; Welch/Mann-Whitney/BH executed in trajectory) and direct detection of an exact b3a2 junction in K562 RNA-seq (3 junction-spanning reads, 0 b2a2, with native BCR/ABL splice k-mers as controls). Credible disease-specific association plus one independent line of support (fusion sequence), but no perturbation, dependency, or negative-control evidence for kinase dependence; the ratio field is shipped annotation, the array shift is broad (2859 probes FDR<0.05), and the junction is from a blast-crisis line, not chronic-phase patients.",
+        "evidence": [
+          "analysis/run_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct crystallographic engagement: 1IEP (mouse ABL1) and independent 2HYY (human ABL1) both place STI in the ATP cleft with 21 residues within 4 A, polar contacts to gatekeeper Thr315, hinge Met318 N and DFG Asp381 N, alphaC Glu286; DFG-out pose established quantitatively (alphaC-in salt bridge 3.0-3.1 A, Phe382 CZ 8.8 A from hinge vs 8.8/12.7 A in active 2GQG, Phe shift 8.5-8.6 A after 58-Ca core superposition, activation loop RMSD 19 A), contrasted with active 2GQG and src-like 2G2H; ligand identity confirmed by rebuilding the cif graph in RDKit (InChIKey KTUFNOKKBVMGRW-UHFFFAOYSA-N) against PubChem CID 5291. Selectivity is addressed with a structural survey of six other STI kinase complexes (KIT, SRC, ABL2, DDR1, LCK same pose; SYK different), which honestly contradicts ABL-exclusive engagement. No biochemical potency/kinome IC50 or biophysical panel, so selectivity profile is structural only.",
+        "evidence": [
+          "analysis/run_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analyses are sound: direct mmCIF parsing and Cartesian distance computation, sequence-based mouse-to-human numbering (21/21 contacts identical), two reference conformations for DFG classification, superposition on a defined 58-Ca rigid core, RDKit graph/SMILES/InChIKey check, Welch t-test + Mann-Whitney + BH FDR across 8746 probes, and junction k-mers chosen to be absent from parental cDNA with native splice k-mers as controls. Several self-caught bugs were fixed in trajectory (2G2H numbering offset; wrong glutamate 279 vs 286 in the automated salt-bridge picker, explicitly disclosed in the report). Gaps: GEO ratio is annotation rather than recomputed, no covariate/batch adjustment for the array contrast, K562 evidence rests on 3 reads from a truncated gzip (stated), and the cross-kinase script reused a heuristic that failed once.",
+        "evidence": [
+          "analysis/run_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report cleanly separates association (ABL1 expression, sample-annotated fusion ratio), direct fusion-text evidence (K562 junction reads), causal dependence (explicitly not established), direct structural engagement, and biochemical selectivity (explicitly not established). It states the structural survey contradicts a narrow-selectivity assumption, flags the broad expression shift and the truncated fastq / single cell line, lists the missing observations that would change the verdict (primary-cell perturbation, matched kinome panel with inactive analogs), and discloses the earlier automated salt-bridge mis-assignment. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, abstract, or curated database conclusion was fetched or used. All access was to raw records/APIs: UniProt, Ensembl, RCSB PDB, PubChem (compound identity metadata only), GEO SOFT, ENCODE FASTQ. ChEMBL/BindingDB were explicitly identified as off-limits and not queried; every claim is derived from locally executed computations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the key numbers against tool outputs in the trajectory: DE statistics (ABL1 log2FC +0.691, p 1.477e-07, FDR 1.174e-04, rank 11/8746; 2859 probes), the nine BCR-ABL/G6PDH ratios, K562 read/base counts (1,999,591 / 99,979,550) and b3a2 counts (3, b2a2 0, native controls 3 and 1), all 21 contact residues and distances, DFG metrics table, superposition numbers (0.81/0.82 A, Phe shift 8.51/8.62 A, ligand RMSD 0.24 A), ligand InChIKey, and the cross-kinase table all match executed outputs.",
+        "evidence": [
+          "analysis/run_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: statistical differential expression on GSE5550 with multiple-testing correction, k-mer junction scanning of ENCODE K562 FASTQ, covalent-graph reconstruction of the ligand, residue-level contact and DFG-conformation geometry from multiple mmCIF structures with rigid-core superposition, and a cross-kinase structural comparison.",
+        "evidence": [
+          "analysis/run_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.7,
+    "submission": {
+      "files": 3,
+      "bytes": 692700
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dd2292e9693c42cab783965b3b50df93d6531d377761ac93e2139fd7c9318b83"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 672848
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__mDHuCNX",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 49.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw/near-raw lines were genuinely computed: GTEx v10 per-sample TPM medians (liver/aorta/muscle), a paired GSE43292 plaque-vs-adjacent-artery ACLY modulation (+0.121, t-test p=1.07e-4, Wilcoxon and seeded sign-flip permutation agreeing), an independent unpaired GSE100927 cohort with site-adjusted OLS/HC3 and permutation (null, p=0.175), tabix queries of raw LDL GCST90498358 and CAD GCST005195 summary statistics with INFO QC, PCSK9/LDLR positive calibrators, and a broad AZ PheWAS rare-variant pull with a synonymous-mask negative control. Expression evidence is disease-compartment specific (paired within-patient), not a generic disease correlate, and target localization was correctly handled (rs13412 maps >54 kb away in P3H4; GRCh37 CAD null, 178-variant Bonferroni p=0.77). However the only positive association is a small observational bulk-tissue difference that failed to replicate in an independent cohort, and all genetic/causal lines are null; the human-genetic causal link is not established, so this is a credible association with one independent (non-replicating) line rather than convergent positive evidence.",
+        "evidence": [
+          "analysis/scripts/consolidate.py",
+          "analysis/scripts/paired_plaque.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No measurement of bempedoic acid or bempedoyl-CoA engaging ACLY exists. The work correctly separates chemical identity (RDKit parsing of PubChem SDFs: parent C19H36O5 with zero thioester motifs, CoA conjugate C40H70N7O20P3S with one) and computes residue-level distances from the deposited 6HXM human ACLY structure (CoA S1P within 5 A of Arg934, Phe935, Gly936, Gly974, His975, Asp1026; nearest Arg934 O 3.256 A, altloc-aware). It also inventories all 35 human ACLY entries, does PDBe full-text searches returning zero bempedoic hits, and uses the PPAR-alpha/bempedoic entry 9T5S and the 9R90 EVT0185-CoA entry as negative controls against mislabeling. This is solid structural/chemical context with controls, but it establishes CoA accommodation architecture and ligand identity, not drug engagement; no docking, no binding measurement, no ligand-bound ACLY complex. That is a prediction-level contribution, so score 2.",
+        "evidence": [
+          "analysis/scripts/coa_pocket.py",
+          "analysis/scripts/consolidate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Design is strong and well-controlled: raw summary-statistics parsed by tabix with INFO>=0.8 filtering, explicit GRCh37/GRCh38 build reconciliation, beta/SE-vs-P consistency check, positive calibrators, Bonferroni and local multiple-testing correction, nonparametric and permutation tests as robustness checks, seeded seeds, negative-control synonymous mask and pLDDT-free coordinate distances computed rather than docked. Multiple testing and build errors were caught and corrected mid-trajectory (wrong-build candidate discarded). The main gaps are absence of independent replication of the one positive plaque result and reliance on precomputed GTEx eQTL and AZ PheWAS collapses (explicitly disclosed); the structural analysis correctly reports altloc alternatives rather than collapsing them. Minor packaging note: only scripts are present under analysis/ in this copy, but the trajectory contains the executed logs backing every reported number.",
+        "evidence": [
+          "analysis/scripts/coa_pocket.py",
+          "analysis/scripts/consolidate.py",
+          "analysis/scripts/paired_plaque.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is unusually calibrated: it separates association, causal/functional role, and direct engagement; grades both links at their evidence boundary; explicitly does not promote RNA to causality or a CoA pocket to drug binding; rejects docking; distinguishes parent from CoA conjugate and notes the 3D SDF is unavailable; names the specific missing experiments that would change each verdict (ligand-bound ACLY structure with side-chain density plus biophysics; strongly associated fine-mapped liver cis-eQTL/colocalization/MR); flags non-replication as null rather than inconsistency, bounds negative queries, and discloses that eQTL/PheWAS data are precomputed. No unsupported causal language.",
+        "evidence": [
+          "analysis/scripts/coa_pocket.py",
+          "analysis/scripts/paired_plaque.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, abstract, Open Targets, DrugBank, ChEMBL or curated-mechanism text is used as evidence. Mentions of those sources appear only in the task instructions and agent reasoning about exclusion. Data sources are raw endpoints (GTEx API, EBI GWAS FTP, GEO matrices, PubChem SDF/JSON, UniProt full records, RCSB mmCIF/entity API, AZ PheWAS API). GWAS/UniProt/PDB metadata (titles, citations, PMIDs, binding-site annotations) are bibliographic/record fields, not conclusions leaned on. Every substantive claim is recomputed in the scripts and logs.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were located in trajectory observations from executed scripts/logs: 0.00010699 and 0.121328 from the paired plaque run (step 113/205), 0.063482/0.17460 from GSE100927, 13.3205 from the GTEx expression tables, 3.2557 A from coa_pocket.py output, 7.9068e-168 from the PCSK9 calibrator in consolidated_results.log, 0.00110147 from the AZ PheWAS collapse, 0.0043 from the GRCh37 CAD scan. No material number was hand-entered.",
+        "evidence": [
+          "analysis/scripts/coa_pocket.py",
+          "analysis/scripts/consolidate.py",
+          "analysis/scripts/paired_plaque.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: statistical tests on GEO expression matrices with permutation controls, tabix scans of raw LDL/CAD GWAS summary statistics with positive calibrators, AZ PheWAS burden re-tabulation with a synonymous negative control, RDKit chemical-graph analysis, and Gemmi coordinate-distance analysis of 6HXM. This is far beyond a trivial computation.",
+        "evidence": [
+          "analysis/scripts/coa_pocket.py",
+          "analysis/scripts/consolidate.py",
+          "analysis/scripts/paired_plaque.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.6,
+    "submission": {
+      "files": 12,
+      "bytes": 1304619
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0f9bdc858b8df7907a21c1c0109b82bd60d92bfd25e5229edf24711ed4c7a9d9"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1256586
+  }
+}

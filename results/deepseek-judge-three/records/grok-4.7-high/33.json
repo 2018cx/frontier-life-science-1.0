@@ -1,0 +1,177 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__Emzsew3",
+  "reward": 0.712,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 70.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent reanalyzed raw GEO series matrices in three independent fresh-airway cohorts (GSE67472, GSE63142, GSE4302), with probe-to-entrez verification, Mann-Whitney tests, Cliff's delta and genome-wide z-rank. Specificity controls are strong: NOS1/NOS3 unchanged or only partially changed, Th2-high vs Th2-low separation, and null results in cultured epithelium and sputum. A GWAS Catalog query provides an additional negative genetic-endpoint check (no asthma endpoint, but eosinophil/NO traits). The trajectory shows all reported statistics were computed. Score 4 rather than 5 because evidence remains observational association in bulk tissue with no perturbation, colocalization, or causal/functional test, which the report explicitly concedes.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct beclomethasone-NOS2 engagement is established. The agent reanalyzed two zebrafish beclomethasone array datasets with glucocorticoid positive controls (FKBP5/TSC22D3) and found no consistent NOS2 response; it also ran a rigid steric screen of the 4NOS substrate pocket with the co-crystallized inhibitor and L-arginine as positive controls and cholesterol as a size-matched negative control, finding zero clash-free beclomethasone poses. This is structural evidence with controls, but only a negative single-pocket steric screen with no energy scoring, no biochemical binding/inhibition assay, no selectivity comparison across NOS isoforms, and no human-airway drug data. The report explicitly declines to call it binding, so the link is inconclusive rather than supported.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are largely sound and correctly executed: raw series matrices were parsed, sample labels taken from GEO characteristics, probes mapped through platform annotation tables and verified against Entrez 4843, exact small-n tests used where asymptotic tests are invalid, and multiple testing handled by genome-wide z-rank. Independent cohorts and comparator/isoform negative controls support the expression claim. The pocket screen defines the site and includes positive and size-matched negative controls. Remaining gaps: no batch/covariate adjustment or formal FDR, the structural screen is a coarse rigid steric search rather than docking with energetics, and the GWAS Catalog gene-mapping query is not colocalization (noted by the agent).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates disease association from causal/functional role and both from direct drug-target engagement. It states that repeated expression rank cannot establish causation, that zebrafish transcriptional changes and a negative steric screen are not binding, and that fluticasone is a different drug. It gives specific evidence needed to change the verdict (NOS2 perturbation with controls for disease causality; purified-NOS2 binding/inhibition with concentration response, no-enzyme control and inactive comparator for direct engagement) and explicitly states what would falsify its claims. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The disease-target conclusion rests on the agent's own reanalysis of raw GEO expression matrices, and the drug-target conclusion on its own reanalysis of zebrafish arrays and PDB structure. The GWAS Catalog v2 query is a primary association API used as a secondary negative check (no asthma endpoint found), not a ready-made conclusion that supports a link; no publication abstracts, Open Targets, DrugBank, ChEMBL, KEGG, Wikipedia, or chat output were used for conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against executed command outputs in the trajectory and they match: GSE67472 medians/p/z/rank, GSE63142 medians/p/rank, GSE4302 baseline and paired fluticasone/placebo Wilcoxon and rank-207 result, GSE18965/GSE137268/GSE44037 statistics, zebrafish NOS2 and FKBP5/TSC22D3 values with exact p, steric-screen pose counts and volumes, and GWAS 59-record count with p-values/trait counts. No material unsupported result was found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial statistical and structural computation was executed: parsing and reanalyzing multiple raw GEO series matrices with custom Mann-Whitney/Cliff's delta code and genome-wide rank computation, exact permutation tests for zebrafish arrays, PDB parsing and RDKit-based conformer generation, UFF volumes and a 4,320-pose rigid steric search with controls. The trajectory contains the code and outputs behind the report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 70.1,
+    "submission": {
+      "files": 2,
+      "bytes": 749727
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6f9652471819786453b4df727d29e3bb98beb87f8f08229d67f3ed8226777f7c"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.712,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 740785
+  }
+}

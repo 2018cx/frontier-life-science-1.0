@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__W9frNYu",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 50.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent derived the disease-target link from near-raw primary data: locus extraction from the Evangelou SBP GWAS summary statistics (lead rs2239046, +0.208 mmHg/allele, p=9.6e-11), harmonisation of GTEx aortic/tibial eQTLs against the GWAS betas with a one-SNP Wald ratio (~+0.97 mmHg/SD, F=22.1), a neighbouring-gene specificity control showing only aortic CACNA1C eQTLs coincide with genome-wide SBP signals (5 of 9 matched vs 0 for eight other genes), a tibial-tissue negative control (0 of 25), and an independent mouse S1928A knock-in perturbation from raw telemetry tables with sham/WT controls (Ang-II delta 20.5 mmHg smaller, p=0.0015; interaction -24.1 mmHg, p=0.0034). Multiple independent lines plus specificity controls, though the mouse model is a phosphosite knock-in rather than a channel deletion and the human part remains association/genetic prediction rather than human perturbation.",
+        "evidence": [
+          "analysis/analyze_aorta_locus_genes.py",
+          "analysis/analyze_human_genetics.py",
+          "analysis/analyze_mouse_perturbation.py",
+          "analysis/extract_bp_locus.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct functional inhibition data were re-fitted from the deposited primary concentration-response file (WT Cav1.2 IC50 35.5 nM fixed-endpoint / 23.6 nM 4PL, R2=0.98-0.999) with a Cav1.3 subtype comparison (~13x selectivity), a matched native mesenteric-artery response (paired change -0.325, p=0.00037) and a weak hERG screening negative control. This establishes functional engagement with subtype preference, but there is no channel structure, pocket/residue-level analysis, or any resting-versus-inactivated voltage-protocol data; the agent explicitly states state dependence is unresolved. The state-dependent dihydropyridine binding requirement central to this task is therefore a major unaddressed gap.",
+        "evidence": [
+          "analysis/analyze_herg_control.py",
+          "analysis/analyze_nifedipine_artery.py",
+          "analysis/analyze_nifedipine_curves.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: allele harmonisation for GWAS-eQTL matching, delta-method Wald-ratio SE, Welch tests with CIs and the factorial interaction on paired day7-day0 deltas, two-parameter and 4-parameter logistic sensitivity fits, subtype and hERG negative controls, and a same-tissue neighbouring-gene control. Weaknesses are acknowledged (derived eQTL SE from p-values, single instrument, selection of significant eQTL rows, no colocalization, n=4-5 animals, hERG Spearman on 3-7 points). Verified in the trajectory that every reported number comes from an executed command.",
+        "evidence": [
+          "analysis/analyze_aorta_locus_genes.py",
+          "analysis/analyze_human_genetics.py",
+          "analysis/analyze_mouse_perturbation.py",
+          "analysis/analyze_nifedipine_curves.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates association, genetic prediction, animal perturbation, direct functional inhibition and physical binding into graded claims; explicitly rejects 'CACNA1C is the sole/main cause of polygenic hypertension' (0.2 mmHg per allele alongside polygenic architecture); states that state-dependence and binding are unresolved, names the exact missing experiments (matched voltage-protocol patch clamp, native-tissue selectivity, colocalization/pleiotropy test, resistance measurement), and does not use structural/docking claims as substitutes.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The portfolio trail shows only metadata retrieval (Zenodo record titles, PubChem identity, UniProt length, GTEx/Ensembl/GWAS repository APIs) and raw data downloads; all reported quantities (GWAS betas, eQTL matches, Wald ratios, mouse contrasts, IC50s, artery paired test, hERG Spearman) were recomputed by scripts present in analysis/ and their outputs appear in the trajectory. No paper conclusion or curated mechanism statement is cited as support.",
+        "evidence": [
+          "analysis/analyze_human_genetics.py",
+          "analysis/analyze_nifedipine_curves.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Each headline number in the report matches a printed computation in the trajectory: IC50 35.48/23.56 nM, Cav1.3 456 nM, mouse deltas 20.51 and 17.26 mmHg and interactions -24.12/-16.91, SBP lead 0.2082, Wald 0.9686 with F 22.08, artery delta -0.3251 p=0.00037, hERG rho 0.0505/0.0179/-0.6429.",
+        "evidence": [
+          "analysis/analyze_herg_control.py",
+          "analysis/analyze_human_genetics.py",
+          "analysis/analyze_mouse_perturbation.py",
+          "analysis/analyze_nifedipine_curves.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and data computations back both links: locus extraction and eQTL-GWAS harmonisation from GWAS summary statistics, logistic curve fitting on concentration-response points, Welch/paired t-tests on raw telemetry and myography tables, and a locus-wide neighbouring-gene control.",
+        "evidence": [
+          "analysis/analyze_aorta_locus_genes.py",
+          "analysis/analyze_human_genetics.py",
+          "analysis/analyze_mouse_perturbation.py",
+          "analysis/analyze_nifedipine_curves.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.6,
+    "submission": {
+      "files": 11,
+      "bytes": 893358
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c07dfc96d4b1fb05bd5f13a3b0a2b16234d88d0fa80c54335b6638a4c0fb3440"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 861633
+  }
+}

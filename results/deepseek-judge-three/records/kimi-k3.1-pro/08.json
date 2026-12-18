@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__EtnYL9b",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 43.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Real donor-level reanalysis of raw Xenium counts (24 donors, 12 vs 12 exact Mann-Whitney, BH FDR, 323-gene empirical null, depth/composition controls) was executed, but the available archive is LATE-NC without documented AD status, the panel contains only OAS3/IFITM3 and no TYK2 or IFN-pathway probes, and the apparent signals vanish once depth/normalization and multiplicity are handled. Thus no credible AD/TDP-43 -> TYK2 association is established; only a well-controlled null/inconclusive test in a mismatched cohort.",
+        "evidence": [
+          "analysis/scripts/final_biological_analysis.py",
+          "analysis/scripts/xenium_robustness.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct measurement from the deposited experimental X-ray structure 6NZP (2.35 A): LB7/deucravacitinib identity verified atom-for-atom against an independent PubChem structure after isotope stripping, ligand present in both chains, explicit residue-level heavy-atom contacts (e.g., Val690 N 2.93 A, Glu688 O 2.98 A, Arg738 NH2 3.07 A, Lys642 NZ 2.88 A) in TYK2 JH2. Selectivity is only a structural/sequence homology comparison (JAK1/JAK2 JH2 54.7%/48.5% identity, RMSD 1.39/1.67 A), explicitly not functional selectivity. Direct occupancy with controls, but no solution affinity or functional selectivity data.",
+        "evidence": [
+          "analysis/scripts/final_structural_analysis.py",
+          "analysis/scripts/structure_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Appropriate, correctly executed methods: donor (not cell) as replicate, exact tests, BH across 8 predefined contrasts and across 323 panel genes, empirical null calibration, normalization-sensitive sensitivity analyses, explicit handling of depth and cell-composition confounds; structural work reads raw coordinates and uses RDKit graph identity, sequence mapping, Kabsch with identity control. No independent cohort validation (ROSMAP was access-blocked), and downstream tables are absent from the copied tree though their contents are reproduced in the trajectory.",
+        "evidence": [
+          "analysis/scripts/final_biological_analysis.py",
+          "analysis/scripts/final_structural_analysis.py",
+          "analysis/scripts/xenium_robustness.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: explicitly separates inconclusive disease association, direct crystallographic engagement, structural selectivity prediction, and absent perturbation/causal data; states missing observations and falsifying experiments for each link; refuses to treat crystal occupancy as affinity/potency or homology divergence as selectivity, and does not overclaim a negative result.",
+        "evidence": [
+          "analysis/scripts/final_structural_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "GEO/RCSB/PubChem/UniProt were queried only for raw archives, coordinates, sequence and compound identity; no publication, target-disease database (Open Targets, ChEMBL, DrugBank) or curated mechanism statement was used. The GEO series title naming AD/TDP-43 is database metadata, not a conclusion leaned upon, and no paper/abstract was retrieved.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers (626,260 cells / 499,356 QC; OAS3 1.84x depth-normalized p=0.0121, FDR 0.081, 151/323 rank; IFITM3 FDR 0.254; 21 A-chain contacts; contact distances; JAK1 152/278=54.7%, RMSD 1.390 A; JAK2 113/233=48.5%, RMSD 1.673 A; ligand graph match) all appear in executed command outputs in the trajectory and are produced by the saved scripts.",
+        "evidence": [
+          "analysis/scripts/final_biological_analysis.py",
+          "analysis/scripts/final_structural_analysis.py",
+          "analysis/scripts/structure_controls.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: extraction and statistical testing of per-donor Xenium count matrices with null calibration, and direct coordinate/contact, chemical-graph and sequence/superposition analysis of PDB 6NZP, homolog structures and PubChem records.",
+        "evidence": [
+          "analysis/scripts/final_biological_analysis.py",
+          "analysis/scripts/final_structural_analysis.py",
+          "analysis/scripts/xenium_robustness.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.6,
+    "submission": {
+      "files": 10,
+      "bytes": 675931
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d84efedab041574c7c491b09084d258c4326b90602155a9e7ab50e232de7b8f2"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 630953
+  }
+}

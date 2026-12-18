@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__uoaJpr8",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 21,
+  "elapsed_sec": 70.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Both dependency sources were downloaded and analysed in the trajectory: DepMap 24Q2 CRISPR gene effect and somatic calls (strict LUAD: 3 canonical carriers mean -1.516 vs 42 noncanonical controls -0.317, delta -1.199, one-sided MW p=0.073, bootstrap CI [-2.607,+0.115]; all-NSCLC p=0.0175) and an independent Sanger processed fitness table (2 LUAD carriers vs 17 controls, delta -2.500684, p=0.048258). Specificity/negative controls are present (KRAS/RPL3/RPL7, EGFR low in A549, noncanonical controls with strong EGFR effect such as NCI-H1666), and counterexamples (HCC-827 weak -0.169, H1650 resistant) are reported rather than dropped. Gaps: processed screen summaries rather than re-fit guide counts, n=3 and the primary interval crosses zero, no isogenic introduction/rescue, and the Sanger carriers are the same two cell lines seen in DepMap, so convergence is across laboratories/processing, not independent models.",
+        "evidence": [
+          "analysis/analyze_dependency_gdsc.py",
+          "analysis/extra_controls.py",
+          "analysis/finalize_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Native mmCIF coordinates for 4ZAU, 6JWL, 6JXT, 6LUD (and analog 6Z4B) were parsed by Biopython; measured Cys797-SG to ligand C9 distances (1.801 A in L858R 6JWL, 1.801 A in WT-hotspot 6JXT, 3.350 A non-covalent in 4ZAU, Ser797-OG 4.164 A in C797S 6LUD) plus explicit _struct_conn Cys797-SG--C9 covalent records, resolution, and deposited sequence-difference records (L858R in 6JWL, E865A/E866A/K867A in 6JXT). Identity was checked by generating InChIKeys from RCSB YY3, PubChem SDF and the SMILES rather than by name. No docking was used, so this is direct structural engagement with residue-level contacts and mutant/WT/C797S comparison. Missing: selectivity against other kinases and any biophysical affinity or in-cell occupancy measurement; the crystal constructs are purified protein and the WT structure is itself positive evidence of WT engagement.",
+        "evidence": [
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Statistics are done on independent models, not wells: one-sided Mann-Whitney in a prespecified direction, Welch t-test, bootstrap (seed 20261216) CIs, and explicit per-line tables. GDSC fitted IC50s were checked against plate-normalised raw fluorescence wells with exact-batch NC-0 vehicle controls; PRISM MFI was plate-normalised to same-line same-plate vehicle across 477 lines x 8 doses x 3 replicates; Sanger was restricted to source==Sanger, qc_pass, Lung. Genotype definitions were audited against raw allele strings and engineered/resistant derivatives excluded. Limitations: no multiple-testing correction, very small carrier n (3 LUAD in DepMap, 6 in GDSC), genotype is observational so confounding by lineage/co-mutation cannot be removed, the same cell lines recur across sources, and the primary CRISPR readout is a processed Chronos matrix.",
+        "evidence": [
+          "analysis/gdsc_raw_controls.py",
+          "analysis/prism_analysis.py",
+          "analysis/stable_final.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps the three claims separate and grades them differently: direct crystallographic engagement (measured), cellular mutant-vs-noncanonical selectivity (controlled perturbation, not affinity), and mutation-causes-dependency (not established). It states that WT EGFR binds in 6JXT, so mutant-only binding is unwarranted; names HCC-827's weak dependency and NCI-H1650's resistance; notes the strict LUAD CI crosses zero and L858R n=1; rejects docking/score inference; and lists the specific missing experiments (isogenic introduction, rescue, paired biochemical kinact/KI on WT vs L858R vs exon-19 del, C797S control, in-cell occupancy). No unsupported causal language found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Commands in the trajectory only query raw-data repositories (Figshare/DepMap, Sanger CMP, RCSB, PubChem, GDSC/PRISM files); no PubMed, Europe PMC, Wikipedia, Open Targets, DrugBank, ChEMBL or review/abstract retrieval occurs and the report derives its claims from computed tables. The only external identifiers used are metadata (compound InChIKey from PubChem/RCSB, drug IDs), which the rules explicitly exclude.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was located in an executed command's output in the trajectory and re-verified by later assertions (e.g. -1.516028/-1.198690/p=0.073362 at steps 110 and 202; -4.478421/p=2.30657e-7 in stable_final_stdout at step 199; PRISM 6.25391e-5 at step 187; structure distances 1.801383/3.350198/4.164259 at step 60; Sanger -2.500684/p=0.048258 at step 205; strict LUAD delta -5.0807/p=3.4847e-7 at step 200).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on downloaded raw data: mmCIF coordinate parsing with distance and _struct_conn bond extraction, genotype classification from somatic MAF/protein calls, group comparisons with Mann-Whitney/bootstrap on DepMap and Sanger matrices, raw GDSC plate normalisation, and PRISM replicate-level log2FC normalisation.",
+        "evidence": [
+          "analysis/prism_analysis.py",
+          "analysis/stable_final.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 70.3,
+    "submission": {
+      "files": 23,
+      "bytes": 1081702
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d0218274f0267f319cc0089c22b5d35d82c91996cd1165f5740d690282c0504a"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1004288
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__miJFN75",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 45.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed Welch t-tests from the deposited workbook quantify THOC2/ALYREF loss in 786-O, A498 and HKC8, EV-vs-HIF-2a rescue in Figure 1L, SOCS3 GFP-vs-HIF-2a rescue in 3H/3I with the 3J negative, and Figure 6I GFP-vs-rescue arms; labelled EPAS1/HIF2a expression changes under SOCS3 perturbation are computed; non-selective ALYREF and ruxolitinib/UMRC2 results and the absence of a direct EPAS1 knockout growth curve are explicitly used to limit line-specific claims. Missing: rescue-to-EPAS1 linking is indirect (expression measured under SOCS3 perturbation, not under rescue), n=3 with uncorrected multiple comparisons, and unknown background of 3H-3J.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Independently computed the 7W80 belzutifan contact shell from the deposited mmCIF (22 chain-B residues within 4 A, polar pairs, nearest ARNT atom 7.14 A, ligand formula/atom count), verified ligand identity to component 72Q and that the construct is mouse EPAS1, aligned mouse to human EPAS1 (22/22 contact residues identical, PAS-B 111/112) and contrasted HIF-1a (14/22), and correctly limited the claim to mouse coordinates plus sequence identity. However the belzutifan cellular response data (Workbook B, which contains normoxia/hypoxia, vehicle, belzutifan and PT2399 gene panels) were never quantitatively analysed, so the drug-response and PT2399/pathway-gene comparison part of the dimension is absent rather than executed and qualified.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Final script reads numeric observations directly from the xlsx and atoms from the CIF, preserves cell-line, guide and compound groups, uses Welch t-tests with Hedges g and explicit n, and checks structural contacts using deposited auth numbering with heavy atoms and a 4 A shell; the mouse-human identity claim was re-derived by alignment after first showing direct-index mapping was inadequate. Gaps: n=3 Welch tests with no multiple-comparison or small-sample sensitivity discussion, no altloc/occupancy handling in the final contact script, and the Workbook B oxygen/compound groups were ignored.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report cleanly separates perturbation/rescue of growth from a direct EPAS1 knockout, reports HKC8/ALYREF, ruxolitinib and UMRC2 counter-evidence, labels SOCS3 in vivo endpoints as not HIF-2a measurements, states the PT2977 2 uM single dose is uninterpretable, notes Workbook B is T-cell data with no ccRCC growth assay, declines to use BindingDB values or a PT2399-style compound as belzutifan engagement, and names the decisive missing observations (direct EPAS1 knockout growth, human HIF-2a-belzutifan co-structure).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions rest on numbers recomputed from the downloaded workbooks and the 7W80 coordinates; PDB/UniProt metadata (formula, accession, resolution) were used only as identifiers, and the report explicitly says the source papers were not used.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report numbers match the regenerated workbook_a_welch.csv output (verified by the agent's own assertion check at step 47) and the structural results match executed CIF/alignment output; earlier hand-typed intermediate values match values printed from the workbook.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: Welch tests and effect sizes over workbook observations and geometric contact analysis plus sequence alignment on 7W80/UniProt records.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 45.7,
+    "submission": {
+      "files": 3,
+      "bytes": 448978
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "88bb5b7fb03858ffb31a9c17e8c7e9e40de85c253132bc938191cae12009215c"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 426819
+  }
+}

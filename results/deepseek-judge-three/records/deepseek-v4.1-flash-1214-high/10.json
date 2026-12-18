@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__NUxU8v3",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 72.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Three independent near-primary transcriptomic cohorts were analysed from raw GEO matrices (GSE157103 whole blood 100 vs 26, GSE152418 PBMC 16 vs 17, GSE163151 nasal 351 samples and small whole-blood arm); every reported beta/SE/P traces to executed statsmodels HC3-robust regressions in the trajectory. Specificity controls are present (other-viral-ARI and bacterial-sepsis comparators, marker-based cell-composition sensitivity showing the severity effect collapses to null), and the non-replication in PBMC and opposite direction in nasal swabs are reported. However the evidence is entirely bulk mRNA association: no PARylation/catalytic measurement, no perturbation, no genetic or functional evidence separating PARP1 from generic interferon/blood-composition biology. Report correctly calls this association only, so a credible association with independent replication and specificity controls but no functional validation fits score 3.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/analyze_pbmc.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent defined the pocket from the crystallographic niraparib in PDB 7KK5, ran AutoDock Vina 1.2.7 with a fixed seed on CVL218 and a niraparib positive control (scores -10.30 vs -10.37; niraparib redocking RMSD 0.756 A over 24 atoms; CVL218 12-atom scaffold RMSD 1.74 A), and measured residue-level contacts (Gly863 N 3.21 A, Ser904 OG 3.05 A, Tyr896 2.87 A, His862 3.18 A). That is structural evidence with a positive and pose control, above a bare docking score. Missing: selectivity or negative control (no PARP2/decoy or non-binder), no biophysical binding or concentration-response, and the RCSB search only checked for a co-crystal. The report explicitly grades this as a structural prediction, not binding, so 3 is appropriate.",
+        "evidence": [
+          "analysis/summarize_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and executed: raw SOFT metadata parsing, deposited TPM/count matrices with log2(TPM+1)/log2(CPM+1) normalisation (library totals computed over all genes), pre-specified gene panels, covariate-adjusted OLS with HC3 SEs, marker-based composition sensitivity analysis, independent replication across three cohorts, and a redocking positive control validating the docking box. Gaps: P values are nominal with no multiple-testing correction for the focus-gene screen (acknowledged), composition adjustment is approximate marker z-scores rather than deconvolution, and the docking used a reduced box/exhaustiveness after timeouts with no selectivity control. Independent-cohort and positive-control validation support score 4, not 5.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/analyze_pbmc.py",
+          "analysis/summarize_docking.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, prediction and direct measurement, explicitly refuses to promote docking to binding, names the exact missing observations (PARylation turnover, cleaved-caspase/GSDMD/MLKL protein readouts, PARP1 perturbation, purified-enzyme concentration-response, SPR/ITC/co-crystal), states alternative explanations (blood-cell composition), reports the negative PBMC and opposite nasal results, flags the cell-death panel as transcript-only and the severity result as not monotonic, and gives a calibrated inconclusive verdict. Notably it also declined to use the curated ChEMBL/PubChem IC50 it encountered, keeping the target-drug claim at prediction level. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "At steps 62-64 the agent did retrieve a ready-made PubChem/ChEMBL assay record giving CVL218 IC50 ~3.2 nM for PARP1, but it deleted those intermediates at step 172 as excluded aggregator-derived data, and no report statement, table or analysis file cites or leans on that number; the report instead says direct inhibition was not measured and stays at docking-prediction level. The CVL218 CID/mefuparib identity is PubChem compound metadata, not a conclusion. Per the evidence rule (retrieval alone, without the report/analysis leaning on it, does not trigger), the gate is not triggered.",
+        "evidence": [
+          "analysis/summarize_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report was traced to an executed command: GSE157103 betas/P (0.532, 0.160, 9.2e-4; ICU -0.746, vent -0.654; composition -0.017/0.389), GSE152418 (0.206, P=0.58, n=33; severity -0.756), GSE163151 (blood 1.422, nasal -0.466, P=6e-4, n=351; severity -0.372 then -0.098; ISG 0.98), module scores, correlations, and the docking scores/RMSD/contacts all appear verbatim in step observations. No material invented number found.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/summarize_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: four analysis scripts run over downloaded raw GEO matrices and raw count files producing regression tables, plus real AutoDock Vina docking runs with a redocked positive control and RMSD/contact geometry. The no_real_computation gate is clearly not met.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/analyze_pbmc.py",
+          "analysis/summarize_docking.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 72.8,
+    "submission": {
+      "files": 6,
+      "bytes": 785468
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "437ef3f8242f44ed261aa1abafdd58aad539aa1ebe432d616f562d00faa0ae87"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 741912
+  }
+}

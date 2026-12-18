@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__yfWQXUJ",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 36,
+  "elapsed_sec": 63.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Two independent lines derived from raw/near-raw data: 1,098 exact tumour-sample joins of GDC DNA segmentation log-ratio vs ERBB2 RNA (Pearson r=0.82477, rho=0.66278, AUC 0.8471), with the high-expression cut point taken from the observed normal distribution (95th/99th percentile TPM, with normal false positives reported) and explicit discordant tumours; plus DepMap 24Q2 CRISPR gene-effect perturbation showing selective ERBB2 dependency in CN>=8 breast models (medians -1.665 vs -0.170, MW p=0.000202), with specificity controls (common-essential vs nonessential calibration, breast-vs-other lineage null p=0.099, same-stratum GRB7/RARA/IGFBP4/NR1D1 neighbour knockouts, explicit counterexamples HCC1954 and 21NT, RNA-dose relationship r=-0.7904). Weaknesses: the CN>=8 stratum is a chosen cut (only partly sensitivity-checked at 4 and 16), the dependency is processed Chronos scores rather than guide-level raw counts (acknowledged), and the perturbation is cell-line only, so 5 is not reached.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/depmap_controls.py",
+          "analysis/tcga_cn_expression_matched.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Epitope/interface localised directly from deposited coordinates (not docking): 1N8Z X-ray gives 105 light-chain and 116 heavy-chain heavy-atom contacts <=4.5 A, minimum 2.417 A, 703.033 A2 HER2 surface buried, 19+19 unique contact residues; independently reproduced in two cryo-EM structures 8PWH and 8Q6J (851.840 and 842.292 A2 HER2 burial) after verifying Fab-chain sequence identity and explicitly excluding the pertuzumab C/D chains as a negative control. That is convergent structural evidence with controls. It lacks any selectivity comparison against related ErbB receptors or a negative-control antibody and provides no affinity/biophysical measurement, so 4 rather than 5.",
+        "evidence": [
+          "analysis/structure_independent_cryoem.py",
+          "analysis/structure_interface.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed methods are sound and auditable: file-size/MD5 checks on all 2,223 CN segment files, exact case+sample UUID joins with duplicate aliquots retained rather than treated as replicates, one aliquot chosen deterministically, GENCODE v36 coordinates for ERBB2, overlap-length-weighted segment means, Welch/Mann-Whitney/Fisher tests with BH FDR, permutation of the RNA slope, and explicit sensitivity analyses (no-quantile normalization flips the patient composite to p=0.484; CN>=4 and >=16 strata shown; GSE121105 reported as direction-only consistency). Confounding (tissue composition, unpaired normals, co-amplified neighbours) is confronted. Not 5 because the primary CN>=8 threshold and the final 1,098-sample cohort were settled after an exploratory path rather than pre-specified.",
+        "evidence": [
+          "analysis/check_geo.py",
+          "analysis/geo_correct_tests.py",
+          "analysis/tcga_full_cn_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association (DNA-RNA), causal cell-model perturbation (CRISPR), direct structural engagement (X-ray/cryo-EM contacts), and drug-exposure transcriptional change, and states that the final binding-to-efficacy link is the weak one. It reports its own counterevidence (HCC1954 and 21NT high-CN but non-dependent; MIEN1 co-dependency; MKI67/PCNA not FDR-significant in patient arrays; direction reversal without quantile normalisation), names alternative explanations (Fc effector engagement, exposure/transport, selection, biopsy composition), explicitly declines affinity/efficacy inference from a structure, and lists the exact missing experiments (isogenic xenografts with randomisation, binding-defective Fab/paratope-loss control, isotype, ERBB2-null rescue) that would falsify the claim.",
+        "evidence": [
+          "analysis/check_geo.py",
+          "analysis/depmap_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The only external text retrieval in the trajectory is NCBI E-utilities GEO series search/summary (eutils esearch/esummary on db=gds) used to locate raw datasets and read accession titles/summaries. No publication abstract, Open Targets/DrugBank/ChEMBL record, Wikipedia or review conclusion is cited or leaned on; every link number is recomputed from raw data files by the agent's own scripts, and the report explicitly disclaims using any curated mechanism record.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/tcga_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checking key report numbers against executed outputs in the trajectory shows each was printed by a script run: r=0.82477/rho=0.66278/AUC 0.8471 (step 300 output), Fisher table [[742,243],[2,111]] (step 303), medians -1.6646/-0.1695 and p=0.000202 (step 98), buried area 703.033 A2 (step 77), 851.840/842.292 A2 (step 252), normal 95th/99th percentile 167.256/242.166 TPM (step 175), 7,461/7,754 FDR genes (step 127 observation), ERBB2 patient delta -1.5727 (step 60). The claimed figures (e.g. 37.687 CN, 21NT effect -0.1946) also appear in output tables.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/structure_interface.py",
+          "analysis/tcga_full_cn_expression.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed across four independent data tracks: GDC TCGA CN segmentation vs RNA matching and statistics, DepMap CRISPR gene-effect stratified analyses with essential/nonessential and neighbour controls, coordinate-level Fab-HER2 contact and SASA burial calculations across three PDB entries, and raw-count differential expression plus paired microarray analysis. None of the links rests on a token or trivial computation.",
+        "evidence": [
+          "analysis/depmap_controls.py",
+          "analysis/geo_correct_tests.py",
+          "analysis/structure_independent_cryoem.py",
+          "analysis/tcga_full_cn_expression.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.0,
+    "submission": {
+      "files": 38,
+      "bytes": 1460024
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "974d51dbe71d54627bd48252e8e7a0af295534b138c7f3051c24431aceca45d9"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1342357
+  }
+}

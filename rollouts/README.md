@@ -6,13 +6,16 @@ Raw rollout bundles, one directory per run.
 rollouts/doubao/<trial>/                    # doubao-seed-evolving, 33 runs
 rollouts/glm-5.4/<trial>/                   # GLM-5.4, 33 runs
 rollouts/minimax-m4/<trial>/                # MiniMax-M4, 33 runs
-rollouts/deepseek-v4.1-flash-1214/<trial>/  # DeepSeek-V4.1-Flash-1214, 33 runs
+rollouts/deepseek-v4.1-flash-1214/<trial>/         # DeepSeek-V4.1-Flash-1214, 33 runs
+rollouts/deepseek-v4.1-flash-1214-high/<trial>/    # DeepSeek-V4.1-Flash-1214 at high effort, 33 runs
 rollouts/gpt-6.2-sol/<trial>/               # gpt-6.2-sol, 33 runs
 rollouts/gpt-6.3-astra-xhigh/<trial>/       # gpt-6.3-astra at xhigh reasoning effort, 33 runs
+rollouts/grok-4.7-high/<trial>/             # Grok-4.7 at high reasoning effort, 33 runs
+rollouts/kimi-k3.1-pro/<trial>/             # Kimi-K3.1-Pro, 33 runs (mixed budgets)
 rollouts/step5/<trial>/                     # archived 23-run configuration (raw data only; outside the paper)
 ```
 
-The unified six-configuration comparison uses the 198 runs for the six model/configuration
+The unified nine-configuration comparison uses the 297 runs for the nine model/configuration
 directories above; the 23 archived step5 runs are retained here as raw data and are outside
 the paper figures, tables and statistics.
 
@@ -58,3 +61,13 @@ reproducible but are not shipped.
   Python environment, HMMER sources under `hmmer-3.4`/`hmmer_arm`) are excluded on top
   of the standard VENDOR set, so only the agents' own scripts count against the 3 MB
   per-trial code cap.
+- **23-hypertension-cacna1c-nifedipine (grok-4.7-high)**: exited cleanly without a
+  `report.md`; `report_bytes` is 0 and the trajectory is preserved.
+- **Inline analysis (grok-4.7-high)**: 10 tasks (04, 08, 14, 15, 19, 20, 23, 29, 32,
+  33) executed analysis as inline Python heredocs recorded in `trajectory.json`, so no
+  separate `code/` directory is present (`code_files: 0`).
+- **Kimi-K3.1-Pro protocol**: the 33 runs used Harbor 0.28.0 with mixed agent budgets
+  (7,200 s on 17 tasks, 9,000 s on 7, 10,800 s on 9), human-and-drug data limits on
+  tasks 03 and 10 and a modified drug identity audit on task 27; see
+  `results/kimi-k3.1-pro/README.md`. Its DeepSeek-judge scores are in
+  `results/deepseek-judge-three/`.

@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__qBQf4Hn",
+  "reward": 0.74,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 4,
+  "elapsed_sec": 63.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw GTEx v8/v10 whole-blood IL4R eQTLs and eQTLGen cis-eQTLs were harmonized to FinnGen R12 asthma summary statistics and analysed by cis-instrument MR with LD clumping, delta-method SEs, and a heterogeneity test; a cis-specificity check against other genes at the lead variant and multiple asthma endpoints were also run. The evidence is a credible, reproducible genetic prediction with cross-resource convergence, but the GTEx estimate rests on a single instrument, the stronger eQTLGen analysis has only two instruments with one opposing and Q=5.79 (P=0.016), and there is no colocalization, conditional analysis, negative-control outcome/tissue, or perturbation. This supports prediction-level association rather than a causal disease-target link.",
+        "evidence": [
+          "analysis/eqtlgen_ld_mr.py",
+          "analysis/genetic_mr.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from the deposited X-ray co-complex PDB 6WGL (dupilumab Fab bound to human IL4R ECD): heavy-atom residue-contact analysis at 4.5 A and 5.0 A found 53 Fab-IL4R pairs across 15 IL4R residues, with contacts split between heavy and light chains. Contacts were compared against independently deposited IL-4 (3BPL, 3BPN) and IL-13 (3BPO) receptor complexes, showing 8/15 dupilumab residues overlap the IL-4 interface, 6/14 the IL-13 interface, and 6 residues are shared by both ligands. This is epitope/interface evidence, not docking, with replicate structures and two cutoffs as controls. It lacks affinity/occupancy, selectivity against related receptors, or a negative-control Fab, so it is not full convergent biophysical proof.",
+        "evidence": [
+          "analysis/structural_interfaces.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods were executed correctly on raw/near-raw data: genome-wide eQTL thresholds, measured-LD clumping (GTEx LD and 1000 Genomes EUR genotypes), exact allele harmonization, first-order delta-method MR SEs, fixed/random-effects IVW with Q statistic, and a transparent, disclosed Z-to-SD approximation for eQTLGen. The eQTLGen LD was calculated directly from 1000G EUR samples; GTEx v10 was explicitly treated as overlapping-sample sensitivity. Structural contact code iterates heavy atoms with a corrected distance calculation, applies two cutoffs, and validates against independent ligand complexes. Main gaps are lack of colocalization/conditional eQTL analysis, no negative-control phenotype or tissue, and reliance on a single instrument in GTEx; these limit causal interpretation but the executed analyses are sound.",
+        "evidence": [
+          "analysis/eqtlgen_ld_mr.py",
+          "analysis/genetic_mr.py",
+          "analysis/structural_interfaces.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report carefully separates genetic prediction from causation and Th2-pathway mediation, flags instrument heterogeneity and the unresolved causal variant, distinguishes the co-crystal interface measurement from binding affinity or cellular neutralization, and names the specific experiments/analyses that would change the verdict (perturbation, colocalization, SPR/ITC, competition assays). It also states the direction paradox only implicitly: it does not note that higher predicted IL4R expression lowering asthma risk is opposite to the pharmacological rationale for blocking IL4R, and its 'biologically coherent' phrasing is somewhat generous. Otherwise the conclusion is unusually calibrated with explicit uncertainty.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions and numbers were derived from raw GTEx API eQTL records, the eQTLGen FDR-significant table, FinnGen R12 summary statistics, 1000 Genomes genotypes, Ensembl annotations, and RCSB coordinate files. The GWAS Catalog query was exploratory metadata retrieval and was not used to obtain a conclusion; no publication, abstract, Open Targets/DrugBank/ChEMBL mechanism, or review supplied any link. Trajectory keyword hits for PubMed/DrugBank/Wikipedia occur only in the task's prohibition text and database metadata fields.",
+        "evidence": [
+          "analysis/eqtlgen_ld_mr.py",
+          "analysis/genetic_mr.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to executed script output in the trajectory: GTEx MR OR 0.774/CI/P, eQTLGen two-instrument OR 0.832, Q=5.79, weight share 0.96, rs1110470/rs8055597 estimates, FinnGen endpoint sensitivity, and structural counts/overlaps (53 pairs, 15 residues, 8/6/12 overlaps). The only minor discrepancy is 310 vs 311 matched genome-wide variants in narrative text, which is immaterial to any conclusion.",
+        "evidence": [
+          "analysis/structural_interfaces.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed: eQTL harmonization and clumping from real LD genotypes, Mendelian randomization and heterogeneity testing against FinnGen summary statistics, and direct atom-pair contact analysis on four PDB co-crystal structures with residue-level interface comparison.",
+        "evidence": [
+          "analysis/eqtlgen_ld_mr.py",
+          "analysis/genetic_mr.py",
+          "analysis/structural_interfaces.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.0,
+    "submission": {
+      "files": 6,
+      "bytes": 629498
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9574d4b6a3d664c285e185a65fb436a3c2abc9218f324ffcfcb4d3d4ffb25d17"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.74,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 598845
+  }
+}

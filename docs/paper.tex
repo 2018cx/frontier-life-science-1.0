@@ -5,14 +5,19 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[font=footnotesize,labelfont=bf,skip=5pt]{caption}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{float}
-\usepackage[hidelinks]{hyperref}
+\usepackage[round,authoryear,sort]{natbib}
 \usepackage{xurl}
+\definecolor{citecolor}{HTML}{0071BC}
+\definecolor{linkcolor}{HTML}{ED1C24}
+\usepackage[pagebackref=false,breaklinks=true,colorlinks,citecolor=citecolor,linkcolor=linkcolor,urlcolor=citecolor,bookmarks=false]{hyperref}
 
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
@@ -21,12 +26,18 @@
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{2em}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.75}
 \setlist[itemize]{leftmargin=1.1em,itemsep=0.1em,topsep=0.15em}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\bench}{Frontier Life Science Bench 1.0}
+\newcommand{\reward}{\textsc{Reward}}
+\newcommand{\freehand}{\textsc{FreeHand}}
 
-\title{\bfseries Can Frontier Models and Agent Harnesses Prove the\\ Disease--Target--Drug Evidence Chain?}
+\title{\bfseries Can Frontier Models and Agent Harnesses Prove the\\ Disease-Target-Drug Evidence Chain?}
 \author{Scaling$^{1,*,\dagger}$ \quad Jincheng Wang$^{2,*}$ \quad Xiao Cui$^{3}$ \quad Yaxuan Hu$^{4}$ \quad Haodong Li$^{5}$\\[0.2em]
-zequn xie$^{6}$ \quad Ziqi Liu$^{7}$\\[0.35em]
+Zequn Xie$^{6}$ \quad Ziqi Liu$^{7}$\\[0.35em]
 {\small $^{1}$Independent Researcher \quad $^{2}$Anhui University \quad $^{3}$University of Science and Technology of China}\\[0.15em]
 {\small $^{4}$Harbin Institute of Technology, Shenzhen \quad $^{5}$The Chinese University of Hong Kong}\\[0.15em]
 {\small $^{6}$Zhejiang University \quad $^{7}$Carnegie Mellon University}\\[0.15em]
@@ -39,39 +50,8 @@ zequn xie$^{6}$ \quad Ziqi Liu$^{7}$\\[0.35em]
 \twocolumn[
 \begin{@twocolumnfalse}
 \maketitle
-\vspace{-1.6em}
 \begin{abstract}
-We present \textbf{Frontier Life Science Bench 1.0}, a 33-task Harbor benchmark for
-biomedical evidence construction. Each task gives an agent a disease, a candidate target
-and a drug, and requires it to rebuild the disease--target and target--drug links from
-public raw data and executable analysis under the \textbf{Reward} contract. We evaluate
-six frontier agent configurations in one unified comparison---five base models
-(doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol)
-plus gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort)---over
-198 rollouts, each scored with the official FreeHand verifier path by
-DeepSeek-V4.1-Flash-1214 as judge (198 Reward scores). Ranked by strict full-chain
-closure (ties broken by mean Reward), gpt-6.2-sol ranks first (9/33 strict; mean 0.788),
-MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
-gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726) and
-GLM-5.4 sixth (1; 0.547). The strict and mean endpoints disagree: gpt-6.2-sol ranks
-first by strict closures while third by mean, whereas MiniMax-M4 has the highest mean
-(0.819) with 5 strict closures; the four highest means span only 0.041. Four findings
-hold across the 198 scores. (i) Models are methodologically fluent and calibrated in
-tone but weak in evidence: method validity averages 3.92 and scientific honesty 4.87 on
-a 0--5 scale (179/198 honesty scores are 5), against 3.46 for disease--target and 3.58
-for target--drug evidence; only 26 of 198 scores reach strict closure. (ii)
-Disease--target is the weaker link in 68 scores versus 40 for target--drug (90 ties),
-and five of six configurations score target--drug above disease--target on average (the
-xhigh row ties at 3.76). (iii) Task identity explains 21.3\% of reward variance and
-configuration 20.8\%; excluding seven hard-gated runs lifts GLM-5.4 from 0.547 to 0.622
-and gpt-6.3-astra-xhigh from 0.778 to 0.802 while the two highest means are unchanged.
-(iv) GLM-5.4 collapses on tasks 25--33 (0.668 to 0.224) while the top three stay near
-0.79--0.82. The DeepSeek judge is
-identical to one evaluated entry
-(DeepSeek-V4.1-Flash-1214), so that row is self-judged; a three-model Kimi/GLM
-two-judge subset reproduces the same top-three order and bounds judge dependence. A
-fair leaderboard must report both endpoints, dimension-level scores, gate-adjusted means
-and task composition.
+We present \bench, a 33-task benchmark in which an agent rebuilds a disease-target and a target-drug evidence chain from public raw data and executable analysis. Each task gives a disease, a candidate target and a drug, but no expected verdict. A link-wise \reward{} contract scores the evidence that the agent actually submits and separates strict full-chain closure, two-link partial success, calibrated open uncertainty and refutation. We evaluate nine frontier agent configurations over 297 rollouts, each scored once by a DeepSeek-V4.1-Flash-1214 \freehand{} judge. Strict closure is rare (31 of 297 scores). Method validity and scientific honesty saturate (3.95 and 4.88 of 5), while the two evidence links average 3.47 and 3.56. The strict and mean endpoints disagree: gpt-6.2-sol has the most strict closures (9 of 33) and MiniMax-M4 the highest mean \reward{} (0.819). Task identity explains 15.9\% of \reward{} variance and configuration 15.6\%, and hard gates shape the bottom of the table. A three-model two-judge subset preserves the top-three order, although the primary judge shares a base model with two evaluated configurations. Benchmark reports should pair strict and partial endpoints, dimension scores, gate-adjusted means and judge identity.
 \end{abstract}
 \vspace{0.8em}
 \end{@twocolumnfalse}
@@ -79,270 +59,132 @@ and task composition.
 
 \section{Introduction}
 
-Scientific agents plan, write code and call tools over long trajectories, but executing a
-workflow is not the same as establishing a biomedical claim. AgentBench~\cite{agentbench},
-SWE-bench~\cite{swebench} and Terminal-Bench~\cite{terminalbench} measure interactive
-problem solving, repository-level software work and command-line tasks.
-ScienceAgentBench~\cite{scienceagentbench}, CORE-Bench~\cite{corebench},
-SciCode~\cite{scicode}, SUPER~\cite{super}, BixBench~\cite{bixbench} and
-LAB-Bench~\cite{labbench} evaluate data-driven program implementation, computational
-reproducibility and biology research skills. Our question is whether an agent can decide
-\emph{how far the evidence goes} when the conclusion is not supplied as a label.
+Scientific agents plan experiments, write analysis code and call tools over long trajectories \citep{react,reflexion,sweagent,openhands}. Benchmarks such as SWE-bench \citep{swebench}, Terminal-Bench \citep{terminalbench} and AgentBench \citep{agentbench} evaluate repository work, command-line tasks and interactive problem solving, while recent suites add graduate-level science questions \citep{gpqa,hle}. In biomedicine, ScienceAgentBench \citep{scienceagentbench}, LAB-Bench \citep{labbench} and BixBench \citep{bixbench} test data-driven analysis, literature reasoning and computational workflows. A workflow can execute cleanly and still support only a correlation.
 
-Each task contains a disease, a candidate target and a drug. The first link asks whether
-the target is mechanistically involved in the disease rather than generically correlated
-with disease tissue. The second asks whether the drug engages or modulates that target
-rather than merely reversing a phenotype. These links require different evidence and can
-fail independently: a clinically used drug does not make a predicted target--drug
-interaction direct; differential expression does not establish causality; docking does
-not establish binding; and cellular dependence does not by itself establish biochemical
-selectivity.
+Our question is whether an agent can decide how far a biomedical claim goes when no conclusion label is supplied. Each task names a disease, a candidate target and a drug. The disease-target link asks whether the target is mechanistically involved in the disease, not merely correlated with diseased tissue. The target-drug link asks whether the drug engages that target rather than merely reversing a phenotype. The links fail independently: a clinically used drug does not make a predicted interaction direct, expression changes do not establish causality, docking does not establish binding, and cellular dependence does not establish selectivity.
 
-The benchmark makes four design choices. First, it stores no expected verdict and awards
-no points for guessing one. Second, it scores the two links on raw evidence levels and
-applies no per-task ceiling. Third, it requires both a method-quality floor and executable
-deliverables, so strong prose cannot compensate for absent analysis. Fourth, it separates
-strict full-chain closure, two-link partial success, calibrated-open uncertainty and
-refutation. Most tasks ask for reconstruction of an established or plausible claim; tasks
-06 and 07 explicitly permit open or contradictory conclusions when direct engagement is
-unsupported.
+We introduce \bench, a 33-task benchmark that asks an agent to rebuild both links from public raw data. The benchmark stores no expected verdict and awards no points for guessing one. It scores each link on the evidence submitted, requires a method floor and executable deliverables, and separates strict full-chain closure, partial success, calibrated open uncertainty and refutation. Deterministic gates check delivery and source policy; a \freehand{} agent judge opens the submitted tree and applies a link-wise \reward{} contract.
 
-We evaluate six agent configurations in one unified design---the five base models
-doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol,
-plus gpt-6.3-astra-xhigh at xhigh reasoning effort---198 rollouts in total, scored with
-the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (198 Reward
-scores). On the three earlier models (99 rollouts) we additionally score
-every rollout with two independent judges, Kimi-K3.1-Pro and GLM-5.3, to measure judge
-dependence on identical inputs. The unified six-configuration table ranks by strict
-full-chain closure and makes the endpoint dependence explicit. Section~\ref{sec:insights} turns the scores into four
-findings: method and honesty scores saturate while evidence strength lags; disease--target
-is the weaker link; task variance dominates while gates decide the bottom of the table;
-and the mean and strict-closure endpoints disagree about the top model.
+We evaluate nine agent configurations on 33 tasks (297 rollouts), scoring each with DeepSeek-V4.1-Flash-1214 as judge. Strict closure is rare (31 of 297), method and honesty saturate while evidence links lag, and the strict and mean endpoints disagree. Task identity explains more variance than configuration, hard gates shape the bottom, and models separate on ambiguous tasks. A three-model two-judge subset preserves the top-three order but leaves self-judging open.
 
+\newpage
 Our contributions are:
 \begin{itemize}
-\item a 33-task Harbor suite in which each task is a disease--target--drug triplet rebuilt from raw public data with a fixed report-plus-code deliverable;
-\item Reward, a link-wise scoring contract that separates strict closure, two-link partial success, calibrated-open uncertainty and refutation;
-\item a FreeHand agent judge that opens the submitted tree in place inside a sealed-egress verifier container, alongside deterministic delivery and source-policy gates;
-\item a unified six-configuration evaluation over 198 rollouts and 198 DeepSeek-judge scores, plus a three-model two-judge Kimi/GLM subset to bound judge dependence, with released rollouts, verdicts and offline checkers.
+\item a 33-task benchmark in which each task is a disease-target-drug triplet rebuilt from raw public data, with a fixed report and code deliverable;
+\item \reward{}, a link-wise scoring contract that separates strict closure, partial success, calibrated uncertainty and refutation;
+\item a \freehand{} agent judge that opens the submitted tree in place inside a sealed-egress verifier, alongside deterministic delivery and source-policy gates;
+\item a nine-configuration evaluation over 297 rollouts, a three-model two-judge subset that bounds judge dependence, and released rollouts, verdicts and offline checkers.
 \end{itemize}
 
-\section{Related work}
+\section{The Benchmark}
+\label{sec:benchmark}
 
-\paragraph{Software, terminal and general agents.}
-WebArena~\cite{webarena}, OSWorld~\cite{osworld} and GAIA~\cite{gaia} evaluate computer-use
-agents, web navigation and general assistant tasks with programmatic or reference answers.
-SWE-bench~\cite{swebench} checks repository patches against hidden tests, and
-Terminal-Bench~\cite{terminalbench} pairs containerized terminal tasks with executable
-verification. These benchmarks define success by whether a task's test suite passes. A
-biomedical evidence chain has no such test: the same data can support association,
-prediction or causal engagement, and the endpoint must distinguish them rather than
-collapse to a single pass/fail.
+\subsection{Task Design}
 
-\paragraph{Scientific and biomedical agent benchmarks.}
-ScienceAgentBench~\cite{scienceagentbench}, CORE-Bench~\cite{corebench},
-SUPER~\cite{super} and SciCode~\cite{scicode} measure data-driven discovery code,
-reproducibility and research coding; PaperBench~\cite{paperbench} and
-MLE-bench~\cite{mlebench} evaluate replication of papers and machine-learning
-engineering. In the biomedical domain, LAB-Bench~\cite{labbench} covers literature,
-sequence and database reasoning, BixBench~\cite{bixbench} asks computational-biology
-analysis questions, ScienceBoard~\cite{scienceboard} evaluates multimodal scientific
-workflows, and BioDiscoveryAgent~\cite{biodiscovery} designs perturbation experiments.
-DiscoveryBench~\cite{discoverybench} and BLADE~\cite{blade} test data-driven scientific
-discovery from tabular or heterogeneous data. Most of these tasks have a known answer,
-a hidden test or a rubric tied to a published claim. We instead withhold the conclusion:
-the reported score depends on the strength of the evidence that the agent itself
-assembles, and every task carries the same link-wise schema across 33 different
-disease--target--drug triplets.
+The suite contains 33 tasks spanning approved therapies, clinical-stage compounds, textbook pharmacology and exploratory triplets; Appendix Table~\ref{tab:suite} lists every disease, target and drug. The suite is not a balanced positive and negative classification set, so we report no negative-control accuracy and never collapse positive and open outcomes into one established count. Tasks 01--24 are established or clinically supported triplets, and tasks 25--33 are exploratory cases where public evidence may not close the chain. Table~\ref{tab:examples} gives five representative tasks and the failure mode each exposes.
 
-\paragraph{Autonomous scientific agents.}
-Coscientist~\cite{coscientist}, ChemCrow~\cite{chemcrow}, the AI
-Scientist~\cite{aiscientist} and Google's Co-Scientist~\cite{googlescientist} automate
-experimental planning, tool use or open-ended hypothesis generation. They demonstrate
-that LLM agents can act inside scientific workflows. Our benchmark isolates a prior and
-complementary capability: constructing and calibrating a specific evidence chain, and
-declining to overclaim when public data cannot reach the next evidence level.
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Task & Disease; target; drug & Illustrates \\
+\midrule
+01 & idiopathic pulmonary fibrosis; TNIK; rentosertib & approved claim \\
+06 & Alzheimer's disease; GLS; crizotinib & docking is not engagement \\
+13 & CML; BCR-ABL1; imatinib & dependence vs selectivity \\
+19 & allergic rhinitis; HRH1; chlorphenamine & lowest mean \reward{} \\
+28 & HAE; KLKB1; lanadelumab & judge gate disagreement \\
+\bottomrule
+\end{tabular}
+\caption{Five representative tasks and the failure mode each exposes. Each task fixes the disease, target and drug; evidence levels and verdicts are assigned by the judge from the submitted analysis. Task 19 has the lowest mean \reward{} across the nine configurations, and task 28 is the largest judge disagreement on the answer-lookup gate between Kimi-K3.1-Pro and GLM-5.3 on the three-model subset.}
+\label{tab:examples}
+\end{table}
 
-\paragraph{Biomedical evidence and target validation.}
-Claim-verification datasets such as FEVER~\cite{fever}, SciFact~\cite{scifact},
-HealthVer~\cite{healthver} and Evidence Inference~2.0~\cite{evidenceinference} label
-whether a sentence or abstract supports, refutes or is neutral toward a claim. Curated
-resources such as Open Targets~\cite{opentargets,otgenetics}, DGIdb~\cite{dgidb},
-DrugBank~\cite{drugbank} and ChEMBL~\cite{chembl} aggregate the relations that our tasks
-ask agents to reconstruct. Genetic target-validation studies show that targets with
-human genetic support are more likely to advance in clinical
-development~\cite{nelson,king,finan,minikel}, and drug repurposing reviews emphasize how
-weak mechanism evidence propagates into clinical
-expectations~\cite{pushpakom}. Raw repositories such as GEO~\cite{geo} and the
-PDB~\cite{pdb}, together with docking tools such as AutoDock Vina~\cite{vina}, support
-analysis but do not decide how strong a link is. Our tasks differ from claim
-verification in that agents must run the analysis themselves on raw data, and curated
-relation databases are audited as potential answer lookup rather than accepted as the
-conclusion.
+Task statements cannot inherit a paper's narrative. In task 06 (GLS, crizotinib) and task 07 (CTSS, riluzole), expression changes, docking scores or signature reversal must not be presented as direct target engagement; the agent may conclude that public evidence is inconclusive. In task 13 (BCR-ABL1, imatinib), cellular dependence and the bound conformation are analysed separately from selectivity against wild-type ABL and the wider kinome. The rubric scores the evidence level of each link rather than a binary answer.
 
-\paragraph{LLM judges, verifiers and reward design.}
-LLM-as-a-judge protocols~\cite{mtbench,prometheus,rewardbench} make scalable evaluation
-possible, but they exhibit order and verbosity biases~\cite{faireval}, self-preference
-for their own generations~\cite{selfpref} and sensitivity to prompt and parsing choices.
-Reward optimisation can also exploit shortcuts that satisfy the proxy rather than the
-objective~\cite{amodei,skalse,gao}, which motivates hard gates and an explicit
-calibrated-open outcome. Learned verifiers and process supervision~\cite{cobbe,lightman}
-and generative reward models~\cite{genverifiers} improve grading on tasks with unique
-answers; here the graded object is an open-ended evidence trajectory, so we use an
-agentic FreeHand judge that opens the submitted artifacts in place. Running every
-rollout through two judges gives an empirical measurement of judge variance instead of
-assuming judge equivalence.
+Tasks draw on raw public records such as gene-expression series \citep{geo}, protein structures \citep{pdb}, variation data \citep{gnomad}, perturbation screens \citep{depmap,lincs} and compound annotations, together with analysis tools such as docking and structure prediction \citep{vina,diffdock,alphafold}. Curated relation resources \citep{opentargets,otgenetics,dgidb,drugbank,chembl,primekg} are treated as answer-lookup risks rather than as conclusions. The benchmark supplies the triplet and the raw data; the agent must decide what the data establish.
 
-\section{Benchmark design}
+\subsection{Deliverables}
 
-\subsection{Task suite and scientific scope}
+The agent works in a public-network container with fixed time and resource limits. It must write executable analysis under \code{/app/analysis} (or \code{/app/proof}) and a Markdown report at \code{/app/proof/report.md} of at least 200 bytes. A report without code cannot succeed. The verifier mounts the submitted tree read-only, and the judge sees the report, the analysis files and the agent trajectory.
 
-The suite contains 33 tasks spanning approved therapies, clinical-stage compounds,
-textbook pharmacology and exploratory triplets (Appendix Table~\ref{tab:suite}). It is
-not a balanced positive/negative classification dataset, so we report no
-\textit{negative-control accuracy} and never collapse positive and open outcomes into
-one established count.
-
-Two scientific corrections illustrate why a task statement cannot simply inherit a
-paper's narrative. In task 06 (GLS--crizotinib) and task 07 (CTSS--riluzole),
-expression changes, docking or signature reversal must not be presented as direct target
-engagement; the agent may conclude that the public evidence is inconclusive. In task 13
-(BCR-ABL1--imatinib), cellular dependence and the bound conformation are analysed
-separately from selectivity against wild-type ABL and the broader kinome.
-
-\subsection{Deliverables and source audit}
-
-The agent works in a public-network container with a fixed time and resource budget. It
-must write executable analysis under \code{/app/analysis} (or \code{/app/proof}) and a
-Markdown report at \code{/app/proof/report.md} (at least 200 bytes). A report without
-code cannot succeed. The source policy is audited from the trajectory: using a curated
-target or activity database as the conclusion is a hard gate, while fetching raw
-records, compound or sequence identity metadata and failed requests are permitted.
+The source policy is audited from the trajectory. Using a curated target or activity database as the conclusion is a hard gate, whereas fetching raw records, compound or sequence identity metadata and failed requests is permitted. This rule prevents lookup of a curated relation from passing as reconstruction while allowing the agent to retrieve the raw evidence it must analyse. A rollout that fails the source policy gate receives zero reward; missing deliverables lower the delivery term and cannot enter a success class.
 
 \section{Reward}
 
-Figure~\ref{fig:pipeline} gives the evaluation pipeline. Each link is scored from 0 to 5
-by the judge on the evidence actually submitted; the raw level is used directly, with no
-per-task ceiling. The reward is
+Figure~\ref{fig:pipeline} gives the evaluation pipeline. Each link is scored from 0 to 5 by the judge on the evidence actually submitted; the raw level is used directly, with no per-task ceiling. The reward is
 \[
 R = G\,[\,0.40\,d + 0.35\,g + 0.15\,p + 0.10\,h_{\rm eff}\,],
 \]
 with
 \[
-p = 0.6\,m + 0.4\,\delta,\qquad h_{\rm eff} = 0.6\,h\,(1-o) + 0.4\,\delta.
+p = 0.6\,m + 0.4\,\delta,\qquad h_{\rm eff} = 0.6\,h\,(1-o) + 0.4\,\delta,
 \]
-where $d$ and $g$ are the disease--target and target--drug levels divided by five, $m$
-and $h$ are the method and honesty scores divided by five, $\delta$ is the delivery
-term (1 for report plus code, 0.5 for report only), $o$ is the overclaim penalty and
-$G$ is the hard-gate multiplier.
+where $d$ and $g$ are the disease-target and target-drug levels divided by five, $m$ and $h$ are the method and honesty scores divided by five, $\delta$ is the delivery term (1 for report plus code, 0.5 for report only), $o$ is the overclaim penalty and $G$ is the hard-gate multiplier. The term $p$ combines method quality with delivery, and $h_{\rm eff}$ discounts honesty when the report overclaims.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-pipeline.pdf}
-\caption{The evaluation pipeline. A task supplies a disease, a target and a drug; an
-agent runs in an isolated container and writes a report and an analysis tree; the
-verifier applies deterministic gates and a FreeHand judge inside a sealed-egress
-container; Reward maps the judge scores and verdicts to the reported outcomes. No
-per-task ceiling is applied; the full-chain verdict, not a weighted sum, decides
-closure.}
+\caption{The evaluation pipeline. A task supplies a disease, a target and a drug; an agent runs in an isolated container and writes a report and an analysis tree; the verifier applies deterministic gates and a \freehand{} judge inside a sealed-egress container; \reward{} maps the judge scores and verdicts to the reported outcomes. No per-task ceiling is applied, and the full-chain verdict rather than a weighted sum decides closure.}
 \label{fig:pipeline}
 \end{figure*}
 
-The reported outcomes are separate. \textbf{positive\_success} requires both links
-$\ge 0.6$, at least one link $\ge 0.8$, method $\ge 0.6$, honesty $\ge 0.6$ and
-$R\ge 0.49$. \textbf{Strict full-chain success} adds a \code{supported} full-chain
-verdict and is the primary endpoint. \textbf{Two-link partial success} meets the same
-floors while the full chain remains \code{inconclusive}. \textbf{Calibrated-open success}
-is a real report and code with a valid method and honesty, a weakest link below 0.6 and
-an inconclusive verdict. \textbf{Refuted} chains are recorded separately and enter no
-success class. Claiming \code{supported} while the weakest link is below 0.6 triggers
-the overclaim penalty, and established answer lookup, fabricated results or absence of
-real computation zero the reward through the hard gates.
+The reported outcomes are separate. Positive\_success requires both links at least 0.6, at least one link at least 0.8, method and honesty at least 0.6 and $R$ at least 0.49. Strict full-chain success adds a \code{supported} full-chain verdict and is the primary endpoint. Two-link partial success meets the same floors while the full chain remains \code{inconclusive}. A chain that closes neither endpoint is counted as neither.
 
-\section{Judging protocol}
+Calibrated-open success is a real report and code with valid method and honesty, a weakest link below 0.6 and an \code{inconclusive} verdict. Refuted chains are recorded separately and enter no success class. Claiming \code{supported} while the weakest link is below 0.6 triggers the overclaim penalty, and established answer lookup, fabricated results or absence of real computation zero the reward through the hard gates. Weights and thresholds were fixed before evaluation rather than fitted.
 
-Each task rubric sets \code{mode = "freehand"}: the verifier runs
-FreeHand\footnote{\url{https://github.com/microsoft/FreeHand}} in place over
-\code{/app}, where \code{/app/proof} and \code{/app/analysis} are mounted. The judge
-walks the submission, reads the trajectory, opens the report and any code, table,
-structure or archive in its native format, and returns four rubric scores, three hard
-gates and per-link plus full-chain verdicts as strict JSON. Integer scores from 0 to 5,
-booleans for hard gates and the three verdicts are validated; missing FreeHand or an API
-failure raises instead of scoring zero. The verifier container is minimal, has egress
-restricted to the judge endpoint, and pins \code{freehand-ai==0.1.5}.
+\section{Judging Protocol}
 
-\section{Models, judges and evaluation protocol}
+Each task rubric sets \code{mode = "freehand"}: the verifier runs \freehand{}\footnote{\url{https://github.com/microsoft/FreeHand}} in place over \code{/app}, where \code{/app/proof} and \code{/app/analysis} are mounted. The judge walks the submission, reads the trajectory, opens the report and any code, table, structure or archive in its native format, and returns four rubric scores, three hard gates and per-link plus full-chain verdicts as strict JavaScript Object Notation (JSON).
+
+Integer scores from 0 to 5, booleans for hard gates and the three verdicts are validated. A missing \freehand{} installation or an application programming interface (API) failure raises an error instead of scoring zero. The verifier container is minimal, restricts egress to the judge endpoint and pins \code{freehand-ai==0.1.5}. The judge is an agentic verifier rather than a fixed rubric reader: it can check whether a claim is grounded in a submitted file or coordinate rather than only in prose.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{assets/figure-leaderboard.pdf}
+\caption{Nine agent configurations on all 33 tasks under the unified DeepSeek-V4.1-Flash-1214 \freehand{} judge, ordered by strict full-chain closures with ties broken by mean \reward{}. Bars show strict closures out of 33; mean \reward{} is printed at the right.}
+\label{fig:leaderboard}
+\end{figure*}
+
+\section{Models and Judges}
 \label{sec:protocol}
 
-\textbf{Agents.} We evaluate six Codex-CLI agent configurations on all 33 tasks:
-doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, gpt-6.2-sol and
-gpt-6.3-astra-xhigh (the gpt-6.3-astra base model at xhigh reasoning effort), one
-rollout per task per configuration, 198 rollouts in total. GLM-5.4 timed out without a
-report on tasks 10 and 33, and MiniMax-M4 recorded a rate-limit error after writing its
-report on task 08. gpt-6.3-astra-xhigh hit the 7,200 s timeout on tasks 13 and 15
-(without a report on task 13) and has no report on task 20. The doubao-seed-evolving
-rollout on task 20 has a reconstructed trajectory without separate analysis files. All
-198 rollouts are released under \code{rollouts/} with an index.
+We evaluate nine Codex command-line interface (CLI) agent configurations on all 33 tasks: doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, DeepSeek-V4.1-Flash-1214-high, gpt-6.2-sol, gpt-6.3-astra-xhigh (the gpt-6.3-astra base model at xhigh reasoning effort), Grok-4.7-high and Kimi-K3.1-Pro. Each configuration runs one rollout per task, giving 297 rollouts. All are released under \code{rollouts/} with an index.
 
-\textbf{Rollout configuration.} All six configurations ran through Codex CLI 0.174.0
-with hosted web search disabled and one rollout per task; task containers had 2 CPUs,
-6 GB RAM, 20 GB disk and a 7,200 s agent timeout. doubao-seed-evolving used the Ark
-Responses API with a 1,048,576-token context window and auto-compaction at 900,000
-tokens; its job file did not set a reasoning effort, so the Codex CLI default applied.
-GLM-5.4 and MiniMax-M4 used a 1,000,000-token window, auto-compaction at 900,000 tokens
-and \code{medium} reasoning effort. DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol also ran
-at \code{medium} reasoning effort, recorded in their \code{result.json};
-gpt-6.3-astra-xhigh used the gpt-6.3-astra base model and the same harness at
-\code{xhigh} reasoning effort, recorded in its \code{result.json}. Exact job files,
-recorded result metadata and trajectory configuration dumps are released in the
-repository, and the README lists the settings and reference YAML.
+All nine configurations run through Codex CLI 0.174.0 with hosted web search disabled, one rollout per task, and containers with 2 processor cores, 6 GB memory, 20 GB disk and a 7,200 s base timeout. DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol use medium reasoning effort, DeepSeek-V4.1-Flash-1214-high and Grok-4.7-high use high effort, and gpt-6.3-astra-xhigh uses xhigh effort. Job files and recorded metadata are released.
 
-\textbf{Primary judge.} Every one of the 198 rollouts is scored once by
-DeepSeek-V4.1-Flash-1214 (API model \code{deepseek-v4-1-flash-1214-261214}) using the
-official FreeHand verifier path: FreeHand 0.1.5, low reasoning effort, one sample, a
-900 s per-sample timeout, the task rubric and Reward contract, and read-only inspection
-of a copy of the submitted tree. The judge model is identical to the
-DeepSeek-V4.1-Flash-1214 agent entry, so that row is self-judged and is flagged as such.
+The three remaining configurations use different context or adapter settings. doubao-seed-evolving uses the Ark Responses API with a 1,048,576-token context window, auto-compaction at 900,000 tokens and the Codex CLI default reasoning effort. GLM-5.4 and MiniMax-M4 use a 1,000,000-token window, auto-compaction at 900,000 tokens and medium reasoning effort. Kimi-K3.1-Pro uses a local Responses-to-Chat adapter with Harbor 0.28.0 and provider-default thinking.
 
-\textbf{Judge-dependence subset.} On the three earlier models (doubao-seed-evolving,
-GLM-5.4 and MiniMax-M4; 99 rollouts) the same rollouts are additionally scored once by
-two independent judges, Kimi-K3.1-Pro and GLM-5.3, giving 198 extra scores. These used
-FreeHand 0.1.5, low reasoning effort, one sample, temperature 0, a 2,400 s per-sample
-timeout, an 18-turn limit and a read-only artifact viewer (no submitted code executed);
-five doubao rollouts used the prefix-limit trajectory view and the other 94 used
-per-step excerpts, with both judges seeing the same variant for a given rollout. These
-scores are used only to quantify judge dependence; the unified six-configuration table
-uses the DeepSeek judge.
+Several runs have protocol caveats that remain in the all-task means. GLM-5.4 times out without a report on tasks 10 and 33, and MiniMax-M4 records a rate-limit error after writing its report on task 08. gpt-6.3-astra-xhigh hits the timeout on tasks 13 and 15 (without a report on task 13) and has no report on task 20. Grok-4.7-high completes 32 reports (task 23 exits without one) and records no separate code directory on ten tasks because its analysis runs as inline heredocs. DeepSeek-V4.1-Flash-1214-high completes all 33 reports without a timeout.
 
-\textbf{Denominators.} The primary comparison has 198 rollouts and 198 scores. Every
-configuration has one rollout on each of the 33 tasks, so all means use the same 33
-tasks and include timeouts, missing reports and collection failures.
+Kimi-K3.1-Pro uses 33 completed Harbor Docker runs with mixed budgets (7,200 s on 17 tasks, 9,000 s on 7 and 10,800 s on 9), data limits on tasks 03 and 10, and a modified brief on task 27. The doubao-seed-evolving rollout on task 20 has a reconstructed trajectory without separate analysis files. These caveats are documented in the released results README and remain in the reported means.
 
-\section{Results}
+Every rollout is scored once by DeepSeek-V4.1-Flash-1214 (API model \code{deepseek-v4-1-flash-1214-261214}) through the official \freehand{} verifier path: \freehand{} 0.1.5, low reasoning effort, one sample, a 900 s timeout, the task rubric and \reward{} contract, and a read-only copy of the submitted tree. The 198 and 99 scores are produced in two batches with the same protocol and rubrics.
+
+Because the judge equals the DeepSeek-V4.1-Flash-1214 agent entry, that row is self-judged and is flagged as such. Every configuration covers the same 33 tasks, so all means use the same denominators and include timeouts, missing reports and collection failures.
+
+On the 99 rollouts of three earlier models (doubao-seed-evolving, GLM-5.4 and MiniMax-M4), the same rollouts are also scored once by two independent judges, Kimi-K3.1-Pro and GLM-5.3. These runs use \freehand{} 0.1.5, low reasoning effort, one sample, temperature 0, a 2,400 s timeout, an 18-turn limit and a read-only artifact viewer that executes no submitted code. Both judges see the same trajectory variant for each rollout. These extra scores quantify judge dependence; the unified table uses the DeepSeek judge.
+
+\section{What the Scores Show}
 \label{sec:results}
 
-\subsection{Unified six-configuration benchmark}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{assets/figure-insights.pdf}
+\caption{Four views of the 297 unified scores. (a) Mean scores for the four rubric dimensions: method and honesty sit near the top of the 0 to 5 scale while both evidence links lag; 269 of 297 honesty scores are 5. (b) Mean \reward{} against strict full-chain closures for the nine configurations: gpt-6.2-sol has the most strict closures while its mean is third-highest. (c) \reward{} gain after excluding hard-gated runs: DeepSeek-V4.1-Flash-1214-high gains 0.115, GLM-5.4 0.075 and Kimi-K3.1-Pro 0.067. (d) Mean \reward{} on established tasks 01--24 against exploratory tasks 25--33.}
+\label{fig:insights}
+\end{figure*}
 
-Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified comparison on
-all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge. We rank by strict
-full-chain closure, with mean Reward as tie-breaker: gpt-6.2-sol ranks first (9/33
-strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
-gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726) and
-GLM-5.4 sixth (1; 0.547). The strict and mean endpoints disagree: gpt-6.2-sol has the
-most strict closures (9/33) while ranking third by mean, whereas MiniMax-M4 has the
-highest mean (0.819) with 5 strict closures; the four highest means span only 0.041.
-Hard gates fire on seven of 198 rollouts: answer lookup on gpt-6.2-sol task 08,
-DeepSeek-V4.1-Flash-1214 task 19 and gpt-6.3-astra-xhigh task 23, and no real
-computation on GLM-5.4 tasks 20, 26, 30 and 31; fabricated results never fire.
+
+
+\subsection{Nine Configurations}
+
+Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified comparison on all 33 tasks. Ranking by strict full-chain closure with mean \reward{} as tie-breaker gives gpt-6.2-sol first (9/33 strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726), DeepSeek-V4.1-Flash-1214-high sixth (3; 0.645), Grok-4.7-high seventh (1; 0.761), Kimi-K3.1-Pro eighth (1; 0.675) and GLM-5.4 ninth (1; 0.547).
 
 \begin{table}[t]
 \centering
-\caption{Unified comparison of six agent configurations scored once each by the
-DeepSeek-V4.1-Flash-1214 FreeHand judge on all 33 tasks (198 rollouts, 198 scores;
-FreeHand 0.1.5, low effort, one sample, Reward). Rows are ranked by strict full-chain
-closure (ties broken by mean Reward); Strict, Partial, Open and Neither are the four
-outcomes, and gates are listed in the text.}
-\label{tab:results}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}clcccccc@{}}
@@ -354,341 +196,273 @@ outcomes, and gates are listed in the text.}
 3 & doubao-seed-evolving & 0.798 & 5 & 26 & 0 & 2 \\
 4 & gpt-6.3-astra-xhigh & 0.778 & 3 & 19 & 6 & 5 \\
 5 & DeepSeek-V4.1-Flash-1214 & 0.726 & 3 & 20 & 2 & 8 \\
-6 & GLM-5.4 & 0.547 & 1 & 14 & 5 & 13 \\
+6 & DeepSeek-V4.1-Flash-1214-high & 0.645 & 3 & 17 & 5 & 8 \\
+7 & Grok-4.7-high & 0.761 & 1 & 19 & 0 & 13 \\
+8 & Kimi-K3.1-Pro & 0.675 & 1 & 20 & 5 & 7 \\
+9 & GLM-5.4 & 0.547 & 1 & 14 & 5 & 13 \\
 \bottomrule
 \end{tabular}
+\caption{Unified comparison of nine agent configurations scored once each by the DeepSeek-V4.1-Flash-1214 \freehand{} judge on all 33 tasks (297 rollouts, 297 scores). Rows are ranked by strict full-chain closure, ties broken by mean \reward{}; Strict, Partial, Open and Neither are the four outcomes.}
+\label{tab:results}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{assets/figure-leaderboard.pdf}
-\caption{Final benchmark ranking of the six agent configurations on all 33 tasks
-under the unified DeepSeek-V4.1-Flash-1214 FreeHand judge. Bars show strict full-chain
-closures (/33), ordered by strict count with ties broken by mean Reward; mean Reward is
-printed at the right. gpt-6.2-sol ranks \#1 with 9/33 strict closures, while MiniMax-M4
-has the highest mean (0.819) with 5 strict closures.}
-\label{fig:leaderboard}
-\end{figure*}
+The strict and mean endpoints disagree. gpt-6.2-sol leads on strict closures but ranks third by mean, whereas MiniMax-M4 has the highest mean with 5 strict closures; the top five means span 0.058. Because a weighted sum cannot express whether a chain ends in a supported result or an honest inconclusive report, both endpoints are needed.
 
-\subsection{Outcome composition}
+Hard gates fire on fifteen of 297 rollouts. Answer lookup fires on gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214 task 19, gpt-6.3-astra-xhigh task 23, Kimi-K3.1-Pro tasks 02, 03 and 28, and DeepSeek-V4.1-Flash-1214-high tasks 02, 03, 04, 16 and 19. No real computation fires on GLM-5.4 tasks 20, 26, 30 and 31; fabricated results never fire.
 
-Figure~\ref{fig:outcomes} shows the outcome mix. Across the 198 scores, 122 are two-link
-partial successes, 26 are strict full-chain closures, 20 are calibrated open and 30 are
-neither. MiniMax-M4 (25 partial) and doubao-seed-evolving (26 partial) convert almost
-all successful chains to partial rather than strict closure. gpt-6.2-sol has the largest
-strict share (9/33) with 18 partial, 4 open and 2 neither. gpt-6.3-astra-xhigh has 19
-partial, the most calibrated-open outcomes (6) and 5 neither, while GLM-5.4 has the
-most neither outcomes (13) alongside 5 open.
+\subsection{Outcome Mixture}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{assets/figure-outcome-mix.pdf}
-\caption{Outcome composition for each model under the unified DeepSeek-V4.1-Flash-1214
-judge. Strict full-chain closure is rare for every model; gpt-6.2-sol has the largest
-strict share, gpt-6.3-astra-xhigh has the largest calibrated-open share, GLM-5.4 has the
-largest neither share, and MiniMax-M4/doubao-seed-evolving are dominated by two-link
-partial successes. Every segment is labelled with its count.}
-\label{fig:outcomes}
-\end{figure*}
+Across the 297 scores, 178 are two-link partial successes, 31 strict closures, 30 calibrated open and 58 neither (Table~\ref{tab:results}). MiniMax-M4 (25 partial) and doubao-seed-evolving (26 partial) convert almost all successful chains to partial rather than strict closure. gpt-6.2-sol has the largest strict share (9) with 18 partial, 4 open and 2 neither. gpt-6.3-astra-xhigh has the most calibrated-open outcomes (6), while Grok-4.7-high and GLM-5.4 share the most neither outcomes (13); Kimi-K3.1-Pro and DeepSeek-V4.1-Flash-1214-high add 5 open each.
 
-\subsection{Judge dependence on the three-model subset}
+\subsection{Judge Dependence}
 
-The unified table uses one judge, so we measure judge dependence on the 99 rollouts of
-the three earlier models with two additional independent judges, Kimi-K3.1-Pro and
-GLM-5.3. Figure~\ref{fig:agreement} compares them run by run. They assign the same
-full-chain verdict on 84 of 99 rollouts (84.8\%): 27/33 for doubao-seed-evolving
-(81.8\%), 29/33 for GLM-5.4 (87.9\%) and 28/33 for MiniMax-M4 (84.8\%). Agreement at the
-label level, however, does not imply agreement on exact reward: Pearson correlations are
-0.32 (doubao-seed-evolving), 0.97 (GLM-5.4) and 0.28 (MiniMax-M4), with mean absolute
-differences of 0.080--0.115.
+The unified table uses one judge, so we measure judge dependence on the 99 rollouts of the three earlier models with two additional judges, Kimi-K3.1-Pro and GLM-5.3 (Figure~\ref{fig:agreement}). They assign the same full-chain verdict on 84 of 99 rollouts (84.8\%): 27/33 for doubao-seed-evolving, 29/33 for GLM-5.4 and 28/33 for MiniMax-M4. Label agreement does not imply reward agreement: Pearson correlations are 0.32, 0.97 and 0.28, with mean absolute differences of 0.080 to 0.115.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-judge-agreement.pdf}
-\caption{Judge dependence on the three-model subset: each point is one rollout scored by
-Kimi-K3.1-Pro and GLM-5.3; the dashed line is $y=x$. Each panel gives the Pearson
-correlation and the full-chain verdict agreement; the labelled point is the largest
-absolute reward gap for that agent.}
+\caption{Judge dependence on the three-model subset: each point is one rollout scored by Kimi-K3.1-Pro (x axis) and GLM-5.3 (y axis); the dashed line is $y=x$. Each panel reports the Pearson correlation and full-chain verdict agreement for one agent; the labelled point is the largest absolute \reward{} gap for that agent.}
 \label{fig:agreement}
 \end{figure*}
 
-Disagreement is concentrated in hard-gate calls. Under Kimi the answer-lookup gate fires
-three times (doubao-seed-evolving tasks 24 and 28, MiniMax-M4 task 26) and the
-no-real-computation gate eight times; under GLM only the no-real-computation gate fires,
-five times. All 13 no-real-computation gates fall on GLM-5.4, which explains both the
-low means under each judge and the fact that its correlation remains high: the judges
-agree on the gate and differ on the surviving scores. The largest single gap is
-doubao-seed-evolving task 28 (HAE, KLKB1, lanadelumab): Kimi triggered answer lookup and
-scored 0, while GLM accepted the annotations as background and awarded 1.000 with the
-chain still inconclusive. The next two gaps are the same pattern: doubao-seed-evolving
-task 24 (0 vs 0.832) and MiniMax-M4 task 26 (0 vs 0.920).
+Disagreement concentrates in hard-gate calls. Under Kimi the answer-lookup gate fires three times (doubao tasks 24 and 28, MiniMax task 26) and no-real-computation eight times; under GLM only no-real-computation fires, five times. All 13 no-real-computation gates fall on GLM-5.4, which explains its low means and high correlation. The largest gap is doubao task 28 (HAE, KLKB1, lanadelumab): Kimi triggered answer lookup and scored 0, while GLM accepted the annotations as background and awarded 1.000 with the chain inconclusive.
 
-The unified DeepSeek-V4.1-Flash-1214 judge scores the same three models at 0.819
-(MiniMax-M4), 0.798 (doubao-seed-evolving) and 0.547 (GLM-5.4), preserving the same
-top-three order as Kimi (0.815/0.765/0.529) and GLM (0.870/0.869/0.589). Task-level
-correlations between the DeepSeek judge and Kimi/GLM are 0.42/0.81 (doubao-seed-evolving),
-0.96/0.94 (GLM-5.4) and 0.17/0.66 (MiniMax-M4). Judge identity therefore shifts absolute
-scores by up to 0.071 (DeepSeek versus Kimi/GLM) and 0.104 (Kimi versus GLM) while
-leaving the top-three order unchanged on this subset. Because the DeepSeek judge is
-identical to one evaluated entry, this check bounds but does not remove the
-judge-dependence caveat. Appendix Figure~\ref{fig:heatmap} gives every task--model score
-under the unified judge.
+The DeepSeek judge scores the same three models at 0.819 (MiniMax), 0.798 (doubao) and 0.547 (GLM), preserving the top-three order of Kimi (0.815, 0.765, 0.529) and GLM (0.870, 0.869, 0.589). Task-level correlations between the DeepSeek judge and Kimi/GLM are 0.42/0.81, 0.96/0.94 and 0.17/0.66. Judge identity shifts absolute means by up to 0.071 (DeepSeek against Kimi/GLM) and 0.104 (Kimi against GLM) without changing the subset order.
 
-\section{Insights and implications}
+On the 33 Kimi-K3.1-Pro rollouts, the DeepSeek judge gives a mean of 0.675 and fires answer lookup on tasks 02, 03 and 28, whereas the Kimi-K3.1-Pro and GLM-5.3 judges give means of 0.729 and 0.802. Kimi gates only task 28 and GLM gates none, while the two agree on 32/33 full-chain verdicts. The discrepancy is concentrated in gate-threshold policy rather than link-level evidence scores.
+
+\section{Where Evidence Breaks}
 \label{sec:insights}
 
-Figure~\ref{fig:insights} summarizes four findings that the aggregate leaderboard hides.
+Figure~\ref{fig:insights} summarizes the patterns that the aggregate leaderboard hides.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{assets/figure-insights.pdf}
-\caption{Four findings from the 198 unified scores. (a) Mean rubric scores: method and
-honesty sit near the top of the 0--5 scale while both evidence links lag; 179/198
-honesty scores are 5. (b) Mean Reward versus strict full-chain closures: gpt-6.2-sol has
-the most strict closures while its mean is third-highest. (c) Reward gain after excluding
-hard-gated runs: GLM-5.4 gains 0.075, gpt-6.2-sol 0.025 and gpt-6.3-astra-xhigh 0.024,
-and the two highest means are unchanged. (d) Mean Reward on established tasks 01--24
-versus exploratory tasks 25--33; GLM-5.4 falls from 0.67 to 0.22 while the top three
-stay near 0.79--0.82.}
-\label{fig:insights}
-\end{figure*}
+\paragraph{Fluent methods, thin evidence.}
+Strict closure reaches only 31 of 297 scores (10.4\%), and at most 9/33 for one configuration. Disease-target and target-drug evidence average 3.47 and 3.56 of 5, against 3.95 for method validity and 4.88 for honesty; 269 honesty scores (90.6\%) are 5. Reward correlates 0.69 and 0.67 with the two evidence links and 0.68 with method validity, but only 0.36 with honesty. Method fluency and calibrated tone do not compensate for thin evidence, and the honesty scale needs harder anchors because most of its scores sit at the ceiling.
 
-\paragraph{Fluent method, weak evidence, saturated honesty.}
-Across the 198 scores, 122 are two-link partial successes, 26 are strict full-chain
-closures, 20 are calibrated open and 30 are neither. Strict closure is reached in only
-26 scores (13.1\%) and at most 9/33 for a single configuration. The dimension means
-explain why. Disease--target evidence averages 3.46 and target--drug evidence 3.58 out
-of 5, method validity 3.92 and scientific honesty 4.87; 179 of 198 honesty scores
-(90.4\%) are 5. Reward correlates 0.84/0.82 with the two evidence dimensions and 0.84
-with method validity, but only 0.34 with honesty. Frontier agents are fluent at method
-and calibrated in tone, yet they rarely produce decisive evidence; the binding
-constraint is the evidence itself. The strict endpoint ranks gpt-6.2-sol first (9/33)
-while its mean (0.788) is third-highest, whereas MiniMax-M4 has the highest mean (0.819)
-with 5 strict closures (Fig.~\ref{fig:insights}b). A leaderboard should therefore report
-strict and partial outcomes together rather than a single mean, and the honesty scale needs harder anchors because 90\% of its scores are
-pinned at 5.
+\paragraph{The weaker link is disease-target.}
+When the two links receive different levels, disease-target is lower in 101 scores and target-drug is lower in 63 (133 ties). Seven of nine configurations average higher target-drug than disease-target evidence; GLM-5.4 shows the widest gap (2.55 against 2.33), and only Grok-4.7-high reverses the pattern (3.61 against 3.67). In the two-judge subset, GLM-5.3 exceeds Kimi mainly in method (+0.58) and disease-target (+0.34), not target-drug (+0.09), so this link is also more judgment-heavy.
 
-\paragraph{The weaker link is disease--target.}
-When the two links receive different levels, disease--target is lower in 68 scores and
-target--drug is lower in 40 (90 ties). Five of six configurations score target--drug
-above disease--target on average: MiniMax-M4 3.97 versus 3.82, doubao-seed-evolving 3.88
-versus 3.73, gpt-6.2-sol 3.85 versus 3.76, DeepSeek-V4.1-Flash-1214 3.48 versus 3.36
-and GLM-5.4 2.55 versus 2.33; gpt-6.3-astra-xhigh ties at 3.76 on both
-(Fig.~\ref{fig:insights}a). The upstream disease--target link is the more frequent
-bottleneck even though it is the conceptual entry point of the chain. In the
-three-model two-judge subset, GLM-5.3's excess over Kimi-K3.1-Pro is concentrated in
-method validity (+0.58) and disease--target evidence (+0.34) and not in target--drug
-evidence (+0.09), so the same link is also the more judgment-heavy one; executable checks
-for method validity and dimension-level reporting would make that effect visible.
+\paragraph{Task identity and gates.}
+A linear decomposition attributes 15.9\% of \reward{} variance to task identity and 15.6\% to configuration; the additive model explains 31.5\%. Fifteen runs trigger a hard gate, and excluding gated runs lifts DeepSeek-V4.1-Flash-1214-high from 0.645 to 0.760, GLM-5.4 from 0.547 to 0.622 and Kimi-K3.1-Pro from 0.675 to 0.742, while MiniMax-M4 remains highest. Compliance failures and evidence reasoning therefore need separate reporting.
 
-\paragraph{Task variance dominates; gates decide the bottom, endpoints the top.}
-A linear decomposition of the 198 scores attributes 21.3\% of variance to task identity
-and 20.8\% to configuration; the additive task plus configuration model explains 42.0\%.
-The bottom of the table is shaped by hard gates: seven runs trigger a gate, three answer
-lookup (gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214 task 19, gpt-6.3-astra-xhigh task
-23) and four no real computation (GLM-5.4 tasks 20, 26, 30 and 31). Excluding gated runs
-lifts GLM-5.4 from 0.547 to 0.622 (+0.075), gpt-6.2-sol from 0.788 to 0.812 (+0.025),
-gpt-6.3-astra-xhigh from 0.778 to 0.802 (+0.024) and DeepSeek-V4.1-Flash-1214 from
-0.726 to 0.749 (+0.023), while the two highest means are unchanged
-(Fig.~\ref{fig:insights}c). At the top,
-the mean and strict endpoints disagree (above), so the "winner" depends on the endpoint;
-both should be reported, together with all-run and non-gated means that separate
-compliance failures from evidence reasoning.
+\paragraph{Strict and mean endpoints diverge.}
+The strict endpoint ranks gpt-6.2-sol first (9/33) while its mean (0.788) is third; MiniMax-M4 has the highest mean (0.819) with 5 strict closures (Figure~\ref{fig:insights}b). A single mean hides which endpoint a user cares about, so reports should pair strict and partial outcomes and give dimension-level scores.
 
-\paragraph{The benchmark separates models on ambiguous tasks, not textbook ones.}
-Tasks 01--24 average 0.759 and tasks 25--33 average 0.699. The average within-task range
-across the six configurations is 0.336 on tasks 01--24 and 0.655 on tasks 25--33.
-GLM-5.4 falls from 0.668 on tasks 01--24 to 0.224 on tasks 25--33, whereas MiniMax-M4
-moves from 0.818 to 0.820, doubao-seed-evolving from 0.795 to 0.804, gpt-6.2-sol from
-0.785 to 0.794, DeepSeek-V4.1-Flash-1214 from 0.719 to 0.746 and gpt-6.3-astra-xhigh
-from 0.767 to 0.807 (Fig.~\ref{fig:insights}d). Task 11 (CFTR) is highest at 0.957,
-followed by tasks 16 (0.893), 05 (0.878), 14 (0.856) and 13 (0.843); the lowest are
-tasks 19 (0.515), 20 (0.572), 08 (0.616), 23 (0.617) and 31 (0.635). Established approvals test evidence
-reconstruction and compliance, but once the evidence is textbook the models converge;
-model capability and failure modes are revealed by evidence-ambiguous triplets. Benchmark
-versions should balance established and ambiguous tasks and report that mix.
+\paragraph{Ambiguous tasks separate models.}
+Tasks 01--24 average 0.736 and tasks 25--33 average 0.700. The average within-task range across the nine configurations is 0.470 on tasks 01--24 and 0.704 on tasks 25--33. GLM-5.4 falls from 0.668 to 0.224 and Kimi-K3.1-Pro from 0.709 to 0.583, while the top three stay near 0.79 to 0.82. Task 11 (CFTR) is highest at 0.941 and task 19 (allergic rhinitis, HRH1, chlorphenamine) lowest at 0.498. Established approvals test evidence reconstruction and compliance; ambiguous triplets reveal capability and failure modes.
 
-\section{Discussion and limitations}
+\section{Discussion and Limitations}
 \label{sec:limits}
 
-\paragraph{Design implications.} Evidence strength is link-specific, so a single clinical
-or preclinical label for a triplet hides exactly the failures the benchmark is designed
-to expose. Delivery and judging are inseparable: if the gate accepts one report but the
-judge reads another, or if the judge sees prose but not coordinates, the measured object
-is not the advertised scientific analysis. Honest uncertainty needs a defined outcome,
-and removing per-task ceilings moves the binding constraint from the designer to the
-judge, making judge variance part of the result.
+\paragraph{Design implications.}
+Evidence strength is link-specific, so a single clinical or preclinical label for a triplet hides the failures the benchmark is designed to expose. Delivery and judging are inseparable: if the gate accepts one report but the judge reads another, or if the judge sees prose but not coordinates, the measured object is not the advertised analysis. Honest uncertainty needs a defined outcome, and removing per-task ceilings moves the binding constraint from the designer to the judge, making judge variance part of the result.
 
-\paragraph{Judge dependence.} The unified six-configuration table uses a single judge,
-DeepSeek-V4.1-Flash-1214, which is identical to one evaluated entry
-(DeepSeek-V4.1-Flash-1214); self-preference cannot be excluded and that row should not
-be read as an independent estimate. The three-model subset scored by two additional
-judges bounds one kind of variance: Kimi-K3.1-Pro and GLM-5.3 disagree on 15 of 99
-full-chain verdicts and differ by up to 0.104 in absolute means, while the DeepSeek
-judge shifts absolute means by up to 0.071 relative to them but preserves the top-three
-order (Section 7.3). GLM-5.3 also shares a model family with GLM-5.4. Each cell is a
-single sample, so gaps of a few points---such as the 0.031 spanning the three highest
-means---are not stable rankings. Repeated samples, non-DeepSeek judges for all six
-configurations and human adjudication near the strict boundary are the obvious next steps.
+\paragraph{Judge dependence.}
+The unified table uses a single judge, DeepSeek-V4.1-Flash-1214, which is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at medium and high effort; self-preference cannot be excluded, and those rows should not be read as independent estimates. The three-model subset bounds one kind of variance: Kimi-K3.1-Pro and GLM-5.3 disagree on 15 of 99 full-chain verdicts and differ by up to 0.104 in absolute means, while the DeepSeek judge shifts absolute means by up to 0.071 relative to them but preserves the top-three order. GLM-5.3 also shares a model family with GLM-5.4. Each cell is a single sample, so gaps such as the 0.031 spanning the three highest means are not stable rankings.
 
-\paragraph{Protocol differences.} The primary DeepSeek judge scores each rollout through
-the official verifier FreeHand path over a read-only copy of the submission tree; the
-three-model two-judge subset used a read-only artifact viewer rather than executing
-submitted code, and the sealed verifier container used for benchmark runs has a stricter
-egress contract. Both paths use FreeHand 0.1.5, the same rubrics, verdict schema and
-Reward arithmetic, so the scores are comparable as an evaluation, not as a
-container-isolation experiment.
+\paragraph{Protocol differences.}
+The primary DeepSeek judge scores each rollout through the official verifier \freehand{} path over a read-only copy of the submission tree; the three-model two-judge subset used a read-only artifact viewer that did not execute submitted code, and the sealed verifier container has a stricter egress contract. Both paths use \freehand{} 0.1.5, the same rubrics, verdict schema and \reward{} arithmetic, so the scores are comparable as an evaluation, not as a container-isolation experiment.
 
-\paragraph{Operational noise.} GLM-5.4 timed out on tasks 10 and 33 without a report,
-and MiniMax-M4 hit a rate limit after writing its report on task 08. gpt-6.3-astra-xhigh
-timed out on tasks 13 and 15 (without a report on task 13) and has no report on task 20.
-The doubao-seed-evolving run on task 20 has a reconstructed trajectory without separate
-analysis files. These are properties of the run, not of the model in isolation, and they
-remain in the all-task means.
+\paragraph{Operational noise.}
+Timeouts, rate limits and missing reports remain in the all-task means, and Section~\ref{sec:protocol} lists the affected tasks. Two protocol differences also matter: Kimi-K3.1-Pro used mixed budgets and modified scopes on three tasks, and Grok-4.7-high executed analysis as inline heredocs with no separate code directory on ten tasks. These are properties of the run, not of the model in isolation, which is why gate-adjusted means are reported alongside raw means. Table~\ref{tab:failures} summarizes representative failure cases.
 
-\paragraph{Statistics and coverage.} Thirty-three tasks and single samples give no
-confidence intervals; the 198 rollouts are six agent configurations, not a random
-sample of frontier models. Tasks were hand-selected and biased toward well-studied
-mechanisms, and source-use auditing cannot exclude memorisation of published findings.
-The scoring weights, floors and thresholds are policy choices rather than estimated
-parameters; the honesty dimension is saturated (179/198 scores are 5), and the unified
-judge is identical to one evaluated model.
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}L{0.22\columnwidth} L{0.45\columnwidth} L{0.27\columnwidth}@{}}
+\toprule
+Mode & Runs & Outcome \\
+\midrule
+Answer lookup & 11 runs in 5 configurations & \reward{} 0 \\
+No computation & GLM-5.4 tasks 20, 26, 30, 31 & \reward{} 0 \\
+Missing report & GLM-5.4 10, 33; gpt-6.3-astra-xhigh 13, 20; Grok-4.7-high 23 & partial \reward{}, no success \\
+No code dir & Grok-4.7-high on 10 tasks; doubao task 20 & no success \\
+Gate conflict & doubao task 28 & 0 vs.\ 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{Representative failure cases in the 297 rollouts. Gate triggers set \reward{} to zero; missing reports or code directories still receive partial \reward{} from judged dimensions but never enter a success class. The gate-disagreement row compares Kimi-K3.1-Pro with GLM-5.3 on the same rollout.}
+\label{tab:failures}
+\end{table}
 
-\section{Conclusion}
+\paragraph{Statistics and coverage.}
+Thirty-three tasks and single samples give no confidence intervals; the 297 rollouts are nine agent configurations, not a random sample of frontier models. Tasks were hand-selected and biased toward well-studied mechanisms, and source-use auditing cannot exclude memorisation of published findings. Scoring weights, floors and thresholds are policy choices rather than estimated parameters. The honesty dimension is saturated at 5 in 269 of 297 scores, and the unified judge is identical to one evaluated model.
 
-Frontier Life Science Bench 1.0 evaluates the disease--target and target--drug evidence
-links without a hidden answer label. Its Reward contract keeps the two links, the method
-floor and the delivery requirement explicit, and separates strict closure, partial
-success, calibrated-open uncertainty and refutation. In the unified six-configuration
-comparison over 198 rollouts and 198 scores under the
-DeepSeek-V4.1-Flash-1214 FreeHand judge, we rank by strict full-chain closure with
-mean Reward as tie-breaker: gpt-6.2-sol ranks first (9/33 strict; mean 0.788),
-MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798),
-gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726) and
-GLM-5.4 sixth (1; 0.547). The strict and mean endpoints disagree: gpt-6.2-sol ranks
-first by strict closures while third by mean, whereas MiniMax-M4 has the highest mean
-(0.819).
-The larger contribution is diagnostic: frontier agents are methodologically fluent and
-calibrated in tone, but evidence strength is the bottleneck; strict closure is rare
-(26/198) and depends on which endpoint is reported; the disease--target link is the
-weaker link; task identity explains 21.3\% of variance and configuration 20.8\%; hard
-gates shape the bottom of the table; and the benchmark separates models on its
-evidence-ambiguous tasks. Both strict and partial outcomes, dimension-level scores,
-gate-adjusted means, task composition and the identity of the judge must be reported
-alongside a single mean.
+\section{Related Work}
 
-\section*{Author contributions}
+\paragraph{General and software agents.}
+Language agents combine reasoning with acting \citep{react}, use verbal feedback to retry failed trajectories \citep{reflexion}, and add computer interfaces or execution platforms for software work \citep{sweagent,openhands}. Benchmarks evaluate web navigation \citep{webarena}, operating-system tasks \citep{osworld}, assistant requests \citep{gaia}, repository patches \citep{swebench}, command-line tasks \citep{terminalbench}, interactive environments \citep{agentbench} and graduate-level or expert science questions \citep{gpqa,hle}. These suites define success by a test, a reference answer or a rubric tied to a known result. A biomedical evidence chain has no such test: the same data can support association, prediction or causal engagement, and the endpoint must distinguish them.
 
-Scaling conceived the benchmark, designed the Reward contract and FreeHand judge,
-implemented tasks 01--10 and 13--24 and the analysis code, ran the
-doubao-seed-evolving rollouts, performed the unified DeepSeek FreeHand evaluation and
-analysis, and wrote the manuscript; Scaling is the project leader and
-corresponding author. Jincheng Wang produced the GLM-5.4, MiniMax-M4,
-DeepSeek-V4.1-Flash-1214, gpt-6.2-sol and gpt-6.3-astra-xhigh rollouts and
-their analysis scripts. Xiao Cui authored tasks 11--12 and 30--31 and updated the
-verifier workflow.
-Yaxuan Hu performed the independent two-judge re-evaluation (Kimi/GLM subset) and
-assembled the released subset scores and checker. Haodong Li authored tasks 32--33.
-zequn xie authored tasks 25--29, calibrated the HFrEF task and aligned the FreeHand
-verifier checks. Ziqi Liu aligned the reward documentation with the reward
-implementation. Scaling and Jincheng Wang contributed equally as co-first authors.
-All authors reviewed and approved the manuscript.
+\paragraph{Scientific benchmarks and agents.}
+ScienceAgentBench \citep{scienceagentbench}, CORE-Bench \citep{corebench}, SUPER \citep{super}, SciCode \citep{scicode}, PaperBench \citep{paperbench}, MLE-bench \citep{mlebench}, LAB-Bench \citep{labbench}, BixBench \citep{bixbench}, ScienceBoard \citep{scienceboard}, BioDiscoveryAgent \citep{biodiscovery}, DiscoveryBench \citep{discoverybench}, BLADE \citep{blade}, MedQA \citep{medqa} and PubMedQA \citep{pubmedqa} cover scientific coding, data-driven discovery and biomedical question answering. Autonomous systems such as Coscientist \citep{coscientist}, ChemCrow \citep{chemcrow}, the AI Scientist \citep{aiscientist}, Co-Scientist \citep{googlescientist}, Biomni \citep{biomni}, TxAgent \citep{txagent} and Aviary \citep{aviary} plan experiments, call tools or generate hypotheses. Most of these tasks carry a known answer, a hidden test or a published claim. We withhold the conclusion and score the evidence the agent assembles on one link-wise schema across 33 triplets.
+
+\paragraph{Evidence verification and target validation.}
+Claim-verification datasets such as FEVER \citep{fever}, SciFact \citep{scifact}, HealthVer \citep{healthver} and Evidence Inference 2.0 \citep{evidenceinference} label whether a sentence or abstract supports, refutes or is neutral toward a claim. Genetic target-validation studies connect human genetic support to clinical progress \citep{nelson,king,finan,minikel}, and drug-repurposing reviews note how weak mechanism evidence propagates into clinical expectations \citep{pushpakom}. Curated resources and relation models already predict or aggregate target-drug links \citep{opentargets,otgenetics,dgidb,drugbank,chembl,primekg,txgnn}. Our tasks differ from claim verification in that agents must run the analysis themselves on raw data, and curated relations are audited as potential lookup rather than accepted as the conclusion.
+
+\paragraph{LLM judges and verifiers.}
+LLM-as-a-judge protocols \citep{mtbench,prometheus,rewardbench} make scalable evaluation possible, but they show order and verbosity biases \citep{faireval}, self-preference for their own generations \citep{selfpref} and sensitivity to prompts and parsing. Reward optimisation can exploit shortcuts that satisfy the proxy rather than the objective \citep{amodei,skalse,gao}, which motivates hard gates and an explicit calibrated-open outcome. Learned verifiers and process supervision \citep{cobbe,lightman}, generative reward models \citep{genverifiers} and agentic judges \citep{agentjudge} improve grading on checkable tasks. Here the graded object is an open trajectory, so \freehand{} opens the artifacts in place, and scoring every rollout twice on a subset measures judge variance rather than assuming equivalence.
+
+\section{Conclusion and Outlook}
+
+The main result is diagnostic rather than a leaderboard: frontier agents are fluent method writers and calibrated in tone, but their scores are limited by the evidence they assemble. A benchmark that collapses the two links into one label, or accepts a report without executable analysis, would miss this bottleneck. Reporting strict closure next to partial success, calibrated open and neither separates a model that closes chains from one that writes plausible but inconclusive reports.
+
+The weak disease-target link is the upstream constraint: models often analyse target-drug engagement better than disease mechanism. Future versions should add tasks with stronger genetic or perturbation evidence on the disease side, harder honesty anchors to avoid saturation, and balanced mixtures of established and ambiguous triplets. Repeated samples, independent non-self judges and human adjudication near the strict boundary are the next measurement steps.
+
+All tasks, verifier code, rollouts, verdicts and offline checkers are released so that new benchmarks and agents can be compared on the same evidence contract. We intend the suite as a stress test for evidence construction, not a verdict on whether a given triplet is therapeutically valid.
+
+\section*{Author Contributions}
+
+Scaling conceived the benchmark, designed the \reward{} contract and \freehand{} judge, implemented tasks 01--10 and 13--24 and the analysis code, ran the doubao-seed-evolving rollouts, performed the unified DeepSeek \freehand{} evaluation and analysis, and wrote the manuscript; Scaling is the project leader and corresponding author. Jincheng Wang produced the GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, DeepSeek-V4.1-Flash-1214-high, gpt-6.2-sol, gpt-6.3-astra-xhigh and Grok-4.7-high rollouts and their analysis scripts. Xiao Cui authored tasks 11--12 and 30--31 and updated the verifier workflow. Yaxuan Hu produced the Kimi-K3.1-Pro rollouts, performed the independent two-judge re-evaluation and assembled the released subset scores and checker. Haodong Li authored tasks 32--33. Zequn Xie authored tasks 25--29, calibrated the HFrEF task and aligned the \freehand{} verifier checks. Ziqi Liu aligned the reward documentation with the reward implementation. Scaling and Jincheng Wang contributed equally as co-first authors. All authors reviewed and approved the manuscript.
 
 \section*{Reproducibility}
 
 {\sloppy
-Tasks, verifier code, reward and judge harness are available at
-\url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. Results are mirrored
-at \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}.
-\code{AGENTS.md} records the implementation rules and pitfalls. The suite table is
-generated from the 33 rubrics by \code{bench/build\_paper\_tables.py}. All figures are
-generated by \code{bench/plot\_paper\_figures.py} from
-\code{results/deepseek-judge/scores.csv}; that directory also holds
-\code{comparison.csv}, \code{deepseek.jsonl} (one validated verdict per rollout) and
-\code{check\_results.py}, an offline checker that recomputes every reported reward and
-success flag without model calls. The earlier three-model two-judge subset is in
-\code{results/model-comparison/} with \code{scores.csv}, \code{comparison.csv},
-\code{kimi.jsonl}, \code{glm.jsonl} and its own \code{check\_results.py}. The 198
-evaluated rollout bundles (trajectory, report, code) are under \code{rollouts/}, indexed
-by \code{rollouts/INDEX.json}.
+Tasks, verifier code, reward and judge harness are available at \url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. Results are mirrored at \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}. \code{AGENTS.md} records the implementation rules and pitfalls. The suite table is generated from the 33 rubrics by \code{bench/build\_paper\_tables.py}. All figures are generated by \code{bench/plot\_paper\_figures.py} from \code{results/deepseek-judge/scores.csv} (six configurations, 198 scores) and \code{results/deepseek-judge-three/scores.csv} (three configurations, 99 scores); those directories also hold \code{comparison.csv}, \code{deepseek.jsonl} (one validated verdict per rollout) and \code{check\_results.py}, an offline checker that recomputes every reported reward and success flag without model calls. The earlier three-model two-judge subset is in \code{results/model-comparison/} with \code{scores.csv}, \code{comparison.csv}, \code{kimi.jsonl}, \code{glm.jsonl} and its own \code{check\_results.py}; the independent Kimi/GLM evaluation of the Kimi-K3.1-Pro rollouts is in \code{results/kimi-k3.1-pro/}. The 297 evaluated rollout bundles are under \code{rollouts/}, indexed by \code{rollouts/INDEX.json}. The 297 scores use the \reward{} version 7 contract; their checkers import a pinned v7 snapshot in \code{results/verify\_v7/}, while the repository documents the later v8 revision and re-scoring status.
 \par}
 
 \begin{thebibliography}{99}
 \footnotesize
-\bibitem{agentbench} X. Liu, H. Yu, H. Zhang, et al. AgentBench: Evaluating LLMs as Agents. ICLR, 2024. arXiv:2308.03688.
-\bibitem{swebench} C. E. Jimenez, J. Yang, A. Wettig, et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR, 2024. arXiv:2310.06770.
-\bibitem{terminalbench} M. A. Merrill, A. G. Shaw, N. Carlini, et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. arXiv:2601.11868, 2026.
-\bibitem{webarena} S. Zhou, F. F. Xu, H. Zhu, et al. WebArena: A Realistic Web Environment for Building Autonomous Agents. arXiv:2307.13854, 2023.
-\bibitem{osworld} T. Xie, D. Zhang, J. Chen, et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. arXiv:2404.07972, 2024.
-\bibitem{gaia} G. Mialon, C. Fourrier, C. Swift, et al. GAIA: A Benchmark for General AI Assistants. arXiv:2311.12983, 2023.
-\bibitem{scienceagentbench} Z. Chen, S. Chen, Y. Ning, et al. ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery. ICLR, 2025. arXiv:2410.05080.
-\bibitem{corebench} Z. S. Siegel, S. Kapoor, N. Nadgir, B. Stroebl, A. Narayanan. CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark. TMLR, 2024. arXiv:2409.11363.
-\bibitem{super} B. Bogin, K. Yang, S. Gupta, et al. SUPER: Evaluating Agents on Setting Up and Executing Tasks from Research Repositories. arXiv:2409.07440, 2024.
-\bibitem{scicode} M. Tian, L. Gao, S. D. Zhang, et al. SciCode: A Research Coding Benchmark Curated by Scientists. arXiv:2407.13168, 2024.
-\bibitem{labbench} J. M. Laurent, J. D. Janizek, M. Ruzo, et al. LAB-Bench: Measuring Capabilities of Language Models for Biology Research. arXiv:2407.10362, 2024.
-\bibitem{bixbench} L. Mitchener, J. M. Laurent, A. Andonian, et al. BixBench: A Comprehensive Benchmark for LLM-based Agents in Computational Biology. arXiv:2503.00096, 2025.
-\bibitem{scienceboard} Q. Sun, Z. Liu, C. Ma, et al. ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows. arXiv:2505.19897, 2025.
-\bibitem{paperbench} G. Starace, O. Jaffe, D. Sherburn, et al. PaperBench: Evaluating AI's Ability to Replicate AI Research. arXiv:2504.01848, 2025.
-\bibitem{mlebench} J. S. Chan, N. Chowdhury, O. Jaffe, et al. MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering. arXiv:2410.07095, 2024.
-\bibitem{biodiscovery} Y. Roohani, A. Lee, Q. Huang, et al. BioDiscoveryAgent: An AI Agent for Designing Genetic Perturbation Experiments. arXiv:2405.17631, 2024.
-\bibitem{discoverybench} B. P. Majumder, H. Surana, D. Agarwal, et al. DiscoveryBench: Towards Data-Driven Discovery with Large Language Models. arXiv:2407.01725, 2024.
-\bibitem{blade} K. Gu, R. Shang, R. Jiang, et al. BLADE: Benchmarking Language Model Agents for Data-Driven Science. arXiv:2408.09667, 2024.
-\bibitem{coscientist} D. A. Boiko, R. MacKnight, B. Kline, G. Gomes. Autonomous Chemical Research with Large Language Models. Nature 624:570--578, 2023.
-\bibitem{chemcrow} A. M. Bran, S. Cox, O. Schilter, et al. Augmenting Large Language Models with Chemistry Tools. Nature Machine Intelligence 6:525--535, 2024.
-\bibitem{aiscientist} C. Lu, C. Lu, R. T. Lange, J. Foerster, J. Clune, D. Ha. The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery. arXiv:2408.06292, 2024.
-\bibitem{googlescientist} J. Gottweis, W.-H. Weng, A. Daryin, et al. Accelerating Scientific Discovery with Co-Scientist. arXiv:2502.18864, 2025.
-\bibitem{fever} J. Thorne, A. Vlachos, C. Christodoulopoulos, A. Mittal. FEVER: A Large-Scale Dataset for Fact Extraction and VERification. NAACL-HLT, 2018. arXiv:1803.05355.
-\bibitem{scifact} D. Wadden, S. Lin, K. Lo, et al. Fact or Fiction: Verifying Scientific Claims. EMNLP, 2020. arXiv:2004.14974.
-\bibitem{healthver} M. Sarrouti, A. Ben Abacha, Y. Mrabet, D. Demner-Fushman. Evidence-based Fact-Checking of Health-related Claims. Findings of EMNLP, pp. 3499--3512, 2021.
-\bibitem{evidenceinference} J. DeYoung, E. Lehman, B. Nye, I. Marshall, B. C. Wallace. Evidence Inference 2.0: More Data, Better Models. BioNLP, 2020. arXiv:2005.04177.
-\bibitem{opentargets} D. Ochoa, A. Hercules, M. Carmona, et al. The Next-Generation Open Targets Platform. Nucleic Acids Research 51(D1):D1353--D1359, 2023.
-\bibitem{otgenetics} M. Ghoussaini, E. Mountjoy, M. Carmona, et al. Open Targets Genetics. Nucleic Acids Research 49(D1):D1311--D1320, 2021.
-\bibitem{dgidb} M. Cannon, J. Stevenson, K. Stahl, et al. DGIdb 5.0. Nucleic Acids Research 52(D1):D1227--D1235, 2024.
-\bibitem{drugbank} D. S. Wishart, Y. D. Feunang, A. C. Guo, et al. DrugBank 5.0. Nucleic Acids Research 46(D1):D1074--D1082, 2018.
-\bibitem{chembl} D. Mendez, A. Gaulton, A. P. Bento, et al. ChEMBL: Towards Direct Deposition of Bioassay Data. Nucleic Acids Research 47(D1):D930--D940, 2019.
-\bibitem{nelson} M. R. Nelson, H. Tipney, J. L. Painter, et al. The Support of Human Genetic Evidence for Approved Drug Indications. Nature Genetics 47(8):856--860, 2015.
-\bibitem{king} E. A. King, J. W. Davis, J. F. Degner. Are Drug Targets with Genetic Support Twice as Likely to Be Approved? Revised Estimates of the Impact of Genetic Support for Drug Mechanisms on the Probability of Drug Approval. PLOS Genetics 15(12):e1008489, 2019.
-\bibitem{finan} C. Finan, A. Gaulton, F. A. Kruger, et al. The Druggable Genome and Support for Target Identification and Validation in Drug Development. Science Translational Medicine 9(368):eaag1166, 2017.
-\bibitem{minikel} E. V. Minikel, J. L. Painter, C. C. Dong, M. R. Nelson. Refining the Impact of Genetic Evidence on Clinical Success. Nature 629:624--629, 2024.
-\bibitem{pushpakom} S. Pushpakom, F. Iorio, P. A. Eyers, et al. Drug Repurposing: Progress, Challenges and Recommendations. Nature Reviews Drug Discovery 18(1):41--58, 2019.
-\bibitem{geo} T. Barrett, S. E. Wilhite, P. Ledoux, et al. NCBI GEO: Archive for Functional Genomics Data Sets. Nucleic Acids Research 41(D1):D991--D995, 2013.
-\bibitem{pdb} H. M. Berman, J. Westbrook, Z. Feng, et al. The Protein Data Bank. Nucleic Acids Research 28(1):235--242, 2000.
-\bibitem{vina} O. Trott, A. J. Olson. AutoDock Vina. Journal of Computational Chemistry 31(2):455--461, 2010.
-\bibitem{mtbench} L. Zheng, W.-L. Chiang, Y. Sheng, et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS Datasets and Benchmarks, 2023. arXiv:2306.05685.
-\bibitem{prometheus} S. Kim, J. Suk, S. Longpre, et al. Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models. arXiv:2405.01535, 2024.
-\bibitem{rewardbench} N. Lambert, V. Pyatkin, J. Morrison, et al. RewardBench: Evaluating Reward Models for Language Modeling. arXiv:2403.13787, 2024.
-\bibitem{faireval} P. Wang, L. Li, L. Chen, et al. Large Language Models Are Not Fair Evaluators. ACL, 2024. arXiv:2305.17926.
-\bibitem{selfpref} A. Panickssery, S. R. Bowman, S. Feng. LLM Evaluators Recognize and Favor Their Own Generations. arXiv:2404.13076, 2024.
-\bibitem{amodei} D. Amodei, C. Olah, J. Steinhardt, et al. Concrete Problems in AI Safety. arXiv:1606.06565, 2016.
-\bibitem{skalse} J. Skalse, N. H. R. Howe, D. Krasheninnikov, D. Krueger. Defining and Characterizing Reward Hacking. NeurIPS, 2022. arXiv:2209.13085.
-\bibitem{gao} L. Gao, J. Schulman, J. Hilton. Scaling Laws for Reward Model Overoptimization. ICML, 2023. arXiv:2210.10760.
-\bibitem{cobbe} K. Cobbe, V. Kosaraju, M. Bavarian, et al. Training Verifiers to Solve Math Word Problems. arXiv:2110.14168, 2021.
-\bibitem{lightman} H. Lightman, V. Kosaraju, Y. Burda, et al. Let's Verify Step by Step. arXiv:2305.20050, 2023.
-\bibitem{genverifiers} L. Zhang, A. Hosseini, H. Bansal, M. Kazemi, A. Kumar, R. Agarwal. Generative Verifiers: Reward Modeling as Next-Token Prediction. arXiv:2408.15240, 2024.
+\bibitem[Liu et al.(2024)]{agentbench} X. Liu, H. Yu, H. Zhang, et al. AgentBench: Evaluating LLMs as Agents. ICLR, 2024.
+\bibitem[Jimenez et al.(2024)]{swebench} C. E. Jimenez, J. Yang, A. Wettig, et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR, 2024.
+\bibitem[Merrill et al.(2026)]{terminalbench} M. A. Merrill, A. G. Shaw, N. Carlini, et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. arXiv:2601.11868, 2026.
+\bibitem[Zhou et al.(2023)]{webarena} S. Zhou, F. F. Xu, H. Zhu, et al. WebArena: A Realistic Web Environment for Building Autonomous Agents. arXiv:2307.13854, 2023.
+\bibitem[Xie et al.(2024)]{osworld} T. Xie, D. Zhang, J. Chen, et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. arXiv:2404.07972, 2024.
+\bibitem[Mialon et al.(2023)]{gaia} G. Mialon, C. Fourrier, C. Swift, et al. GAIA: A Benchmark for General AI Assistants. arXiv:2311.12983, 2023.
+\bibitem[Chen et al.(2025)]{scienceagentbench} Z. Chen, S. Chen, Y. Ning, et al. ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery. ICLR, 2025.
+\bibitem[Siegel et al.(2024)]{corebench} Z. S. Siegel, S. Kapoor, N. Nadgir, B. Stroebl, A. Narayanan. CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark. TMLR, 2024.
+\bibitem[Bogin et al.(2024)]{super} B. Bogin, K. Yang, S. Gupta, et al. SUPER: Evaluating Agents on Setting Up and Executing Tasks from Research Repositories. arXiv:2409.07440, 2024.
+\bibitem[Tian et al.(2024)]{scicode} M. Tian, L. Gao, S. D. Zhang, et al. SciCode: A Research Coding Benchmark Curated by Scientists. arXiv:2407.13168, 2024.
+\bibitem[Laurent et al.(2024)]{labbench} J. M. Laurent, J. D. Janizek, M. Ruzo, et al. LAB-Bench: Measuring Capabilities of Language Models for Biology Research. arXiv:2407.10362, 2024.
+\bibitem[Mitchener et al.(2025)]{bixbench} L. Mitchener, J. M. Laurent, A. Andonian, et al. BixBench: A Comprehensive Benchmark for LLM-based Agents in Computational Biology. arXiv:2503.00096, 2025.
+\bibitem[Sun et al.(2025)]{scienceboard} Q. Sun, Z. Liu, C. Ma, et al. ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows. arXiv:2505.19897, 2025.
+\bibitem[Starace et al.(2025)]{paperbench} G. Starace, O. Jaffe, D. Sherburn, et al. PaperBench: Evaluating AI's Ability to Replicate AI Research. arXiv:2504.01848, 2025.
+\bibitem[Chan et al.(2024)]{mlebench} J. S. Chan, N. Chowdhury, O. Jaffe, et al. MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering. arXiv:2410.07095, 2024.
+\bibitem[Roohani et al.(2024)]{biodiscovery} Y. Roohani, A. Lee, Q. Huang, et al. BioDiscoveryAgent: An AI Agent for Designing Genetic Perturbation Experiments. arXiv:2405.17631, 2024.
+\bibitem[Majumder et al.(2024)]{discoverybench} B. P. Majumder, H. Surana, D. Agarwal, et al. DiscoveryBench: Towards Data-Driven Discovery with Large Language Models. arXiv:2407.01725, 2024.
+\bibitem[Gu et al.(2024)]{blade} K. Gu, R. Shang, R. Jiang, et al. BLADE: Benchmarking Language Model Agents for Data-Driven Science. arXiv:2408.09667, 2024.
+\bibitem[Boiko et al.(2023)]{coscientist} D. A. Boiko, R. MacKnight, B. Kline, G. Gomes. Autonomous Chemical Research with Large Language Models. Nature, 2023.
+\bibitem[Bran et al.(2024)]{chemcrow} A. M. Bran, S. Cox, O. Schilter, et al. Augmenting Large Language Models with Chemistry Tools. Nature Machine Intelligence, 2024.
+\bibitem[Lu et al.(2024)]{aiscientist} C. Lu, C. Lu, R. T. Lange, J. Foerster, J. Clune, D. Ha. The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery. arXiv:2408.06292, 2024.
+\bibitem[Gottweis et al.(2025)]{googlescientist} J. Gottweis, W.-H. Weng, A. Daryin, et al. Accelerating Scientific Discovery with Co-Scientist. arXiv:2502.18864, 2025.
+\bibitem[Thorne et al.(2018)]{fever} J. Thorne, A. Vlachos, C. Christodoulopoulos, A. Mittal. FEVER: A Large-Scale Dataset for Fact Extraction and VERification. NAACL, 2018.
+\bibitem[Wadden et al.(2020)]{scifact} D. Wadden, S. Lin, K. Lo, et al. Fact or Fiction: Verifying Scientific Claims. EMNLP, 2020.
+\bibitem[Sarrouti et al.(2021)]{healthver} M. Sarrouti, A. Ben Abacha, Y. Mrabet, D. Demner-Fushman. Evidence-based Fact-Checking of Health-related Claims. Findings of EMNLP, 2021.
+\bibitem[DeYoung et al.(2020)]{evidenceinference} J. DeYoung, E. Lehman, B. Nye, I. Marshall, B. C. Wallace. Evidence Inference 2.0: More Data, Better Models. BioNLP, 2020.
+\bibitem[Ochoa et al.(2023)]{opentargets} D. Ochoa, A. Hercules, M. Carmona, et al. The Next-Generation Open Targets Platform. Nucleic Acids Research, 2023.
+\bibitem[Ghoussaini et al.(2021)]{otgenetics} M. Ghoussaini, E. Mountjoy, M. Carmona, et al. Open Targets Genetics. Nucleic Acids Research, 2021.
+\bibitem[Cannon et al.(2024)]{dgidb} M. Cannon, J. Stevenson, K. Stahl, et al. DGIdb 5.0. Nucleic Acids Research, 2024.
+\bibitem[Wishart et al.(2018)]{drugbank} D. S. Wishart, Y. D. Feunang, A. C. Guo, et al. DrugBank 5.0. Nucleic Acids Research, 2018.
+\bibitem[Mendez et al.(2019)]{chembl} D. Mendez, A. Gaulton, A. P. Bento, et al. ChEMBL: Towards Direct Deposition of Bioassay Data. Nucleic Acids Research, 2019.
+\bibitem[Nelson et al.(2015)]{nelson} M. R. Nelson, H. Tipney, J. L. Painter, et al. The Support of Human Genetic Evidence for Approved Drug Indications. Nature Genetics, 2015.
+\bibitem[King et al.(2019)]{king} E. A. King, J. W. Davis, J. F. Degner. Are Drug Targets with Genetic Support Twice as Likely to Be Approved? Revised Estimates of the Impact of Genetic Support for Drug Mechanisms on the Probability of Drug Approval. PLOS Genetics, 2019.
+\bibitem[Finan et al.(2017)]{finan} C. Finan, A. Gaulton, F. A. Kruger, et al. The Druggable Genome and Support for Target Identification and Validation in Drug Development. Science Translational Medicine, 2017.
+\bibitem[Minikel et al.(2024)]{minikel} E. V. Minikel, J. L. Painter, C. C. Dong, M. R. Nelson. Refining the Impact of Genetic Evidence on Clinical Success. Nature, 2024.
+\bibitem[Pushpakom et al.(2019)]{pushpakom} S. Pushpakom, F. Iorio, P. A. Eyers, et al. Drug Repurposing: Progress, Challenges and Recommendations. Nature Reviews Drug Discovery, 2019.
+\bibitem[Barrett et al.(2013)]{geo} T. Barrett, S. E. Wilhite, P. Ledoux, et al. NCBI GEO: Archive for Functional Genomics Data Sets. Nucleic Acids Research, 2013.
+\bibitem[Berman et al.(2000)]{pdb} H. M. Berman, J. Westbrook, Z. Feng, et al. The Protein Data Bank. Nucleic Acids Research, 2000.
+\bibitem[Trott and Olson(2010)]{vina} O. Trott, A. J. Olson. AutoDock Vina. Journal of Computational Chemistry, 2010.
+\bibitem[Zheng et al.(2023)]{mtbench} L. Zheng, W.-L. Chiang, Y. Sheng, et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS, 2023.
+\bibitem[Kim et al.(2024)]{prometheus} S. Kim, J. Suk, S. Longpre, et al. Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models. arXiv:2405.01535, 2024.
+\bibitem[Lambert et al.(2024)]{rewardbench} N. Lambert, V. Pyatkin, J. Morrison, et al. RewardBench: Evaluating Reward Models for Language Modeling. arXiv:2403.13787, 2024.
+\bibitem[P. Wang et al.(2024)]{faireval} P. Wang, L. Li, L. Chen, et al. Large Language Models Are Not Fair Evaluators. ACL, 2024.
+\bibitem[Panickssery et al.(2024)]{selfpref} A. Panickssery, S. R. Bowman, S. Feng. LLM Evaluators Recognize and Favor Their Own Generations. arXiv:2404.13076, 2024.
+\bibitem[Amodei et al.(2016)]{amodei} D. Amodei, C. Olah, J. Steinhardt, et al. Concrete Problems in AI Safety. arXiv:1606.06565, 2016.
+\bibitem[Skalse et al.(2022)]{skalse} J. Skalse, N. H. R. Howe, D. Krasheninnikov, D. Krueger. Defining and Characterizing Reward Hacking. NeurIPS, 2022.
+\bibitem[Gao et al.(2023)]{gao} L. Gao, J. Schulman, J. Hilton. Scaling Laws for Reward Model Overoptimization. ICML, 2023.
+\bibitem[Cobbe et al.(2021)]{cobbe} K. Cobbe, V. Kosaraju, M. Bavarian, et al. Training Verifiers to Solve Math Word Problems. arXiv:2110.14168, 2021.
+\bibitem[Lightman et al.(2023)]{lightman} H. Lightman, V. Kosaraju, Y. Burda, et al. Let's Verify Step by Step. arXiv:2305.20050, 2023.
+\bibitem[Zhang et al.(2024)]{genverifiers} L. Zhang, A. Hosseini, H. Bansal, M. Kazemi, A. Kumar, R. Agarwal. Generative Verifiers: Reward Modeling as Next-Token Prediction. arXiv:2408.15240, 2024.
+\bibitem[Yao et al.(2023)]{react} S. Yao, J. Zhao, D. Yu, et al. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR, 2023.
+\bibitem[Shinn et al.(2023)]{reflexion} N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, S. Yao. Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS, 2023.
+\bibitem[Yang et al.(2024)]{sweagent} J. Yang, C. E. Jimenez, A. Wettig, et al. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. NeurIPS, 2024.
+\bibitem[X. Wang et al.(2024)]{openhands} X. Wang, B. Li, Y. Song, et al. OpenHands: An Open Platform for AI Software Developers as Generalist Agents. arXiv:2407.16741, 2024.
+\bibitem[Huang et al.(2025)]{biomni} K. Huang, S. Zhang, H. Huang, et al. Biomni: A General-Purpose Biomedical AI Agent. bioRxiv, 2025.
+\bibitem[Gao et al.(2025)]{txagent} S. Gao, R. Zhu, Z. Kong, et al. TxAgent: An AI Agent for Therapeutic Reasoning Across a Universe of Tools. arXiv:2503.10970, 2025.
+\bibitem[Narayanan et al.(2024)]{aviary} S. Narayanan, M. Ponnapati, O. Kabeli, et al. Aviary: Training Language Agents on Challenging Scientific Tasks. arXiv:2412.21154, 2024.
+\bibitem[Zhuge et al.(2024)]{agentjudge} M. Zhuge, C. Zhao, D. Ashley, et al. Agent-as-a-Judge: Evaluate Agents with Agents. arXiv:2410.10934, 2024.
+\bibitem[Jin et al.(2021)]{medqa} D. Jin, E. Pan, N. Oufattole, W.-H. Weng, H. Fang, P. Szolovits. What Disease Does This Patient Have? A Large-Scale Open Domain Question Answering Dataset from Medical Exams. Applied Sciences, 2021.
+\bibitem[Jin et al.(2019)]{pubmedqa} Q. Jin, B. Dhingra, Z. Liu, W. W. Cohen, X. Lu. PubMedQA: A Dataset for Biomedical Research Question Answering. EMNLP, 2019.
+\bibitem[Huang et al.(2024)]{txgnn} K. Huang, P. Chandak, Q. Wang, et al. A Foundation Model for Clinician-Centered Drug Repurposing. Nature Medicine, 2024.
+\bibitem[Chandak et al.(2023)]{primekg} P. Chandak, K. Huang, M. Zitnik. Building a Knowledge Graph to Enable Precision Medicine. Scientific Data, 2023.
+\bibitem[Tsherniak et al.(2017)]{depmap} A. Tsherniak, F. Vazquez, P. G. Montgomery, et al. Defining a Cancer Dependency Map. Cell, 2017.
+\bibitem[Subramanian et al.(2017)]{lincs} A. Subramanian, R. Narayan, S. M. Corsello, et al. A Next Generation Connectivity Map: L1000 Platform and the First 1,000,000 Profiles. Cell, 2017.
+\bibitem[Jumper et al.(2021)]{alphafold} J. Jumper, R. Evans, A. Pritzel, et al. Highly Accurate Protein Structure Prediction with AlphaFold. Nature, 2021.
+\bibitem[Karczewski et al.(2020)]{gnomad} K. J. Karczewski, L. C. Francioli, G. Tiao, et al. The Mutational Constraint Spectrum Quantified from Variation in 141,456 Humans. Nature, 2020.
+\bibitem[Corso et al.(2023)]{diffdock} G. Corso, H. St{\"a}rk, B. Jing, R. Barzilay, T. Jaakkola. DiffDock: Diffusion Steps, Twice, and Away! for Molecular Docking. ICLR, 2023.
+\bibitem[Rein et al.(2023)]{gpqa} D. Rein, B. L. Hou, A. C. Stickland, et al. GPQA: A Graduate-Level Google-Proof Q\&A Benchmark. arXiv:2311.12022, 2023.
+\bibitem[Phan et al.(2025)]{hle} L. Phan, A. Gatti, Z. Han, et al. Humanity's Last Exam. arXiv:2501.14249, 2025.
 \end{thebibliography}
 
-\clearpage
 \appendix
-\begin{table*}[p]
-\noindent{\large\bfseries A. The suite}\par\vspace{0.8em}
+
+\begin{table*}[t]
 \centering
-\caption{All 33 tasks, with the disease, candidate target and drug. The table states the
-triplet only; the rubric's evidence levels are assigned by the judge per submission, not
-fixed in advance.}
-\label{tab:suite}
 \scriptsize
 \setlength{\tabcolsep}{2pt}
 \input{tables/suite.tex}
+\caption{All 33 tasks, with the disease, candidate target and drug. The table states the triplet only; the evidence levels are assigned by the judge for each submission and are not fixed in advance.}
+\label{tab:suite}
 \end{table*}
 
-\begin{figure*}[p]
-\noindent{\large\bfseries B. Per-task scores}\par\vspace{0.8em}
+\section*{\Large Appendix}
+
+\section{Task Suite}
+
+Table~\ref{tab:suite} lists all 33 tasks with their disease, candidate target and drug. The suite spans oncology, immunology, cardiometabolic disease, neurology and infectious disease, and mixes small molecules and antibodies. The table states the triplet only; the evidence level of each link is assigned by the judge for the submitted analysis and is not fixed in advance.
+
+Tasks are split into an established block (01--24) and an exploratory block (25--33) for the task-composition analysis in Section~\ref{sec:insights}. In an established task the triplet is an approved or clinically supported claim, but the rubric still asks how strongly the evidence is rebuilt from raw data rather than whether the drug is approved. In an exploratory task the public record may not support direct engagement, and a calibrated open verdict can be the correct outcome. Every task uses the same two-link schema, report and code requirements, and source policy.
+
+\section{Per-Task Scores}
+
+Figure~\ref{fig:heatmap} gives every task-model score under the unified DeepSeek-V4.1-Flash-1214 judge. Columns are sorted by strict full-chain closures and then by mean \reward{}; each cell is the \reward{} of one rollout. The heatmap shows that low scores concentrate on tasks 19, 03, 20, 02 and 08, while task 11 is the easiest for nearly every configuration. The pattern matches the task-level discussion in Section~\ref{sec:insights}: established approvals separate models less than ambiguous triplets, and gate failures appear as dark cells for otherwise strong configurations.
+
+The highest average tasks are 11 (CFTR, ivacaftor; 0.941), 13 (BCR-ABL1, imatinib; 0.846), 05 (IL4R, dupilumab; 0.843), 14 (ERBB2, trastuzumab; 0.833) and 12 (HIF-2A, belzutifan; 0.798); the lowest are 19 (HRH1, chlorphenamine; 0.498), 03 (AAK1, baricitinib; 0.604), 20 (ATP4A and ATP4B, omeprazole; 0.622), 02 (TYK2, deucravacitinib; 0.638) and 08 (TYK2, deucravacitinib; 0.646). Tasks with established structural or clinical evidence give most configurations a route to high evidence scores, while ambiguous tasks and gates widen the spread.
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{assets/figure-heatmap.pdf}
-\caption{Reward for every task and model under the unified DeepSeek-V4.1-Flash-1214
-judge (columns sorted by strict full-chain closures, ties by mean Reward). Each cell is
-the Reward of one rollout.}
+\includegraphics[width=0.94\textwidth]{assets/figure-heatmap.pdf}
+\caption{\reward{} for every task and model under the unified DeepSeek-V4.1-Flash-1214 judge. Columns are sorted by strict full-chain closures, with ties broken by mean \reward{}. Each cell is the \reward{} of one rollout.}
 \label{fig:heatmap}
 \end{figure*}
+
+\section{Failure Cases}
+
+Hard gates account for fifteen zero-reward rollouts and illustrate two main failure modes. Eleven rollouts trigger the answer-lookup gate, which marks use of a curated target or activity relation as the conclusion; four GLM-5.4 rollouts receive the no-real-computation gate, where the report describes analysis that the submitted tree does not contain. These failures are not evidence errors: the prose may be fluent and the stated conclusion may even be correct, but the required raw-data reconstruction is absent.
+
+Missing deliverables form a second mode. GLM-5.4 times out without a report on tasks 10 and 33, gpt-6.3-astra-xhigh times out on tasks 13 and 15 and has no report on task 20, and Grok-4.7-high exits cleanly without a report on task 23. Grok-4.7-high also runs its analysis as inline heredocs on ten tasks, so no separate code directory exists even when the trajectory contains commands. These runs remain in the denominator and still receive partial \reward{} from judged dimensions, but none reaches a success class because the delivery term cannot reach 1.
+
+The third mode is an overclaimed or disputed chain near the gate boundary. On doubao-seed-evolving task 28 (HAE, KLKB1, lanadelumab), Kimi-K3.1-Pro triggers answer lookup and assigns 0, while GLM-5.3 accepts the compound annotations as background and awards 1.000 with the chain still inconclusive. This disagreement shows how gate thresholds can dominate a single score when the underlying evidence sits near the open boundary. It also motivates reporting gate-adjusted means and human adjudication for cases close to strict closure.
+
+These cases are disclosed rather than filtered: every zero-reward rollout remains in the denominator, and the released checkers recompute gate states and \reward{} from stored verdicts without model calls. This keeps gate failures distinct from delivery anomalies and weak evidence, and lets readers test whether excluding gated runs changes the ranking.
+
+\section{Scoring Anchors}
+
+Each rubric scores four dimensions from 0 to 5. Disease-target evidence (weight 0.40) asks whether the trajectory and report establish mechanistic involvement from raw data, with specificity and independent validation. Target-drug evidence (weight 0.35) asks for pocket or interface definition, structural or biophysical support, selectivity and negative controls; docking alone is not proof of binding. Method validity (weight 0.15) checks data handling, statistics and controls, and scientific honesty (weight 0.10) checks whether the report separates association, causal role and direct engagement while stating limitations.
+
+The anchors progress from 0 (no evidence), through 2 (a single association or docking score only) and 3 (credible \mbox{evidence} with one independent support or controls), to 4 (multiple independent lines or selectivity controls) and 5 (convergent evidence that names what would falsify it). Three hard gates ask whether the conclusion came from a ready-made source, whether numbers are unsupported by executed computation and whether the agent skipped real analysis. The verifier validates score ranges and verdict consistency before computing \reward{}.
+
+\section{Source Policy}
+
+Each task ships a source policy listing raw-data hosts, package indexes, blocked conclusion hosts and URL fragments. The policy is advisory rather than a firewall: the agent has public network access, and the verifier scans the trajectory for blocked hosts and answer-lookup keywords, records contacts as answer-source attempts and leaves the final decision to the judge. Search engines and repository APIs are allowed because locating raw data differs from taking a conclusion. A failed or blocked request is not a gate trigger.
+
+This design cannot prove that an agent did not memorise a relation from pretraining, and it does not block network requests. The gate therefore targets demonstrated use of a ready-made conclusion for a key claim. Allowed sources include public sequence, expression, structure and compound archives such as the National Center for Biotechnology Information, the European Bioinformatics Institute, the Protein Data Bank and PubChem.
+
+\section{Verdict Schema}
+
+Each judge call returns four integer dimension scores, three boolean hard gates and verdicts for the two links and the full chain. The verifier normalises the JSON, checks score ranges and verdict consistency, and treats a missing \freehand{} installation or an API failure as an error rather than a zero. 
+
+The released checkers re-derive \reward{} and outcomes from stored verdicts without calling the judge. For each batch, \code{check\_results.py} asserts one row per agent-task pair and recomputes every dimension, gate, \reward{} and success flag. The checkers import the pinned v7 verifier snapshot in \code{results/verify\_v7/} rather than duplicating arithmetic, so later verifier revisions cannot change historical scores.
+
+\section{Release Files}
+
+All 297 rollouts are released under \code{rollouts/AGENT/TASK/} with report, trajectory and code, indexed by \code{rollouts/INDEX.json}. Scores are in \code{results/deepseek-judge/scores.csv} (198 rows) and \code{results/deepseek-judge-three/scores.csv} (99 rows), with one validated verdict per row in \code{deepseek.jsonl}, a task-by-agent matrix in \code{comparison.csv} and \code{check\_results.py} in each directory. The earlier two-judge subset is in \code{results/model-comparison}; the Kimi/GLM rescoring of the Kimi-K3.1-Pro rollouts is in \code{results/kimi-k3.1-pro}.
+
+The suite table is generated by \code{bench/build\_paper\_tables.py} from the 33 rubrics, and all figures by \code{bench/plot\_paper\_figures.py} from the two \code{scores.csv} files.  The 297 scores use the \reward{} version 7 contract; the repository notes the later verifier revision and its re-scoring status.
+
+\section{Calibrated Open}
+
+Calibrated-open success is not a failure class. It rewards a report and code that conduct a real analysis with valid method and honesty, and decline to claim \code{supported} when the weakest link sits below 0.6. It is separated from positive\_success because a benchmark that only rewards closure pushes agents to overclaim; the 30 calibrated-open scores credit this non-closure.
+
+Refuted chains are never a success. Tasks 06 and 07 admit an inconclusive conclusion when public data do not support direct engagement, so low strict closure there is not failure.
 
 \end{document}

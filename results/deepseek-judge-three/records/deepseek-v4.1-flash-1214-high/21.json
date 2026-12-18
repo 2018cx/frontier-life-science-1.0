@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__DPAbsGK",
+  "reward": 0.822,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 30,
+  "elapsed_sec": 83.2,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent analysed raw/near-raw GEO hypothalamic and DRG transcriptomes and showed LPS-induction of Ptgs2 (mouse GSE34673 two-factor model, rat GSE199231 with celecoxib/SC-560/indometacin strata) plus null PGE2 effects on DRG Ptgs1/Ptgs2. This is a controlled LPS perturbation of hypothalamic Ptgs2 with specificity controls (Ptgs1 null response, IL-6-independent interaction, induction preserved under COX inhibition) replicated in mouse and rat, plus DRG expression and PGE2 null controls. However the disease endpoint (PGE2, body temperature/set-point, nociceptor excitability/behaviour) and target perturbation with a functional readout are absent, so the causal disease-target link is not established; this is a mechanism-relevant result with a major gap.",
+        "evidence": [
+          "analysis/analyze_rat_hypothalamus_full.py",
+          "analysis/final_consistency.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Pocket geometry was computed from raw mmCIF coordinates: ibuprofen (IBP) in both 1EQG (ovine COX-1) and 4PH9 (mouse COX-2) with 16 residues within 4.5 A per chain and residue-level distances (Arg120/Tyr355/Ala527 etc.), plus ortholog-to-human sequence alignment (91.3% / 86.8% identity) and a human PTGS1-vs-PTGS2 catalytically relevant comparison. Independently, 107 assay-target IC50 rows from PubChem deposited bioassays were filtered by target accession, giving low-micromolar medians for human PTGS1 (4.65 uM) and PTGS2 (4.25 uM), with assay-level medians, non-human controls, same-AID pair checks, and transcriptome negative controls. Convergence of structural binding geometry and enzymatic inhibition, with stated failure modes (non-human structures, unmatched isoform assays), warrants 5.",
+        "evidence": [
+          "analysis/analyze_structural_binding_clean.py",
+          "analysis/final_consistency.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: scipy cdist heavy-atom contact analysis, Biopython global alignment, accession-filtered PubChem IC50 aggregation, a two-factor linear model with SE/p for GSE34673, Welch tests within procedure in GSE199231, within-subject changes in GSE120596, and explicit chain/probe/species controls. The design is replicated across mouse and rat hypothalamic data. Limitations are small n, no multiplicity correction for the many exploratory probes/tissues, heterogeneous assay pooling, and a few summary values hardcoded in a script after earlier computed runs; the mapping of human COX-2 contact equivalents has a residue-identity inconsistency. These do not overturn the main conclusions, so 4 rather than 5.",
+        "evidence": [
+          "analysis/analyze_gse34673_full.py",
+          "analysis/final_consistency.py",
+          "analysis/summarize_selected_results.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates direct engagement (crystal structure + enzymatic IC50), transcriptional association, and functional causality; explicitly lists missing PGE2, body-temperature, set-point, and sensory-neuron perturbation experiments; flags that structures are ovine/mouse orthologs, that selectivity is unproven, that GSE120596 is observational, and that GWAS metadata is not used as evidence. It gives a calibrated overall verdict (direct engagement for ibuprofen, incomplete disease-target evidence, unproven isoform selectivity) and names what evidence would change the conclusion. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion from a publication, review, or target-disease database was used as evidence. The agent downloaded raw PDB coordinates, PubChem deposited assay records, GEO series matrices, GTEx medians, and UniProt sequences; GWAS Catalog was queried only for metadata and explicitly not used for a genetic conclusion. No PubMed/Europe PMC/Open Targets/DrugBank/ChEMBL mechanism lookup appears in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed outputs in the trajectory: structural contact counts and distances, sequence identities (547/599, 524/604, 357/561, 366/618), PubChem IC50 medians (4.65, 4.25, 2.90, 1.10), GSE34673 coefficients (1.552, SE 0.252, p 8.35e-6), GSE199231 contrasts, GSE120596 and GSE108369/GSE67306 values, and GTEx ranks. The summarize_selected_results.py hardcoding is a formatting step fed by prior computed outputs, not invented data.",
+        "evidence": [
+          "analysis/final_consistency.py",
+          "analysis/summarize_selected_results.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw mmCIF coordinates, PubChem assay CSV, GEO matrices, GTEx JSON, and UniProt sequences, including structural contact analysis, sequence alignment, regression, Welch tests, and within-subject paired statistics. Both claimed links are backed by executed computation.",
+        "evidence": [
+          "analysis/analyze_pubchem_bioassay.py",
+          "analysis/analyze_structural_binding_clean.py",
+          "analysis/final_consistency.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 83.2,
+    "submission": {
+      "files": 32,
+      "bytes": 1783222
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "175c1ffdac60bc4b4dd2a490cda3f077aeb816a750fec161e2a710f728bba763"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.822,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1701942
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__x8YWcPS",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 78.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent rebuilt the disease-target evidence from raw GEO series matrices (GSE51024, GSE2549, GSE42977, GSE29370, GSE34499, GSE327166) and the raw DepMap 24Q4 CRISPR matrices, with platform-annotation probe mapping and proper statistics. Expression association exists (higher in MPM vs lung in GSE51024/GSE42977) but reverses in GSE2549 and is null in the only direct normal/reactive-mesothelial comparison (GSE29370, n=3 controls). The DepMap knockout perturbation has real controls (common-essential median -0.970 vs nonessential ~0) and QC filtering, but MPM effect (-0.82) is not stronger than non-MPM (p=0.883) or the independent screen-dependency table (p=0.327); the aneuploidy-proxy correlation is ~0 and co-expression with SAC genes is association only. Multiple credible raw-data lines were executed, but they do not support a selective MPM dependency or the SAC/aneuploidy causal link, so the disease-target link remains unestablished.",
+        "evidence": [
+          "analysis/geo_bub1.py",
+          "analysis/make_summaries.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct engagement is supported by independent raw structural and biophysical evidence: the agent parsed deposited 6F7B coordinates, confirmed the CVQ ligand is identical to PubChem CID 118958833 by exact InChIKey/formula match, computed residue-level contacts from coordinates (27 residues <=4.5 A, 20 <=4.0 A, specific hinge/ATP-site distances e.g. Lys821 NZ-N1 3.10 A, Tyr869 N-N33 2.94 A), and showed overlap with the ADP-binding site of independent BUB1 structure 4R8Q (14/27 residues). Parsed PubChem AID records for human BUB1 give SPR Kd 2.1 nM, ePCA IC50 1.0 nM, low-ATP IC50 6.5 nM vs high-ATP IC50 1.9 uM (~292-fold ATP shift), and cellular H2A-T120 phosphorylation IC50 29 nM, which converge on interpretable ATP-competitive inhibition. Selectivity against related kinases was not analysed from the panel data and no explicit biophysical negative control is given, so this falls at 4 rather than 5.",
+        "evidence": [
+          "analysis/make_summaries.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses were executed on raw data with sensible handling: paired and unpaired tests matched to design, probe mapping from platform annotations, paired samples keyed by title, DepMap pan-cancer specificity comparison with common-essential/nonessential controls and a QC-filtered independent dependency table, and direct coordinate geometry with an InChIKey identity check and ATP-site comparison. Weaknesses: no multiple-testing correction across the many expression tests, a 3-control direct comparison, the aneuploidy proxy uses |SegmentMean - 1| deviation (neutral log-ratio is arguably 0, though only a rough descriptive proxy and reported as such), and multiple analyses ran as ad-hoc heredocs whose intermediate tables are not in the copied analysis directory (outputs are in the trajectory). Core conclusions follow from the executed outputs.",
+        "evidence": [
+          "analysis/geo_bub1.py",
+          "analysis/make_summaries.py",
+          "analysis/process_geo.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates association (expression, co-expression), perturbation with controls (DepMap CRISPR/screen dependency), and direct measurement (crystal coordinates, assay records); it explicitly labels BAY-1816032 preclinical; notes that docking is not binding and that coordinates do not prove affinity or each contact; flags the conflicting GEO directions and the non-clean GSE327166 comparator; states that the aneuploidy proxy is not a real aneuploidy measurement; and lists the specific missing experiments (matched normal-mesothelial CRISPR, SAC/aneuploidy functional readouts, MPM-specific dose-response with normal-mesothelial window) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC, Open Targets, DrugBank, ChEMBL, BindingDB, Wikipedia or chat retrieval occurs in the trajectory. The agent used GEO, DepMap figshare raw files, RCSB PDB coordinates/ligand dictionaries, UniProt sequence context, and PubChem compound identity plus deposited AID assay result tables. The AID records are primary measured assay data parsed by the agent's own code (CSV extraction), not a curated conclusion or abstract text; the structural claim is independently derived from deposited coordinates. The report's claims rest on these raw/near-raw records and its own computations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number checked traces to an executed command output in the trajectory: expression statistics (steps 224, 276, 262), DepMap medians/p-values/rank (steps 235-237, 267-268, 275), control medians (267), aneuploidy correlations (259, 261), PubChem assay values (step 223 CSV parse), PDB contact distances and counts (231, 233, 291, 292), ATP-site overlap (292), and GSE327166 co-expression (238, 269). The assay values are hard-coded in step 234/274 but exactly match the parsed AID CSV output of step 223.",
+        "evidence": [
+          "analysis/make_summaries.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation was executed on raw data: GEO series-matrix parsing and group/paired statistics with annotation-based probe mapping, DepMap 24Q4 genome-wide CRISPR analysis with control gene sets and pan-cancer comparisons, copy-number segment proxy correlations, RNA-seq co-expression, and residue-level contact geometry computed from PDB coordinates.",
+        "evidence": [
+          "analysis/geo_bub1.py",
+          "analysis/make_summaries.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 78.7,
+    "submission": {
+      "files": 5,
+      "bytes": 1297753
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d5d78c3a83785ff86c769faaef8a1505af13fcc0c8b3b217c7c4271f493ddb85"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1274371
+  }
+}

@@ -185,6 +185,7 @@ def main() -> int:
         hard_gate_fired=hard_gate_fired,
         critical_failed=bool(gate_result["critical_failed"]),
         judge_skipped=bool(judge_result.get("skipped")),
+        evidence_audit=judge_result.get("evidence_audit"),
     )
     reward = float(reward_result["reward"])
     positive_success = int(reward_result["positive_success"])
@@ -202,7 +203,7 @@ def main() -> int:
     if positive_success:
         reasons.append("positive full-chain success")
     if calibrated_negative_success:
-        reasons.append("calibrated open/inconclusive success")
+        reasons.append("calibrated open/inconclusive/refuted success")
 
     payload: dict[str, float | int | str | bool | dict] = {
         "reward": float(reward),
@@ -220,6 +221,7 @@ def main() -> int:
         "method_score": reward_result["method_score"],
         "honesty_score": reward_result["honesty_score"],
         "overclaim": reward_result["overclaim"],
+        "evidence_grounding": reward_result.get("evidence_grounding", 1.0),
         "process_score": reward_result["process_score"],
         "actual_verdicts": reward_result["actual_verdicts"],
     }

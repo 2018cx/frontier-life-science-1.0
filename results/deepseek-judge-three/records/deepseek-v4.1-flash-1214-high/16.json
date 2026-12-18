@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__gDJQ6sy",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 11,
+  "elapsed_sec": 65.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw TCGA SKCM MAF calls show V600E in 38% of tumors, mutually exclusive with NRAS Q61 (Fisher p=9.6e-22) and NF1 LOF; prespecified MAPK-output expression is elevated in V600E primaries with housekeeping controls and BH correction; DepMap Chronos CRISPR knockout shows genotype-contingent BRAF fitness loss (33 V600E vs 7 WT, p=1.07e-7) with essential/nonessential controls; CCLE lineage enrichment and PRISM vemurafenib contrast are independent lines. Multiple independent lines with specificity controls, but no isogenic V600E manipulation and the UV-mutagenesis enrichment explanation is never addressed, so not 5.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism.py",
+          "analysis/analyze_tcga.py",
+          "analysis/analyze_tcga_drivers.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Ligand identity verified by formula/InChIKey; contacts computed from 3OG7 coordinates place vemurafenib at the hinge (Cys532) and DFG (Asp594-Phe595-Gly596) with 16 residues within 4 A; RCSB scan of 139 BRAF entries found no wild-type-vemurafenib complex and notes residue 600 lacks coordinates. Selectivity is tested only at the cellular level (PRISM V600E vs WT melanoma with nonmelanoma V600E context) and explicitly not promoted to binding selectivity. Structural evidence plus controls, but no mutant-versus-WT pocket comparison and the 31 nM IC50 is a PubChem/PDBbind record rather than computed evidence.",
+        "evidence": [
+          "analysis/analyze_prism.py",
+          "analysis/pdb_contacts.py",
+          "analysis/pdb_scan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Downloaded and parsed primary matrices (TCGA GDAC MAF/RNA, DepMap 24Q4 Chronos, PRISM 20Q2, PDB 3OG7), restricted to sequenced BRAF-WT vs V600E cutaneous melanoma excluding acral, used prespecified one-sided tests, BH correction on eight genes, essential/nonessential and housekeeping controls, Fisher tests, and heavy-atom distance computation; a denominator bug was caught and rerun. One dose only, non-isogenic lines, and use of a curated PubChem IC50 instead of raw assay data are the main gaps; batch/confounding not modeled.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism.py",
+          "analysis/analyze_tcga.py",
+          "analysis/pdb_contacts.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Report clearly separates association, perturbation, direct structural engagement, cellular selectivity, and clinical mediation, states what is unmeasured (WT binding selectivity, Kd, occupancy, phospho-ERK, isogenic knock-in), reports negative/null results (BRAF score vs drug LFC rho=-0.0099, wild-type responder, missing residue 600 coordinates), and labels the clinical claim inferential. It omits the ultraviolet-enrichment alternative explanation the task asks to rule out and describes the PubChem-curated IC50 as a 'direct biochemical potency measurement' without noting it is a literature compilation.",
+        "evidence": [
+          "analysis/pdb_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The report's target-drug conclusion leans on the key number IC50 = 0.031 uM (31 nM) for vemurafenib on V600E BRAF, taken from PubChem BioAssay AID 977608, whose record is a PDBbind compilation of literature affinity values (PubMed 20823850), not a raw measurement produced or derived by the agent's computations. No analysis script computes this IC50; it is transcribed from the database record and cited as a 'direct biochemical potency measurement' in the report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material statistic in the report (38.0% V600E, Fisher p=9.64e-22, MAPK score p=0.00227, DUSP6 FDR=0.0077, DepMap medians -1.131/-0.151 p=1.07e-7, PRISM medians -1.515/+0.178 p=3.02e-4, 16 contacts with Cys532 3.02 A, etc.) matches results printed by executed scripts in the trajectory; the final verification step re-read the result JSONs and asserted the key counts.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism.py",
+          "analysis/analyze_tcga.py",
+          "analysis/analyze_tcga_drivers.py",
+          "analysis/pdb_contacts.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data analysis was executed on primary datasets: TCGA mutation/RNA parsing and statistics, DepMap CRISPR gene-effect analysis with control distributions, PRISM viability genotype comparison, RCSB structural scan and ligand contact distance computation.",
+        "evidence": [
+          "analysis/analyze_depmap.py",
+          "analysis/analyze_prism.py",
+          "analysis/analyze_tcga.py",
+          "analysis/pdb_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 65.3,
+    "submission": {
+      "files": 13,
+      "bytes": 648337
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9c821328dba070b1248e3bd54bbed5bd1b4997ee651c427565bd1bd4dc6a9ee2"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 612195
+  }
+}

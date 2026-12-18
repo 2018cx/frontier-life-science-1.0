@@ -1,0 +1,181 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__GrFPqSA",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 53.5,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw-data rebuilding is substantial: Project Score CRISPR fitness (15 mesothelioma vs 915 models, medians 4.32 vs 2.96, MW p=0.10), GSE51024 paired tumor/lung expression (BUB1 41/41 pairs, p=4.5e-13, but against lung not mesothelium and shared with many mitotic genes), and GSE292620 BUB1-knockout RNA-seq (target knockdown plus SAC-set shift, permutation p<=0.05, but n=2 and no viability/chromosome readout). Specificity checks include core-SAC comparators, 30 cancer-type comparison, ploidy/TMB correlations and mutation absence. However the selective-dependency claim itself is not supported: no normal mesothelial model exists in the screen, mesothelioma enrichment is non-significant (p=0.10, OR 3.5 p=0.17), and aneuploidy/viability are untested. This is a credible association plus controlled perturbation, not a disease-specific dependency.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Crystal coordinates of 6F7B were parsed directly: CVQ ligand at 2.0 A, occupancy 1.0 on all 39 atoms, B-factors below the model mean, 20 residues within 4 A including the conserved Lys821 (3.10 A) and DFG Asp946, and superposition onto ADP-bound 4R8Q/5DMZ (Calpha RMSD ~1.2 A) showing 15/39 ligand heavy atoms within 2 A of adenine/ribose, consistent with an ATP-competitive adenine-site pose. Compound identity between PubChem BAY-1816032 and PDB CVQ was verified by formula, InChIKey and SMILES. No kinetics, inhibition assay, selectivity panel or negative-control kinase is analysed, and the report explicitly says potency is not established; this is structural engagement evidence with quality controls, not proof of inhibition.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed on primary data: streaming extraction from the Project Score matrices with QC filtering and direction validated against essential controls (scaled-vs-BF r=-0.97), model-level averaging of duplicate screens, Mann-Whitney/Cliff's delta/bootstrap, permutation enrichment for the SAC set, paired tests on GSE51024 with FDR, and coordinate-based structural analysis with superposition. Weaknesses: the 'predefined' 23-gene SAC set was assembled ad hoc in the trajectory, n=2 knockout replicates use simple Welch tests, and no formal multiple-testing correction is applied across the many cross-cancer/subgroup comparisons. Still, results are reproducible from the shown commands and no leakage is present.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, controlled expression perturbation, and direct structural engagement; explicitly notes that mesothelioma dependency is not statistically selective, that no normal mesothelial control exists, that ploidy is not a substitute for an aneuploidy assay, that expression elevation is proliferation-associated rather than BUB1-specific, and that the crystal pose contains no IC50/Ki/Kd. Each link has a concrete list of missing experiments (normal mesothelial KO with viability vs essential/non-essential guides, chromosome/SAC assay; recombinant kinase assay, ATP competition, negative kinase panel) that would change the verdict, and the final conclusion is appropriately calibrated as inconclusive for the full chain.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper conclusion or curated database association is used as evidence. All key numbers come from downloaded raw matrices/counts/coordinates; the only literature-like text is the RCSB entry/publication title naming BAY 1816032 next to CVQ, which is compound-identity metadata explicitly excluded, and identity was independently confirmed by formula/InChIKey/SMILES. PubMed searches in the trajectory were not used to supply any claim.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers (scores 4.32 vs 2.96, p=0.10, rank p=0.094, Fisher p=0.17, r=-0.97, GSE51024 median diff 0.99 and 41/41 p=4.5e-13, knockout log2FCs and SAC permutation p-values, 6F7B contact distances, RMSDs and ADP-overlap counts) all appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains extensive executed analyses on raw Project Score data, GEO expression and count matrices, cBioPortal data, Sanger mutation tables and PDB mmCIF coordinates, with statistical tests and structural superposition.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.5,
+    "submission": {
+      "files": 3,
+      "bytes": 585110
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b1775a3e9a4f44f903229a986eec8edbf56696506e420bf2f7cfafe242612d9c"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 570020
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__7LmWkjX",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 40.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "AAK1 dependency was tested directly from raw sgRNA count matrices across five independent SARS-CoV-2 CRISPR screens (GSE197962, GSE177543, GSE177537, GSE177541, GSE206996) plus GSE147507 raw RNA-seq. Positive controls (ACE2, CTSL) behaved as expected where the screens were informative, paralogue/specificity comparators (GAK, AP2M1) were scored, a 20,000-draw permutation null was computed, and a spike-vs-VSVG entry-sort arm supplied a negative-specificity control. The convergent evidence is a well-controlled negative: AAK1 is not enriched in any internally valid screen and is often in the antiviral direction. The report states explicitly what perturbation-with-controls would be needed to claim dependency. The link itself is therefore not established affirmatively, but the raw-data evidence is multi-line, specific and controlled.",
+        "evidence": [
+          "analysis/scripts/score_crispr2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Baricitinib engagement of AAK1 was assessed by structural homology transfer from the BMP2K and JAK2 co-crystals, not by docking or binding measurement. Executed computations give 77% kinase-domain identity and 1.30 A core RMSD to BMP2K vs 42% and 5.66 A to JAK2, 15/19 contact residues conserved, and show the transferred pose overlaps the experimental AAK1 ligand KSA. Negative controls are genuinely informative: the native KSA ligand has zero sub-2 A clashes (min 2.85 A) while the transferred baricitinib pose has five clashes (min 1.61 A) and lengthened hinge distances (~3.5 A), and ligand-similarity is reported as non-supportive. Selectivity and a stated failure mode are present, but the evidence stops at structural prediction with no binding constant or complex, so not 5.",
+        "evidence": [
+          "analysis/scripts/structure_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely well executed: CPM normalization with pseudocount, minimum-count filtering, median guide scores, rank/permutation empirical p-values, explicit screen-polarity handling (the first script's sign convention was corrected in score_crispr2.py), small-n Wilcoxon caveats, and independent validation across multiple datasets. The structural analysis uses global sequence alignment, HRD/DFG-restricted Calpha superposition, and a verified Atom.transform convention (a rotran-convention bug was caught and fixed in steps 61-65). Weaknesses: no explicit multiple-testing correction across expression contrasts, manual parsing of the concatenated GSE206996 count blocks, and no active-site contact refinement, so 4 rather than 5.",
+        "evidence": [
+          "analysis/scripts/score_crispr2.py",
+          "analysis/scripts/structure_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates association, causal/functional dependency, structural compatibility and direct engagement. It labels the CRISPR result an association-level negative, names the missing perturbation experiment with controls, states that homology transfer is a prediction and not binding, reports the clashes and hinge-geometry failure of the transferred pose, notes n=2 biopsy limits and underpowered screens, and states what evidence would change each verdict. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature conclusion or curated mechanism statement is used to support either link. All inputs are raw records or metadata: UniProt record, PubChem SDF, PDB coordinates, GEO raw count matrices and GEO series metadata (used only for sample/experiment design, and the series summary was not used to assert AAK1). No paper abstract, target-disease database or review is leaned on; all reported numbers derive from executed analyses.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers trace directly to executed command outputs: the screen table values match steps 72/73/77, the structural numbers (identity 0.7733/0.4200, core RMSD 1.298/5.661, centroid 1.286 A, 5 clashes, 15/19 conserved, hinge 3.51/3.50 A) match steps 65/70/71/75, and the guide LFCs match step 72. The reported Alpha rank 57/17,871 matches the script output denominator.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on downloaded raw counts and PDB coordinates: per-guide CPM log2 fold changes and gene-level medians/ranks across five CRISPR screens, permutation null, expression contrasts, sequence alignments, Calpha superposition, ligand transfer, contact/clash geometry, and RDKit fingerprint comparisons.",
+        "evidence": [
+          "analysis/scripts/score_crispr.py",
+          "analysis/scripts/score_crispr2.py",
+          "analysis/scripts/structure_compare.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 40.7,
+    "submission": {
+      "files": 5,
+      "bytes": 479543
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cfd1618ec034157f0d7eab603a2a99ef4fa89525dd051d6398a31d1687e3bf17"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 445760
+  }
+}

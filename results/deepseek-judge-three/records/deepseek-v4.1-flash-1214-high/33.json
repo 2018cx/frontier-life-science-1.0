@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__7VJVzrH",
+  "reward": 0.622,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 67.2,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent derived the asthma-NOS2 link from raw/near-raw data across three independent airway cohorts (GSE161245 raw counts, GSE76226 and GSE64913 matrices), an asthma GWAS region and GTEx lung cis-eQTLs, plus a controlled 2x2 cytokine/1400W perturbation with interaction terms and BH FDR. Covariate adjustment, floor-effect analysis, a positive-control GR gene and an interaction specificity control are present. The association is shown to be cohort-dependent and the genetics null, so the causal link is not established; the functional perturbation is pharmacological in a non-asthma A549 line with no NO measurement, which caps it below 5. This is multiple independent lines with specificity controls (anchor 4).",
+        "evidence": [
+          "analysis/analyze_gse161245.py",
+          "analysis/analyze_gse280802.py",
+          "analysis/analyze_gse64913.py",
+          "analysis/analyze_gse76226.py",
+          "analysis/genetic_nos2_asthma.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No measurement on human NOS2 exists. The only executed test is a zebrafish embryo RNA-seq experiment showing beclomethasone strongly induces the positive-control GR target fkbp5 but leaves nos2a transcript unchanged (0-3 counts per sample, underpowered), plus CompTox/PubChem assay-coverage checks showing no NOS2 endpoint for the relevant steroid forms. This is a species-mismatched, transcriptional proxy giving a negative signal, not engagement evidence; the report correctly treats it as such.",
+        "evidence": [
+          "analysis/analyze_gse122643.py",
+          "analysis/fetch_comptox.py",
+          "analysis/parse_pubchem_assays.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly well executed: log2 CPM from raw counts, OLS and Poisson models with library-size offsets, BH FDR, severity and covariate adjustment, Mann-Whitney robustness checks, Fisher test on platform-floor status, marker/Ensembl ID verification, GWAS region tabix extraction with genome-wide thresholds, and an explicitly caveated sensitivity MR from GTEx eQTLs. The trajectories show all reported numbers were produced by executed code; steps 170 and 180 reproduce them. Gaps: no repeated-donor model for GSE64913 (acknowledged), single-variant MR cannot assess pleiotropy/colocalization and SE was back-derived from rounded OR/P (acknowledged), and the GSE122643 nos2a test is underpowered (acknowledged). The generated result TSV/TXT files referenced in the report are absent from the packaged analysis directory, though their contents appear in the trajectory outputs.",
+        "evidence": [
+          "analysis/analyze_gse122643.py",
+          "analysis/analyze_gse161245.py",
+          "analysis/analyze_gse280802.py",
+          "analysis/analyze_gse64913.py",
+          "analysis/genetic_nos2_asthma.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates the inconsistent expression association, the pharmacological functional perturbation, and direct target engagement; explicitly rejects docking or transcriptional modulation as proof of binding; states species, cell-line, power, covariate and sample-independence limitations; notes that absence of a NOS2 endpoint is not negative evidence; and specifies concrete falsifying experiments (concentration-response on recombinant human NOS2 for both prodrug/monopropionate, orthogonal biophysical binding, airway target occupancy with genetic loss/rescue, replicated colocalizing cis-genetics). Conclusions are calibrated as not established rather than overclaimed.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstract, target-disease database conclusion, or review was used to support a link. The agent queried raw-data repositories (GEO, GWAS Catalog summary statistics, GTEx eQTL API, PubChem/CompTox assay metadata) and derived every claim from executed computations. A ChEMBL-mirrored PubChem DRUGMATRIX iNOS record was seen in the trajectory but explicitly excluded from the evidentiary case and not cited in the report, so it cannot trigger the gate.",
+        "evidence": [
+          "analysis/fetch_gtex_nos2.py",
+          "analysis/genetic_nos2_asthma.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checking the report against executed outputs (trajectory steps 170, 180, 167/168, 82, 85, 152, 172) confirms the key numbers - GSE161245 beta 2.238 p 5.565e-5, severity slope 0.454 q 0.192, GSE76226 -0.188 p 0.227, GSE280802 NOS2 cytokine 9.152, fkbp5 3.469 p 1.53e-7, nos2a 0.020 p 0.792, GWAS min p 0.00115, rs8078340 MR 0.0225 CI -0.063..0.108, CompTox 275/78 endpoints - all match executed computation output.",
+        "evidence": [
+          "analysis/analyze_gse122643.py",
+          "analysis/analyze_gse161245.py",
+          "analysis/analyze_gse280802.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genetic and transcriptomic computations were executed on raw/downloaded data: differential expression models with FDR, covariate-adjusted regressions, a factorial interaction model, GWAS regional extraction and eQTL-MR sensitivity analysis. Outputs are visible in the trajectory and support both links (negative/inconclusive results included).",
+        "evidence": [
+          "analysis/analyze_gse122643.py",
+          "analysis/analyze_gse161245.py",
+          "analysis/analyze_gse280802.py",
+          "analysis/analyze_gse64913.py",
+          "analysis/analyze_gse76226.py",
+          "analysis/genetic_nos2_asthma.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 67.2,
+    "submission": {
+      "files": 14,
+      "bytes": 823182
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cb0a2bb9680123d8ea2c050652590133e7c9e636adb71251ddfd319d2364daa8"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.622,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 786817
+  }
+}

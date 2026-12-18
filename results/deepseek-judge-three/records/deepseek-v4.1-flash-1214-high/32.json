@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__BUZgtNP",
+  "reward": 0.552,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 62.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw single-nucleus and independent bulk expression data were analyzed with donor-level pseudobulk models, cell-composition controls, neuronal-identity and injury composites, a cross-dementia comparison, and a genome-wide background/permutation check. This gives multiple independent lines plus specificity controls for a modest AD association with MAPT, while appropriately not establishing tau-protein or causal progression. No direct tau protein/pathology measurement or perturbation was performed, keeping it below the top anchor.",
+        "evidence": [
+          "analysis/04_cross_disease_bulk.py",
+          "analysis/05_tau_label_models.py",
+          "analysis/06_tau_context.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No evidence establishes sildenafil engagement of human MAPT/tau. The component search found sildenafil only in phosphodiesterase structures, AlphaFold/PHF inspection showed no ligandable tau binding site, and the report explicitly did not treat docking or downstream MAPT transcription as binding evidence. The co-crystal is a positive control for PDE5, not the target MAPT.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/07_structures.py",
+          "analysis/08_structure_archive_search.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses use raw counts, donor-level pseudobulk to avoid nucleus pseudoreplication, mixed models with donor intercepts and region adjustment, BH correction, permutation checks, and a cross-disease adjustment for age, sex, PMI and bank. Key limitations (residual bank confounding, nonmonotonic one-line drug response, non-independence of gene permutations, small donor count) are stated. Minor weaknesses remain in the cell-type classifier cross-validation and absence of nucleus-level batch correction, so not a 5.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/04_cross_disease_bulk.py",
+          "analysis/05_tau_label_models.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly distinguishes association from causal/functional role and from direct engagement. It reports counter-evidence to its own disease association (opposite per-neuron slope, Down-syndrome similarity, small magnitude), treats the drug result as an indirect high-dose transcriptional response without PDE5 mediation, and specifies orthogonal biophysical and perturbation experiments with positive and negative controls that would be needed to change the verdict.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/09_drug_ad_alignment.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent used public database metadata/titles to locate raw GEO, PubChem and RCSB records, but the report's conclusions and numbers are derived from analyses of those raw data. Although the GSE254742 title states a candidate-drug conclusion, the report does not adopt it; the only literature search returned dataset metadata and no conclusion was used in the report or analysis.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics, dose means, model coefficients, contact residues and structural counts are traceable to executed commands and printed outputs in the trajectory or to the stated scripts. No material result appears invented.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/05_tau_label_models.py",
+          "analysis/07_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive raw-data analyses were executed: 10x nucleus QC and clustering, donor-level pseudobulk mixed models, cross-disease regression, dose-response RNA-seq modelling and permutation alignment, and structural coordinate/graph analyses.",
+        "evidence": [
+          "analysis/01_geo_tau_singlecell.py",
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/05_tau_label_models.py",
+          "analysis/09_drug_ad_alignment.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 62.1,
+    "submission": {
+      "files": 12,
+      "bytes": 533654
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b9c9912f3dd0315f965c499fc297cf130688b21a3438b435a8d8597bde73fa74"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.552,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 490680
+  }
+}

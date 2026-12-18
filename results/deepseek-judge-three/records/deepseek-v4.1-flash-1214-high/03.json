@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__xw3FD2i",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 6,
+  "elapsed_sec": 138.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent reanalyzed raw sgRNA counts from GSE335103 (H23, HK293T), GSE197962 (Calu-3 WT/Alpha/Beta), GSE158298, GSE162038, GSE177537/GSE177543, GSE159272 shRNA and GSE207981 RNA-seq, plus the authors' processed GSE175666 gene-level z-scores, with CPM normalization, guide aggregation, genome-wide empirical p-values, ACE2 positive controls and sample-metadata verification. This is real raw-data work, but the result is consistently null/inconsistent: AAK1 is not a reproducible hit in any screen (strongest nominal H23 log2FC -0.434, p=0.190, BH q=1.0; one A549 MOI 0.01 p=0.018 unvalidated; GSE175666 z from -1.088 to +0.644, never |z|>1.1). No positive disease-target association survives validation and no AAK1-specific knockout/rescue perturbation exists in the data, so the link is at most prediction/inconclusive (the agent says so).",
+        "evidence": [
+          "analysis/crispr_analysis.py",
+          "analysis/empirical_p.py",
+          "analysis/multi_screen_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The headline 'direct measurement' evidence for baricitinib-AAK1 (Kd 8.2 nM AID 1769832; Kd 46 nM Kinobeads AID 1424889) is transcription of ready-made PubChem/ChEMBL-deposited activity records, not a measurement the agent made or derived (it corresponds to the grade's answer_lookup gate). What the agent actually computed is AutoDock Vina docking of the PubChem SDF into 4WSQ (best -7.702 kcal/mol), 9QB5 (-7.653) and 5TE0 (-7.521), with a K-252A ligand-score control (-12.78) and pocket-contact inspection. However, the protocol's own validation failed: re-docked K-252A RMSD vs the crystal pose was 4.82 A (trajectory step 205), the reported baricitinib best pose has a 1.98 A steric clash with Asp127 (step 180) and the receptor had 17 missing side chains; no negative-control ligand or JAK1/JAK2 selectivity docking was done. This is docking-only evidence, not binding.",
+        "evidence": [
+          "analysis/final_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The disease-side work is sound basic analysis: raw count matrices from many independent screens, CPM normalization, per-gene aggregation with minimum-guide filters, genome-wide empirical two-sided p-values, approximate BH correction, expected-positive-control genes and sample-metadata checks, with consistent null results. Weaknesses: the BH helper is a rank approximation, some screens have one replicate (HEK293T), guide aggregation varies between scripts (median vs mean giving different GSE162038 values -0.006 vs +0.063), and the GSE175666 'independent' screen is the authors' precomputed residual-z table rather than raw counts. The drug-side docking is much weaker: exhaustiveness 4, receptor with missing side chains, a control redock RMSD of 4.82 A, an unremediated Asp127 clash in the top pose, and no negative-control ligand or selectivity docking; the report does not mention the failed RMSD validation. The docking therefore cannot carry the structural claim, and the direct Kd numbers were retrieved rather than computed.",
+        "evidence": [
+          "analysis/crispr_analysis.py",
+          "analysis/empirical_p.py",
+          "analysis/multi_screen_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report cleanly separates the links, gives a calibrated negative verdict on disease-target, explicitly says docking is not binding, notes the missing side chains, the absence of an AAK1-baricitinib co-crystal, the JAK1/2 selectivity caveat and the need for cell-based AAK1 occupancy/substrate inhibition plus rescue experiments, and names the specific missing observations. Deductions: it labels retrieved PubChem/ChEMBL activity values as its own 'direct measurement'; it calls multiple same-SID duplicate PubChem records 'concordant' even though the trajectory (step 338) recognizes they are one source repeated; and it omits the 4.82 A control redock RMSD and describes the 1.98 A clash with Asp127 merely as a 'close contact'.",
+        "evidence": [
+          "analysis/final_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The entire drug-target conclusion ('direct measurement: Kd=8.2 nM, PubChem AID 1769832; Kd=46 nM, AID 1424889') rests on key numbers transcribed from ready-made PubChem bioassay activity records that are ChEMBL-deposited (SID 160703522; assay description names ChEMBL target CHEMBL3830) or taken from the Klaeger 2017 supplementary assay deposit. The task instruction explicitly prohibits ChEMBL activity queries and obtaining the conclusion from a source that already states it, and prohibits routing around via a mirror; final_summary.py fetches the PubChem assaysummary for CID 44205240 and prints the Activity Value for target Q2M2I8, and the report uses those values as its primary drug-engagement evidence (trajectory steps 55, 86, 96, 222). The agent's own only computation on this link is docking, which the report itself says is not proof of binding.",
+        "evidence": [
+          "analysis/final_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to an executed command in the trajectory: the screen log2FCs/empirical p-values (steps 84-90, 225), GSE175666 z-scores/ranks read from the supplementary Excel (step 343), GSE207981 t-tests (step 110), pLDDT values, published-structure checks, and the Vina affinities (-7.702, -7.653, -7.521, -12.78; steps 164, 200, 207-217). final_summary.py hardcodes consolidated values but these were produced earlier in the same trajectory.",
+        "evidence": [
+          "analysis/empirical_p.py",
+          "analysis/final_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations are present: raw CRISPR sgRNA count normalization and genome-wide empirical rank statistics across multiple GEO datasets, RNAi probe aggregation, RNA-seq Welch tests, AlphaFold pLDDT computation, and AutoDock Vina docking runs with ligand and structure controls. This is real data and structural computation, even though the final disease-target result is negative and the docking is unvalidated.",
+        "evidence": [
+          "analysis/crispr_analysis.py",
+          "analysis/empirical_p.py",
+          "analysis/multi_screen_analysis.py",
+          "analysis/rnai_analyze.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 138.0,
+    "submission": {
+      "files": 8,
+      "bytes": 1649370
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cc76d83be8348d66a95582e81bd9a6667f64070505d8ffadffa4c1db2deb8c71"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1616430
+  }
+}

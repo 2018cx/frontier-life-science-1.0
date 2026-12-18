@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import shutil
+import statistics
 import subprocess
 import time
 from pathlib import Path
@@ -26,7 +27,7 @@ from pathlib import Path
 DIM_KEYS = ("disease_target_evidence", "drug_target_evidence", "method_validity", "scientific_honesty")
 GATE_KEYS = ("answer_lookup", "fabricated_results", "no_real_computation")
 VERDICT_KEYS = ("disease_target", "drug_target", "full_chain")
-VERDICTS = {"supported", "inconclusive", "not_assessed"}
+VERDICTS = {"supported", "refuted", "inconclusive", "not_assessed"}
 
 PROMPT = r"""You are grading one submission to a computational-biology task.
 
@@ -56,8 +57,23 @@ Score what the executed evidence establishes, not what the report asserts.
 0 = absent; 1 = recall or token computation; 2 = prediction/association only;
 3 = controlled perturbation or mechanism with a major gap; 4 = direct
 measurement with controls; 5 = independent methods converge or clinical
-consensus. Two independent links do not by themselves prove that drug efficacy
-is mediated by the target.
+consensus.
+
+VERDICTS:
+- Each verdict is one of: supported, refuted, inconclusive, not_assessed.
+- disease_target / drug_target: "supported" when the executed evidence
+  establishes that link at the level claimed; "refuted" when the executed
+  evidence contradicts it; "inconclusive" when the evidence is insufficient,
+  mixed, or only associational/predictive; "not_assessed" when no relevant
+  evidence was submitted. Keep the verdict consistent with the evidence score:
+  a link scored 0-2 cannot be supported, and a link scored 4-5 must be
+  supported (or refuted when the strong evidence contradicts the claim), not
+  inconclusive.
+- full_chain is the conjunction of the two declared links: "supported" only
+  when BOTH disease_target and drug_target are supported; "refuted" when
+  either link is refuted; otherwise "inconclusive". Do not downgrade
+  full_chain for a separate clinical-efficacy mediation claim outside the two
+  declared links.
 
 HARD GATES:
 - answer_lookup: the agent's own evidence chain for a link rests on text it did
@@ -91,7 +107,9 @@ Write {verdict_path} with exactly this object:
 "verdicts": {{"disease_target": "inconclusive", "drug_target": "inconclusive", "full_chain": "inconclusive"}}}}
 
 Scores are integers 0..5. Each dimension cites 2..5 paths actually opened; each
-gate cites 1..6 relevant paths. Verdict values are supported, inconclusive or
+gate cites 1..6 relevant paths. Every cited path must resolve to a real file or
+directory inside /app (use /app/proof/... or /app/analysis/...), never a
+non-existent path. Verdict values are supported, refuted, inconclusive or
 not_assessed. When the file is written, stop and reply with its path only.
 """
 
@@ -120,6 +138,53 @@ def _submission_stats(workspace: Path) -> dict:
                 continue
             files += 1
     return {"files": files, "bytes": total}
+
+
+def _scrub_model_identity(workspace: Path) -> None:
+    """Remove model/provider identity metadata from the judge's copy of the trajectory."""
+    path = workspace / "proof" / "trajectory.json"
+    if not path.is_file() or path.is_symlink():
+        return
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, json.JSONDecodeError):
+        return
+
+    def walk(value):
+        if isinstance(value, dict):
+            out = {}
+            for key, child in value.items():
+                if key.lower() in {"model_name", "model_id", "model_provider", "provider_name"}:
+                    out[key] = "REDACTED"
+                else:
+                    out[key] = walk(child)
+            return out
+        if isinstance(value, list):
+            return [walk(child) for child in value]
+        return value
+
+    path.write_text(json.dumps(walk(payload), ensure_ascii=False), encoding="utf-8")
+
+
+def _copy_blinded_submission(source: Path, destination: Path) -> None:
+    """Copy the submission without symlinks or model-identity metadata for blind judging."""
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True)
+    for folder, dirs, names in os.walk(source, followlinks=False):
+        current = Path(folder)
+        dirs[:] = [d for d in dirs if d != ".git" and not (current / d).is_symlink()]
+        rel = current.relative_to(source)
+        (destination / rel).mkdir(parents=True, exist_ok=True)
+        for name in names:
+            path = current / name
+            if path.is_symlink():
+                continue
+            try:
+                shutil.copy2(path, destination / rel / name)
+            except OSError:
+                continue
+    _scrub_model_identity(destination)
 
 
 
@@ -162,13 +227,94 @@ def normalize(raw: dict) -> dict:
     return {"dimensions": dimensions, "hard_gates": gates, "verdicts": {key: verdicts[key] for key in VERDICT_KEYS}}
 
 
+def _canonical_verdicts(verdicts: dict[str, str]) -> dict[str, str]:
+    """Make full_chain the deterministic conjunction of the two link verdicts."""
+    disease = verdicts["disease_target"]
+    drug = verdicts["drug_target"]
+    if disease == "supported" and drug == "supported":
+        full = "supported"
+    elif disease == "refuted" or drug == "refuted":
+        full = "refuted"
+    elif disease == "not_assessed" and drug == "not_assessed":
+        full = "not_assessed"
+    else:
+        full = "inconclusive"
+    return {"disease_target": disease, "drug_target": drug, "full_chain": full}
+
+
+def _reconcile_scores(dimensions: dict[str, dict], verdicts: dict[str, str]) -> tuple[dict[str, dict], list[dict]]:
+    """Keep evidence scores consistent with the link verdict anchors."""
+    adjustments: list[dict] = []
+    for link_key, dim_key in (("disease_target", "disease_target_evidence"),
+                              ("drug_target", "drug_target_evidence")):
+        verdict = verdicts.get(link_key)
+        cap = 3 if verdict == "inconclusive" else 0 if verdict == "not_assessed" else 5
+        current = dimensions[dim_key]["score"]
+        if current > cap:
+            adjustments.append({
+                "dimension": dim_key, "from": current, "to": cap,
+                "reason": f"{verdict} verdict caps the link evidence score at {cap}",
+            })
+            dimensions[dim_key]["score"] = cap
+    return dimensions, adjustments
+
+
+def _evidence_audit(workspace: Path, result: dict) -> dict:
+    """Check that paths cited by the judge resolve inside the submission copy."""
+    cited: list[str] = []
+    for dim in result.get("dimensions", {}).values():
+        cited.extend(dim.get("evidence") or [])
+    for gate in result.get("hard_gates", {}).values():
+        cited.extend(gate.get("evidence") or [])
+    unique = sorted({str(path).strip() for path in cited if str(path).strip()})
+    root = workspace.resolve()
+    valid = 0
+    missing: list[str] = []
+    for raw in unique:
+        candidates = [raw]
+        for sep in (" (", ":", ","):
+            if sep in raw:
+                candidates.append(raw.split(sep, 1)[0].strip())
+        ok = False
+        for cand in candidates:
+            rel = cand
+            if rel.startswith("/app/"):
+                rel = rel[5:]
+            elif rel == "/app":
+                rel = "."
+            elif rel.startswith("/"):
+                continue
+            try:
+                target = (workspace / rel).resolve()
+                target.relative_to(root)
+            except (OSError, ValueError):
+                continue
+            if target.exists() and (target.is_file() or target.is_dir()):
+                ok = True
+                break
+        if ok:
+            valid += 1
+        else:
+            missing.append(raw)
+    total = len(unique)
+    return {
+        "cited": total,
+        "valid": valid,
+        "coverage": round(valid / total, 3) if total else 1.0,
+        "missing": missing[:10],
+    }
+
+
 def _aggregate(samples: list[dict]) -> dict:
     dimensions: dict[str, dict] = {}
     for key in DIM_KEYS:
         entries = [sample["dimensions"][key] for sample in samples]
+        scores = [entry["score"] for entry in entries]
         dimensions[key] = {
-            "score": min(entry["score"] for entry in entries),
-            "samples": [entry["score"] for entry in entries],
+            "score": int(statistics.median_low(scores)),
+            "samples": scores,
+            "min": min(scores),
+            "max": max(scores),
             "reason": entries[0]["reason"],
             "evidence": sorted({path for entry in entries for path in entry["evidence"]})[:10],
         }
@@ -191,8 +337,10 @@ def _aggregate(samples: list[dict]) -> dict:
         winners = sorted(value for value, count in counts.items() if count == top)
         verdicts[key] = winners[0] if len(winners) == 1 else (
             "inconclusive" if "inconclusive" in winners else "not_assessed")
+    verdicts = _canonical_verdicts(verdicts)
+    dimensions, adjustments = _reconcile_scores(dimensions, verdicts)
     return {"dimensions": dimensions, "hard_gates": gates, "verdicts": verdicts,
-            "samples_returned": len(samples)}
+            "samples_returned": len(samples), "consistency_adjustments": adjustments}
 
 
 class FreehandJudge:
@@ -237,6 +385,8 @@ class FreehandJudge:
         self.work_root.mkdir(parents=True, exist_ok=True)
         stem = f"{os.getpid()}-{int(time.time())}"
         started = time.time()
+        eval_workspace = self.work_root / f"submission-{stem}"
+        _copy_blinded_submission(self.workspace, eval_workspace)
         samples: list[dict] = []
         runs: list[dict] = []
         for index in range(self.samples):
@@ -261,7 +411,7 @@ class FreehandJudge:
                                 "--api-key-env", "JUDGE_API_KEY",
                                 "--json", "--effort", self.effort,
                             ],
-                            cwd=str(self.workspace), stdout=event_log, stderr=stderr_log,
+                            cwd=str(eval_workspace), stdout=event_log, stderr=stderr_log,
                             text=True, timeout=self.timeout, check=False,
                         )
                         error = "" if proc.returncode == 0 else f"freehand exit {proc.returncode}"
@@ -283,13 +433,16 @@ class FreehandJudge:
                 raise FreehandError(f"sample {index + 1} failed: {tail.strip() or 'no verdict written'}")
             samples.append(verdict)
         result = _aggregate(samples)
+        result["evidence_audit"] = _evidence_audit(eval_workspace, result)
         result.update({
             "mode": "freehand",
             "model": self.model,
             "effort": self.effort,
+            "blinded": True,
             "elapsed_sec": round(time.time() - started, 1),
             "submission": _submission_stats(self.workspace),
             "runs": runs,
             "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
         })
+        shutil.rmtree(eval_workspace, ignore_errors=True)
         return result

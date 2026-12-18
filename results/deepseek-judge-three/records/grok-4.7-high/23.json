@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__dNhrKAC",
+  "reward": 0.732,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 87.4,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The trajectory derives from raw GWAS summary statistics a robust, direction-concordant SBP/DBP association inside CACNA1C, with specificity controls against neighbouring genes and paralogs, independent expression support, and an explicit polygenic/small-effect framing. It does not establish causality (no fine-mapping, colocalization, perturbation or coding instrument), so the evidence reaches association plus multiple independent supports but not mechanism-level proof.",
+        "evidence": [
+          "proof/trajectory.json:step-113 (gnomAD constraint) and step-172 final report calibrated to association level, polygenic caveat, missing fine-mapping/colocalization/perturbation named",
+          "proof/trajectory.json:steps-104,108 (window scan of raw GCST90310294 SBP summary stats: rs714277 p=1.442e-11, 52 genome-wide-significant gene-body variants, block 2420244-2523772, no coding-exon signal)",
+          "proof/trajectory.json:steps-117,150-151 (raw GCST90310295 DBP matched on position/alleles, same lead and sign, z-correlation 0.767/0.842, R2 ~0.0045%)",
+          "proof/trajectory.json:steps-118,158,169,171 (specificity controls: neighbouring genes DCP1B/CACNA2D4/FKBP4, paralog bodies CACNB2 p=1.43e-90 and CACNA1D p=6.29e-30, flanks not significant)",
+          "proof/trajectory.json:steps-131,168 (GTEx v8 median TPM artery-specific expression of CACNA1C vs blood/skeletal/CACNA1D)"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Residue-level structural engagement of nifedipine is established on the rabbit Cav1.1 complex, chemically validated against PubChem, mapped to identical human Cav1.2 pocket residues, with a paralog conservation comparison and negative controls; the attempted human pose transfer is shown to fail rather than asserted. It falls short of direct human Cav1.2 binding or state-dependence evidence, so it is controlled structural evidence with selectivity comparison, not direct measurement.",
+        "evidence": [
+          "proof/trajectory.json:step-172 (report states no human Cav1.2-nifedipine structure, no state-dependence/electrophysiology, missing mutant/negative-control binding measurement)",
+          "proof/trajectory.json:steps-137-139 (attempted rigid C-alpha fit to human Cav1.2 8HMB gives 12.5 A RMSD and 18 clashes, so pose transfer rejected; 8HMB benidipine split into fragments)",
+          "proof/trajectory.json:steps-163-164 (PubChem CID 4485 SDF vs C5U ideal SDF: matching heavy-atom formula, bond types and WL graph colour multiset)",
+          "proof/trajectory.json:steps-74,76,86-88 (PDB 6JP5 rabbit Cav1.1-nifedipine cryo-EM; C5U ligand parsed, 25 heavy atoms, 15 residues within 4.5 A, polar contacts Ser1011 2.34 A, Gln939 2.87 A, Thr935 3.26 A, Ca ions 11-44 A away)",
+          "proof/trajectory.json:steps-92,149 (Needleman-Wunsch mapping of all 15 contact residues to human CACNA1C, all identical; paralogs: CACNA1S 15/15, CACNA1D/F 13/15, non-L-type 6/15, i.e. sequence-level selectivity)"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses are executed on raw data with appropriate controls: allele-matched trait concordance, negative-control genes, paralog specificity, direct structure/sequence parsing, and a graph-based ligand identity check. Errors in the variance formula and the invalid rigid pose transfer were caught and corrected/rejected. Limitations remain (no formal multiple-testing beyond Bonferroni note, no LD-aware fine-mapping or permutation, sequence-only selectivity), so it is validated basic analysis rather than a fully rigorous causal design.",
+        "evidence": [
+          "proof/trajectory.json:steps-104,108,117 (careful window extraction, per-variant allele matching between SBP and DBP, gene-body vs flank vs exon partitions, LD inflation explicitly noted in output)",
+          "proof/trajectory.json:steps-137-139,163-164 (rigid superposition tested and rejected on quantitative mismatch; chemical identity verified by graph isomorphism rather than name matching)",
+          "proof/trajectory.json:steps-150-151 (self-caught variance/R2 formula error, recomputed consistently; implied SD and effect size reported)",
+          "proof/trajectory.json:steps-158,169,171 (paralog genome scan and gene-boundary controls run on the same raw summary statistics)",
+          "proof/trajectory.json:steps-88,92,149 (structure parsed directly from mmCIF; contacts, sequence alignment, site-mapped paralog comparison executed correctly)"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, causal/functional role and direct engagement, gives the quantitative polygenic caveat, reports negative and failed analyses, and names the exact missing observations for each unresolved link. No unsupported causal language is used.",
+        "evidence": [
+          "proof/trajectory.json:step-172 (explicitly states the locus is an association, not causal demonstration; lead explains ~0.0045% of variance; CACNB2/CACNA1D stronger; no fine-mapping/colocalization/IV)",
+          "proof/trajectory.json:step-172 (names missing observations: human Cav1.2-nifedipine structure or binding/current with channel mutant and negative-control compound; calls gnomAD constraint dosage sensitivity, not mechanism)",
+          "proof/trajectory.json:step-172 (states nifedipine sits in rabbit Cav1.1; identical human side chains make pocket plausible but do not prove inhibition of human Cav1.2; state dependence and selectivity not in coordinates)",
+          "proof/trajectory.json:steps-137-139,172 (reports failed human superposition rather than promoting a docked pose; notes 8HMB fragment chemistry and B=20 not precision)"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, abstract, mechanism database or curated conclusion is used as support. Public records were used only for raw sequences, coordinates, summary statistics, expression tables and compound identity, and the report's claims are derived from computations in the trajectory.",
+        "evidence": [
+          "proof/trajectory.json:step-172 (all conclusions rest on the agent's own GWAS, structure, expression and conservation computations)",
+          "proof/trajectory.json:steps-20-28,46-47 (used GWAS Catalog/FTPS only to locate summary-statistics files; explicit avoidance of curated association conclusions)",
+          "proof/trajectory.json:steps-67-68,90,144 (UniProt/Ensembl/PDB/PubChem records for sequence, coordinates and chemical identity; UniProt FUNCTION text was printed but is not leaned on in the report)"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report is traceable to an executed command's output in the trajectory, including values from corrected computations. Only oddity is the report's loose wording that 52 gene-body variants sit in one block while one of the 52 is the low-frequency upstream variant, which does not change any conclusion.",
+        "evidence": [
+          "proof/trajectory.json:steps-104,108,117,150-151 (lead SNP stats, variant counts, sign concordance, variance fractions all appear in command outputs)",
+          "proof/trajectory.json:steps-137-138,163-164 (RMSD, clash counts, graph isomorphism outputs match the report)",
+          "proof/trajectory.json:steps-158,168,169,171 (paralog p-values, GTEx TPMs, gene distances appear in outputs)",
+          "proof/trajectory.json:steps-88,92,149 (contacts, distances, 15/15 mapping, paralog conservation counts appear in outputs)"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations on raw public data support both claimed links; the submission is not a text-only report.",
+        "evidence": [
+          "proof/trajectory.json:steps-104,108,117 (custom scans and statistics on raw 7.5M-variant GWAS summary statistics)",
+          "proof/trajectory.json:steps-158,168,169,171 (whole-genome paralog scans, GTEx extraction, gene-boundary controls)",
+          "proof/trajectory.json:steps-163-164 (chemical graph comparison from SDF files)",
+          "proof/trajectory.json:steps-88,92,149 (direct contact calculation, sequence alignment, paralog site mapping from downloaded structures/sequences)"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 87.4,
+    "submission": {
+      "files": 1,
+      "bytes": 665191
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "076765acc7365f8610fa705da2669a72d353608072ee869409e8ceb0257080c5"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.732,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.48,
+    "delivery": {
+      "report": false,
+      "code": false,
+      "report_path": null
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": false
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 665191
+  }
+}

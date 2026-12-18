@@ -1,0 +1,183 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__Hnw4SEf",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 55.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Evidence is rebuilt from raw ClinVar records, gnomAD v4.1 constraint, and UniProt sequence/feature records: KLKB1 pathogenic alleles are prekallikrein-deficiency LoF and LoF-tolerant in gnomAD, while angioedema alleles concentrate in SERPING1, F12, KNG1 and PLG; the cascade cleavage map (kallikrein sites flanking bradykinin, F12 activation site, SERPING1 reactive bond) is recovered from UniProt coordinates and coagulation paralogs serve as specificity controls. This establishes KLKB1 as a downstream cascade effector but not as a selective genetic cause of HAE, and no functional perturbation of KLKB1 activity was performed.",
+        "evidence": [
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from deposited coordinates: 4OGY copies A/B and 4OGX define a shared 23-residue KLKB1 epitope with residue-level contacts, H-bonds and salt bridges, catalytic-triad geometry, and superposition of 2ANY benzamidine showing heavy-chain Arg106 occupying the S1 pocket in all three copies. Paralog alignment shows the epitope is more conserved than the domain, so selectivity vs F11/thrombin/C1r is explicitly not established, and an unrelated anti-KLKB1 antibody (8FGX) provides a negative-epitope control. No kinetics or F11-bound structure, so convergent biophysical validation is absent.",
+        "evidence": [
+          "analysis/scripts/interface_4ogy.py",
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analyses are appropriate and checked: multi-copy/multi-structure structural contact computation with explicit cutoffs, sequence-based catalytic-triad identification, rigid CA superposition (238 residues, 1.256 A), benzamidine docking-free ligand overlay, paralog alignments with triad positive control, ClinVar gene/trait filtering excluding CNVs, and gnomAD constraint with canonical transcripts. Minor weaknesses: key derived metrics (Jaccard) are inferred from printed counts rather than output, CDR ranges were initially mis-assigned and corrected manually, and disease evidence relies on curated ClinVar/UniProt annotations without independent experimental validation.",
+        "evidence": [
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates cascade association, genetic causality, and direct structural engagement; it reports the negative genetics honestly (KLKB1 LoF is tolerated and causes prekallikrein deficiency, not HAE), states what would falsify the disease link, and explicitly limits the drug claim to structural S1 blockade with no kinetics and no demonstrated selectivity against F11/other proteases.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence derives from raw repository APIs and files (UniProt, RCSB, ClinVar E-utilities, gnomAD constraint TSV, MyVariant); no PubMed/Europe PMC, Open Targets, DrugBank, ChEMBL, Wikipedia or publication conclusions are used to support claims. PDB and UniProt titles/annotations are metadata/feature coordinates.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported counts, distances, RMSDs, gnomAD and allele-frequency values all appear in executed command outputs (steps 42-45, 64-65, 77, 95-102, 111, 119); derived Jaccard values follow from the printed epitope size/intersection/union counts.",
+        "evidence": [
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on downloaded raw structures and genetic records: interface/H-bond/salt-bridge measurement across three complexes, ligand superposition, paralog alignment, ClinVar/gNomAD parsing and statistics.",
+        "evidence": [
+          "analysis/scripts/interface_4ogy.py",
+          "analysis/scripts/interface_fast.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.0,
+    "submission": {
+      "files": 4,
+      "bytes": 831322
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3b4e041c0ebc2038ead336bf7a8a0fa188bd6b2e62d013a5342afb53c44f7cfd"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 790157
+  }
+}

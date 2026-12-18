@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__tJsHSeg",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 81.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Disease-target link rebuilt from raw summary stats and raw eQTLs, not from a database: UK Biobank asthma GWAS window streamed from the GWAS Catalog FTP (4,019 variants; lead rs3024622 beta -0.0545, p=1.6e-17; 151 variants p<5e-8, 206 in gene body), matched to GTEx v8 LUng/Blood/Skin eQTL summary statistics via the eQTL Catalogue tabix files. ABF colocalization (2,368 harmonized SNPs) gives lung PP.H4=0.91 with prior sensitivity, while whole blood (PP.H3=1.0) and both skin tissues reject colocalization - a real tissue-specificity control. Two-sample cis-MR (Wald -0.493, SE 0.113, p=1.2e-5, F=26.9) with allele harmonization, sign concordance across correlated instruments, and explicit direction on one allele (T lowers lung IL4R and raises asthma risk). The ectodomain coding variant Ile75 was shown structurally to sit 13.4-20.6 A from dupilumab/cytokines, excluding a coding-mechanism explanation. GSE67472 raw series matrix gives a positive control (Th2 signature POSTN/SERPINB2/CLCA1 strongly up) and an honest negative result for IL4R (g=-0.05, ns), addressing the pathway step rather than ignoring it. Not a 5: no perturbation/functional measurement, single GWAS and single eQTL resource",
+        "evidence": [
+          "analysis/scripts/interface_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Engagement is measured directly from experimental coordinates rather than docking: 6WGL is a deposited dupilumab-Fab/IL-4Ralpha complex whose Fab sequence is 100% identical to the other dupilumab Fab PDB entries (6WG8/6WGB/6WGJ/6WGK) and absent at high identity elsewhere. Residue-level epitope defined at 4.5 A heavy-atom contacts (15 IL-4Ralpha residues; closest contacts 2.43-2.79 A salt bridges/H-bonds; 27-residue CDR-defined paratope), and compared across four independent cytokine-bound IL-4Ralpha structures (1IAR, 3BPL, 3BPN, 3BPO, 5E4E) after author->UniProt numbering verification. Controls are present and substantive: random-surface-patch permutation (20,000 draws, seed 42) gives p=5e-5 for enrichment of the cytokine face in the epitope; core-only superposition (RMSD 1.64-1.97 A) and steric-overlap counts for IL-13Ralpha1 and common gamma (0 atoms within 4 A) control the alignment artefact. Still short of 5: no selectivity panel against related class I cytokine receptors (controls are co-crystallized non-receptor chains and permutations, not antibody-specificity controls), and no biophysical or functional blockade measurement (no SPR/Ki/cell assay), which the report itself nam",
+        "evidence": [
+          "analysis/scripts/interface_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Execution is sound throughout: GWAS window streamed from the raw 162 MB summary-statistics gzip (4,019 variants); GTEx column semantics verified by reproducing the reported p-value from beta/SE before use; alleles harmonized to the eQTL ALT including strand flips, indels dropped; custom Wakefield-ABF colocalization with priors stated and a p12 sensitivity sweep (1e-6/1e-5/1e-4); delta-method SEs and F statistics reported for MR; structural code validates auth->UniProt offset by residue identity, tests 4.0/4.5/5.0 A cutoffs, superposes on core-only residues to avoid circularity, and uses a seeded permutation null. Weaknesses are real but mostly disclosed: single-instrument Wald MR with correlated instruments (no IVW/multivariable MR), single-causal-variant coloc (not SuSiE), no replication GWAS and no population-stratification/confounding check beyond the supplied European-ancestry summary stats, and a 2.0 A steric-clash threshold whose signal is of the same order as the 1.6-2.0 A superposition RMSD (the report acknowledges the RMSD and the CA shift of ~2 A). This is validated-with-controls work rather than a fully rigorous design.",
+        "evidence": [
+          "analysis/scripts/interface_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association (GWAS peak), causal genetic effect (cis-MR plus lung coloc, under stated assumptions), structural measurement (crystal contacts, explicitly not a docking score), and pharmacology (no Ki or blockade curve measured, stated as a gap). It reports the negative/unsupported results in full: blood and skin fail colocalization, IL4R mRNA is flat across asthma and Th2-high epithelium despite strong positive controls, the MR instruments are correlated and the estimate is one haplotype, the dupilumab footprint covers only 6/12 shared cytokine residues and misses the Tyr152/Tyr207/Tyr208 cluster, and the Ile75Val association is attributed to the haplotype rather than the interface. It names the specific missing observation (controlled IL4R knockdown/blockade in airway or immune cells with IL-4/IL-13 readouts and a control receptor) and the assumption connecting the genetic effect to cytokine binding. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is leaned on. The GWAS Catalog REST/FTP and RCSB/FTP calls are file and record retrieval: the GWAS Catalog TSV was used only to locate summary-statistics files, and the RCSB entity strings ('Dupilumab Fab heavy chain', entry titles) are compound/database identity metadata that the agent independently confirms by 100% sequence identity to five PDB entries. All quantitative claims in the report (GWAS p-values, eQTL betas, coloc PPs, MR Wald ratios, GSE67472 Hedges' g, structural distances, clash counts, permutation p) are reproduced in the trajectory outputs. No PubMed, Wikipedia, Open Targets, DrugBank, ChEMBL or abstract text is used as evidence for any link; the method names cited (Giambartolomei ABF, Wakefield) are methodological references, not conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checking the report's numbers against executed outputs: rs3024622 beta -0.0545/SE 0.00653/p 1.6e-17, 151 variants p<5e-8, 206 in gene body (step 70); lung eQTL rs11390919 p=2.22e-7 and top-8 table (step 90); coloc PP.H4 0.9106/0.5045/0.9903 at three p12 priors (step 92); MR Wald -0.493 (0.113) p=1.2e-5 and F=26.9 (step 113); GSE67472 g/p values incl. IL4R g=-0.046 p=0.82 and Th2 signature controls (step 101); permutation p=4.99975e-5, steric clash counts and zero clashes for IL-13Ralpha1 and IL2RG (steps 57, 58, 131); Ile75 distances 13.37/19.90/20.64/20.63 A and CA shifts max 6.34/5.53/5.74 A (step 130); r2 0.609 rs3024622-rs2239346 and 0.41/0.29 with rs8060025 (steps 108, 111). Every material figure traces to an executed computation.",
+        "evidence": [
+          "analysis/scripts/interface_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation underlies both links: raw GWAS/eQTL parsing, allele harmonization, ABF colocalization across four tissues with prior sensitivity, two-sample MR with delta-method SEs and F statistics, differential expression of GSE67472 with Welch/Hedges' g and Spearman correlations, and structure-based contact mapping, core-only superposition, steric-overlap analysis with two-chain negative controls, and a 20,000-draw permutation test.",
+        "evidence": [
+          "analysis/scripts/interface_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 81.6,
+    "submission": {
+      "files": 3,
+      "bytes": 664830
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "94abbe6d307911065230b140cbcb7304ce207e967ea6420a69d6a5307d02a48c"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 632963
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__QtdDsP3",
+  "reward": 0.912,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 46.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed reanalysis of raw workbook observations: single-channel Po, amplitude, burst duration and interburst interval with Welch and permutation tests; HEK and CFBE maturation fractions with F508del/WT controls; forskolin dose-response refits for two F312del clones against WT and G551D comparators; raw-filter F312del current and qPCR Ct checks; and human rectal-biopsy DeltaIsc. Independently integrates heterologous, epithelial and donor settings while explicitly separating channel perturbation from clinical causation and flagging the underpowered, compound-heterozygous biopsy comparison.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Quantified the F312del VX-770 concentration series (one-way ANOVA on amplitude and Po, per-dose comparisons) and measured heavy-atom contacts of ivacaftor with Phe312 in deposited 6O2P and 8EIQ coordinates, verified construct substitutions and ligand identities, checked ligand neighbourhood/occupancy, compared the GLPG1837 site and corrector distances, and mapped the pocket onto 6MSM. Correctly infers no demonstrated engagement of F312del from negative functional data and different-construct geometry, with explicit uncertainty. Missing an in-series positive control (WT/G551D) for the dose arm and any direct F312del binding measurement keep it below 5.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All reported effects trace to executed commands on literal workbook cells and parsed mmCIF coordinates; observation units (person, single-channel record, immunoblot lane, filter, technical qPCR row) are identified and technical replicates are not treated as independent; structural comparison uses author numbering, heavy atoms and consistent atom identities; qPCR cell discrepancy is caught and rejected. Minor gaps: hardcoded extracted cells rather than live workbook reads, Fig. 7 fits use published means/SEMs because individual filters are absent (acknowledged), and pairing available for Fig. 4 amplitude (paired p=0.02) was checked but not discussed.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Distinguishes non-detection of a VX-770 effect from equivalence and from absence of binding, notes limited n=3 at 10 uM and absence of same-series WT/G551D control, restricts structural contact claims to WT/F508del constructs and names transfer to F312del as prediction, separates channel phenotype from clinical severity, and specifies competing explanations and the binding/paired-titration/allele-controlled measurements needed to resolve each link. Link and full-chain verdicts match the evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim is recomputed from downloaded source-data cells, mmCIF coordinates and UniProt sequence; the one external factor (242.61) is noted as a workbook citation explicitly excluded from observation analysis. No paper conclusion or curated mechanism statement supports either link.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics, qPCR values, fits and distances all appear in executed command outputs before being written into the report; the script's literal inputs match the dumped workbook cells and structural parse outputs.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations include multiple statistical comparisons and permutations on raw observations, logistic dose-response fits, and heavy-atom contact distances parsed directly from deposited coordinates.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.0,
+    "submission": {
+      "files": 3,
+      "bytes": 386377
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "963ad704d3b1980d0cc5dbb830a74d84bf64ea1b8e4dfc56e5ed7fac1243dd3a"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.912,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 357916
+  }
+}

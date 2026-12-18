@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__YKV69dT",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 57.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Independent human expression datasets converge on the stomach/parietal compartment (GTEx: ATP4A 1206.25 TPM vs 9.83 next tissue, ATP4B 1162.26 vs 0.78; HPA single-cell: parietal rank 1 of 155 for both, with esophageal apical/basal cells as an anatomically relevant negative control) and the HPA table shows HRH2/CCKBR/CHRM3 co-expressed in the same parietal population. Coordinate computation on 5YLV shows an assembled alpha-beta complex (98 interchain pairs <4.5 A), BeF at the catalytic Asp, Mg and three Rb ions, plus a BLOSUM62 alignment proving 971/987 identity to human ATP4A and the +2 numbering offset. This establishes target identity and convergent topology-specific localization, but no disease-cohort or perturbation data were analyzed (GEO GERD/omeprazole series were rejected as unusable), so disease causality is untested.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The only structural engagement computation involves a different inhibitor: rather than docking, the agent measured the SCH28080 analogue 8WX in 5YLV and showed its C8 atom is 3.416 A from PDB Cys813 SG, mapped to human Cys815. For omeprazole itself only an RDKit 2D descriptor computation (C17H19N3O3S, sulfoxide with S=O) was performed; no omeprazole docking, pose, covalent-adduct model, pocket-complementarity calculation, or selectivity comparison exists. The report correctly labels this a chemically plausible template-based prediction, so this is a pocket/contact template without any engagement evidence for the drug, not even a score.",
+        "evidence": [
+          "analysis/drug_structure_summary.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed computations are simple but correct and checked: BLOSUM62 alignment and coordinate slicing were debugged and re-derived (971/987 identity; Cys813->Cys815, Asp385->Asp387 numbering correction), distances are computed directly from mmCIF coordinates, GTEx/HPA tables are summarized with explicit ranks and an off-target control, and the PDBe search checks for an omeprazole-pump structure. Data handling shows real validation: ChEMBL/IUPHAR-provenance PubChem assays were rejected, GSE3240/GSE1808 were rejected for missing/ambiguous probe annotation, and a truncated HPA zip was repaired before parsing. Limitations: descriptive only with no multiplicity-adjusted inference, processed medians/nCPM instead of raw counts, and the central drug-target analysis does not use omeprazole in any 3D/pocket computation.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/map_cys.py",
+          "analysis/structure_contacts.py",
+          "analysis/structure_summary.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates what was measured (expression localization, assembled pump structure, analogue contact geometry, 2D chemistry) from what was not (omeprazole engagement, acid-output suppression, GERD/PUD causality), declines to promote Sch28080 proximity or a docking score to binding, explicitly says the sulfoxide rearrangement was reasoned not simulated, reports the failed GEO analyses, states species/single-structure and processed-expression limits, rejects provenance-tainted assay summaries, and lists concrete falsifying experiments (acid-dependent Cys815 adduct, mutant, proteomics, functional rescue, selectivity control). No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, review, Wikipedia, DrugBank, Open Targets, KEGG or ChEMBL text was used to support a claim. The agent did retrieve PubChem assay summaries containing ready-made omeprazole H+/K+ ATPase values (e.g. AID 78730 Active 2 uM, AID 78913 Active 0.5 uM, IUPHAR ATP4A affinity 0.2 uM), but it explicitly excluded ChEMBL/IUPHAR-provenance records and no such number or conclusion appears in the report or analysis; retrieval alone without use does not trigger. The SCH28080 identity comes from the PDB entry title (record metadata), and the sulfoxide reactivity is generic chemistry reasoning, not an adopted source conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim traces to an executed command's output: GTEx 1206.25/9.8269/1162.26/0.777575 and Spearman/Pearson values (step 131), HPA 4347.7/7217.3/125.0/144.0/0.3/0.0 and HRH2/CCKBR/CHRM3 nCPM (steps 203-205), 971/987 identity, 23 contacts, Cys813 3.416 A, BeF 1.702 A, Mg 2.492 A (steps 99, 103, 112, 154), 98 interchain pairs (step 210), RDKit formula/MW/TPSA (step 174), 5 PDBe omeprazole hits (step 155), and the RDKit/PubChem SDF identity. No hand-entered or invented numbers found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive, executed structure and statistical computation supports the analysis: mmCIF coordinate parsing, inter- and intra-chain contact enumeration, catalytic-site and ion distances, BLOSUM62 human-porcine alignment and residue mapping, RDKit descriptor computation on the PubChem SDF, GTEx rank/correlation statistics, and HPA single-cell parsing/ranking. This goes well beyond a trivial computation.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/structure_summary.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.3,
+    "submission": {
+      "files": 9,
+      "bytes": 815763
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6cbdb868387b7401f652ea2ad8236257188e9cd4bb395b24b2f09e2ddb386dc4"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 792144
+  }
+}

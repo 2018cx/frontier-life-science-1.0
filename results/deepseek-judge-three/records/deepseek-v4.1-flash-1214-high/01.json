@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__9SS4DP7",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 85.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw GEO count matrices from two independent IPF lung cohorts (GSE150910 n=206, GSE213001 donor-paired by region) plus primary fibroblast cultures (GSE328392) were analyzed by the agent's own code with HC3 robust SEs, donor clustering, batch/institution/smoking/age/sex adjustment, paired-region and severity specificity checks, and an exact label permutation test. However the disease association is null or directionally opposite (GSE150910 -0.543 log2 CPM, GSE213001 -0.120 p=0.234), severity correlations do not support the hypothesis (FVC r=0.44 opposite direction, DLCO null), and the fibroblast IPF-normal difference is only borderline (p=0.050/0.063). No genetic (MR), single-cell-compartment, or perturbation evidence was produced, and the reported paired senescence co-variation becomes non-significant once diagnosis is adjusted for. Solid association-level evidence with specificity controls, but no positive or causal disease-target support.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent parsed the deposited X-ray complex 8ZML directly: 36 heavy atoms of rentosertib (component A1D8H, InChIKey matched to PubChem CID 164938183) at occupancy 1.00 in two protein copies, ligand RSCC 0.930/0.903 and RSR 0.089/0.119 from the validation report, residue-level contacts, and polar contacts at Cys108 backbone N (3.04/3.19 A), Met105 gatekeeper SD (3.44/3.45 A) and Lys54 NZ (3.37/3.40 A). Kabsch alignment to independent nucleotide-bound TNIK structures 7XZR (AMPPNP) and 8WM0 (adenosine) shows 16-19 of 19-31 nucleotide atoms within 2 A of rentosertib and contact Jaccard 0.50-0.55, supporting an ATP-site pose. This is direct structural measurement rather than docking, with two-copy replication, independent reference structures and geometry-strain reporting (bond RMSZ 2.7). Missing: selectivity against related kinases, affinity/biophysical measurement, and enzyme-kinetic proof of competition.",
+        "evidence": [
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Bulk analysis uses log2(CPM+0.5), HC3 robust errors, covariate adjustment including batch and institution, donor-clustered models and donor-level aggregation to avoid pseudoreplication, and exclusion of mis-scaled spirometry values. Fibroblast analysis sets a fixed 18-gene activation composite, uses paired within-line changes, a permutation test and cluster-robust models, and appropriately reports model dependence. Structural analysis uses Kabsch superposition, heavy-atom distance cutoffs, contact/Jaccard comparison to independent nucleotide complexes and the deposited validation report. All reported numbers are traceable to executed commands. Weaknesses: very small fibroblast n (9 vs 7), many endpoints without formal multiple-testing correction, and no functional/kinetic validation of the inferred competition mechanism.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates direct structural engagement from predicted ATP-competitive mechanism, and association from causation; it explicitly states the tissue evidence is discordant and opposite to the hypothesis, that the unadjusted senescence correlation weakens after adjustment, that ligand bond/angle RMSZ indicate geometry strain, and that Cys108/Met105/Lys54 contacts come from deposited coordinates. It names the exact missing observations (multi-ATP-concentration enzyme kinetics, SPR/ITC, cellular engagement, TNIK CRISPR/knockdown with protein-level activation and rescue controls, larger severity cohorts) and the falsification conditions, and gives a calibrated overall verdict that the disease-target link is not established.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "During exploration the agent retrieved PubChem bioassay records sourced from ChEMBL whose abstract named TNIK as an IPF target and INS018_055 as a TNIK inhibitor. It explicitly states in the report that these were excluded, and the trajectory shows it deleted the files before writing the report. None of the conclusions or numbers lean on that text: the drug identity came from PubChem compound metadata and the PDB chemical component A1D8H, and the binding/ATP-site claims were recomputed from deposited coordinates. Retrieval alone, with no report or analysis relying on it, does not trigger the gate.",
+        "evidence": [
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic (bulk estimates/CIs/p-values, severity and fibroblast correlations, permutation p, ligand RSCC/RSR/RMSZ, atom-overlap counts, centroid distances, contact distances) was reproduced in the trajectory by the saved scripts and printed JSON, and I matched the report values against those outputs.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: multi-cohort regression/permutation analysis of raw GEO count matrices and an h5ad fibroblast dataset, plus coordinate-level structural analysis (superposition, atom overlap, contact geometry, validation parsing) of PDB 8ZML and reference nucleotide complexes.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 85.7,
+    "submission": {
+      "files": 6,
+      "bytes": 878155
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ce03c423c14f5c4c93f3af6dfe37dc3912482a140abd018c6c1dc7e902ffd477"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 830069
+  }
+}

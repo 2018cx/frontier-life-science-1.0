@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__FNHFWXA",
+  "reward": 0.652,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 8,
+  "elapsed_sec": 55.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed raw-data cis-eQTL MR links higher predicted XDH expression to higher serum urate (3 nominal signals, direction consistency, same-variant pleiotropy screen), and an 8-locus urate-to-gout MR with IVW/weighted-median/MR-Egger plus a T2D negative control supports urate as causal for gout. But the direct XDH-to-gout test is null, crystal deposition is never measured, liver is not instrumented, the XDH-urate signals are uncorrected across 14 tests, and the urate instruments are hand-picked metabolic loci with high heterogeneity and non-null fixed-effect T2D pleiotropy. Credible association plus one independent line of support, short of resolving the enzyme-to-crystal link.",
+        "evidence": [
+          "analysis/scripts/eqtl_mr.py",
+          "analysis/scripts/negative_control_mr.py",
+          "analysis/scripts/urate_gout_mr_regions.py",
+          "analysis/scripts/urate_to_gout_mr.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct coordinate measurement from experimental PDB structures is real and specific: oxypurinol ligand 141 in 3BDJ contacts catalyst Mo at 2.28 A, lies within 4.5 A of ten active-site residues all conserved in human XDH (89.7% global identity), and human trial data show oxypurinol exposure after allopurinol with a 21-27% urate fall. However all structural evidence is from the bovine homolog, no purified human XDH inhibition kinetics, no parent-allopurinol arm, and no selectivity comparison against related enzymes or negative-control ligand; docking is not used. Structural evidence with some controls.",
+        "evidence": [
+          "analysis/scripts/structural_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods were executed on raw sources (GTEx eQTL tables, FinnGen and urate GWAS summary stats, PDB coordinates, UniProt sequences, PubChem SDF, ClinicalTrials.gov result records) with allele harmonization, random-effects IVW, weighted median, MR-Egger, heterogeneity, pleiotropy and T2D negative-control analyses. Weaknesses: no multiple-testing correction on the 14 eQTL outcome tests, instruments for urate-to-gout restricted to eight pre-specified loci rather than genome-wide clumping, no LD reference or overinstrument validity tests, and the structural analysis is homolog-only. Sound basic analysis with appropriate statistics but not independently validated.",
+        "evidence": [
+          "analysis/scripts/eqtl_mr.py",
+          "analysis/scripts/eqtl_pleiotropy_check.py",
+          "analysis/scripts/structural_contacts.py",
+          "analysis/scripts/urate_gout_mr_regions.py",
+          "analysis/scripts/urate_to_gout_mr.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report separately labels XDH-urate as moderate causal inference, XDH-gout as weak/unresolved, urate-gout as MR-based, and oxypurinol-XDH as direct structural measurement in a homolog. It explicitly names missing observations (liver-specific instrument, human enzyme kinetics, crystal measurements, paired longitudinal data), alternative explanations (horizontal pleiotropy, non-liver eQTL proxy, bovine homology), and what would change the verdict. Minor overstatement is the 'strong causal inference' label for urate-to-gout despite high heterogeneity and demonstrated cross-disease pleiotropy.",
+        "evidence": [
+          "analysis/scripts/eqtl_mr.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions rest on raw data the agent fetched and analyzed: GTEx eQTL tables, GWAS summary statistics, PDB coordinates, UniProt sequences, PubChem SDF, and ClinicalTrials.gov results. No backing paper, abstract, Open Targets/DrugBank/KEGG/ChEMBL record or review text is cited as support. The manually named urate loci are prior domain knowledge of gene regions, not a retrieved or transcribed conclusion; the instrument selection and all statistics are computed from the raw sumstats.",
+        "evidence": [
+          "analysis/scripts/urate_gout_mr_regions.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers are traceable to executed command outputs: e.g. Mo-N8 2.280 A and ten conserved contacts in step 86/129, 1195/1332 = 89.7% identity, IVW beta 1.376 (se 0.444, p 0.0019), weighted median 1.317, MR-Egger 1.964/intercept -0.054, T2D fixed p 1.8e-5 and random p 0.755, oxypurinol AUC 95.9-108.5 and urate change 21.4-26.8%, tophus -28.6%/-49.7%. No material number is invented.",
+        "evidence": [
+          "analysis/scripts/clinical_timescales.py",
+          "analysis/scripts/structural_contacts.py",
+          "analysis/scripts/urate_to_gout_mr.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive, executed computations support both links: cis-eQTL Mendelian randomization with allele harmonization and pleiotropy screening, regional GWAS extraction and multi-method MR with a T2D negative control, PDB ligand-protein/cofactor distance calculations with human conservation mapping, and RDKit substructure comparison. All ran in the trajectory and produced tabled outputs.",
+        "evidence": [
+          "analysis/scripts/eqtl_mr.py",
+          "analysis/scripts/structural_contacts.py",
+          "analysis/scripts/urate_gout_mr_regions.py",
+          "analysis/scripts/urate_to_gout_mr.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.9,
+    "submission": {
+      "files": 10,
+      "bytes": 672989
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "27f60e2e59c36539b3a1a7debd58e195ee05e90c0ccd6d5bfc7b98787a8e3bd6"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.652,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 640231
+  }
+}

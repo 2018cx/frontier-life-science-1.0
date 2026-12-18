@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__5iLXWuy",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 68.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Raw GTEx v8 data support kidney-restricted SLC5A2 localization and negligible adult heart expression, but this is a tissue-localization association rather than an HFrEF-disease association. The attempted kidney-eQTL MR had no genome-wide-significant cis instrument (no F>10), and the LD-aware common-variant HFrEF scan was null, so there is no validated target-specific evidence connecting SLC5A2 perturbation to HFrEF.",
+        "evidence": [
+          "analysis/01_expression.py",
+          "analysis/09_harmonize_mr.py",
+          "analysis/11b_gene_skat_maf1.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The deposited human SGLT2-MAP17 cryo-EM model 8HEZ directly contains dapagliflozin and yields a 23-residue contact shell, with an extracellular-open cavity assignment supported by apo-inward and occluded-state controls and cutoff sensitivity. Human functional records independently show low-nanomolar SGLT2 inhibition with tens-to-thousands-fold weaker SGLT1 inhibition across 22 matched publications, and contact-position conservation was mapped by sequence. This is direct structural plus functional convergence, but without an SGLT1-dapagliflozin complex or measured binding energetics the comparative structural claim remains limited.",
+        "evidence": [
+          "analysis/03_structure.py",
+          "analysis/05_assay_selectivity.py",
+          "analysis/06_contact_conservation.py",
+          "analysis/12_state_compare.py",
+          "analysis/13_cavity_connectivity_sensitivity.py"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The analyses execute substantive computations with several appropriate controls: allele harmonization and instrument-strength checks, LD-aware SKAT with Monte Carlo null and two MAF thresholds, assay pairing by publication and metric, and cavity connectivity with state controls and exclusion-cutoff sensitivity. The weak-instrument MR result is correctly not interpreted causally. Remaining limits include approximate multi-ancestry LD reference mismatch and reliance on compound-level PubChem summaries rather than refitting concentration-response curves, so the design is strong but not fully rigorous.",
+        "evidence": [
+          "analysis/05_assay_selectivity.py",
+          "analysis/09_harmonize_mr.py",
+          "analysis/11b_gene_skat_maf1.py",
+          "analysis/13_cavity_connectivity_sensitivity.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates tissue localization, genetic association, target engagement, and causal mediation, and it returns inconclusive verdicts for the disease-target and full-chain links rather than using clinical efficacy or weak MR to claim mediation. It names the missing target-specific perturbation and rare-variant evidence, states that adult bulk expression cannot exclude rare cell states, notes the absent SGLT1-dapagliflozin structure and binding energetics, and avoids treating SLC5A1 data as SLC5A2 evidence.",
+        "evidence": [
+          "analysis/03_structure.py",
+          "analysis/05_assay_selectivity.py",
+          "analysis/09_harmonize_mr.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's claims rest on primary GTEx expression, eQTL summary statistics, HFrEF GWAS summary statistics, RCSB coordinates, UniProt sequences, 1000 Genomes genotypes, and PubChem assay measurements that were downloaded or queried and then analyzed. No publication conclusion, abstract, review, or target-disease association database call is used as the evidence chain; the GWAS Catalog was used only to locate raw summary-statistic files.",
+        "evidence": [
+          "analysis/01_expression.py",
+          "analysis/05_assay_selectivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The material numbers in the report are traceable to executed computations and downloaded records in the trajectory, including GTEx TPMs, eQTL matching and instrument statistics, SKAT Q and Monte Carlo p-values, cryo-EM contact distances, cavity results, and PubChem potency ratios. No result is merely asserted without a supporting retrieval or computation.",
+        "evidence": [
+          "analysis/03_structure.py",
+          "analysis/05_assay_selectivity.py",
+          "analysis/09_harmonize_mr.py",
+          "analysis/11b_gene_skat_maf1.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on both links, including expression extraction, eQTL-GWAS harmonization and MR diagnostics, LD-matrix construction and SKAT simulation, heavy-atom contact analysis, sequence-conservation mapping, assay ratio aggregation, and 3D cavity connectivity with state and cutoff controls.",
+        "evidence": [
+          "analysis/01_expression.py",
+          "analysis/03_structure.py",
+          "analysis/09_harmonize_mr.py",
+          "analysis/11b_gene_skat_maf1.py",
+          "analysis/13_cavity_connectivity_sensitivity.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 68.7,
+    "submission": {
+      "files": 17,
+      "bytes": 698431
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "83857cecd9da34764b90eb3a0b3f265b00f32518a2521003692f2c8e1a42dc60"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 657486
+  }
+}

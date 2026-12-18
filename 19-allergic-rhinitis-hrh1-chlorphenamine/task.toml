@@ -18,7 +18,7 @@ tags = ["harbor", "gpcr", "structure", "expression", "proof", "rubric", "raw-dat
 expert_time_estimate_min = 360
 
 [agent]
-timeout_sec = 7200.0
+timeout_sec = 21600.0
 user = "agent"
 
 [environment]

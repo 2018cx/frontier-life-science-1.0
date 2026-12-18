@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__syjN5fa",
+  "reward": 0.712,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 73.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw or near-raw data from four expression datasets (three bulk nasal epithelium cohorts, two healthy nasal-swab scRNA-seq donors), GTEx tissue medians, a GWAS summary-statistic window and a rare-variant burden file were analysed with executed code. The analysis is specific and controlled: HRH2/3/4 probes are at the detection floor, the rhinitis samples show larger shifts in HDC/CLC/CCL26 while HRH1 does not, HRH1 in GSE43523 is at the array floor, the single-cell signal tracks epithelial keratins rather than sensory-neuron markers (SCN10A/SNAP25/TUBB3 absent, TRPV1 not enriched), and genetic variation shows no signal above a uniform null. Two independent cohorts fail to replicate the one marginal GSE19187 difference and the genetic data are negative, which yields a well-supported negative/association-level result rather than a causal mechanism. A 5 is not reached because no protein-level localisation, histamine measurement or perturbation separates the target from generic disease biology; the report itself states the link is not established.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json (step 102: GSE19187/GSE44037 Welch tests and marker contrasts)",
+          "proof/trajectory.json (step 165: GCST90018792 HRH1 locus statistics)",
+          "proof/trajectory.json (step 188 and 194: GSE171488 scRNA Fisher enrichment)",
+          "proof/trajectory.json (step 195: GCST90081801 gene-burden tests)",
+          "proof/trajectory.json (step 61: GSE43523 Welch tests)"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The pocket is defined directly from mmCIF coordinates: histamine in 8YN2 makes 33 heavy-atom contacts with 9 residues including Asp107 and Tyr431, and the two antagonist-bound structures 8X63 (mepyramine) and 3RZE (doxepin) contact the same set, with the published carboxylate contacts measured to 2.96-3.53 A. Chlorphenamine's cationic tertiary amine plus pyridine geometry was tested against 80 UFF-minimised conformers with negative controls (a forced 12-atom substructure alignment leaves the amine 2.67 A off; Tanimoto to mepyramine is only 0.31; the favourable result depends on which atoms are aligned). However, no docking or scoring in the receptor, no clash/energy evaluation, no selectivity comparison across HRH1-4 or other receptors and no binding or functional measurement exist. The report correctly calls this a structural prediction, so structural evidence with some controls (3) is the right level.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json (step 129: RDKit descriptors, Tanimoto, MCS)",
+          "proof/trajectory.json (step 129: mmCIF heavy-atom contacts for histamine, mepyramine, doxepin)",
+          "proof/trajectory.json (step 170 and 172: conformer generation and alignment attempts)"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All methods are appropriate and executed correctly on raw deposited data: Welch t tests on series matrices after probe-to-gene mapping via platform annotations, positive (HDC/CLC/CCL26) and negative (HRH2-4, neuronal markers) internal controls, independent replication across cohorts and two scRNA donors, GWAS p-values compared with the uniform null via expected minimum p, KS statistic, lambda and Bonferroni, burden masks parsed directly, tabix-based byte-range extraction checked for coverage, and mmCIF atom parsing cross-validated against structure numbering and UniProt sequence. Gaps that keep it below 5: scRNA cell-type labels come from a winner-take-all marker-count heuristic rather than clustering, no multiple-testing correction across the many Fisher tests, no energy/clash scoring of conformers inside the pocket, and the report's cell-class summary omits the 9 'mixed' HRH1-positive cells.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json (step 129, 170, 172: contact counting, conformer search, alignment controls)",
+          "proof/trajectory.json (step 165: uniform-null expectation, KS test, lambda, Bonferroni)",
+          "proof/trajectory.json (step 188 and 194: one-sided Fisher exact enrichment in two independent donors)",
+          "proof/trajectory.json (step 61 and 102: group definitions, Welch t tests, batch/platform-aware marker contrasts)"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association (expression), causal/functional role (absent) and direct engagement (not measured), explicitly stating for each link what evidence is missing (histamine concentration, protein localisation, sensory-neuron capture, perturbation with controls, bound chlorphenamine structure, Ki/IC50, plasma concentration). It gives alternative explanations (sensory neurons may not have been captured; VWF may not be a clean endothelial marker; array scale may be log2), states what would falsify each claim, does not treat similarity or docking-like geometry as binding, and concludes both links are inconclusive at the stated strengths without any unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json (step 196: report generation)",
+          "proof/trajectory.json (step 198: final calibration that both links stop at association/prediction)"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report states and the trajectory confirms that curated GWAS Catalog associations were consulted only to locate downloadable summary-statistics files; every association number (rs419138 p=7.19e-4, rs191528106 p=2.1e-4, lambda, KS, expected minimum p, burden ORs) was recomputed from the raw summary-statistic and burden files. UniProt/PDB/PubChem identifiers and ligand names are metadata, and no paper, abstract or curated mechanism statement is used to support either link.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json (step 122-133: GWAS Catalog API used only to find study accessions)",
+          "proof/trajectory.json (step 165: variant statistics computed from the summary-statistics file itself)"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was traced to an executed command output: expression means and p-values, marker shifts, scRNA cell counts, detection rates, Fisher ORs and p-values for both donors, GWAS minimum p-values, KS statistic, lambda, burden ORs/CIs/EAFs, heavy-atom contact counts (33/59/85), Asp107 distances (2.96/3.53/2.74 A), Tanimoto (0.31/0.098), descriptors, and the conformer alignment counts (5/80 within 2 A, best 1.84 A; 12/80 within 2 A, best 0.67 A). No number appears invented.",
+        "evidence": [
+          "proof/trajectory.json (step 102: GSE19187 and GSE44037 tables)",
+          "proof/trajectory.json (step 129, 170, 172: contact counts, conformer and alignment results)",
+          "proof/trajectory.json (step 165: GWAS window statistics)",
+          "proof/trajectory.json (step 188 and 194: single-cell Fisher tables)",
+          "proof/trajectory.json (step 61: GSE43523 probe table)"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both claimed links: statistical analysis of four expression datasets and two single-cell matrices, genetic association and burden analysis from raw summary statistics, mmCIF contact analysis of three HRH1 structures and RDKit conformer/alignment analysis of chlorphenamine against the mepyramine pose.",
+        "evidence": [
+          "proof/trajectory.json (step 129, 170, 172: structural contact and conformer analysis)",
+          "proof/trajectory.json (step 165, 195: GWAS and burden statistics)",
+          "proof/trajectory.json (step 188, 194: single-cell enrichment tests)",
+          "proof/trajectory.json (step 61, 102: bulk expression statistics)"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 73.7,
+    "submission": {
+      "files": 2,
+      "bytes": 828248
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d6448f67f4b0a3815dd111cf69d5df496e6a37e80450f241d77df769a7ce2397"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.712,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 812213
+  }
+}

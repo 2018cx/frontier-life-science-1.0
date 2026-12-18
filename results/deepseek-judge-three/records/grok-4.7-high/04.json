@@ -1,0 +1,177 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__Qtkxc2N",
+  "reward": 0.632,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 63.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Rebuilt from raw Project Score CRISPR fitness (43 breast carcinoma lines), CCLE/GSE36133 microarray expression and TCGA-BRCA expression/GISTIC/MC3 calls, with explicit RB-loss definitions (LOF/deep deletion, not the portal label), ESR1 bimodality checks, nonparametric tests with Cliff's delta, and specificity controls (WDR77 partner, ribosomal genes, RB1 non-fitness, CDK4/CCND1 lower in RB-null lines). Multiple independent datasets converge, but the specific claim (selective dependency in ER+/RB-deficient breast cancer) fails: no ER-high RB-deficient line exists in the matched set, the RB-null lines are not more PRMT5-dependent (z=-1.25, p=0.21), and TCGA RB1-deleted ER-high tumours do not show higher PRMT5 mRNA (p=0.075). No perturbation experiment in ER+ RB-deficient isogenic cells was available, so the link stays at a well-controlled association level and the selective part is unsupported.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Pocket defined from a real co-crystal (6CKC, F5J/LLY-283 in the SAM site), with residue-level contact mapping, MCS/Tanimoto comparison showing pemrametostat shares only the 4-aminopyrimidine (Tanimoto 0.16), and a docking pipeline with proper controls: the crystal ligand re-docks nearly clash-free (0.06), LLY-283 passes the anchored protocol (1.44, 0 hard clashes), ibuprofen and donepezil behave as decoys, and a bond-length audit caught and discarded an apparently clash-free but bond-stretched pose. However no valid, bond-intact, clash-free pose of pemrametostat was obtained (best clash 22.8, 20 hard clashes), there is no selectivity comparison against related methyltransferases and no binding/biophysical measurement. Evidence is a rigorously controlled structural prediction that actually fails to support engagement, so 3 rather than higher.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw matrices streamed and parsed directly, Sanger/Broad duplicates deduplicated, expression thresholds checked against bimodality and internal markers (PGR/GATA3), sensitivity analyses across ESR1 thresholds in both cell lines and TCGA, RB deficiency defined conservatively from mutation/CN rather than a precomputed label, positive and negative controls for the docking scorer, explicit bond-validity check that invalidated a spurious pose, and an internal control (CDK4/CCND1) showing the null is not a blind test. Gaps: no multiple-testing correction (stated; focused gene set), only 4 RB-null cell lines, and a crude LJ-like docking score with rigid receptor rather than a real scoring function. Analysis output directory was empty in the copy, but every reported number is traceable to executed commands in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Separates association, structural prediction and direct binding throughout; labels the disease-target result 'association only' and states the selective claim is unsupported; discards its own clash-free pose as chemically invalid; declines to report H-bond contacts from strained poses; explicitly states docking is not binding and that the two links do not reinforce each other; names the exact missing experiments (isogenic ER+ RB-deficient PRMT5 perturbation with controls; co-crystal or SPR/ITC/enzyme assay). No overclaiming of causal or binding language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence derives from raw data the agent downloaded and computed on (Project Score fitness matrix, Cell Model Passports mutation/CNV, GSE36133, TCGA via Xena, PubChem SDF, PDB coordinates, UniProt features). The paper's own GEO series (GSE236496-99) was found in a GEO search and explicitly declined as proof. No Open Targets/DrugBank/ChEMBL/literature/abstract conclusions were retrieved or used; PDB titles and compound names are identity metadata only.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic (40/43, median 4.82, RB-null z=-1.25 p=0.21 delta=-0.38, ER-high p=0.071, TCGA medians 10.64 vs 10.50 p=0.075, Tanimoto 0.16, clash 22.8/20, F5J 1.44/0, bond distortion 4.59/1.27, etc.) appears verbatim in executed tool outputs within the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of CRISPR fitness, expression and copy-number data, plus structure parsing, ligand similarity and docking with controls, were all executed (137 trajectory steps with code and outputs).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.3,
+    "submission": {
+      "files": 2,
+      "bytes": 699159
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ae6d44b90aa69c6f3e8744776cfbc243cb5eed99b8b3b20deab939b8e53e7d96"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.632,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 686979
+  }
+}

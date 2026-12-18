@@ -1,0 +1,177 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__RSbZQJn",
+  "reward": 0.622,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 86.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent reanalysed three human AD brain expression cohorts from raw matrices (GSE104704 12 AD vs 10 aged; GSE53697 9 AD vs 8 ctrl; GSE226901 plaque/tangle/close/far vs 8 controls) with a 34-gene type-I IFN score and cell-type specificity controls (synapse, astro, micro, complement, oligo). All showed no TYK2/IFN program (e.g., GSE104704 IFN score -0.156 p=0.47; GSE53697 +0.176 p=0.25; GSE226901 plaque vs ctrl +0.28 p=0.091) while glial markers moved, so the generic AD-TYK2 association is not supported. However the decisive TDP-43-positive versus TDP-43-negative contrast was never computed; the only TDP-43-stratified dataset found (GSE352490) is a 480-plex Xenium panel lacking TYK2, JAK1, STAT1 and MX1 (panel annotation parsed at step 20). Thus no positive disease-target association for the claimed TDP-43 stratum is established, only a negative read-out in non-stratified proxies.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Engagement is a direct structural observation, not docking: the agent parsed PDB 6NZP chain A and measured 19 TYK2 JH2 residues within 4 A of ligand LB7 with sub-3.2 A polar contacts (Lys642 NZ-O1 2.88; Val690 N-N2 2.93; Val690 O-N3 2.94; Glu688 O-N5 2.98; Arg738 NH2-N6 3.07), and confirmed the ligand's heavy-atom composition (C20N8O3, 31 atoms) matches deucravacitinib's connectivity (deuteromethyl form). Selectivity over JAK1/JAK2 was tested by sequence-mapped C-alpha superposition onto 4L00/4FVP (RMSD 1.42/1.93 A after fixing an inverted-rotation bug against a synthetic control) and computing mapped side-chain-to-ligand distances, showing fewer close contacts and several clashes (JAK2 K677 0.37 A, Q626 1.49 A). A genetic TYK2-knockout mouse airway dataset showed TYK2 is required for type-I but not type-III IFN induction with a matched cytokine control. Missing: any biochemical binding/IC50 or cellular pharmacological comparison of deucravacitinib versus JAK1/2 inhibitors, so selectivity remains a rigid-body crystal inference.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely correctly executed for the claims. Expression: values transformed log2(x+0.1), two-sided Mann-Whitney with tie correction, fixed pre-specified 34-gene IFN set plus negative-control pathway scores; three independent cohorts and region-stratified designs tested. Structure: coordinates parsed directly, contact distances measured, ligand identity cross-checked via elemental composition, Kabsch superposition validated on a synthetic rotation after a bug was detected and corrected, and clashes quantified. Weaknesses: small n with no multiple-testing correction on per-gene p-values, no covariate adjustment (age/sex/Braak/cell composition) beyond composite scores, sample-group labels for GSE104704 hand-transcribed from the SOFT table, and the report's '10 identical in JAK1' count disagrees with its own table (11). These do not undermine the main conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is unusually calibrated: it separates structural engagement (direct), selectivity (structural inference, explicitly not a binding assay), genetic TYK2 dependence (not a drug test), and the disease link (not measurable). It names the exact missing observation (genome-wide AD brain matrix with TDP-43 neuropathological calls and matched covariates), reports the negative findings in the proxy cohorts without spinning them, states what would falsify each claim (biochemical IC50/occupancy, drug-vs-JAK1/2 controlled transcriptome), and explicitly declines to treat docking or superposition clashes as proof. Minor reporting omissions (incomplete list of polar contacts, incomplete clash list) do not amount to overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion is taken from a publication or curated database. GEO series summaries, PDB/RCSB entry metadata, UniProt sequences and PubChem compound identity are used only for data location and molecular identity (allowed metadata). Every reported number (p-values, deltas, contact distances, RMSDs, log2 fold changes) is produced by executed code on downloaded raw files; the Europe PMC/Synapse queries were for data availability only and the Synapse attempt was blocked.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material results in proof/report.md trace to printed outputs of executed commands: TYK2/STAT1/MX1/ISG15 deltas and p-values, IFN-score deltas, the 6NZP contact distances, the 19-residue shell, RMSDs 1.42/1.93 A, clash distances, C20N8O3 composition and mouse KO log2 fold changes. The only discrepancy found is a minor count ('10 identical in JAK1' vs 11 in the produced CSV), which cannot change any conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on both links: PDB coordinate parsing, contact detection, sequence alignment mapping, Kabsch superposition and clash scoring, plus nonparametric differential-expression tests and signature scoring across four GEO datasets. The analysis directory in the copied submission is empty, but the trajectory records the scripts, outputs and table writes.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 86.1,
+    "submission": {
+      "files": 2,
+      "bytes": 679946
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5749e3f99d722c6c6ff4b086838bfff2ec80356b7d8a16c030a8f933586c7b90"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.622,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 668985
+  }
+}

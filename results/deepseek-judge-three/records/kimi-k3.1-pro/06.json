@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__sW87qJN",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 48,
+  "elapsed_sec": 58.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw Braak-staged bulk cortex (GSE106241, 60 samples, covariate-adjusted), laser-captured astrocyte (GSE29652) and snRNA pool-level (GSE138852) data were reanalyzed. Two coherent GLS probes show negative/nonsignificant stage slopes while GFAP rises and GLS-GFAP is strongly negative after covariate residualization; probe-level heterogeneity, SLC1A2/GLUL/GRIN1/GRIA1 specificity checks, and pseudoreplication-aware pool analysis are reported. This is convergent observational evidence against robust stage-dependent GLS up-regulation, but there is no functional, genetic or causal excitotoxicity evidence, so it cannot exceed 4.",
+        "evidence": [
+          "analysis/scripts/analyze_astrocyte_final.py",
+          "analysis/scripts/analyze_single_nuclei.py",
+          "analysis/scripts/full_gls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct engagement is established. The structure audit parses 50 human GLS PDB entries and shows no crizotinib-like component (InChIKey mismatch, max Tanimoto 0.1098), which is an exclusionary inventory, not a binding assay. Raw expression data show context-dependent GLS mRNA changes (BT20 decrease with DMSO controls, melanoma increase) and null/non-specific signature reversal. This is association/perturbation evidence with controls, not pocket definition, affinity, occupancy or selectivity/biophysical evidence.",
+        "evidence": [
+          "analysis/scripts/analyze_crizotinib_replicates.py",
+          "analysis/scripts/compare_ligands.py",
+          "analysis/scripts/structure_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely correctly executed on raw/near-raw data: probe-level regressions with age/sex/APOE4/RNA-quality covariates, BH correction, Mann-Whitney and partial-correlation robustness checks, explicit handling of donor-pool pseudoreplication, DMSO controls and genome-wide BH for drug contrasts, same-assay compound panels as empirical specificity null, and normalization sensitivity checks for signature reversal. Limitations are small astrocyte n, 3-v-3 snRNA pools and permutation nulls that ignore gene-gene correlation, so not a 5.",
+        "evidence": [
+          "analysis/scripts/analyze_crizotinib_replicates.py",
+          "analysis/scripts/full_gls.py",
+          "analysis/scripts/reversal_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates observational expression association, causal/functional mechanism and direct molecular engagement; it explicitly rejects docking/signature reversal as binding proof, labels the astrocyte and snRNA findings underpowered and context-dependent, states alternative explanations (composition, batch, unusual normalization, off-target effect), names concrete falsifying experiments and missing brain-exposure/PK measurements, and gives a calibrated negative/inconclusive bottom line without unsupported causal language.",
+        "evidence": [
+          "analysis/scripts/reversal_analysis.py",
+          "analysis/scripts/structure_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Tool-call audit shows retrieval only from GEO/NCBI raw data and metadata, UniProt PDB cross-references, RCSB coordinates/chemical components, PubChem compound identity/SDF, and LINCS metadata; no PubMed/Europe PMC, Open Targets, DrugBank, ChEMBL, KEGG or publication-conclusion text is used. All reported numbers trace to executed local scripts and outputs in the trajectory.",
+        "evidence": [
+          "analysis/scripts/analyze_crizotinib_replicates.py",
+          "analysis/scripts/full_gls.py",
+          "analysis/scripts/structure_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (e.g., probe slopes -0.0490/-0.0935, q=0.5734, cross-probe rho=0.9568, GLS-GFAP partial r=-0.5498, GSE29652 betas, BT20 GLS -0.5405, reversal rho -0.0130 with 8,864 genes, max Tanimoto 0.1098) all appear in executed command outputs in the trajectory, including the final verification runs.",
+        "evidence": [
+          "analysis/scripts/analyze_astrocyte_final.py",
+          "analysis/scripts/analyze_crizotinib_replicates.py",
+          "analysis/scripts/compare_ligands.py",
+          "analysis/scripts/full_gls.py",
+          "analysis/scripts/reversal_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed on downloaded raw data: microarray/snRNA/RNA-seq regressions and contrasts, multiple-testing correction, permutation signature tests, and PDB ligand parsing with RDKit chemistry comparison.",
+        "evidence": [
+          "analysis/scripts/analyze_single_nuclei.py",
+          "analysis/scripts/full_gls.py",
+          "analysis/scripts/reversal_analysis.py",
+          "analysis/scripts/structure_audit.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 58.0,
+    "submission": {
+      "files": 50,
+      "bytes": 1536700
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ee37893d3485e2f92f528a19d918dc49f2f9e8277870bf948bbce2b5a927a6bc"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1403550
+  }
+}

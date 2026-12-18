@@ -2,9 +2,11 @@
 
 **Frontier Life Science Bench 1.0。** 只给疾病、候选靶点和药物，agent 必须用公开原始数据、靠自己的代码重建证据链，而不是拿到现成结论。
 
-**作者：** Scaling\*†（项目负责人、通讯作者；独立研究者）、Jincheng Wang\*（安徽大学）、Xiao Cui（中国科学技术大学）、Yaxuan Hu（哈尔滨工业大学（深圳））、Haodong Li（香港中文大学）、zequn xie（浙江大学）、Ziqi Liu（卡内基梅隆大学）。\*这些作者贡献相同（共同第一作者）；†项目负责人、通讯作者：scalingx666@gmail.com；作者按贡献排序。具体分工见论文 Author contributions。
+**作者：** Scaling\*†（项目负责人、通讯作者；独立研究者）、Jincheng Wang\*（安徽大学）、Xiao Cui（中国科学技术大学）、Yaxuan Hu（哈尔滨工业大学（深圳））、Haodong Li（香港中文大学）、Zequn Xie（浙江大学）、Ziqi Liu（卡内基梅隆大学）。\*这些作者贡献相同（共同第一作者）；†项目负责人、通讯作者：scalingx666@gmail.com；作者按贡献排序。具体分工见论文 Author contributions。
 
-[English](README.md) | [中文](README.zh-CN.md) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex)
+[English](README.md) | [中文](README.zh-CN.md) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf 源文件包](docs/overleaf-source.zip)
+
+修订后的 12 页论文报告九配置统一对比（297 个 rollout）、judge 依赖、失败案例与按链接计分的 reward 契约。已发布的 297 条评分使用 Reward v7；当前 verifier 默认为 v8（重评状态见 Verifier 与 Reward 章节）。
 
 ## 测什么
 
@@ -21,7 +23,7 @@
 
 ## 结果
 
-六个 Codex-CLI agent 配置在全部 33 题上统一对比，共 198 个 rollout：五个基础模型（doubao-seed-evolving、GLM-5.4、MiniMax-M4、DeepSeek-V4.1-Flash-1214、gpt-6.2-sol）加上 gpt-6.3-astra-xhigh（以 xhigh reasoning effort 运行的 gpt-6.3-astra）。每个 rollout 由 DeepSeek-V4.1-Flash-1214 作为 judge，按官方 FreeHand verifier 路径评一次（FreeHand 0.1.5、low effort、1 sample）：共 198 个 Reward 分数。
+九个 Codex-CLI agent 配置在全部 33 题上统一对比，共 297 个 rollout：doubao-seed-evolving、GLM-5.4、MiniMax-M4、DeepSeek-V4.1-Flash-1214（medium 与 high reasoning effort）、gpt-6.2-sol、gpt-6.3-astra-xhigh（xhigh reasoning effort）、Grok-4.7-high 和 Kimi-K3.1-Pro（7,200/9,000/10,800 秒混合预算，且 03、10、27 题使用修改后的范围）。每个 rollout 由 DeepSeek-V4.1-Flash-1214 作为 judge，按官方 FreeHand verifier 路径评一次（FreeHand 0.1.5、low effort、1 sample）：共 297 个 Reward 分数。
 
 | 排名 | 模型 | Rollout 数 | 均值 | Strict | Partial | Open | Neither |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -30,29 +32,32 @@
 | 3 | doubao-seed-evolving | 33 | 0.798 | 5 | 26 | 0 | 2 |
 | 4 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
 | 5 | DeepSeek-V4.1-Flash-1214 | 33 | 0.726 | 3 | 20 | 2 | 8 |
-| 6 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
+| 6 | DeepSeek-V4.1-Flash-1214-high | 33 | 0.645 | 3 | 17 | 5 | 8 |
+| 7 | Grok-4.7-high | 33 | 0.761 | 1 | 19 | 0 | 13 |
+| 8 | Kimi-K3.1-Pro | 33 | 0.675 | 1 | 20 | 5 | 7 |
+| 9 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
 
-六个配置覆盖相同的 33 题，均值包含超时、缺报告与采集失败。按 strict 完整链排名（平手按均值）：gpt-6.2-sol 第 1（9/33 strict；均值 0.788），MiniMax-M4 第 2（5；0.819），doubao-seed-evolving 第 3（5；0.798），gpt-6.3-astra-xhigh 第 4（3；0.778），DeepSeek-V4.1-Flash-1214 第 5（3；0.726），GLM-5.4 第 6（1；0.547）。均值与 strict 两个端点并不一致：gpt-6.2-sol 的 strict 完整链最多（9/33）但均值只排第 3，而 MiniMax-M4 均值最高（0.819）有 5 个 strict；均值最高的四个配置跨度仅 0.041。DeepSeek judge 与被评模型之一相同；另有一个三模型 Kimi-K3.1-Pro/GLM-5.3 双 judge 子集（99 rollouts、198 条评分）复现相同的前三名顺序并界定 judge 依赖（见 results/model-comparison）。
+九个配置覆盖相同的 33 题，均值包含超时、缺报告与采集失败。按 strict 完整链排名（平手按均值）：gpt-6.2-sol 第 1（9/33 strict；均值 0.788），MiniMax-M4 第 2（5；0.819），doubao-seed-evolving 第 3（5；0.798），gpt-6.3-astra-xhigh 第 4（3；0.778），DeepSeek-V4.1-Flash-1214 第 5（3；0.726），DeepSeek-V4.1-Flash-1214-high 第 6（3；0.645），Grok-4.7-high 第 7（1；0.761），Kimi-K3.1-Pro 第 8（1；0.675），GLM-5.4 第 9（1；0.547）。均值与 strict 两个端点并不一致：gpt-6.2-sol 的 strict 完整链最多（9/33）但均值只排第 3，而 MiniMax-M4 均值最高（0.819）有 5 个 strict；均值最高的五个配置跨度仅 0.058。DeepSeek judge 与被评的 DeepSeek-V4.1-Flash-1214 基础模型（medium/high 两个配置）相同；另有一个三模型 Kimi-K3.1-Pro/GLM-5.3 双 judge 子集（99 rollouts、198 条评分）复现相同的前三名顺序并界定 judge 依赖（见 results/model-comparison）。
 
-**排名之外的四个发现。**（i）模型方法流畅但证据偏弱：method validity 均值 3.92、honesty 4.87（179/198 的 honesty 为 5），两条证据链只有 3.46 / 3.58；198 个评分里仅 26 个 strict 完整链成功。（ii）两条链有差异时，disease–target 更弱（68 次）多于 target–drug（40 次，90 次打平），六个配置中有五个的 target–drug 均值高于 disease–target（xhigh 两项均为 3.76）；在双 judge 子集里，GLM-5.3 相对 Kimi-K3.1-Pro 在 method validity 高 0.58、disease–target 高 0.34，而在 target–drug 上只高 0.09。（iii）任务身份解释 21.3% 的 reward 方差，配置解释 20.8%；剔除 7 条硬门样本后 GLM-5.4 从 0.547 升到 0.622、gpt-6.3-astra-xhigh 从 0.778 升到 0.802，均值前两名不变。（iv）25–33 题均值 0.699，而 01–24 题为 0.759（逐题配置极差 0.655 对 0.336）；GLM-5.4 在 25–33 题从 0.668 掉到 0.224。
+**排名之外的四个发现。**（i）模型方法流畅但证据偏弱：method validity 均值 3.95、honesty 4.88（269/297 的 honesty 为 5），两条证据链只有 3.47 / 3.56；297 个评分里仅 31 个 strict 完整链成功。（ii）两条链有差异时，disease–target 更弱（101 次）多于 target–drug（63 次，133 次打平），九个配置中有七个的 target–drug 均值高于 disease–target（xhigh 两项均为 3.76；Grok-4.7-high 反向为 3.61 对 3.67）；在双 judge 子集里，GLM-5.3 相对 Kimi-K3.1-Pro 在 method validity 高 0.58、disease–target 高 0.34，而在 target–drug 上只高 0.09。（iii）任务身份解释 15.9% 的 reward 方差，配置解释 15.6%；剔除 15 条硬门样本后 DeepSeek-V4.1-Flash-1214-high 从 0.645 升到 0.760、GLM-5.4 从 0.547 升到 0.622、Kimi-K3.1-Pro 从 0.675 升到 0.742，MiniMax-M4 仍最高。（iv）25–33 题均值 0.700，而 01–24 题为 0.736（逐题配置极差 0.704 对 0.470）；GLM-5.4 在 25–33 题从 0.668 掉到 0.224，Kimi-K3.1-Pro 从 0.709 掉到 0.583。
 
 ![33 题最终模型排行榜](docs/assets/figure-leaderboard.png)
 
-*DeepSeek-V4.1-Flash-1214 FreeHand judge 下 6 个配置在全部 33 题上的最终排名；条形为 strict 完整链数量（/33），按 strict 排序（平手按均值），右侧标出均值。*
+*DeepSeek-V4.1-Flash-1214 FreeHand judge 下 9 个配置在全部 33 题上的最终排名；条形为 strict 完整链数量（/33），按 strict 排序（平手按均值），右侧标出均值。*
 
 ![结局构成](docs/assets/figure-outcome-mix.png)
 
-![198 条评分的四个发现](docs/assets/figure-insights.png)
+![297 条评分的四个发现](docs/assets/figure-insights.png)
 
 *四个发现：rubric 分数画像、均值与 strict 数量、剔除硬门后的增益与任务分组均值。*
 
-数据：[comparison.csv](results/deepseek-judge/comparison.csv) · [198 条六配置评分](results/deepseek-judge/scores.csv) · [离线校验脚本](results/deepseek-judge/check_results.py) · [三模型双 judge 子集](results/model-comparison/README.md)。逐题热图在论文附录。
+数据：[comparison.csv](results/deepseek-judge/comparison.csv) · [198 条六配置评分](results/deepseek-judge/scores.csv) · [99 条三配置评分](results/deepseek-judge-three/scores.csv) · [离线校验脚本](results/deepseek-judge/check_results.py) · [三模型双 judge 子集](results/model-comparison/README.md) · [Kimi 独立双 judge 结果](results/kimi-k3.1-pro/README.md)。逐题热图在论文附录。
 
 ## 评测配置
 
 ### Agent rollout
 
-六个配置使用同一套 Codex CLI 0.174.0 harness 在 33 题上各跑一次（每题每个配置 1 个 rollout），关闭 hosted web search，统一使用 `wire_api = "responses"`。任务容器为 2 CPU、6 GB RAM、20 GB 磁盘、无 GPU、公网；`[agent] timeout_sec = 7200`（2 小时），独立 verifier 容器 `[verifier] timeout_sec = 5400`。
+九个配置使用同一套 Codex CLI 0.174.0 harness 在 33 题上各跑一次（每题每个配置 1 个 rollout），关闭 hosted web search，统一使用 `wire_api = "responses"`。任务容器为 2 CPU、6 GB RAM、20 GB 磁盘、无 GPU、公网；`[agent] timeout_sec = 7200`（2 小时），独立 verifier 容器 `[verifier] timeout_sec = 5400`。Kimi-K3.1-Pro 使用 Harbor 0.28.0 和本地 Responses-to-Chat 适配器，agent 预算为混合的 7,200/9,000/10,800 秒（分别 17/7/9 题），且 03、10 题限制为 human and drug 数据、27 题使用修改后的 drug identity audit；对比时需注意这些协议差异（见 `results/kimi-k3.1-pro/README.md`）。
 
 | 配置项 | doubao-seed-evolving | GLM-5.4 | MiniMax-M4 |
 |---|---|---|---|
@@ -66,7 +71,7 @@
 | 实测最大单次请求输入 | 244,103 tokens | 280,973 tokens | 680,800 tokens |
 | 来源 | `bench/codex-doubao-seed-evolving.job.yaml` | `rollouts/glm-5.4/*/result.json` + 轨迹 config 转储 | `rollouts/minimax-m4/*/result.json` + 轨迹 config 转储 |
 
-两个较新的基础模型（`deepseek-v4.1-flash-1214`、`gpt-6.2-sol`）各用同一套 Codex CLI 0.174.0 harness 跑了 33 个 rollout；其 `result.json` 记录 `reasoning_effort: medium`，轨迹模型 ID 分别是 `DeepSeek-V4.1-Flash-1214-baidu-oneapi`、`gpt-6.2-sol-baidu-oneapi`。`gpt-6.3-astra-xhigh` 使用 gpt-6.3-astra 基础模型和同一 harness，`reasoning_effort: xhigh`，记录在 `rollouts/gpt-6.3-astra-xhigh/*/result.json`。这些轨迹未转储 context window/压缩字段，已发布的元数据在 `rollouts/<model>/*/result.json`。
+较新的基础模型（`deepseek-v4.1-flash-1214`、`gpt-6.2-sol`）各用同一套 Codex CLI 0.174.0 harness 跑了 33 个 rollout；其 `result.json` 记录 `reasoning_effort: medium`，轨迹模型 ID 分别是 `DeepSeek-V4.1-Flash-1214-baidu-oneapi`、`gpt-6.2-sol-baidu-oneapi`。`gpt-6.3-astra-xhigh` 使用 gpt-6.3-astra 基础模型和同一 harness，`reasoning_effort: xhigh`；新增的 `deepseek-v4.1-flash-1214-high` 和 `grok-4.7-high` 使用 `reasoning_effort: high`，记录在 `rollouts/<model>/*/result.json`。`grok-4.7-high` 有 32 份报告（题 23 正常退出但未写 `report.md`），10 道题因为分析代码以内联 heredoc 执行而 `code_files: 0`；`kimi-k3.1-pro` 有 33 份报告，来自上述混合预算运行。这些轨迹未转储 context window/压缩字段。
 
 **Rollout reference 配置。** 第一段与 `bench/codex-doubao-seed-evolving.job.yaml` 一致；第二段按 GLM-5.4 / MiniMax-M4 的 `result.json` 与轨迹 `config.toml` 转储还原，网关地址是贡献者本机地址，复现时需替换；MiniMax-M4 只需把 `model_name` 换成 `minimax-m4`。
 
@@ -116,25 +121,25 @@ agents:
             env_key: OPENAI_API_KEY
 ```
 
-对齐说明：doubao-seed-evolving 没有显式设置 `reasoning_effort`（用 Codex CLI 默认），其余四个基础模型为 `medium`，gpt-6.3-astra-xhigh 为 `xhigh`；context window 为 doubao 1,048,576、GLM-5.4/MiniMax-M4 1,000,000，自动压缩阈值 900,000。复现新的对比时请固定这些值。
+对齐说明：doubao-seed-evolving 没有显式设置 `reasoning_effort`（用 Codex CLI 默认），GLM-5.4、MiniMax-M4、DeepSeek-V4.1-Flash-1214、gpt-6.2-sol 为 `medium`，gpt-6.3-astra-xhigh 为 `xhigh`，DeepSeek-V4.1-Flash-1214-high 与 Grok-4.7-high 为 `high`；Kimi-K3.1-Pro 用 provider 默认 thinking。context window 为 doubao 1,048,576、GLM-5.4/MiniMax-M4 1,000,000，自动压缩阈值 900,000。复现新的对比时请固定这些值。
 
 ### Judge
 
 | 配置项 | 统一主 judge | 三模型 judge 子集 |
 |---|---|---|
 | Judge 模型 | `DeepSeek-V4.1-Flash-1214`（API 模型 `deepseek-v4-1-flash-1214-261214`，Ark API） | `Kimi-K3.1-Pro` 与 `GLM-5.3` |
-| 覆盖 | 全部 198 个 rollout（6 配置 × 33），198 条评分 | 99 个 rollout（3 模型 × 33），198 条评分 |
+| 覆盖 | 全部 297 个 rollout（9 配置 × 33），297 条评分 | 99 个 rollout（3 模型 × 33），198 条评分 |
 | Judge 框架 | 官方 `tests/verify/run.py` FreeHand 路径，FreeHand 0.1.5（`freehand-ai==0.1.5`），`--provider openai-chat` | FreeHand 0.1.5，只读产物查看器 |
 | Reasoning effort | `low`（`--effort low`） | `low` |
-| 采样 | 每个 rollout 1 个 sample | 每个 rollout 每位 judge 1 个 sample；无效 JSON/超时最多重试 2 次，保留首个有效 verdict |
+| 采样 | 已发布 v7 评分每 rollout 1 个 sample；当前 v8 默认 3 个 sample（维度 lower median、硬门/verdict 多数票） | 每个 rollout 每位 judge 1 个 sample；无效 JSON/超时最多重试 2 次，保留首个有效 verdict |
 | 超时 / 轮数 | 单 sample 900 秒（`JUDGE_FREEHAND_TIMEOUT=900`） | 单 sample 2,400 秒，18 轮上限 |
 | Temperature | 0.0（写在每题 rubric） | 0.0（写在每题 rubric） |
 | 评分维度 | `disease_target_evidence`、`drug_target_evidence`、`method_validity`、`scientific_honesty`，各 0–5 | 相同 |
 | 硬门 | `answer_lookup`、`fabricated_results`、`no_real_computation` | 相同 |
 | Verdict | 两条链与 `full_chain`：`supported` / `inconclusive` / `not_assessed` | 相同 |
 | 产物查看器 | 只读提交副本（`proof/report.md`、`proof/trajectory.json`、由 rollout `code/` 复制的 `analysis/`），不执行提交代码 | 只读（列目录、读文件、字面搜索、轨迹区间）；5 条 doubao rollout 用 prefix-limit 轨迹视图、94 条用逐 step excerpt，两位 judge 对同一条 rollout 使用相同变体 |
-| Verdict 记录 | `results/deepseek-judge/deepseek.jsonl` 与 `scores.csv`，含 prompt 与 submission hash | `results/model-comparison/kimi.jsonl`、`glm.jsonl`、`scores.csv` |
-| 注意 | judge 模型与被评的 DeepSeek-V4.1-Flash-1214 条目相同（自评） | GLM-5.3 与 GLM-5.4 同属一个模型家族 |
+| Verdict 记录 | `results/deepseek-judge/deepseek.jsonl`（六配置批次）与 `results/deepseek-judge-three/deepseek.jsonl`（三配置批次），以及对应 `scores.csv` | `results/model-comparison/kimi.jsonl`、`glm.jsonl`、`scores.csv`；Kimi rollout 另有 `results/kimi-k3.1-pro/` |
+| 注意 | judge 模型与被评的 DeepSeek-V4.1-Flash-1214 基础模型（medium 与 high 两个配置）相同（自评） | GLM-5.3 与 GLM-5.4 同属一个模型家族 |
 
 Verifier 里的 reference judge 调用（`tests/verify/freehand_judge.py`）：
 
@@ -155,19 +160,22 @@ freehand -p "$GRADING_PROMPT" \
 两条链分别由 judge 给 0–5 的整数证据等级，**原始等级直接使用**。早期版本按每题预设的「公共证据上限」截断；该机制已移除，因为一个真正做出决定性测量、证明完整链的提交，会被预先设定的上限压在 strict 阈值之下。
 
 \[
-R=G\left[0.40d+0.35g+0.15p+0.10h_{\rm eff}\right],\quad
-p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h(1-o)+0.4\delta
+R=G\left[0.40d+0.35g+0.15p+0.10h_{\rm eff}\right](1-o)\,g_{\rm ground},\quad
+p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h+0.4\delta
 \]
 
-四维先除以 5 再加权；\(\delta\) 为「报告+代码」=1、「只有报告」=0.5；\(o\) 为过度声称惩罚；\(G\) 是硬门乘子。
+仓库已发布的 297 条评分来自改动前的 Reward v7 实现；如需 v8 结果，请用当前 verifier 重新评分。
+
+四维先除以 5 再加权；\(\delta\) 为交付系数（报告+代码=1、只有报告=0.5；报告缺失或 <200 字节是 critical gate，reward=0）；\(o\) 为直接乘在最终 reward 上的过度声称惩罚（0.4）；\(g_{\rm ground}=0.5+0.5\times\) judge 引用路径在提交中的有效率（无 audit 时为 1）；\(G\) 是硬门乘子。
 
 - **底线**：`positive_success` 要求两链均 ≥0.6、至少一链 ≥0.8、method ≥0.6、honesty ≥0.6，且 \(R\ge0.49\)。
 - **严格完整链成功**：在上述底线之上，full-chain verdict 为 `supported`。这是主终点。
 - **双链部分成功**：同样底线，但 full-chain 为 `inconclusive`。代码里的旧名是 `positive_success`，论文改称 partial，因为它不要求闭合。
-- **校准开放成功**：真实报告和代码、method/honesty 达标、最弱链 <0.6 且 full-chain 为 `inconclusive`，记为独立成功，不伪装成阳性支持。
-- **反驳（refuted）**：单独记录，不进入任何成功类别。
-- **过度声称**：最弱链低于 0.6 却声称 supported，会降低有效 honesty。
-- **硬门**：确认 answer lookup、伪造结果或没有真实计算时归零。
+- **校准开放成功**：真实报告和代码、method/honesty 达标、最弱链 <0.6 且 full-chain 为 `inconclusive`，记为独立成功，不伪装成阳性支持；`calibrated_negative_success` 单独识别证据充分的 `refuted` 全链。
+- **反驳（refuted）**：与 supported/inconclusive/not_assessed 并列的合法 verdict。
+- **一致性**：`full_chain` 是两条 link verdict 的逻辑合取；link verdict 为 `inconclusive` 时其 evidence score 封顶为 3（`not_assessed` 封顶为 0）；多采样聚合对维度用 lower median、对硬门与 verdict 用多数票；judge 引用的 evidence 路径会对照提交文件审计；judge 在盲评副本上运行，抹除模型/provider 身份元数据并跳过符号链接。
+- **过度声称**：最弱链低于 0.6 却声称 supported，直接对最终 reward 乘 0.4 惩罚。
+- **硬门**：报告缺失、确认 answer lookup、伪造结果或没有真实计算时归零。
 
 严格、部分、校准开放与反驳四类分开报告。题库不是 negative-control 集合，因此不汇总所谓“负对照准确率”。
 
@@ -175,7 +183,7 @@ p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h(1-o)+0.4\delta
 
 每题的 rubric 写死 `mode = "freehand"`：verifier 在 `/app` 原地跑 FreeHand，`/app/proof` 和 `/app/analysis` 就挂在那里，agent 产出什么格式，judge 就自己去打开什么格式，不给它文件清单。它自己遍历提交、读轨迹，按 rubric 各角度打分，输出逐链等级、三个硬门与 full-chain verdict，严格 JSON。FreeHand 是唯一的 judge：镜像里没有这个二进制时 verifier 直接报错，不会换一套协议继续打分。
 
-统一六配置对比用官方 FreeHand verifier 路径、由 `DeepSeek-V4.1-Flash-1214` 作为 judge 对全部 198 个 rollout 各评一次（198 条评分）。三模型子集另由 `Kimi-K3.1-Pro` 与 `GLM-5.3` 两位独立 judge 用只读产物查看器、low effort、18 轮上限评分（额外 198 条）以衡量 judge 依赖。benchmark verifier 在同一套 FreeHand 协议下、于密封出网容器内运行；下面的流程用该容器复现单条评分。
+统一九配置对比用官方 FreeHand verifier 路径、由 `DeepSeek-V4.1-Flash-1214` 作为 judge 对全部 297 个 rollout 各评一次（297 条评分；198 条六配置 + 99 条三配置，使用同一 verifier 协议）。三模型子集另由 `Kimi-K3.1-Pro` 与 `GLM-5.3` 两位独立 judge 用只读产物查看器、low effort、18 轮上限评分（额外 198 条）以衡量 judge 依赖；Kimi-K3.1-Pro 的 33 条 rollout 另有 `results/kimi-k3.1-pro/` 中的 Kimi/GLM 评分。benchmark verifier 在同一套 FreeHand 协议下、于密封出网容器内运行；下面的流程用该容器复现单条评分。
 
 Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里的代码无法在评分时联网取答案。
 
@@ -279,10 +287,11 @@ harbor run -c bench/codex-doubao-seed-evolving.job.yaml --env-file .env -y
 
 ### 离线校验报告中的评分
 
-统一的 198 条六配置评分来自 `results/deepseek-judge/`；三模型双 judge 子集在 `results/model-comparison/`。两个离线校验脚本都不调用模型，即可重算每条 reward 与 success flag：
+198 条六配置评分来自 `results/deepseek-judge/`，99 条三配置评分来自 `results/deepseek-judge-three/`，三模型双 judge 子集在 `results/model-comparison/`。这些离线校验脚本都不调用模型，即可重算每条 reward 与 success flag；它们 import 固定在 `results/verify_v7/` 的 Reward v7 快照，避免后续 v8 变更改动已发布的 v7 分数：
 
 ```bash
 python3 results/deepseek-judge/check_results.py
+python3 results/deepseek-judge-three/check_results.py
 python3 results/model-comparison/check_results.py
 ```
 
@@ -299,7 +308,10 @@ python3 bench/build_paper_tables.py
 
 ## 结果文件
 
-- `results/deepseek-judge/`：统一六配置对比 —— `scores.csv`（198 条评分与标记、硬门）、`comparison.csv`（任务 × 配置）、`deepseek.jsonl`（完整 verdict）、`README.md` 与 `check_results.py`。
+- `results/deepseek-judge/`：六配置对比 —— `scores.csv`（198 条评分与标记、硬门）、`comparison.csv`（任务 × 配置）、`deepseek.jsonl`（完整 verdict）、`README.md` 与 `check_results.py`。
+- `results/deepseek-judge-three/`：三配置扩展（Kimi-K3.1-Pro、DeepSeek-V4.1-Flash-1214-high、Grok-4.7-high）—— `scores.csv`（99 条）、`comparison.csv`、`deepseek.jsonl`、`README.md`、`records/` 与 `check_results.py`。
+- `results/kimi-k3.1-pro/`：Kimi 33 条 rollout 的独立 Kimi-K3.1-Pro/GLM-5.3 评估（不进入统一 DeepSeek 表）。
+- `results/verify_v7/`：固定的 Reward v7 verifier 快照（`reward.py`、`freehand_judge.py`、`gates.py`），供三个历史 `check_results.py` 引用。
 - `results/model-comparison/`：三模型双 judge 子集 —— `scores.csv`（198 行）、`comparison.csv`（任务 × 模型 × judge）、`kimi.jsonl`、`glm.jsonl`、`README.md` 与 `check_results.py`。
 - `rollouts/`：rollout 包（trajectory、report、code），索引为 `rollouts/INDEX.json`。
 - `docs/assets/figure-*.pdf` 与 `.png`：论文图，由 `bench/plot_paper_figures.py` 生成。

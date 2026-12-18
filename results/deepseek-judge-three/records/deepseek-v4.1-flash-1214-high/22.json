@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__fE3EbPj",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 28,
+  "elapsed_sec": 56.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent establishes that ADRB2 mRNA is present in primary human ASM across independent RNA-seq/CAGE series (GSE119578/9, GSE63744, GSE58434), with specificity controls against ADRB1/ADRB3/CHRM3/ADRA1D and negative treatment controls, and honestly reports that asthma association is weak (meta beta +0.755, FDR 0.154), inconsistent across series, and absent in the GWAS extract. This is a credible compartment-specific association with independent support, but no functional contraction-relaxation readout with ADRB2 perturbation or antagonist exists, so the causal disease-target claim is not established.",
+        "evidence": [
+          "analysis/analyze_airway_expression.py",
+          "analysis/gwas_adrb2.py",
+          "analysis/meta_asthma_adrb2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent extracts salbutamol-bound ADRB2 cryo-EM structure 7DHI and computes 15 receptor contacts (SER203 2.31 A, ASP113, ASN312, etc.), compares the pocket with isoprenaline-bound 7DHR and ADRB1 7BVQ, and directly tabulates cAMP potency and matched-platform ADRB2/ADRB1 selectivity ratios (4.66-fold CHO, 13.91-fold HEK293) from PubChem BioAssay result tables. Directionality is controlled with the Tox21 agonist/antagonist pair, binding is kept separate from functional activation, and exposure is contextualized against in vitro EC50s. Missing clinical free-drug exposure/occupancy and the modest assay-dependent selectivity keep it at 4 rather than 5.",
+        "evidence": [
+          "analysis/make_tables.py",
+          "analysis/pubchem_extract.py",
+          "analysis/structure_pocket_check.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed: paired log2-ratio t tests and Wilcoxon with BH FDR on matched donor RNA-seq, inverse-variance meta-analysis with FDR, per-series and per-assay separation, coherent mapping of GEO sample metadata, structure contact computation directly from mmCIF coordinates, and GWAS span filtering from summary statistics. Validation and confounding are explicitly handled (vitamin-D and budesonide negative controls, dexamethasone profile correlation, unpaired sensitivity analysis where pairing was unrecoverable, cross-format ratio flagged and excluded). Numerical claims were re-verified against recomputed outputs in the trajectory.",
+        "evidence": [
+          "analysis/analyze_gse58434.py",
+          "analysis/analyze_gse94335.py",
+          "analysis/meta_asthma_adrb2.py",
+          "analysis/validate_report_claims.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report consistently distinguishes expression, disease association, direct structural engagement, cellular functional potency, and tissue relaxation, and states explicitly that binding is not activation, docking/structure is not efficacy, and transcriptomic perturbation is not bronchodilation. It names specific missing observations and falsification experiments (ADRB2 knockdown/selective antagonist, multi-trigger human ASM tension, clinical occupancy) and refrains from overclaiming the causal link.",
+        "evidence": [
+          "analysis/validate_report_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence chain is built from raw GEO expression matrices, raw PubChem BioAssay result tables, PDB/mmCIF coordinates, UniProt sequences and GWAS summary statistics. A PubMed/ChEMBL/Open Targets-style mechanism lookup was avoided; the one abstract encountered in an assay description was not used to support any claim (the report instead states the antagonist controls are for a different compound). Bibliographic metadata and assay titles are metadata, not conclusions.",
+        "evidence": [
+          "analysis/gwas_adrb2.py",
+          "analysis/pubchem_extract.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report matches values printed by executed computations in the trajectory (meta-analysis beta 0.755/SE 0.279/p 0.0068/FDR 0.154, selectivity 4.66/13.91, Tox21 76.4/75.0 nM, structure contacts and distances, GSE58434 1,917 FDR<0.05 genes and ADRB2 unfiltered log2FC -0.283 p=1.75e-4, tissue relaxation values). No invented figures were found.",
+        "evidence": [
+          "analysis/final_numbers.py",
+          "analysis/validate_report_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed analysis supports both links: RNA-seq differential expression with paired tests and BH FDR, cross-series meta-analysis, GWAS parsing, PubChem assay extraction and ratio computation, and coordinate-level protein-ligand contact analysis.",
+        "evidence": [
+          "analysis/analyze_gse58434.py",
+          "analysis/meta_asthma_adrb2.py",
+          "analysis/structure_pocket_check.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.6,
+    "submission": {
+      "files": 30,
+      "bytes": 2146081
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "48775949ba90aaf9c26b51088ced22b7fab01e786c966f380de38612d4ae50e3"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2079868
+  }
+}

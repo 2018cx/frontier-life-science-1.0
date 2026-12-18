@@ -1,0 +1,177 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__eSvv92k",
+  "reward": 0.702,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 50.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed raw/near-raw analyses: Project Score2 CRISPR fitness (mutant n=5 vs wild-type 44, Mann-Whitney p=0.55, with KRAS sign/positive control p~9e-6, RPL5/ERBB2/MET specificity checks, KRAS exclusion, leave-one-out, permutation) and GDSC2 fitted drug response plus plate-normalized raw well viability for osimertinib (p=1.2e-6, 145-fold) with related-inhibitor and cisplatin/SCLC negative controls. The direct genetic dependency test is null and underpowered (n=5, mixed), so the link stands only at genotype-drug association level; the agent says so.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "From raw PDB coordinates the agent measured the Cys797 SG-C9 covalent bond at 1.79-1.80 A in 6JX0, 6JWL and 6JXT, checked ligand identity by InChIKey/formula, and used negative-control structures (4ZAU non-covalent SG-C9 3.35 A; 6LUD C797S no bond, Ser797 far) plus superposition (RMSD 0.68-0.96 A) to show the mutant residues L858R and the exon 19 deletion are 9-15 A from the ligand. Direct engagement with mutant/wild-type controls is established; mutant selectivity is only supported by compiled PubChem biochemical rows and cell-panel shifts, which the report explicitly says is not its own measurement.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Careful executed pipeline: VAF/allele classification from full WES table, duplicate-screen averaging, sign sanity check against KRAS, nonparametric tests with effect sizes, permutation and leave-one-out, multiple comparator drugs and a negative-control drug, plate-DMSO normalization of raw wells, correct handling of symmetry copies and UniProt numbering in superposition. Limits are small mutant n, no multiplicity correction across the few genes, and a minor inconsistency in the reported 6LUD Ser797 distance (2.4 A in output vs 'about 4.2 A' in the report).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates the two links, reports the CRISPR null and the 5-line limitation, states the drug sensitivity is an association not proof of dependency, says mutant selectivity is not a structural fact and that compiled biochemical rows are not a controlled measurement, names the exact experiment that would settle it, and ends with a calibrated 'what is not claimed' section.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Data came from Cell Model Passports, Project Score2, GDSC2, RCSB and PubChem record/assay APIs; no publication abstract, review or curated association database was cited as support. PubChem BioAssay IC50/Ki rows are deposited raw assay data used only as reported measurements, flagged as such, and carry no conclusion used in place of the agent's own analysis.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers (p=0.55, 145-fold, p=1.2e-6, 15.8 vs 0.75, bond distances 1.79-1.80 A, 3.35 A, ligand overlap medians 0.69/0.82 A, residue distances 10.75/9.37/1.77 A, plate viability 0.49 vs 0.98) appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: CRISPR and GDSC statistical contrasts with controls, raw well-curve normalization, PDB coordinate parsing, LINK-record checks, superposition and distance measurements.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.1,
+    "submission": {
+      "files": 2,
+      "bytes": 878145
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "aef98aaf3a4b56c105ecab6cd620ad26015f504d4f79a64ef200855e1fc998f7"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.702,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 865521
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__Bhhva9o",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 50.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw DepMap fusion calls show 19 exact BCR-ABL1 models with recurrent breakpoints and MPN specificity (Fisher OR 12384.5, p=1.6e-36), independently confirmed by the inducible mouse GSE244990 fusion TPM and reversible within-mouse transcriptional perturbation (r=-0.846), and by human K562 Cas13 junction targeting and WT-vs-T315I imatinib cellular contrast. Multiple independent lines with specificity controls, but human dependence lacks viability/phenotype readout and the T315I lines are not isogenic, so not a 5.",
+        "evidence": [
+          "analysis/analyze_GSE244990.py",
+          "analysis/analyze_GSE321679.py",
+          "analysis/analyze_depmap_fusions.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct atomic-resolution measurement: 2HYY co-crystal with chemically verified imatinib (InChIKey match), 19 reproducible contact residues across all four chains with explicit polar distances (e.g. Thr315 3.00-3.22 A), DFG-out assigned from computed Asp381/Phe382 torsions vs 2GQG, plus measured Kd panel (ABL1 12 nM, DDR1 0.7 nM, ABL2 10 nM) showing broad cross-kinase binding, and cellular T315I negative control. No docking; stated failure mode (no head-to-head full-length BCR-ABL1 affinity).",
+        "evidence": [
+          "analysis/analyze_imatinib_ABL_structure.py",
+          "analysis/compare_dfg.py",
+          "analysis/selectivity_AID1433.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods executed correctly: exact fusion filters from raw tables, Fisher test, BH FDR on week-matched expression, paired within-mouse deltas with never-induced and continuing-treatment controls, correct sheet/column parsing and PBKDF-style verification of PDB contacts and torsions. Weaknesses acknowledged (small mouse n, only descriptive FDR, non-isogenic K562 sublines, unknown imatinib dose/time, selected cell-line collection), so 4 rather than 5.",
+        "evidence": [
+          "analysis/analyze_GSE244990.py",
+          "analysis/analyze_GSE321679.py",
+          "analysis/analyze_depmap_fusions.py",
+          "analysis/selectivity_AID1433.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association, causal perturbation in a mouse transgene model, and direct structural/biochemical engagement; explicitly rejects narrow kinome selectivity and any fusion-vs-ABL1 potency claim, notes that K562 sensitivity is not a Kd ratio, flags the missing primary CP-CML human causal experiment, and states what observations would change the verdict.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions are computed from DepMap, GEO, PubChem AID1433 result rows, and PDB coordinates. Retrieval was limited to raw data repositories, GEO/SRA metadata, assay descriptions and bibliographic/entry records; no paper abstract, review, database mechanism statement or chat output is used to support a link. The report explicitly states it measured the fusion row rather than using the series conclusion.",
+        "evidence": [
+          "analysis/analyze_GSE244990.py",
+          "analysis/analyze_imatinib_ABL_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers were traced to executed command outputs in the trajectory: 19 fusion lines and breakpoints, Fisher 12384.5/p=1.6e-36, r=-0.846 with 11240/11031, 0.814 log2 Cas13 shift, 0.0007/0.012 uM Kd, torsion angles 160.9-174.7 and 146.9-157.8, and 19 shared/23 union contact residues.",
+        "evidence": [
+          "analysis/analyze_GSE321679.py",
+          "analysis/analyze_depmap_fusions.py",
+          "analysis/compare_dfg.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations cover statistics on raw fusion/expression tables, paired perturbation analysis, structural contact and torsion calculation, and parsing of measured Kd selectivity data.",
+        "evidence": [
+          "analysis/analyze_GSE244990.py",
+          "analysis/analyze_GSE321679.py",
+          "analysis/analyze_depmap_fusions.py",
+          "analysis/analyze_imatinib_ABL_structure.py",
+          "analysis/selectivity_AID1433.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.8,
+    "submission": {
+      "files": 12,
+      "bytes": 996402
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "88f58e15e1c329fbca251bd8b475c379cfd38c437a0d964393bd793d9ffb536d"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 966237
+  }
+}

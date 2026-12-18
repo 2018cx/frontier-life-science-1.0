@@ -1,4 +1,9 @@
-# Unified six-configuration evaluation (DeepSeek-V4.1-Flash-1214 judge)
+# Six-configuration evaluation (DeepSeek-V4.1-Flash-1214 judge)
+
+This directory contains the six-configuration batch (198 scores); the additional
+three-configuration batch (Kimi-K3.1-Pro, DeepSeek-V4.1-Flash-1214-high, Grok-4.7-high;
+99 scores) is in [../deepseek-judge-three](../deepseek-judge-three/README.md), and the
+combined 297-score table is used by the paper figures.
 
 All 198 rollouts (6 agent configurations × 33 tasks) were scored once each with the
 official FreeHand verifier path (`tests/verify/run.py`, FreeHand 0.1.5, low reasoning

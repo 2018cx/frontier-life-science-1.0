@@ -18,7 +18,7 @@ tags = ["harbor", "genetics", "pqtl", "mendelian-randomization", "antibody", "ep
 expert_time_estimate_min = 420
 
 [agent]
-timeout_sec = 7200.0
+timeout_sec = 21600.0
 user = "agent"
 
 [environment]

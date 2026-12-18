@@ -8,7 +8,7 @@ artifacts = [
 ]
 
 [metadata]
-author_name = "2018cx"
+author_name = "Xiao Cui"
 author_email = "cuixiao2001@mail.ustc.edu.cn"
 difficulty = "hard"
 category = "computational-biology"
@@ -16,7 +16,7 @@ tags = ["harbor", "structural-biology", "proof", "raw-data", "genetics", "myosin
 expert_time_estimate_min = 360
 
 [agent]
-timeout_sec = 7200.0
+timeout_sec = 21600.0
 user = "agent"
 
 [environment]

@@ -1,0 +1,180 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__rLRFxwG",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 48.4,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Reanalyzed raw/near-raw data (GSE147507 raw counts, GSE157103 expected counts) across multiple infection models with independent replication and specificity controls (non-permissive A549/NHBE, IFN-beta, influenza, housekeeping genes) plus a neutrophil/lymphocyte composition adjustment that removes the ICU severity association. However the result is transcript-level association only, and the direction (PARP1 mRNA falls in productive infection and tracks better outcomes in blood) does not establish PARP1 pathway activation or causation; no perturbation, PARylation, NAD+, or protein evidence exists. Credible replicated association with controls but no functional/causal support.",
+        "evidence": [
+          "analysis/scripts/expr_parp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Structure-based docking of CVL218 into the 7KK4 PARP1 catalytic site with a crystal-pocket definition, an olaparib redocking positive control (2.18 A symmetry RMSD, 1.77 A mode 2), anchor geometry compared across four clinical-inhibitor co-crystals, neutral and protonated states, and a constrained-conformer clash test with benzamide as a control. No decoy molecule was docked in the Vina box, no selectivity comparison against PARP2 or other PARPs, and no measured binding or catalytic assay; docking remains a structural prediction as the report itself states.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: library-size normalization, per-contrast Welch tests with BH FDR, pre-specified gene sets, negative-binomial regression with age/Charlson/ICU covariates and partial Spearman correlations, composition adjustment, independent cohort replication, and docking with fixed seed, crystal-defined box, redocking control, and geometry validation. Minor limits (n=3, low-exhaustiveness docking under emulation) are acknowledged; script and trajectory outputs match the reported numbers.",
+        "evidence": [
+          "analysis/scripts/expr_parp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: explicitly separates association from catalytic activation and docking from binding, lists missing observations (PARylation, NAD+, protein cleavage, perturbation with inactive control), names alternative explanations (host shutoff, cell-cycle arrest, cell composition), states what would falsify each link, notes the unpublished/curated status of the PubChem IC50 record and declines to use it, and draws an inconclusive full-chain conclusion with no unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The PubChem AID 1638260 record (a review-derived assay deposit) and HPA gene annotation were retrieved, but the report explicitly states the curated IC50 row was not used as evidence and cites no number from it; the HPA text is used only as consistent annotation, not as the basis for any link. All conclusions rest on the agent's own computations on GEO/PDB/PubChem structure data; trial/NCT fields are database metadata.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported values (DE statistics, pathway scores, NB fold changes and CIs, composition correlations, crystal H-bond distances, docking scores, RMSD, clash fractions) all match executed command outputs in the trajectory (e.g. olaparib -12.65 redock, CVL218 -9.618/-9.603, anchor geometry JSON, NB model table).",
+        "evidence": [
+          "analysis/scripts/expr_parp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: differential expression, pathway scoring, regression and composition analysis on two GEO cohorts, PDB coordinate geometry analysis, RDKit substructure/similarity, and AutoDock Vina docking with controls.",
+        "evidence": [
+          "analysis/scripts/expr_parp.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.4,
+    "submission": {
+      "files": 3,
+      "bytes": 698060
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5db7b0cde59e2f3aa0ef2816e89c1577421bed1c7d6f274cd108decb72f074e9"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 660596
+  }
+}

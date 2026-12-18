@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__DwVpXhK",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 73.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed cell-level contrasts show THOC2/ALYREF suppression in 786-O and A498 versus HKC8 reference, EV-vs-HIF-2a-WT add-back rescue across four CRISPR arms in 786-O, SOCS3+GFP vs SOCS3+HIF-2a rescue across four guides, tumor-volume contrasts, and HIF-2a protein direction. It distinguishes partial rescue, upstream SOCS3 effects, line specificity, and lack of A498 rescue, and caveats triplicate provenance. However it never analyzes the measured Epas1 transcript present in workbook Figure 2L, despite claiming its expression blocks are 'not EPAS1 mRNA measurements'; quantitative robustness is also limited by unlabeled readouts in several arms.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra_effects.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Independently computed 22 HIF-2alpha residues within 4 A of the 72Q ligand in 7W80, verified ligand identity and mouse species from DBREF/metadata, mapped contacts to human EPAS1 with 22/22 identity, checked map density and validation geometry, and explicitly limited human binding to a structural prediction. Functional drug analysis is narrow: only paired belzutifan vs control viability in patient T cells (Fig S3C) plus an unlabeled PT2977 contrast; the available belzutifan-vs-PT2399 same-oxygen pathway/control gene panels (Fig S2B/S2C) were not analyzed, and no ccRCC tumor-cell belzutifan response exists in the data.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/check_density.py",
+          "analysis/extra_effects.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All reported statistics trace to executed scripts and recorded outputs (means, percent changes, Welch tests, seeded resampling, paired tumor endpoints, donor-paired viability, contact distances, sequence alignment, CCP4 map sampling). Cell-line, oxygen and compound groups are preserved, longitudinal tumor repeats are not pooled as independent, and structural comparison uses deposited numbering with all heavy atoms <=4 A. Minor gaps: the Epas1 transcript worksheet was ignored, several Figure 3/6 readouts lack identified endpoints and are treated descriptively, and marker-gene statements are qualitative without exported computation.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/check_density.py",
+          "analysis/extra_effects.py",
+          "analysis/run_all.sh",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report clearly separates functional HIF-2A growth mediation from human physical binding, states that 7W80 contains mouse EPAS1/ARNT and that 22/22 human contact conservation is a prediction rather than a measurement, declines to equate PT2977 or T-cell pharmacology with belzutifan ccRCC efficacy, notes triplicate and unlabeled-readout limits, and names decisive missing observations (human co-structure/SPR/ITC, EPAS1 perturbation in additional lines, target-loss or pocket-mutant tumor experiments). No overclaim or clinical extrapolation found.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All numeric claims are recomputed from downloaded workbooks and PDB/UniProt records; no paper conclusions, figure text, or curated mechanism statements support the links. RCSB binding-affinity metadata is database metadata and is explicitly not treated as human engagement.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number (growth effects, rescue P values, tumor paired P=0.00867, contacts, identity percentages, map densities) appears in executed command outputs matching the scripts; no invented results found.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra_effects.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: workbook contrasts with tests, sequence alignment, Euclidean contact distances from coordinates, ligand density interpolation, and structural validation parsing.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/check_density.py",
+          "analysis/extra_effects.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 73.7,
+    "submission": {
+      "files": 8,
+      "bytes": 433372
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "319531169c50216b5dd1107bec17060733dad1b695525e09b7485700404b4a51"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 397130
+  }
+}

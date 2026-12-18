@@ -19,7 +19,7 @@ expert_time_estimate_min = 120
 source_license = "CC BY 4.0 (publisher measurement data); CC0 1.0 (PDB coordinate data)"
 
 [agent]
-timeout_sec = 7200.0
+timeout_sec = 21600.0
 user = "agent"
 
 [environment]

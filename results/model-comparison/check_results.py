@@ -9,8 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "01-ipf-tnik-rentosertib" / "tests"))
-from verify import freehand_judge, gates, reward  # noqa: E402
+sys.path.insert(0, str(ROOT / "results"))
+from verify_v7 import freehand_judge, gates, reward  # noqa: E402
 
 
 def verify_extension(trial, record):

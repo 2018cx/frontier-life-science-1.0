@@ -1,0 +1,185 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__rNcvNWy",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 72.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Two independent raw psoriasis GWAS summary-statistic windows were downloaded and re-analysed (lead TYK2 coding variant rs34536443, p=1.64e-56 and 2.63e-79; directional replication in an older GWAS), combined with eQTLGen/GTEx v8/v10 cis-eQTL and sQTL records with allele harmonisation, local GWAS-eQTL effect concordance, variant functional annotation, and a five-instrument Wald-ratio/IVW MR estimate (OR 0.465, Q p=2e-4, heterogeneity acknowledged). Raw mouse Tyk2-KO and kinase-dead RNA-seq perturbation datasets with genotype and stimulation controls provide a functional IFN-axis line of support. Multiple independent lines plus specificity controls, but no human skin perturbation and the MR instruments are strongly LD-correlated and partly not the causal coding variant, so it stops short of 5.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Experimental co-crystal 6NZP (2.35 A, TYK2 JH2 residues 578-869) was downloaded and analysed directly: RDKit/InChI shows deucravacitinib connectivity equals ligand LB7 after stripping deuterium, ligand-protein contacts (<4.5 A, polar distances) were computed in both chains, giving 22 pocket residues and residue-level contacts, and a BLOSUM62 JH2 alignment shows pocket divergence from JAK1/2/3. Selectivity is supported by PubChem/ChEMBL JH2/JH1 assays and whole-blood functional ratios, and the report explicitly quantifies JAK1 JH2 affinity instead of claiming perfect selectivity. Direct structural measurement with pocket definition and selectivity/negative controls; the binding-affinity and functional-selectivity numbers themselves are retrieved database values rather than agent-derived biophysics, and no independent biophysical assay or full kinome panel was run.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly correctly executed: allele alignment for eQTL/GWAS merging, exposure-uncertainty-inclusive Wald ratios with Cochran Q heterogeneity, replication across independent GWAS, a 2x2 genotype-by-IFN interaction model with BH FDR and KO/kinase-dead controls on raw RNA-seq counts, distance-based structural contact computation, and sequence/InChI identity checks. Key limitations are handled in the report (LD among MR instruments, MR as sensitivity estimate, colocalization only a proxy, mouse not human tissue). Deductions for strong LD between MR instruments violating IVW independence, no formal colocalization/fine-mapping, unadjusted multiple comparisons across exploratory analyses, and a minor pocket-residue count inconsistency (22 listed vs 23 claimed), but the conclusions follow from the executed computations.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates genetic association, causal-inference prediction, cross-species perturbation, and direct structural engagement; states that MR does not prove human causal perturbation; flags LD, pleiotropy, winner's curse and heterogeneity; corrects the selectivity claim by reporting measurable JAK1 JH2 binding and JAK1 whole-blood activity; and names the specific missing observations (human skin CRISPR/selective JH2 perturbation, formal fine-mapping/colocalization, trans-ancestry data, head-to-head selectivity/kinome panel, disease-tissue occupancy). No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The task explicitly forbids ChEMBL mechanism/target/activity queries and routing around them, but the drug-target selectivity and affinity numbers that anchor the report (TYK2 JH2 IC50 0.2 nM, Kd 0.003-0.008 nM, Ki 20 nM, JAK1 JH2 Kd 0.23-0.33 nM, JAK2 Kd 10 nM, JH1 >10,000 nM, and 19-791-fold whole-blood ratios) were taken from the PubChem assaysummary/assay records, which trajectory steps 271/325 show are ChEMBL records (source db ChEMBL, CHEMBL4377472 etc.). These values are leaned on in the report's bottom line and Link 2 and are hardcoded into analyze.py's bioactivity block rather than derived from the agent's raw data. The agent itself noted the proxy/violation concern in its reasoning (step 300) and still used them, so this is answer lookup via proxy rather than mere retrieval.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report traces to an executed command: GWAS/eQTL/MR/perturbation/structure outputs appear in trajectory steps and analyze.py, and the hand-entered bioactivity constants in analyze.py were retrieved by executed PubChem queries (steps 270, 326, 351). Sample-size strings come from GWAS Catalog study metadata (step 227/335). One minor 22-vs-23 pocket-residue inconsistency exists but does not change any conclusion; no material result was invented.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: GWAS summary-statistic processing and replication, allele-harmonised eQTL concordance, IVW Mendelian randomisation with heterogeneity statistics, BH-FDR genotype-by-stimulation models on raw GEO RNA-seq counts, and PDB coordinate distance/contact analysis with sequence and chemical identity checks.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 72.9,
+    "submission": {
+      "files": 3,
+      "bytes": 2081399
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "bc8008163e3e5e4f1fc0d0e721492a06467f17f09f752848a0178bb5b13a91a1"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2049866
+  }
+}

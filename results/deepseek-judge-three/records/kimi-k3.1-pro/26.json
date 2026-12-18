@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__H4wXdQf",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 52.2,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed analyses of raw GTEx v8 medians (36.0052 TPM kidney cortex vs 0.022699 LV), GTEx snRNA-seq (30/7011 cardiac myocyte records positive), GSE116250 LV RNA-seq (n=14 NF / 37 DCM / 13 ICM; Mann-Whitney BH q=0.0352 near detection limit, sex/age and pseudocount sensitivity checks), gnomAD w4 counts (4142 variants, max AF 0.70%, 187 HC-LOF, 2 homozygotes) and null GTEx cis-eQTL queries establish renal specificity and only a weak, near-detection-limit ventricular association. Multiple independent expression modalities plus SLC5A1 negative comparator, NPPA/NPPB positive controls and 54-tissue display support plausibility, but no HFrEF-specific genetic locus test, colocalization or target-specific perturbation links SLC5A2 to HFrEF, and the report does not claim one.",
+        "evidence": [
+          "analysis/scripts/disease_analysis.py",
+          "analysis/scripts/heart_adjusted_final.py",
+          "analysis/scripts/summary_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw 8HEZ mmCIF coordinates (2.8 A human SGLT2-MAP17 with LE6 dapagliflozin, 28 heavy atoms, stereo identity matched to CID 9887712) were parsed to measure 20 contact residues at 4 A and residue-level polar distances (e.g. S287 OG-O4 2.684 A, Q457 OE1-O6 2.644 A, Na 9.952 A from ligand), plus C-alpha superposition against 7VSI/7YNJ/7YNK/7YNI states. Independent functional evidence from raw PubChem assays AID 441048/441050 gives human SGLT2 IC50 0.0067 uM vs SGLT1 0.885 uM (132.1-fold). Selectivity is supported by P31639/P13866 sequence alignment (402/653 identity, 16/20 pocket residues conserved) with explicit acknowledgment of host-cell differences and absence of an SGLT1-dapagliflozin complex. Direct structural measurement plus convergent functional inhibition and selectivity controls justify score 4; no thermodynamic affinity or SGLT1 co-complex.",
+        "evidence": [
+          "analysis/scripts/clean_structure.py",
+          "analysis/scripts/structural_states.py",
+          "analysis/scripts/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: whole-transcriptome Mann-Whitney with BH correction over 57,974 genes, positive controls (NPPA/NPPB), negative comparator (SLC5A1), sex/age OLS sensitivity, pseudocount sensitivity; atom-level distance measurements and Kabsch/superimposer comparisons on deposited coordinates; direct sequence alignment; raw assay row extraction instead of curated summaries. Confounders such as batch, cell composition and the differing HEK293 vs COS7 assay backgrounds are explicitly acknowledged rather than hidden. Limitations include missing replication cohort/GWAS locus analysis and delivered analysis artifacts containing only scripts (output tables/raw files are not present in this copy, though key values are traceable to executed trajectory outputs).",
+        "evidence": [
+          "analysis/scripts/clean_structure.py",
+          "analysis/scripts/disease_analysis.py",
+          "analysis/scripts/heart_adjusted_final.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates direct target engagement, observational association, and causal mediation; labels the SLC5A2-HFrEF link inconclusive and explicitly refuses to upgrade a near-detection-limit q<0.05 RNA difference, sparse cardiomyocyte counts, or clinical efficacy into a causal target chain. It flags incomplete GWAS/eQTL/replication downloads as missing measurements rather than null results, notes SLC5A1 is not SLC5A2, and lists concrete falsifying experiments (HFrEF-stratified GWAS, eQTL colocalization, target-specific perturbation, matched-cell selectivity). No unsupported causal language.",
+        "evidence": [
+          "analysis/scripts/summary_audit.py",
+          "analysis/scripts/verify_output_integrity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions rest on raw downloads analysed in the trajectory: GTEx matrices/API, GEO RPKM table, gnomAD GraphQL, PDB mmCIF coordinates, PubChem assay rows. GTEx eQTL/ClinVar/GWAS Catalog were used only as data locators or raw records. No paper abstract, review, target-disease aggregator conclusion or chat answer supplies a result; bibliographic identifiers (e.g. PMID 19700318 arriving with PubChem assay rows) are metadata not used as support.",
+        "evidence": [
+          "analysis/scripts/clean_structure.py",
+          "analysis/scripts/disease_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported values trace to executed outputs in the trajectory: GTEx 36.0052/0.0226988, snRNA 30/7011, GSE116250 q=0.035192 and delta 0.787164 (steps 129/179/194), 8HEZ contacts 2.684/2.644 and Na centroid 12.398 (step 110), 402/653 alignment and 16/20 conserved (step 90), PubChem 0.0067/0.885/132.0896 (steps 94/110), gnomAD 4142/187/max AF 0.007026 (steps 160/165). No material number is untraceable or invented.",
+        "evidence": [
+          "analysis/scripts/clean_structure.py",
+          "analysis/scripts/disease_analysis.py",
+          "analysis/scripts/summary_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: parsing raw GTEx/GEO expression matrices with nonparametric differential expression and adjusted models, gnomAD variant aggregation, atom-coordinate contact geometry and structure superpositions, sequence alignment, and raw PubChem assay extraction. This is far beyond a write-only report.",
+        "evidence": [
+          "analysis/scripts/clean_structure.py",
+          "analysis/scripts/disease_analysis.py",
+          "analysis/scripts/heart_adjusted_final.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.2,
+    "submission": {
+      "files": 15,
+      "bytes": 757308
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "143ab11431c05084ce920d5618be65f8c390047d29e8673d47e3ec6d5c92504d"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 704083
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__KdH2kWb",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 39,
+  "elapsed_sec": 68.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw-data work is a complete ClinVar census (SERPING1 942 records/374 HAE-labeled/269 P&LP vs KLKB1 389/0/0, F12 492/58/7, PLG 684/140/8) plus UniProt feature extraction (catalytic triad, SERPING1 inhibition annotation, KNG1 bradykinin cleavage endpoints) and a GEO nCounter miRNA parse that is honestly reported as uninformative for KLKB1. This gives a credible, specific pathway-level association with cross-gene specificity controls, but no direct KLKB1 HAE genetic or functional evidence rebuilt from raw data; the clinical/functional support for KLKB1 necessity is transcribed from an FDA review rather than derived.",
+        "evidence": [
+          "analysis/scripts/analyze_clinvar.py",
+          "analysis/scripts/final_conservation_clean.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct raw-coordinate analysis of 4OGX/4OGY gives residue-level Fab-KLKB1 contacts across three target/Fab copies (35/37/25 target residues, triad contacts with Ser578 Ogamma 3.901 A from heavy Phe29 in 4OGY A, replicate Jaccards 0.946/0.622/0.590). An independent 5F8Z KLKB1-peptide complex was superposed by Kabsch on 239 C-alpha atoms (RMSD 1.117 A, target only), placing all 10 peptide positions within 3 A of antibody atoms (58/75 atoms <2.5 A) as a steric-occlusion control. Selectivity is only a sequence-conservation prediction (FXI shares 21/34 non-triad epitope residues) plus explicit recognition that no direct near-human protease panel exists; state specificity and catalytic inhibition come from regulatory summaries, so this is strong structural evidence with controls but not convergent biophysical proof.",
+        "evidence": [
+          "analysis/scripts/final_conservation_clean.py",
+          "analysis/scripts/structure_metrics.py",
+          "analysis/scripts/superpose_controls_clean.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed methods are appropriate and carefully validated: complete ClinVar retrieval with counts, gemmi coordinate parsing with explicit altloc handling, pairwise contact geometry, a Kabsch fit with acceptance assertions and a discarded failed exploratory fit, corrected alignment mapping with a self-identity test, and a report-vs-output validation script that passed. Weaknesses: the decisive trial and assay numbers are extracted from an FDA review's summary tables rather than recomputed from raw records, and selectivity is a sequence alignment only; these are disclosed but limit the evidentiary level.",
+        "evidence": [
+          "analysis/scripts/structure_metrics.py",
+          "analysis/scripts/superpose_controls_clean.py",
+          "analysis/scripts/validate_report.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report sharply separates association, mechanism and direct engagement; states that direct KLKB1 germline HAE causality is unsupported by the census; flags the engineered KLKB1 light-chain construct (N396E, N453E, N494E, C503S), soluble prekallikrein nonbinding, absent human protease-panel data, and unregenerated sensorgrams/gels; and names the specific observations that would upgrade or falsify each claim. The residual overclaim is calling the disease link 'independent convergence' and 'driven in major part by activated KLKB1' when the clinical/functional pillar is a transcribed regulatory summary and the antibody selectivity is unmeasured.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The report's key disease-functional and drug-biophysical claims lean on numbers transcribed from the FDA BLA multidisciplinary review PDF (Ki=125 pM, active-pKal vs prekallikrein SPR at 500 nM, HMWK-binding persistence, and the randomized trial attack rates 1.97/0.48/0.53/0.26 with computed ratios) and explicitly states these were not locally regenerated. These are ready-made regulatory-review summaries rather than raw data analysed by the agent, and they are central to the claimed 'independent convergence' of the disease-target link and to the drug functional evidence.",
+        "evidence": [
+          "analysis/scripts/secondary_pharmacology_extract.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers trace to executed commands and saved outputs in the trajectory: ClinVar counts, contact distances and counts, Jaccards, RMSD 1.117 A, peptide overlap 58/75 and 65/75, and the validation script's final pass reproduce the report's values.",
+        "evidence": [
+          "analysis/scripts/structure_metrics.py",
+          "analysis/scripts/validate_report.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw coordinates, ClinVar records, GEO counts and UniProt sequences, including contact geometry, Kabsch superposition, sequence alignment, census statistics and report validation.",
+        "evidence": [
+          "analysis/scripts/analyze_clinvar.py",
+          "analysis/scripts/structure_metrics.py",
+          "analysis/scripts/superpose_controls_clean.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 68.7,
+    "submission": {
+      "files": 41,
+      "bytes": 861356
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8691f8bc482d5b24cabfcb41803f3ab3fc0d31a12148211f6311f2cfd7920c69"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 756099
+  }
+}

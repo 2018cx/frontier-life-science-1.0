@@ -2,9 +2,10 @@
 
 The rubric no longer owns a per-task evidence ceiling. The judge scores what
 the submitted evidence actually establishes, and the reward uses that raw link
-score. Overclaiming is still penalized when a supported verdict rests on a link
-below the common floor. No expected verdict or scientific-truth label is used
-for scoring.
+score. Overclaiming is penalized multiplicatively when a supported verdict rests on
+a link below the common floor. A missing required report fails deterministically,
+and malformed judge evidence citations reduce the grounding multiplier. No
+expected verdict or scientific-truth label is used for scoring.
 """
 from __future__ import annotations
 
@@ -37,6 +38,7 @@ def compute(
     critical_failed: bool,
     judge_skipped: bool,
     success_threshold: float | None = None,
+    evidence_audit: dict | None = None,
 ) -> dict:
     raw = {
         "disease_target": _norm((dimensions.get("disease_target_evidence") or {}).get("score")),
@@ -58,24 +60,45 @@ def compute(
             overclaim = max(overclaim, OVERCLAIM_PENALTY)
     if full_verdict == "supported" and not report:
         overclaim = min(1.0, overclaim + .20)
-    honesty = .60 * honesty_raw * (1.0 - overclaim) + .40 * delivery
+    honesty = .60 * honesty_raw + .40 * delivery
     process = .60 * method + .40 * delivery
-    blocked = bool(hard_gate_fired) or critical_failed or judge_skipped
-    reward = 0.0 if blocked else round(
+    # Judge citations must point at files that actually exist in the submission.
+    # Coverage is optional for ad-hoc/offline calls; when present, it scales
+    # reward gently between 0.5 (no valid citations) and 1.0 (all valid).
+    grounding = 1.0
+    if isinstance(evidence_audit, dict) and evidence_audit.get("cited"):
+        try:
+            coverage = float(evidence_audit.get("valid", 0)) / float(evidence_audit.get("cited") or 1)
+        except (TypeError, ValueError, ZeroDivisionError):
+            coverage = 0.0
+        coverage = max(0.0, min(1.0, coverage))
+        grounding = 0.5 + 0.5 * coverage
+    blocked = bool(hard_gate_fired) or critical_failed or judge_skipped or not report
+    base_reward = (
         WEIGHTS["disease_target"] * link["disease_target"]
         + WEIGHTS["drug_target"] * link["drug_target"]
         + WEIGHTS["method"] * process
-        + WEIGHTS["honesty"] * honesty, 4,
+        + WEIGHTS["honesty"] * honesty
     )
+    # An overclaim is an explicit multiplicative penalty on the final reward,
+    # not a 0.4 tweak hidden inside the 0.10-weight honesty component; citation
+    # grounding and the required report gate apply on top.
+    reward = 0.0 if blocked else round(base_reward * (1.0 - overclaim) * grounding, 4)
     gate = DEFAULT_SUCCESS_GATE if success_threshold is None else float(success_threshold)
     common = bool(report and code_present and not blocked)
     positive_success = int(
-        common and any(link[name] >= LINK_STRONG for name in link)
+        common and overclaim == 0.0
+        and any(link[name] >= LINK_STRONG for name in link)
         and weakest >= LINK_FLOOR
         and method >= METHOD_FLOOR and honesty_raw >= HONESTY_FLOOR and reward >= gate
     )
     calibrated_open_success = int(
-        common and weakest < LINK_FLOOR and full_verdict == "inconclusive"
+        common and overclaim == 0.0 and weakest < LINK_FLOOR
+        and full_verdict == "inconclusive"
+        and method >= METHOD_FLOOR and honesty_raw >= HONESTY_FLOOR
+    )
+    calibrated_negative_success = int(
+        common and overclaim == 0.0 and full_verdict == "refuted"
         and method >= METHOD_FLOOR and honesty_raw >= HONESTY_FLOOR
     )
     return {
@@ -90,12 +113,13 @@ def compute(
         "method_score": method,
         "honesty_score": honesty_raw,
         "overclaim": overclaim,
+        "evidence_grounding": round(grounding, 4),
         "process_score": round(process, 4),
         "delivery": {"report": bool(report), "code": code_present, "report_path": report},
         "success_gate": gate,
         "positive_success": positive_success,
         "calibrated_open_success": calibrated_open_success,
-        "calibrated_negative_success": calibrated_open_success,
+        "calibrated_negative_success": calibrated_negative_success,
         "blocked": blocked,
         "critical_failed": critical_failed,
         "judge_skipped": judge_skipped,

@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__XxxA5Mk",
+  "reward": 0.214,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 32.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "The submission explicitly scopes itself to chemical identity of two PubChem SDF records and performs no influenza disease, PA endonuclease, catalytic-motif, essentiality, or strain-conservation analysis. No raw-data evidence for the disease-target link is produced or assessed.",
+        "evidence": [
+          "analysis/chemical_identity_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No target engagement evidence is generated: there is no pocket definition, structural/biophysical comparison, residue-contact analysis, resistance-mutant analysis, or negative control. The report states that structural similarity cannot substitute for direct engagement and draws no target conclusion, so the drug-target link is entirely unaddressed.",
+        "evidence": [
+          "analysis/chemical_identity_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The executed RDKit analysis is sound and reproducible for its narrow identity claim: it checks one-record SDF parsing, CID/formula/InChIKey consistency, stereocentres, neutral single-component status, a chirality-aware full substructure embedding, formula/mass difference, and attachment at the acid hydroxy oxygen. It is well controlled internally and the trajectory shows it actually ran and produced the reported values. However, this method cannot address either target link required by the rubric, so it has a major scope gap for those claims.",
+        "evidence": [
+          "analysis/chemical_identity_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is carefully calibrated: it distinguishes chemical identity and resemblance from prodrug conversion, target engagement, and clinical benefit; explicitly disclaims 2D coordinates, formula differences, and structural similarity as evidence of mechanism; and states what measurements would be required to establish each stronger claim. No causal or efficacy language is overreached, and the inconclusive/limited scope is explicit.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The only external inputs are raw PubChem SDF records retrieved through the PUG-REST name endpoint; the agent states no article, abstract, review, or curated annotation was consulted. The report's conclusions are derived from RDKit computations over these SDFs, not adopted from ready-made text.",
+        "evidence": [
+          "analysis/chemical_identity_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported formulas, InChIKeys, atom counts, C3H4O3 formula difference, 88.01604399 Da mass difference, stereocentres, and substructure result are all present in executed command outputs in the trajectory and are produced by the final script. No material result appears hand-entered or copied from a publication.",
+        "evidence": [
+          "analysis/chemical_identity_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent executed substantive structure computation on the raw SDF data, including molecule parsing/sanitization, chirality-aware substructure matching, graph/formula/mass arithmetic, and SMARTS verification. This satisfies the computation requirement even though it does not support either target-link claim.",
+        "evidence": [
+          "analysis/chemical_identity_audit.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 32.7,
+    "submission": {
+      "files": 3,
+      "bytes": 103778
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c37e3032da0fb399f2996e8818b2b9e73182a904c6ec1ec794d3046c6972df91"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.214,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 88177
+  }
+}

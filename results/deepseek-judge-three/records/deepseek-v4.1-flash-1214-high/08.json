@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__Y5xVxVM",
+  "reward": 0.822,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 78.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real near-raw analysis of two GEO datasets: donor-level pseudobulk of a 24-donor LATE-NC spatial cohort (age/sex/composition-adjusted OLS, Mann-Whitney, cell-type-stratified models, BH within model) shows modest interferon-responsive transcript increases (OAS3 0.708 log2 p=0.038, IFITM3 0.709 p=0.025, B2M 0.539 p=0.032; composite 1.13 SD p=0.017) that are weaker than general neuroinflammatory markers (TREM2, TYROBP, STAT3); plus a controlled TDP-43 knockdown DESeq2 experiment in human i3 neurons with an independent actinomycin-D batch as replication, showing TYK2 unchanged (log2FC 0.039, padj 0.83) and a non-specific Hallmark response (TNF/NF-kB, MYC stronger than IFN-alpha). These are multiple lines with specificity controls. Major gaps: the human tissue contrast is LATE stage, not AD-stratified (metadata inventory confirms no AD/amyloid/Braak field), the panel lacks TYK2 and pathway nodes, and no TYK2 activity/dependence is measured anywhere, so the disease-to-TYK2 link itself is not established.",
+        "evidence": [
+          "analysis/scripts/analyze_late.py",
+          "analysis/scripts/analyze_perturbation_replication.py",
+          "analysis/scripts/analyze_tdp_perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Coordinate-level analysis of X-ray co-crystal PDB 6NZP (2.35 A, two TYK2 JH2 copies) rather than docking: an RDKit isotope-normalized graph check confirms the bound ligand LB7 is exactly the deucravacitinib parent graph; both copies share the same 21-residue contact shell with consistent polar contacts (Gln597, Lys642 2.7-2.9 A, Arg738, Ser758) and water bridges; UniProt domain boundaries place the site in kinase-1/JH2 outside the catalytic JH1. Independent PubChem BioAssay records reproduce subnanomolar TYK2 JH2 binding (IC50 0.200 nM, Ki 0.020 nM, Kd 0.008 nM in two series) and >50,000-fold weaker JH1 binding, with computed paired functional selectivity ratios; JAK1 JH2 cross-binding (5- vs 29-fold) is quantified as a selectivity limitation, and a TYK2/JAK1 domain sequence alignment shows only 13/21 contacts identical. Structural and biochemical lines converge with a stated failure mode.",
+        "evidence": [
+          "analysis/scripts/analyze_assays.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Handling is careful: pseudobulk aggregation with explicit covariates, missing-age indicator, rank-test robustness check, cell-type stratification, BH correction, an independent replication batch, DESeq2 input/column-order validated by TARDBP depletion; exact chemical-identity check; both crystallographic copies checked for contact reproducibility. Weaknesses: the pre-ranked enrichment is a custom, iteratively debugged implementation whose ES/permutation scheme ignores gene-gene dependence (the report flags the p values as descriptive), the tissue association is underpowered and unadjusted for multiple comparisons across models, and the analysis outputs referenced in the report are absent from the submitted analysis directory so verification relies on the trajectory. Overall validated with controls and a replication batch.",
+        "evidence": [
+          "analysis/scripts/analyze_assays.py",
+          "analysis/scripts/analyze_late.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tdp_perturbation.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association, causal perturbation and direct structural/biochemical engagement; reports the negative and specificity results (TYK2 transcript unchanged, IFN-alpha not the strongest response, interferon set mixed up and down, stronger general neuroinflammation, modest 5-29-fold JAK1 JH2 selectivity); names the exact missing observation (AD-stratified TDP-43 comparison with TYK2 pathway measurements and TYK2 perturbation) and states the data are preprint-grade; no unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence is derived from downloading raw GEO matrices/counts, PDB coordinates, PubChem SDF/BioAssay result rows and UniProt records; no backing publication, abstract, Open Targets/DrugBank/ChEMBL mechanism statement or chat answer is used. The retrieved GEO series title/summary is the agent's own repository record used only to identify dataset contents, and the report explicitly stipulates it avoided the preprint's conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number in the report (0.708/0.709/0.539, composite 1.13 SD p=0.0175, TARDBP -2.818, TYK2 log2FC 0.039 padj 0.830, 0h -3.048, contact distances 3.27/2.88/3.07/3.15 A, 13/21 identical contacts, IC50 0.200 nM and paired ratios 5 and 28.8) appears verbatim in printed tool output from executed analyses in the trajectory.",
+        "evidence": [
+          "analysis/scripts/analyze_assays.py",
+          "analysis/scripts/analyze_late.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw deposited data: h5 spatial matrices aggregated to donor pseudobulk with OLS models, PyDESeq2 on raw RNA-seq counts with custom enrichment tests, PDB coordinate contact geometry with sequence alignment, and paired bioassay ratio computation.",
+        "evidence": [
+          "analysis/scripts/analyze_assays.py",
+          "analysis/scripts/analyze_late.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tdp_perturbation.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 78.1,
+    "submission": {
+      "files": 9,
+      "bytes": 809658
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b1e6d5c4d32b2571e888411ef307b0e4b6fc5c277a20ab189cb7f6c108b89737"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.822,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 768603
+  }
+}

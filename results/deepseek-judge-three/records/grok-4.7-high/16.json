@@ -1,0 +1,181 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__zavwJcb",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 53.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw TCGA/cBioPortal mutation calls, gnomAD germline counts, VAF clonality, strong mutual exclusivity with RAS/NF1 hotspots, melanoma expression contrast with housekeeping controls, and CCLE drug-response stratification showing V600E-selective sensitivity to PLX4720/dabrafenib versus RAS-hotspot, non-V600, and unmutated lines. Replicate screen and lineage analyses support it. Direct genetic essentiality (CRISPR/BRAF knockout) is missing, and the UV-mutagenesis alternative explanation is not explicitly tested, so the link stops at strong convergent association plus chemical-genetic perturbation rather than full causal dependency.",
+        "evidence": [
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural contact analysis of vemurafenib in 3OG7 (32/33 atoms buried, 16 residues within 4 A, hinge/DFG hydrogen bonds) with comparison to 4RZV, 1UWH, 1UWJ, and 4MNE; shows residue 600 is not a ligand contact (9.25-13.9 A away in 1UWJ) and binding is a kinase-fold property. Selectivity over wild-type is supported functionally by genotype-stratified PLX4720/dabrafenib cell-line IC50s with RAS/non-V600 negative controls, and pathway shutdown in A375. However no direct vemurafenib biochemical Kd/IC50 versus WT BRAF was measured, and cell-line selectivity is for the analog PLX4720, so selectivity remains inferred from pocket comparison plus an analog.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and executed on raw/near-raw inputs: gemmi heavy-atom contact computation, correct Mann-Whitney and chi-square statistics, appropriate stratification (RAS, non-V600, lineage), replicate correlation, expression housekeeping controls, and an explicit note that n=3 permutation cannot reach significance. Limitations: IC50s are cBioPortal-fitted values rather than raw dose-response, no multiple-testing correction across the many expression/lineage tests, and no genetic dependency dataset. Independent replication and negative controls make this stronger than a basic analysis.",
+        "evidence": [
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Very well calibrated: separates association, perturbation, and direct structural measurement for each link; explicitly lists missing observations (BRAF knockout essentiality, apo V600E activation loop, vemurafenib Kd, patient response series); notes PLX4720 is an analog, notes residue 600 is not a ligand contact so structural selectivity is not demonstrated, notes insensitivity of several V600E lines and housekeeping-gene drift, and avoids claiming mediation of clinical response.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence was derived from UniProt, cBioPortal/TCGA/CCLE, gnomAD, RCSB, PubChem, GEO, and ClinVar raw records. ClinVar's oncogenicity label was fetched but not used in the report; compound assay metadata ('Target:BRAF') was used only to select drug-response columns. No publication, abstract, Open Targets, DrugBank, ChEMBL activity, or curated conclusion was relied upon.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number checked in the report (mutation counts/frequencies, VAF, chi-square/OR, gnomAD AF, expression z/p/AUC, IC50 medians and replicate correlations, crystal contact distances, GEO log2FC and ranks, A375 IC50s) matches executed command outputs in the trajectory and the recomputation script.",
+        "evidence": [
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, statistical, and data analyses were executed: gemmi contact and conformational analysis on multiple crystals, TCGA mutation and mutual-exclusivity statistics, gnomAD lookup, CCLE genotype-stratified drug-response statistics, and GEO RNA-seq differential ranking.",
+        "evidence": [
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.7,
+    "submission": {
+      "files": 3,
+      "bytes": 453512
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4191bd7333b1fee607f16013f915617a8465aa00816bf3b6d29894a3c9af9d13"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 438583
+  }
+}
