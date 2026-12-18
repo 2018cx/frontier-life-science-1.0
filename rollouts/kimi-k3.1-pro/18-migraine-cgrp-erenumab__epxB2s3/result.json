@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "18-migraine-cgrp-erenumab",
+  "trial_name": "18-migraine-cgrp-erenumab__epxB2s3",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 23265118,
+    "n_output_tokens": 125572,
+    "n_cache_tokens": 21821952
+  },
+  "duration_sec": 6668.73,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "ea6e89162dcba11e3664e3664b7c1ef0680f01431b1d64dd2a964f679c321a08"
+}

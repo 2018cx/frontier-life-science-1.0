@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__fSP8eYX",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 5379752,
+    "n_output_tokens": 47601,
+    "n_cache_tokens": 5177856
+  },
+  "duration_sec": 2406.19,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "645b0ad1593cafcb69826e6c6aa4552e4a4ea69820fa9c6efe92d1e2edf42023"
+}

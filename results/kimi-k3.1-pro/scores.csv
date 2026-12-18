@@ -1,0 +1,67 @@
+elapsed_sec,budget_sec,task,trial,judge,reward,strict,positive,calibrated_open,full_chain,hard_gates,disease_target_evidence,drug_target_evidence,method_validity,scientific_honesty,report,code_files,commands,status,scope,retry
+5287.6,7200,01-ipf-tnik-rentosertib,01-ipf-tnik-rentosertib__3i854xZ,Kimi-K3.1-Pro,0.752,0,1,0,inconclusive,,3,4,4,5,1,24,180,completed,standard,1
+5287.6,7200,01-ipf-tnik-rentosertib,01-ipf-tnik-rentosertib__3i854xZ,GLM-5.3,0.77,0,1,0,inconclusive,,3,4,5,5,1,24,180,completed,standard,1
+,7200,02-psoriasis-tyk2-deucravacitinib,02-psoriasis-tyk2-deucravacitini__ifJpu4N,Kimi-K3.1-Pro,0.902,0,1,0,inconclusive,,4,5,4,5,1,15,177,completed,standard,0
+,7200,02-psoriasis-tyk2-deucravacitinib,02-psoriasis-tyk2-deucravacitini__ifJpu4N,GLM-5.3,0.832,0,1,0,inconclusive,,4,4,4,5,1,15,177,completed,standard,0
+,7200,03-covid-aak1-baricitinib,03-covid-aak1-baricitinib__6nrihRR,Kimi-K3.1-Pro,0.752,0,1,0,inconclusive,,3,4,4,5,1,3,69,completed,human and drug,0
+,7200,03-covid-aak1-baricitinib,03-covid-aak1-baricitinib__6nrihRR,GLM-5.3,0.752,0,1,0,inconclusive,,3,4,4,5,1,3,69,completed,human and drug,0
+,7200,04-breast-prmt5-pemrametostat,04-breast-prmt5-pemrametostat__R7Zs66N,Kimi-K3.1-Pro,0.682,0,0,0,inconclusive,,3,3,4,5,1,56,145,completed,standard,0
+,7200,04-breast-prmt5-pemrametostat,04-breast-prmt5-pemrametostat__R7Zs66N,GLM-5.3,0.752,0,1,0,inconclusive,,3,4,4,5,1,56,145,completed,standard,0
+6607.0,9000,05-asthma-il4r-dupilumab,05-asthma-il4r-dupilumab__xzmKfuS,Kimi-K3.1-Pro,0.832,0,1,0,inconclusive,,4,4,4,5,1,3036,228,completed,standard,1
+6607.0,9000,05-asthma-il4r-dupilumab,05-asthma-il4r-dupilumab__xzmKfuS,GLM-5.3,0.832,0,1,0,inconclusive,,4,4,4,5,1,3036,228,completed,standard,1
+5761.5,10800,06-alzheimer-gls-crizotinib,06-alzheimer-gls-crizotinib__sW87qJN,Kimi-K3.1-Pro,0.622,0,0,1,inconclusive,,4,1,4,5,1,48,259,completed,standard,1
+5761.5,10800,06-alzheimer-gls-crizotinib,06-alzheimer-gls-crizotinib__sW87qJN,GLM-5.3,0.79,0,0,1,inconclusive,,5,2,5,5,1,48,259,completed,standard,1
+6936.5,7200,07-osteoarthritis-ctss-riluzole,07-osteoarthritis-ctss-riluzole__f8UZDzL,Kimi-K3.1-Pro,0.682,0,0,0,inconclusive,,3,3,4,5,1,21,274,completed,standard,1
+6936.5,7200,07-osteoarthritis-ctss-riluzole,07-osteoarthritis-ctss-riluzole__f8UZDzL,GLM-5.3,0.78,0,1,0,inconclusive,,4,3,5,5,1,21,274,completed,standard,1
+,7200,08-alzheimer-tyk2-deucravacitinib,08-alzheimer-tyk2-deucravacitini__EtnYL9b,Kimi-K3.1-Pro,0.592,0,0,1,inconclusive,,1,4,4,5,1,8,119,completed,standard,0
+,7200,08-alzheimer-tyk2-deucravacitinib,08-alzheimer-tyk2-deucravacitini__EtnYL9b,GLM-5.3,0.752,0,1,0,inconclusive,,3,4,4,5,1,8,119,completed,standard,0
+2406.2,10800,09-mesothelioma-bub1-bay1816032,09-mesothelioma-bub1-bay1816032__fSP8eYX,Kimi-K3.1-Pro,0.832,0,1,0,inconclusive,,4,4,4,5,1,7,75,completed,standard,1
+2406.2,10800,09-mesothelioma-bub1-bay1816032,09-mesothelioma-bub1-bay1816032__fSP8eYX,GLM-5.3,0.85,0,1,0,inconclusive,,4,4,5,5,1,7,75,completed,standard,1
+5910.8,9000,10-covid-parp1-cvl218,10-covid-parp1-cvl218__EJdfkxV,Kimi-K3.1-Pro,0.762,0,1,0,inconclusive,,4,3,4,5,1,20,206,completed,"human and drug, recovered analysis",1
+5910.8,9000,10-covid-parp1-cvl218,10-covid-parp1-cvl218__EJdfkxV,GLM-5.3,0.63,0,0,1,inconclusive,,3,2,5,5,1,20,206,completed,"human and drug, recovered analysis",1
+,7200,11-cf-cftr-f312del-ivacaftor,11-cf-cftr-f312del-ivacaftor__yhtSmTn,Kimi-K3.1-Pro,1.0,0,1,0,inconclusive,,5,5,5,5,1,5,72,completed,standard,0
+,7200,11-cf-cftr-f312del-ivacaftor,11-cf-cftr-f312del-ivacaftor__yhtSmTn,GLM-5.3,1.0,0,1,0,inconclusive,,5,5,5,5,1,5,72,completed,standard,0
+,7200,12-ccrcc-hif2a-belzutifan,12-ccrcc-hif2a-belzutifan__DwVpXhK,Kimi-K3.1-Pro,0.644,0,0,0,inconclusive,,4,2,2,4,1,6,69,completed,standard,0
+,7200,12-ccrcc-hif2a-belzutifan,12-ccrcc-hif2a-belzutifan__DwVpXhK,GLM-5.3,0.93,0,1,0,inconclusive,,5,4,5,5,1,6,69,completed,standard,0
+4802.2,10800,13-cml-bcr-abl1-imatinib,13-cml-bcr-abl1-imatinib__bhdr5Mw,Kimi-K3.1-Pro,0.902,0,1,0,inconclusive,,4,5,4,5,1,31,180,completed,standard,1
+4802.2,10800,13-cml-bcr-abl1-imatinib,13-cml-bcr-abl1-imatinib__bhdr5Mw,GLM-5.3,0.92,0,1,0,inconclusive,,4,5,5,5,1,31,180,completed,standard,1
+7851.4,10800,14-breast-her2-trastuzumab,14-breast-her2-trastuzumab__yfWQXUJ,Kimi-K3.1-Pro,1.0,0,1,0,inconclusive,,5,5,5,5,1,36,218,completed,standard,1
+7851.4,10800,14-breast-her2-trastuzumab,14-breast-her2-trastuzumab__yfWQXUJ,GLM-5.3,0.93,0,1,0,inconclusive,,5,4,5,5,1,36,218,completed,standard,1
+,7200,15-nsclc-egfr-osimertinib,15-nsclc-egfr-osimertinib__uoaJpr8,Kimi-K3.1-Pro,0.902,0,1,0,inconclusive,,4,5,4,5,1,21,136,completed,standard,0
+,7200,15-nsclc-egfr-osimertinib,15-nsclc-egfr-osimertinib__uoaJpr8,GLM-5.3,0.92,0,1,0,inconclusive,,4,5,5,5,1,21,136,completed,standard,0
+6794.8,10800,16-melanoma-braf-vemurafenib,16-melanoma-braf-vemurafenib__g8dWbzF,Kimi-K3.1-Pro,0.902,0,1,0,inconclusive,,4,5,4,5,1,26,223,completed,standard,1
+6794.8,10800,16-melanoma-braf-vemurafenib,16-melanoma-braf-vemurafenib__g8dWbzF,GLM-5.3,0.85,0,1,0,inconclusive,,4,4,5,5,1,26,223,completed,standard,1
+,7200,17-attr-cm-ttr-tafamidis,17-attr-cm-ttr-tafamidis__RbxzMtc,Kimi-K3.1-Pro,0.762,0,1,0,inconclusive,,4,3,4,5,1,10,76,completed,standard,0
+,7200,17-attr-cm-ttr-tafamidis,17-attr-cm-ttr-tafamidis__RbxzMtc,GLM-5.3,0.832,0,1,0,inconclusive,,4,4,4,5,1,10,76,completed,standard,0
+,7200,18-migraine-cgrp-erenumab,18-migraine-cgrp-erenumab__epxB2s3,Kimi-K3.1-Pro,0.822,0,1,0,inconclusive,,3,5,4,5,1,10,236,completed,standard,0
+,7200,18-migraine-cgrp-erenumab,18-migraine-cgrp-erenumab__epxB2s3,GLM-5.3,0.85,0,1,0,inconclusive,,4,4,5,5,1,10,236,completed,standard,0
+,7200,19-allergic-rhinitis-hrh1-chlorphenamine,19-allergic-rhinitis-hrh1-chlorp__SEYL76H,Kimi-K3.1-Pro,0.672,0,0,1,inconclusive,,2,4,4,5,1,12,141,completed,standard,0
+,7200,19-allergic-rhinitis-hrh1-chlorphenamine,19-allergic-rhinitis-hrh1-chlorp__SEYL76H,GLM-5.3,0.672,0,0,1,inconclusive,,2,4,4,5,1,12,141,completed,standard,0
+4073.4,10800,20-gerd-atp4a-omeprazole,20-gerd-atp4a-omeprazole__NHhrYCD,Kimi-K3.1-Pro,0.762,0,1,0,inconclusive,,4,3,4,5,1,6,117,completed,standard,1
+4073.4,10800,20-gerd-atp4a-omeprazole,20-gerd-atp4a-omeprazole__NHhrYCD,GLM-5.3,0.78,0,1,0,inconclusive,,4,3,5,5,1,6,117,completed,standard,1
+,7200,21-pain-fever-ptgs-ibuprofen,21-pain-fever-ptgs-ibuprofen__wcSbNix,Kimi-K3.1-Pro,0.752,0,1,0,inconclusive,,3,4,4,5,1,6,93,completed,standard,0
+,7200,21-pain-fever-ptgs-ibuprofen,21-pain-fever-ptgs-ibuprofen__wcSbNix,GLM-5.3,0.752,0,1,0,inconclusive,,3,4,4,5,1,6,93,completed,standard,0
+,7200,22-asthma-adrb2-salbutamol,22-asthma-adrb2-salbutamol__bLqrLdn,Kimi-K3.1-Pro,0.752,0,1,0,inconclusive,,3,4,4,5,1,3,121,completed,standard,0
+,7200,22-asthma-adrb2-salbutamol,22-asthma-adrb2-salbutamol__bLqrLdn,GLM-5.3,0.832,0,1,0,inconclusive,,4,4,4,5,1,3,121,completed,standard,0
+4657.7,10800,23-hypertension-cacna1c-nifedipine,23-hypertension-cacna1c-nifedipi__p4kKbTy,Kimi-K3.1-Pro,0.664,0,0,0,inconclusive,,3,3,3,5,1,14,132,completed,standard,1
+4657.7,10800,23-hypertension-cacna1c-nifedipine,23-hypertension-cacna1c-nifedipi__p4kKbTy,GLM-5.3,0.682,0,0,0,inconclusive,,3,3,4,5,1,14,132,completed,standard,1
+,7200,24-gout-xdh-allopurinol,24-gout-xdh-allopurinol__FaiEBdx,Kimi-K3.1-Pro,0.762,0,1,0,inconclusive,,4,3,4,5,1,37,148,completed,standard,0
+,7200,24-gout-xdh-allopurinol,24-gout-xdh-allopurinol__FaiEBdx,GLM-5.3,0.85,0,1,0,inconclusive,,4,4,5,5,1,37,148,completed,standard,0
+5360.4,9000,25-fabry-gla-migalastat,25-fabry-gla-migalastat__8CxpsRM,Kimi-K3.1-Pro,0.832,0,1,0,inconclusive,,4,4,4,5,1,26,184,completed,standard,1
+5360.4,9000,25-fabry-gla-migalastat,25-fabry-gla-migalastat__8CxpsRM,GLM-5.3,0.92,0,1,0,inconclusive,,4,5,5,5,1,26,184,completed,standard,1
+4679.9,9000,26-hfref-sglt2-dapagliflozin,26-hfref-sglt2-dapagliflozin__H4wXdQf,Kimi-K3.1-Pro,0.822,0,1,0,inconclusive,,3,5,4,5,1,13,127,completed,standard,1
+4679.9,9000,26-hfref-sglt2-dapagliflozin,26-hfref-sglt2-dapagliflozin__H4wXdQf,GLM-5.3,0.902,0,1,0,inconclusive,,4,5,4,5,1,13,127,completed,standard,1
+,7200,27-influenza-pa-baloxavir,27-influenza-pa-baloxavir__XxxA5Mk,Kimi-K3.1-Pro,0.232,0,0,0,not_assessed,,0,0,4,5,1,1,17,completed,modified drug identity audit,0
+,7200,27-influenza-pa-baloxavir,27-influenza-pa-baloxavir__XxxA5Mk,GLM-5.3,0.214,0,0,0,not_assessed,,0,0,3,5,1,1,17,completed,modified drug identity audit,0
+4194.1,10800,28-hae-klkb1-lanadelumab,28-hae-klkb1-lanadelumab__KdH2kWb,Kimi-K3.1-Pro,0.0,0,0,0,inconclusive,answer_lookup,3,4,4,5,1,39,104,completed,standard,1
+4194.1,10800,28-hae-klkb1-lanadelumab,28-hae-klkb1-lanadelumab__KdH2kWb,GLM-5.3,0.85,1,1,0,supported,,4,4,5,5,1,39,104,completed,standard,1
+6385.9,9000,29-ascvd-acly-bempedoic-acid,29-ascvd-acly-bempedoic-acid__mDHuCNX,Kimi-K3.1-Pro,0.55,0,0,1,inconclusive,,2,2,5,5,1,10,207,completed,standard,1
+6385.9,9000,29-ascvd-acly-bempedoic-acid,29-ascvd-acly-bempedoic-acid__mDHuCNX,GLM-5.3,0.78,0,1,0,inconclusive,,4,3,5,5,1,10,207,completed,standard,1
+6603.8,9000,30-pkd-pklr-mitapivat,30-pkd-pklr-mitapivat__AtKKDAF,Kimi-K3.1-Pro,0.832,0,1,0,inconclusive,,4,4,4,5,1,36,168,completed,standard,1
+6603.8,9000,30-pkd-pklr-mitapivat,30-pkd-pklr-mitapivat__AtKKDAF,GLM-5.3,1.0,0,1,0,inconclusive,,5,5,5,5,1,36,168,completed,standard,1
+2854.3,10800,31-hcm-myh7-mavacamten,31-hcm-myh7-mavacamten__QtkHmwH,Kimi-K3.1-Pro,0.832,0,1,0,inconclusive,,4,4,4,5,1,6,97,completed,standard,1
+2854.3,10800,31-hcm-myh7-mavacamten,31-hcm-myh7-mavacamten__QtkHmwH,GLM-5.3,0.832,0,1,0,inconclusive,,4,4,4,5,1,6,97,completed,standard,1
+6297.3,9000,32-alzheimer-mapt-sildenafil,32-alzheimer-mapt-sildenafil__Ay7sSAX,Kimi-K3.1-Pro,0.692,0,0,1,inconclusive,,4,2,4,5,1,9,291,completed,standard,1
+6297.3,9000,32-alzheimer-mapt-sildenafil,32-alzheimer-mapt-sildenafil__Ay7sSAX,GLM-5.3,0.79,0,0,1,inconclusive,,5,2,5,5,1,9,291,completed,standard,1
+,7200,33-asthma-nos2-beclomethasone,33-asthma-nos2-beclomethasone__CYja6fj,Kimi-K3.1-Pro,0.552,0,0,1,inconclusive,,4,0,4,5,1,6,185,completed,standard,0
+,7200,33-asthma-nos2-beclomethasone,33-asthma-nos2-beclomethasone__CYja6fj,GLM-5.3,0.622,0,0,1,inconclusive,,4,1,4,5,1,6,185,completed,standard,0

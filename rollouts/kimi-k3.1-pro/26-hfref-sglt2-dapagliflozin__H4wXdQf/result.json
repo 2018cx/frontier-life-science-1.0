@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "26-hfref-sglt2-dapagliflozin",
+  "trial_name": "26-hfref-sglt2-dapagliflozin__H4wXdQf",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 17242717,
+    "n_output_tokens": 79233,
+    "n_cache_tokens": 16754688
+  },
+  "duration_sec": 4679.9,
+  "agent_timeout_sec": 9000,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "2ae81ab4bcd3534a9b5965dac051291a73de6ba7539ff80b178862060f3745b7"
+}

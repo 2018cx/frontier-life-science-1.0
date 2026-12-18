@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "08-alzheimer-tyk2-deucravacitinib",
+  "trial_name": "08-alzheimer-tyk2-deucravacitini__EtnYL9b",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 9978316,
+    "n_output_tokens": 64192,
+    "n_cache_tokens": 6458880
+  },
+  "duration_sec": 5882.72,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "d0614399a2601e5a3535fd5393d41c0c001445663ee10898ed327d9f5fbaa3ac"
+}

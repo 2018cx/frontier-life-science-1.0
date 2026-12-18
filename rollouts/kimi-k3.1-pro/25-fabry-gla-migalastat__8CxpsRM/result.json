@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "25-fabry-gla-migalastat",
+  "trial_name": "25-fabry-gla-migalastat__8CxpsRM",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 16636556,
+    "n_output_tokens": 113765,
+    "n_cache_tokens": 15535104
+  },
+  "duration_sec": 5360.42,
+  "agent_timeout_sec": 9000,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "0cc4a0f9f68575cdf8fe6463ba34a2167bebea86eead55d67c034c5ce16353f6"
+}

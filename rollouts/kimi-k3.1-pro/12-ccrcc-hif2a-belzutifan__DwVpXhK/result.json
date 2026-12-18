@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "12-ccrcc-hif2a-belzutifan",
+  "trial_name": "12-ccrcc-hif2a-belzutifan__DwVpXhK",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 5321412,
+    "n_output_tokens": 37815,
+    "n_cache_tokens": 3757056
+  },
+  "duration_sec": 3003.96,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "9bee432dba6b04eabae5346a94fbe9838eb4bf7fdca56c81f4596b989f88cc29"
+}

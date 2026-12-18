@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "16-melanoma-braf-vemurafenib",
+  "trial_name": "16-melanoma-braf-vemurafenib__g8dWbzF",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 29633458,
+    "n_output_tokens": 144285,
+    "n_cache_tokens": 28237824
+  },
+  "duration_sec": 6794.8,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "b9be0799c93497d2c2136e472b20f0d7a8cdfe89264fda7e7aae43ca3e2f5267"
+}

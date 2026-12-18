@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "10-covid-parp1-cvl218",
+  "trial_name": "10-covid-parp1-cvl218__EJdfkxV",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 25222680,
+    "n_output_tokens": 134960,
+    "n_cache_tokens": 24322560
+  },
+  "duration_sec": 5910.83,
+  "agent_timeout_sec": 9000,
+  "exception_type": null,
+  "scope": "Human and drug data only. Analysis recovered from the mounted workspace.",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "20955bddcd469a177aa730c6c2f189e0c5c21819c6551c5739efc712e5ea5014"
+}

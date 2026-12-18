@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__bhdr5Mw",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 12465162,
+    "n_output_tokens": 106896,
+    "n_cache_tokens": 11759616
+  },
+  "duration_sec": 4802.2,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "3ef2c00ce9f79be7d8fda84f62b4cad5b02b882d55adb2364146b9e4c27f4a7a"
+}

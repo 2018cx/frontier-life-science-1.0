@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "24-gout-xdh-allopurinol",
+  "trial_name": "24-gout-xdh-allopurinol__FaiEBdx",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 15430362,
+    "n_output_tokens": 109130,
+    "n_cache_tokens": 13842432
+  },
+  "duration_sec": 6756.55,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "a01604ffbe4ee4fe7d70ab270c871b40d13e595729cfb7c102d7abd1d37608bf"
+}

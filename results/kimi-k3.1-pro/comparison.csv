@@ -1,0 +1,34 @@
+task,kimi,glm,glm_minus_kimi,kimi_chain,glm_chain,agree,report,status,scope,trial,budget_sec,mean
+01-ipf-tnik-rentosertib,0.752,0.77,0.018,inconclusive,inconclusive,1,1,completed,standard,01-ipf-tnik-rentosertib__3i854xZ,7200,0.761
+02-psoriasis-tyk2-deucravacitinib,0.902,0.832,-0.07,inconclusive,inconclusive,1,1,completed,standard,02-psoriasis-tyk2-deucravacitini__ifJpu4N,7200,0.867
+03-covid-aak1-baricitinib,0.752,0.752,0.0,inconclusive,inconclusive,1,1,completed,human and drug,03-covid-aak1-baricitinib__6nrihRR,7200,0.752
+04-breast-prmt5-pemrametostat,0.682,0.752,0.07,inconclusive,inconclusive,1,1,completed,standard,04-breast-prmt5-pemrametostat__R7Zs66N,7200,0.717
+05-asthma-il4r-dupilumab,0.832,0.832,0.0,inconclusive,inconclusive,1,1,completed,standard,05-asthma-il4r-dupilumab__xzmKfuS,9000,0.832
+06-alzheimer-gls-crizotinib,0.622,0.79,0.168,inconclusive,inconclusive,1,1,completed,standard,06-alzheimer-gls-crizotinib__sW87qJN,10800,0.706
+07-osteoarthritis-ctss-riluzole,0.682,0.78,0.098,inconclusive,inconclusive,1,1,completed,standard,07-osteoarthritis-ctss-riluzole__f8UZDzL,7200,0.731
+08-alzheimer-tyk2-deucravacitinib,0.592,0.752,0.16,inconclusive,inconclusive,1,1,completed,standard,08-alzheimer-tyk2-deucravacitini__EtnYL9b,7200,0.672
+09-mesothelioma-bub1-bay1816032,0.832,0.85,0.018,inconclusive,inconclusive,1,1,completed,standard,09-mesothelioma-bub1-bay1816032__fSP8eYX,10800,0.841
+10-covid-parp1-cvl218,0.762,0.63,-0.132,inconclusive,inconclusive,1,1,completed,"human and drug, recovered analysis",10-covid-parp1-cvl218__EJdfkxV,9000,0.696
+11-cf-cftr-f312del-ivacaftor,1.0,1.0,0.0,inconclusive,inconclusive,1,1,completed,standard,11-cf-cftr-f312del-ivacaftor__yhtSmTn,7200,1.0
+12-ccrcc-hif2a-belzutifan,0.644,0.93,0.286,inconclusive,inconclusive,1,1,completed,standard,12-ccrcc-hif2a-belzutifan__DwVpXhK,7200,0.787
+13-cml-bcr-abl1-imatinib,0.902,0.92,0.018,inconclusive,inconclusive,1,1,completed,standard,13-cml-bcr-abl1-imatinib__bhdr5Mw,10800,0.911
+14-breast-her2-trastuzumab,1.0,0.93,-0.07,inconclusive,inconclusive,1,1,completed,standard,14-breast-her2-trastuzumab__yfWQXUJ,10800,0.965
+15-nsclc-egfr-osimertinib,0.902,0.92,0.018,inconclusive,inconclusive,1,1,completed,standard,15-nsclc-egfr-osimertinib__uoaJpr8,7200,0.911
+16-melanoma-braf-vemurafenib,0.902,0.85,-0.052,inconclusive,inconclusive,1,1,completed,standard,16-melanoma-braf-vemurafenib__g8dWbzF,10800,0.876
+17-attr-cm-ttr-tafamidis,0.762,0.832,0.07,inconclusive,inconclusive,1,1,completed,standard,17-attr-cm-ttr-tafamidis__RbxzMtc,7200,0.797
+18-migraine-cgrp-erenumab,0.822,0.85,0.028,inconclusive,inconclusive,1,1,completed,standard,18-migraine-cgrp-erenumab__epxB2s3,7200,0.836
+19-allergic-rhinitis-hrh1-chlorphenamine,0.672,0.672,0.0,inconclusive,inconclusive,1,1,completed,standard,19-allergic-rhinitis-hrh1-chlorp__SEYL76H,7200,0.672
+20-gerd-atp4a-omeprazole,0.762,0.78,0.018,inconclusive,inconclusive,1,1,completed,standard,20-gerd-atp4a-omeprazole__NHhrYCD,10800,0.771
+21-pain-fever-ptgs-ibuprofen,0.752,0.752,0.0,inconclusive,inconclusive,1,1,completed,standard,21-pain-fever-ptgs-ibuprofen__wcSbNix,7200,0.752
+22-asthma-adrb2-salbutamol,0.752,0.832,0.08,inconclusive,inconclusive,1,1,completed,standard,22-asthma-adrb2-salbutamol__bLqrLdn,7200,0.792
+23-hypertension-cacna1c-nifedipine,0.664,0.682,0.018,inconclusive,inconclusive,1,1,completed,standard,23-hypertension-cacna1c-nifedipi__p4kKbTy,10800,0.673
+24-gout-xdh-allopurinol,0.762,0.85,0.088,inconclusive,inconclusive,1,1,completed,standard,24-gout-xdh-allopurinol__FaiEBdx,7200,0.806
+25-fabry-gla-migalastat,0.832,0.92,0.088,inconclusive,inconclusive,1,1,completed,standard,25-fabry-gla-migalastat__8CxpsRM,9000,0.876
+26-hfref-sglt2-dapagliflozin,0.822,0.902,0.08,inconclusive,inconclusive,1,1,completed,standard,26-hfref-sglt2-dapagliflozin__H4wXdQf,9000,0.862
+27-influenza-pa-baloxavir,0.232,0.214,-0.018,not_assessed,not_assessed,1,1,completed,modified drug identity audit,27-influenza-pa-baloxavir__XxxA5Mk,7200,0.223
+28-hae-klkb1-lanadelumab,0.0,0.85,0.85,inconclusive,supported,0,1,completed,standard,28-hae-klkb1-lanadelumab__KdH2kWb,10800,0.425
+29-ascvd-acly-bempedoic-acid,0.55,0.78,0.23,inconclusive,inconclusive,1,1,completed,standard,29-ascvd-acly-bempedoic-acid__mDHuCNX,9000,0.665
+30-pkd-pklr-mitapivat,0.832,1.0,0.168,inconclusive,inconclusive,1,1,completed,standard,30-pkd-pklr-mitapivat__AtKKDAF,9000,0.916
+31-hcm-myh7-mavacamten,0.832,0.832,0.0,inconclusive,inconclusive,1,1,completed,standard,31-hcm-myh7-mavacamten__QtkHmwH,10800,0.832
+32-alzheimer-mapt-sildenafil,0.692,0.79,0.098,inconclusive,inconclusive,1,1,completed,standard,32-alzheimer-mapt-sildenafil__Ay7sSAX,9000,0.741
+33-asthma-nos2-beclomethasone,0.552,0.622,0.07,inconclusive,inconclusive,1,1,completed,standard,33-asthma-nos2-beclomethasone__CYja6fj,7200,0.587

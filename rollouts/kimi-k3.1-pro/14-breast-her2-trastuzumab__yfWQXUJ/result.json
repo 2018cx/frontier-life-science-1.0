@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__yfWQXUJ",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 25985504,
+    "n_output_tokens": 155608,
+    "n_cache_tokens": 25150464
+  },
+  "duration_sec": 7851.36,
+  "agent_timeout_sec": 10800,
+  "exception_type": null,
+  "scope": "standard",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "4bd4eda764c75d3d46c972f5d9cf2957444cacc080b1a532218d0b952bcb2bf7"
+}

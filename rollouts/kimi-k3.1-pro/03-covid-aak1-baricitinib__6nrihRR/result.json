@@ -1,0 +1,22 @@
+{
+  "run": "kimi-k3.1-pro",
+  "task_name": "03-covid-aak1-baricitinib",
+  "trial_name": "03-covid-aak1-baricitinib__6nrihRR",
+  "agent": {
+    "name": "codex",
+    "version": "0.174.0",
+    "model_name": "Kimi-K3.1-Pro"
+  },
+  "agent_result": {
+    "n_input_tokens": 7385912,
+    "n_output_tokens": 53926,
+    "n_cache_tokens": 6331392
+  },
+  "duration_sec": 3567.73,
+  "agent_timeout_sec": 7200,
+  "exception_type": null,
+  "scope": "Human and drug data only.",
+  "verifier_disabled": true,
+  "offline_results": "results/kimi-k3.1-pro/",
+  "submission_sha256": "4a99affdffcd59ef3fbf2082794692d345be1485c379842768227257ede1e120"
+}
