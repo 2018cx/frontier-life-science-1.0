@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "08-alzheimer-tyk2-deucravacitinib",
+  "trial_name": "08-alzheimer-tyk2-deucravacitini__Y5xVxVM",
+  "task_checksum": "bb0ddda0be881c85befb265a802c0b9606fd8eff41bb144d53da710abffc6de7",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T14:24:02.846383Z",
+  "finished_at": "2026-12-17T14:46:52.429680Z",
+  "duration_sec": 1369.58,
+  "agent_result": {
+    "n_input_tokens": 10416087,
+    "n_cache_tokens": 10315392,
+    "n_output_tokens": 66407
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

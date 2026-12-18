@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "03-covid-aak1-baricitinib",
+  "trial_name": "03-covid-aak1-baricitinib__7LmWkjX",
+  "task_checksum": "c6b6e6709525d1827f270cc93861727c323e18d8bea2c31922b1f857c5071fca",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:27:57.766840Z",
+  "finished_at": "2026-12-17T18:39:43.287271Z",
+  "duration_sec": 705.52,
+  "agent_result": {
+    "n_input_tokens": 3360711,
+    "n_cache_tokens": 3044096,
+    "n_output_tokens": 40348
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

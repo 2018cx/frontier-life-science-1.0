@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "05-asthma-il4r-dupilumab",
+  "trial_name": "05-asthma-il4r-dupilumab__tJsHSeg",
+  "task_checksum": "6de9d47d53ad5d7b23206868bc4b7f73779f45ff3974e122ee144d3d9367c1d3",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:39:43.421048Z",
+  "finished_at": "2026-12-17T18:59:18.006411Z",
+  "duration_sec": 1174.59,
+  "agent_result": {
+    "n_input_tokens": 6012053,
+    "n_cache_tokens": 5599488,
+    "n_output_tokens": 61179
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

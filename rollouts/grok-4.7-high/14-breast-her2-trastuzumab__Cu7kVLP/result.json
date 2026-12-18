@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__Cu7kVLP",
+  "task_checksum": "6986923f1fe33e9f746d12d4471e952a8a9c3bac93cf4e45cc3ef39e45eda57c",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:20:13.026465Z",
+  "finished_at": "2026-12-17T19:41:24.236463Z",
+  "duration_sec": 1271.21,
+  "agent_result": {
+    "n_input_tokens": 6789367,
+    "n_cache_tokens": 6379648,
+    "n_output_tokens": 59620
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "10-covid-parp1-cvl218",
+  "trial_name": "10-covid-parp1-cvl218__rLRFxwG",
+  "task_checksum": "88f4ac8f0a3d07623de8ddb27db5b705aba9938f7bc019e40037676f9bf35a5c",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:10:37.939951Z",
+  "finished_at": "2026-12-17T19:28:43.328739Z",
+  "duration_sec": 1085.39,
+  "agent_result": {
+    "n_input_tokens": 6116107,
+    "n_cache_tokens": 5662976,
+    "n_output_tokens": 60041
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

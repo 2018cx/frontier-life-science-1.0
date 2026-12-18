@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__Bhhva9o",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T14:56:31.924475Z",
+  "finished_at": "2026-12-17T15:26:55.153437Z",
+  "duration_sec": 1823.23,
+  "agent_result": {
+    "n_input_tokens": 19032720,
+    "n_cache_tokens": 18898560,
+    "n_output_tokens": 78279
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "01-ipf-tnik-rentosertib",
+  "trial_name": "01-ipf-tnik-rentosertib__UK5QsPu",
+  "task_checksum": "a6cc33e3d53c26dd2fe51f2576a66be82a6ca31c22d4a5091aba1a9f60eb2bb8",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:27:57.580361Z",
+  "finished_at": "2026-12-17T18:45:45.144105Z",
+  "duration_sec": 1067.56,
+  "agent_result": {
+    "n_input_tokens": 6702259,
+    "n_cache_tokens": 6121472,
+    "n_output_tokens": 62035
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

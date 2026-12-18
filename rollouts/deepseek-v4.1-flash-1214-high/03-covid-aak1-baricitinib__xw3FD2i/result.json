@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "03-covid-aak1-baricitinib",
+  "trial_name": "03-covid-aak1-baricitinib__xw3FD2i",
+  "task_checksum": "c6b6e6709525d1827f270cc93861727c323e18d8bea2c31922b1f857c5071fca",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T13:21:15.014808Z",
+  "finished_at": "2026-12-17T14:24:02.613990Z",
+  "duration_sec": 3767.6,
+  "agent_result": {
+    "n_input_tokens": 53134295,
+    "n_cache_tokens": 52886912,
+    "n_output_tokens": 115527
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

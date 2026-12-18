@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "12-ccrcc-hif2a-belzutifan",
+  "trial_name": "12-ccrcc-hif2a-belzutifan__Z8G8tcT",
+  "task_checksum": "b2d2b6780c5767c1b2a79f0128dc10ca0af053e7373c779a885f0e2a94beb606",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T14:50:50.209871Z",
+  "finished_at": "2026-12-17T14:56:31.876759Z",
+  "duration_sec": 341.67,
+  "agent_result": {
+    "n_input_tokens": 2592311,
+    "n_cache_tokens": 2527872,
+    "n_output_tokens": 35636
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

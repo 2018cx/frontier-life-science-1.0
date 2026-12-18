@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "33-asthma-nos2-beclomethasone",
+  "trial_name": "33-asthma-nos2-beclomethasone__Emzsew3",
+  "task_checksum": "d95d8920f507a3d808ca03af6e7b9cfd46417c5e345f592111bd61a29974a921",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T21:02:17.545723Z",
+  "finished_at": "2026-12-17T21:27:13.340164Z",
+  "duration_sec": 1495.79,
+  "agent_result": {
+    "n_input_tokens": 8911830,
+    "n_cache_tokens": 8437376,
+    "n_output_tokens": 68545
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

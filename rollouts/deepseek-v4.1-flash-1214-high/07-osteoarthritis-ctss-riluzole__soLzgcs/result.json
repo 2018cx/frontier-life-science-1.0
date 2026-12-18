@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "07-osteoarthritis-ctss-riluzole",
+  "trial_name": "07-osteoarthritis-ctss-riluzole__soLzgcs",
+  "task_checksum": "ce50e5197b1ea2fc8d153b42f3fcb55b480bb5b9bdc82169ff1b48616c5f4e40",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T14:14:39.255735Z",
+  "finished_at": "2026-12-17T15:01:24.524878Z",
+  "duration_sec": 2805.27,
+  "agent_result": {
+    "n_input_tokens": 26357814,
+    "n_cache_tokens": 26179328,
+    "n_output_tokens": 81877
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

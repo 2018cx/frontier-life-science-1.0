@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "25-fabry-gla-migalastat",
+  "trial_name": "25-fabry-gla-migalastat__jqBp7XZ",
+  "task_checksum": "e30e75555aeda2ecb240ef11a2fdbf5fdbac5630d9dbfd784a694b961aefe71b",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T20:26:45.167696Z",
+  "finished_at": "2026-12-17T20:42:32.434681Z",
+  "duration_sec": 947.27,
+  "agent_result": {
+    "n_input_tokens": 5853438,
+    "n_cache_tokens": 5538048,
+    "n_output_tokens": 57927
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

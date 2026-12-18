@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__Qj3N3Uv",
+  "task_checksum": "243237d9c781cb1c3f5f1febd2d6a5d62caebc338e86621d9a847e9786a0a6d8",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T20:47:11.123542Z",
+  "finished_at": "2026-12-17T21:14:09.891928Z",
+  "duration_sec": 1618.77,
+  "agent_result": {
+    "n_input_tokens": 11241123,
+    "n_cache_tokens": 10675456,
+    "n_output_tokens": 83657
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

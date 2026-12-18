@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "22-asthma-adrb2-salbutamol",
+  "trial_name": "22-asthma-adrb2-salbutamol__FvdCLZh",
+  "task_checksum": "714771d905c9d45df0f3cbf16be062e213f51d23e42fe16af0e63a96d8ba5523",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T20:03:50.968406Z",
+  "finished_at": "2026-12-17T20:38:02.453744Z",
+  "duration_sec": 2051.49,
+  "agent_result": {
+    "n_input_tokens": 7127051,
+    "n_cache_tokens": 6733568,
+    "n_output_tokens": 55669
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

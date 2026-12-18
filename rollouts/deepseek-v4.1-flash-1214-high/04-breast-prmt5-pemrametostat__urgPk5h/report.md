@@ -1,0 +1,87 @@
+# PRMT5 and pemrametostat in ER-positive, RB-deficient breast cancer: an independent reconstruction
+
+## Executive verdict
+
+The evidence supports **pemrametostat binding and inhibiting human PRMT5** at a strong, direct-measurement level. The structural evidence is an experimentally determined protein–ligand complex, not a docking prediction, and the functional evidence includes nanomolar biochemical and cellular PRMT5-pathway inhibition.
+
+The disease link is **not established as selective for ER-positive, RB-deficient breast cancer**. PRMT5 is a measurable dependency in breast-cancer cell lines, including ER-positive lines, and a raw RNA-seq experiment in engineered RB1-knockout MCF-7 and T-47D cells shows that PRMT5 knockdown perturbs hundreds of transcripts. However, in independent human tumor and cell-line datasets, RB1 loss is not enriched in ER-positive tumors, is not associated with higher PRMT5 expression, and does not predict stronger PRMT5 CRISPR dependency or stronger pemrametostat response. The existing public data therefore support **association plus controlled perturbation in one engineered model**, but they do not support an **ER-positive/RB-deficient-selective causal dependency**.
+
+## Data used and provenance
+
+I used raw or near-raw public data and fetched them directly:
+
+- **DepMap 24Q4 Public** (Figshare DOI 10.25452/figshare.plus.27993248.v1): `Model.csv`, `CRISPRGeneEffect.csv`, `OmicsSomaticMutationsMatrixDamaging.csv`, and the compound catalog. The CRISPR matrix has 1,178 cell models and 17,916 genes. DepMap cell-line annotation was supplemented with CCLE Broad RNA, CNA, and mutation data obtained from the cBioPortal API.
+- **PRISM Repurposing Public 24Q2** (Figshare DOI 10.6084/m9.figshare.25917643.v1): the `REP.1M` primary-screen response row for BRD-K00003421-001-01-9 (GSK3326595, pemrametostat), compound metadata, treatment metadata, cell-line metadata, and CCLE cell annotations. Only 11 ER-positive and 21 ER-negative breast lines had both a response value and an ER subtype.
+- **TCGA-BRCA** expression, clinical receptor status, RB1 mutation and copy-number calls from cBioPortal studies `brca_tcga` and `brca_tcga_pan_can_atlas_2018`, and patient-level OS/PFS outcomes. I used the native TCGA ER status (IHC positive/negative), RB1 damaging mutation or GISTIC deep deletion, and the 1,093 patients with expression. I did not use TCGA survival labels as a substitute for a perturbation.
+- **GEO GSE236498 and GSE236499** (raw gene-count files, not the authors' processed differential results): MCF-7 and T-47D parental wild-type versus RB1-knockout cells (3 biological replicates per group), and PRMT5 siRNA versus non-targeting siRNA in RB1-knockout cells (3 replicates per group). The GEO series title was used only to locate the raw archives; no conclusion was copied from the series description or the associated article.
+- **RCSB PDB 9MGL** (X-ray, 2.25 Å; PRMT5:MEP50 with MTA and A1BLM) and **8VEO** (X-ray, 2.03 Å; PRMT5:MEP50 with MTA) for independent coordinate analysis. The 9MGL ligand component's InChIKey is `JLCCNYVTIWRPIZ-NRFANRHFSA-N`; the PubChem CID 90241742 3-D record has the same connectivity and InChIKey, and the CCD and PubChem records agree on `C24H32N6O3` and one stereocenter.
+- **PubChem** CID 90241742 identity/assay summary records and selected raw assay CSV rows. These records expose the importing source field (ChEMBL); I did not query ChEMBL directly. They are curated literature-extracted assay summaries, so I treat the IC50/EC50 values as functional annotations rather than as amplification of raw dose-response curves.
+
+The analysis is reproducible from `/app/analysis/reproduce.py`; it reads the downloaded data in `/app/analysis/data` and writes the tables and `summary.json` in `/app/analysis/out`.
+
+## Link 1 — PRMT5 as a dependency in ER-positive, RB-deficient breast cancer
+
+### What is supported
+
+**Pan-breast PRMT5 dependency.** In DepMap 24Q4, the median PRMT5 Chronos gene effect in the 53 breast models with CRISPR data was **-0.999**, compared with **-1.017** across all 1,178 models. The breast median sits at the 52.6th percentile of the genome-wide PRMT5 distribution, so PRMT5 is a common rather than breast-restricted dependency. Within breast models, 26 of 53 lay in the strongest 5% of dependencies for their own line.
+
+**A controlled perturbation in engineered ER-positive RB1-knockout cells.** I recomputed gene-level differential expression directly from the 24 raw GEO count files using 3-versus-3 log2 CPM plus-1 comparisons, Welch tests, and Benjamini–Hochberg correction. RB1 transcript was strongly reduced in the RB1-knockout relative to parental wild-type cells: log2 fold change **-2.98** in MCF-7 and **-3.65** in T-47D. There were 6 and 111 genes at FDR <0.05 and |log2FC| >1, respectively, for the RB1-knockout comparison. In the RB1-knockout background, PRMT5 siRNA versus non-targeting siRNA changed **305 genes in MCF-7 and 382 genes in T-47D** at the same threshold. MYC was reduced in both: log2FC **-0.576** (FDR 0.00098) and **-0.390** (FDR 0.00528). CCNB2 was reduced strongly: **-2.40** (FDR 0.00030) and **-2.15** (FDR 0.00078). These are controlled perturbation results: parental versus knockout cells and target-directed versus non-targeting siRNA were compared within each cell line.
+
+**Weak tumor association, not selectivity.** In 776 TCGA tumors with an ER IHC result in the expression cohort, median PRMT5 RNA was **1,457** in ER-positive versus **1,307** in ER-negative tumors (two-sided Mann–Whitney p = 3.1×10^-5). This is a small difference in tumor bulk RNA and can reflect ER-positive/luminal tumor composition and proliferation; it is not evidence for RB-loss selectivity.
+
+### Evidence against a selective ER-positive, RB-deficient dependency
+
+1. **RB1 loss is not enriched in ER-positive TCGA tumors.** Defining RB1 deficiency as a damaging mutation or GISTIC deep deletion gave 25 altered ER-positive and 22 altered ER-negative tumors. The 2×2 table was altered/total = 25/598 versus 22/178; Fisher's exact odds ratio was **0.309**, p = **0.00022**. The direction is opposite to enrichment in ER-positive disease. This definition misses non-mutational RB pathway silencing, but it directly tests the mutation/deletion form that is commonly called RB-deficient.
+
+2. **PRMT5 expression is not higher with RB1 alteration.** Within 25 RB1-altered ER-positive tumors, median PRMT5 RNA was **1,569** versus **1,451** in 573 RB1-wild-type ER-positive tumors (p = **0.227**). Across ER-positive tumors, PRMT5 RNA had essentially no correlation with RB1 RNA (Spearman rho = **-0.042**, p = **0.305**) or with ESR1 RNA (rho = **0.079**, p = **0.052**). In the CCLE breast-line RNA data (Broad 2019), only one of 19 ER-positive lines was RB1-altered; its PRMT5 RNA was not elevated.
+
+3. **CRISPR dependency does not increase with RB1 loss.** In the 53 breast models with DepMap CRISPR data, CCLE copy-number annotations identified 8 RB1-deep-deleted lines, none of which was ER-positive. Comparing those 8 lines with the remaining 45 across all 17,916 genes gave a PRMT5 effect difference of **-0.050** (median -1.057 in RB1-deep-deleted versus -0.966 in the rest), **p = 0.723**, **FDR = 0.979**; PRMT5 was ranked 5,396th of 17,916 genes by absolute effect difference. Across all 53 breast lines, PRMT5 effect was essentially uncorrelated with RB1 gene effect (Spearman rho = **-0.083**, p = **0.556**). ER-positive and ER-negative breast models also did not differ in PRMT5 dependency (median **-0.800** versus **-1.015**, p = **0.660**); excluding the documented MCF-7 derivative KPL-1 did not change ER-positive median effect (**-0.795**).
+
+4. **Pemrametostat response does not stratify by ER or RB status.** In the PRISM `REP.1M` primary screen at 2.5 µM, 11 ER-positive and 21 ER-negative breast lines had response values. Median response was **-1.333** in ER-positive versus **-0.899** in ER-negative lines, but the distributions overlap heavily (Mann–Whitney p = **0.663**). There were **no ER-positive RB1-altered lines** among the evaluable breast lines in this screen, so this dataset cannot test the claimed ER-positive/RB-deficient stratum. Across breast lines, response was not significantly associated with PRMT5 expression (Spearman rho = **0.239**, p = **0.196**). This is a coverage limitation and weakens the test.
+
+5. **The perturbation experiment has a technical caveat.** In the released GSE236498/GSE236499 Rsubread count tables, every PRMT5 transcript row summed to **zero counts across all 24 samples**. This indicates incomplete transcript-feature matching or another technical annotation issue in the released count matrix. I could therefore verify the RB1-knockout effect on RB1 and the downstream transcriptional consequences of siPRMT5, but I could not independently quantify PRMT5 transcript depletion from these files. In addition, the GEO experiment is RNA-seq only; it does not report a growth or viability endpoint, and it is one engineered pair of ER-positive cell lines rather than a patient-derived causal test.
+
+### Controls, multiplicity, and robustness
+
+The DepMap comparison used the Chronos gene-effect scores as released and tested all 17,916 genes, rather than selecting a post hoc subset. The RB1-deep-deletion contrast was therefore accompanied by a genome-wide BH correction; PRMT5 was not among the differentially dependent genes. I also checked MTAP deep deletion as a positive biological comparator: 12 MTAP-deep-deleted breast lines had a median PRMT5 effect of -1.318 versus -1.017 in 23 non-deleted lines (Mann–Whitney p = 0.019), confirming that the CRISPR matrix can recover a known PRMT5 dependency context when one is present. This positive control does not test the ER-positive/RB-deficient hypothesis and does not rescue the null RB1 result.
+
+The GEO calculation used raw integer counts, summed RefSeq transcript rows to gene symbols, normalized each sample's first count column to CPM, analyzed log2(CPM + 1) values with Welch tests, and compared three biological replicates per condition. The zero PRMT5 transcript sum in the released files is a technical limitation of that table, not a biological result. The TCGA RB1 binary variable is imperfect because RB1 can be inactivated by non-mutational mechanisms; nevertheless, a gene-level RB1 expression correlation and a direct RB1-altered-versus-wild-type comparison were both available and neither showed PRMT5 elevation.
+
+### Link 1 conclusion and what is missing
+
+The public data establish **PRMT5 dependency in breast cancer as a class**, and show **controlled transcriptional perturbation by PRMT5 knockdown in an engineered ER-positive RB1-knockout background**. They do not establish that the dependency is selective for ER-positive/RB-deficient tumors. The missing observations are: (i) an ER-positive, RB1-deficient patient cohort with orthogonal RB pathway inactivation calls and enough events for a multivariable expression/dependency analysis; (ii) ER-positive isogenic RB1-wild-type versus RB1-knockout pharmacology with matched viability dose-response curves and an on-target PRMT5 readout; and (iii) a test of PRMT5 dependency or pemrametostat response conditioned on RB1 loss while controlling for ER status and general proliferation. Without those, the disease link remains **association plus a narrow controlled perturbation**, not causal or selective.
+
+## Link 2 — pemrametostat binds the human PRMT5 catalytic pocket and inhibits it
+
+### Direct structural measurement
+
+PDB **9MGL** contains one PRMT5 chain, one MEP50 chain, MTA, and pemrametostat (residue name A1BLM). I parsed the mmCIF coordinates directly. The ligand has 33 modeled heavy atoms, occupancy **1.0** for all modeled ligand atoms, and **17 PRMT5 residues within 4.0 Å** of the ligand. The closest PRMT5 contacts are GLU444 (2.42 Å), PHE580 (2.83 Å), PHE327 (3.14 Å), SER578 (3.19 Å), PHE577 (3.25 Å), TRP579 (3.26 Å), PHE300 (3.31 Å), GLN309 (3.34 Å), GLU435 (3.35 Å), and further contacts through residue 438. No MEP50 heavy atom was within 42 Å of the ligand, so the observed contact pocket is in PRMT5 rather than the MEP50 subunit.
+
+As an anchor for the catalytic/cofactor site, I compared the ligand with the MTA pose in the same complex and with the MTA-only structure **8VEO**. In 9MGL the ligand–MTA minimum heavy-atom distance is **3.91 Å**, with three heavy-atom pairs below 4 Å. PHE327 and GLU435 are shared contacts of pemrametostat in 9MGL and MTA in 8VEO; the MTA pose additionally contacts GLU392, TYR324, ASP419, MET420, and GLY365. This supports an **experimentally observed binding pose in the PRMT5 catalytic/cofactor-binding region**. It is a direct crystallographic measurement, not a docking prediction. The ligand-B-factor mean is 52.2 Å² versus 25.4 Å² for MTA, so the ligand pose is less well ordered than the cofactor; this is a limitation on precision, not evidence against binding.
+
+### Functional inhibition and interpretability
+
+The PubChem assay summary for CID 90241742 contains **43 quantified, PRMT5-accession-matched assay rows across 43 unique assay records**, spanning 0.002–0.323 µM (median 0.011 µM). The values come from several independent assay formats and publications, so I report the range rather than treating them as one experiment. Representative auditable rows are:
+
+| Assay record | Measurement | Value |
+|---|---|---:|
+| AID 2220416 | biochemical IC50, recombinant full-length human PRMT5/MEP50 | 0.0469 µM |
+| AID 1530644 | biochemical IC50, PRMT5/MEP50 with histone H4 substrate | 0.0062 µM |
+| AID 2156107 | biochemical IC50, flag-PRMT5/his-MEP50, [3H]-SAM | 0.0062 µM |
+| AID 2156429 | cellular EC50, MCF-7 SDMA decrease | 0.002 µM |
+| AID 2156435 | cellular EC50, ZR-75-1 SDMA decrease | 0.002 µM |
+
+The same PubChem compound record has **23 rows in the full AID 2220416 table**, and its selected compound row is 0.0469 µM; the raw CSV retains the relation and units (IC50 = 46.9 nM). For the six related PRMT family assays returned by the PubChem search, the pemrametostat rows are explicitly **greater-than 10 µM** (PRMT1, PRMT3, PRMT4, PRMT6, PRMT7, PRMT8; raw qualifier `> 10000 nM`), compared with 6.2 nM for the PRMT5/MEP50 assay in AID 1530644. This is consistent with interpreted on-target inhibition and a substantial window against those family members in the cited assay panel, although the family assays are curated summary records and do not provide independent raw curves.
+
+The cellular SDMA EC50s (2 nM in MCF-7 and ZR-75-1) are particularly informative: symmetric dimethylarginine is the product of type II arginine methyltransferase activity, and PRMT5 is the principal type II PRMT, so the pharmacological readout lies downstream of the enzymatic activity that the structural ligand occupies. The compound identity is also unambiguous: the PubChem SDF yields InChIKey `JLCCNYVTIWRPIZ-NRFANRHFSA-N`, the (2S) stereocenter is assigned, and the RCSB CCD and PubChem connectivity/formula agree.
+
+### Limits of Link 2
+
+This is strong **direct-measurement** evidence for binding and interpretable inhibition, but the structural evidence is one deposited crystal structure with a higher ligand B-factor than MTA, and I did not recompute electron-density real-space correlation or fit raw dose-response curves from primary plate data. The PubChem values are curated assay summaries from papers/patents, not primary concentration-response tables. A stronger claim about mechanism (for example, whether the exact MTA-cooperative mechanism persists in cells or whether the PRMT-related selectivity window is robust across assays) would require the primary concentration-response data, replicate biochemical curves under matched SAM/MTA conditions, and orthogonal binding measurements such as SPR, ITC, DSF, or a competition assay. None of those missing experiments are needed to establish the basic statement that pemrametostat binds the human PRMT5 pocket and produces interpretable PRMT5 inhibition.
+
+## Final assessment of the chain
+
+1. **Disease → target:** **moderate association, high-dependency-class evidence, narrow perturbation; selectivity for ER-positive/RB-deficient disease is not established.** The positive perturbation is in RB1-knockout MCF-7/T-47D cells, but it lacks an on-target transcript readout (zero PRMT5 counts in the released table), a direct growth endpoint, and an isogenic RB1-wild-type comparison with the same PRMT5 perturbation. Independent cancer datasets do not reproduce ER-positive/RB-loss enrichment or stronger PRMT5 dependency.
+2. **Target → drug:** **direct measurement** from the 9MGL co-crystal plus reproducible nanomolar biochemical and cellular PRMT5-pathway inhibition summaries. No docking-only link is being promoted to binding; the binding claim rests on coordinates in an experimental X-ray structure, with the stated resolution/B-factor caveats.
+
+Thus the published triplet is **partly established**: the target–drug link has strong direct support, while the disease–target link is a hypothesis-level, subtype-selective claim that these public data can only support as a class-level breast-cancer dependency plus a controlled engineered-cell perturbation. The decisive missing evidence is an adequately powered ER-positive, RB1-inactivated patient/isogenic comparison with matched wild-type controls and a direct PRMT5 on-target plus viability readout.

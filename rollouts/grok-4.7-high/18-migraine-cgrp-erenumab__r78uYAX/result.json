@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "18-migraine-cgrp-erenumab",
+  "trial_name": "18-migraine-cgrp-erenumab__r78uYAX",
+  "task_checksum": "05120817df59f712b17645e14ed370f392c9e583d7f48795d0624787865d6e89",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:41:24.285483Z",
+  "finished_at": "2026-12-17T20:05:11.824423Z",
+  "duration_sec": 1427.54,
+  "agent_result": {
+    "n_input_tokens": 8868067,
+    "n_cache_tokens": 8477952,
+    "n_output_tokens": 59188
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
