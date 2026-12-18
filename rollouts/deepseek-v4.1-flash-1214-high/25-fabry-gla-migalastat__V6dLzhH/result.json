@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "25-fabry-gla-migalastat",
+  "trial_name": "25-fabry-gla-migalastat__V6dLzhH",
+  "task_checksum": "e30e75555aeda2ecb240ef11a2fdbf5fdbac5630d9dbfd784a694b961aefe71b",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T17:08:46.488281Z",
+  "finished_at": "2026-12-17T17:17:39.010460Z",
+  "duration_sec": 532.52,
+  "agent_result": {
+    "n_input_tokens": 3896143,
+    "n_cache_tokens": 3844608,
+    "n_output_tokens": 53672
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

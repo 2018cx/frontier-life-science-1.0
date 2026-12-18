@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "12-ccrcc-hif2a-belzutifan",
+  "trial_name": "12-ccrcc-hif2a-belzutifan__miJFN75",
+  "task_checksum": "b2d2b6780c5767c1b2a79f0128dc10ca0af053e7373c779a885f0e2a94beb606",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:12:25.454483Z",
+  "finished_at": "2026-12-17T19:22:40.874057Z",
+  "duration_sec": 615.42,
+  "agent_result": {
+    "n_input_tokens": 2884796,
+    "n_cache_tokens": 2481536,
+    "n_output_tokens": 44389
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

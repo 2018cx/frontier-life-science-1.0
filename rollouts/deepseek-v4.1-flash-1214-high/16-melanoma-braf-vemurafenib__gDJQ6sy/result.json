@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "16-melanoma-braf-vemurafenib",
+  "trial_name": "16-melanoma-braf-vemurafenib__gDJQ6sy",
+  "task_checksum": "72e9e22eefcff910acdade8af8bb7ab3ae6714b5a056a8498229603c9044e023",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T15:12:20.149949Z",
+  "finished_at": "2026-12-17T15:32:25.168993Z",
+  "duration_sec": 1205.02,
+  "agent_result": {
+    "n_input_tokens": 8048780,
+    "n_cache_tokens": 7985664,
+    "n_output_tokens": 63736
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

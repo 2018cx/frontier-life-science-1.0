@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "30-pkd-pklr-mitapivat",
+  "trial_name": "30-pkd-pklr-mitapivat__HF5D5CP",
+  "task_checksum": "243237d9c781cb1c3f5f1febd2d6a5d62caebc338e86621d9a847e9786a0a6d8",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T17:31:52.994496Z",
+  "finished_at": "2026-12-17T18:06:08.737429Z",
+  "duration_sec": 2055.74,
+  "agent_result": {
+    "n_input_tokens": 36614677,
+    "n_cache_tokens": 36426240,
+    "n_output_tokens": 144275
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

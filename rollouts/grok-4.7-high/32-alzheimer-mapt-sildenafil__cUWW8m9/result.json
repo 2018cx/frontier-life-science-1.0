@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "32-alzheimer-mapt-sildenafil",
+  "trial_name": "32-alzheimer-mapt-sildenafil__cUWW8m9",
+  "task_checksum": "c1d93670f0a8733157a49082c7dc52f20ccf981c2cb59101353fbdb1c81892e4",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T21:00:25.447426Z",
+  "finished_at": "2026-12-17T21:22:24.815877Z",
+  "duration_sec": 1319.37,
+  "agent_result": {
+    "n_input_tokens": 9604263,
+    "n_cache_tokens": 9096832,
+    "n_output_tokens": 50433
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

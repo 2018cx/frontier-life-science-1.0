@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "08-alzheimer-tyk2-deucravacitinib",
+  "trial_name": "08-alzheimer-tyk2-deucravacitini__RSbZQJn",
+  "task_checksum": "bb0ddda0be881c85befb265a802c0b9606fd8eff41bb144d53da710abffc6de7",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:51:13.405494Z",
+  "finished_at": "2026-12-17T19:12:25.412463Z",
+  "duration_sec": 1272.01,
+  "agent_result": {
+    "n_input_tokens": 7065678,
+    "n_cache_tokens": 6336512,
+    "n_output_tokens": 54936
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

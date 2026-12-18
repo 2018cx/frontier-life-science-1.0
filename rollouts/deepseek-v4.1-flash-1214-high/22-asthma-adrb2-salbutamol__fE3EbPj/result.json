@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "22-asthma-adrb2-salbutamol",
+  "trial_name": "22-asthma-adrb2-salbutamol__fE3EbPj",
+  "task_checksum": "714771d905c9d45df0f3cbf16be062e213f51d23e42fe16af0e63a96d8ba5523",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T16:30:29.589808Z",
+  "finished_at": "2026-12-17T18:01:31.002978Z",
+  "duration_sec": 5461.41,
+  "agent_result": {
+    "n_input_tokens": 75688501,
+    "n_cache_tokens": 75375872,
+    "n_output_tokens": 187073
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

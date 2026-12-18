@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "20-gerd-atp4a-omeprazole",
+  "trial_name": "20-gerd-atp4a-omeprazole__YKV69dT",
+  "task_checksum": "c06ac83012af2914f55fa3b80f5cf6443977be1acb207791024c4364dabea339",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T16:18:11.750479Z",
+  "finished_at": "2026-12-17T16:51:34.867095Z",
+  "duration_sec": 2003.12,
+  "agent_result": {
+    "n_input_tokens": 15226188,
+    "n_cache_tokens": 15138816,
+    "n_output_tokens": 70435
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

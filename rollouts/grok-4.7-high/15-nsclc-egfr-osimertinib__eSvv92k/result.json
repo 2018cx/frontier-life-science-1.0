@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "15-nsclc-egfr-osimertinib",
+  "trial_name": "15-nsclc-egfr-osimertinib__eSvv92k",
+  "task_checksum": "20ab6159564279fa5cccd0f88c54558237ef68ca235fbd723844737d36032833",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:22:40.921521Z",
+  "finished_at": "2026-12-17T19:44:01.845242Z",
+  "duration_sec": 1280.92,
+  "agent_result": {
+    "n_input_tokens": 8649469,
+    "n_cache_tokens": 8064896,
+    "n_output_tokens": 69334
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

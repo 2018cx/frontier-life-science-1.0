@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "07-osteoarthritis-ctss-riluzole",
+  "trial_name": "07-osteoarthritis-ctss-riluzole__eF2cSus",
+  "task_checksum": "ce50e5197b1ea2fc8d153b42f3fcb55b480bb5b9bdc82169ff1b48616c5f4e40",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:48:21.189029Z",
+  "finished_at": "2026-12-17T19:10:37.764609Z",
+  "duration_sec": 1336.58,
+  "agent_result": {
+    "n_input_tokens": 11835296,
+    "n_cache_tokens": 11328640,
+    "n_output_tokens": 62149
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

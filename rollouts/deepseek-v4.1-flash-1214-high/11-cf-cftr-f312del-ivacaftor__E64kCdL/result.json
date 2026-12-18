@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "11-cf-cftr-f312del-ivacaftor",
+  "trial_name": "11-cf-cftr-f312del-ivacaftor__E64kCdL",
+  "task_checksum": "71cecd6dca22f7748a2926893cae3e18cd10ed527c9c35194a016f8971bb1f75",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T14:46:52.549342Z",
+  "finished_at": "2026-12-17T14:50:50.152314Z",
+  "duration_sec": 237.6,
+  "agent_result": {
+    "n_input_tokens": 918086,
+    "n_cache_tokens": 886784,
+    "n_output_tokens": 28699
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

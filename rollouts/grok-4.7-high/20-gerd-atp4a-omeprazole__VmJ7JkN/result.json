@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "20-gerd-atp4a-omeprazole",
+  "trial_name": "20-gerd-atp4a-omeprazole__VmJ7JkN",
+  "task_checksum": "c06ac83012af2914f55fa3b80f5cf6443977be1acb207791024c4364dabea339",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:44:01.894873Z",
+  "finished_at": "2026-12-17T20:03:50.889813Z",
+  "duration_sec": 1188.99,
+  "agent_result": {
+    "n_input_tokens": 5699057,
+    "n_cache_tokens": 5315712,
+    "n_output_tokens": 60064
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

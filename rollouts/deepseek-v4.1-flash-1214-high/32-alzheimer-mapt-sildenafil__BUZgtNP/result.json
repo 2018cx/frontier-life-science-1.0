@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "32-alzheimer-mapt-sildenafil",
+  "trial_name": "32-alzheimer-mapt-sildenafil__BUZgtNP",
+  "task_checksum": "c1d93670f0a8733157a49082c7dc52f20ccf981c2cb59101353fbdb1c81892e4",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:01:31.295766Z",
+  "finished_at": "2026-12-17T18:20:33.181702Z",
+  "duration_sec": 1141.89,
+  "agent_result": {
+    "n_input_tokens": 5005876,
+    "n_cache_tokens": 4957056,
+    "n_output_tokens": 52799
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

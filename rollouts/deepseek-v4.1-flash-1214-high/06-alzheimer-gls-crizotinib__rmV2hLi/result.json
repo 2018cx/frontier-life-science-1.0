@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "06-alzheimer-gls-crizotinib",
+  "trial_name": "06-alzheimer-gls-crizotinib__rmV2hLi",
+  "task_checksum": "b702e7f9e05bd92a6bf444274754c4ed90259a0b4e2dea281e6bb13cf4075fa9",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T14:10:57.741560Z",
+  "finished_at": "2026-12-17T14:36:23.578050Z",
+  "duration_sec": 1525.84,
+  "agent_result": {
+    "n_input_tokens": 12448135,
+    "n_cache_tokens": 12362240,
+    "n_output_tokens": 76899
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

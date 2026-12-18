@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__6EMWmkR",
+  "task_checksum": "99b5d6b8fc44f1cf3dcfbfea9a6712850f60c8e326c7c70da1bc988d98416ed5",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T20:35:26.890373Z",
+  "finished_at": "2026-12-17T20:47:11.075323Z",
+  "duration_sec": 704.18,
+  "agent_result": {
+    "n_input_tokens": 2226762,
+    "n_cache_tokens": 1948032,
+    "n_output_tokens": 57313
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

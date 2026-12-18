@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "17-attr-cm-ttr-tafamidis",
+  "trial_name": "17-attr-cm-ttr-tafamidis__RygDMq4",
+  "task_checksum": "5bf800ef492752f3f4bbdb7cc76a9f0bfb0285663c31d422ab654125af74932c",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:34:12.423225Z",
+  "finished_at": "2026-12-17T19:56:08.875984Z",
+  "duration_sec": 1316.45,
+  "agent_result": {
+    "n_input_tokens": 9104541,
+    "n_cache_tokens": 8778240,
+    "n_output_tokens": 64074
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

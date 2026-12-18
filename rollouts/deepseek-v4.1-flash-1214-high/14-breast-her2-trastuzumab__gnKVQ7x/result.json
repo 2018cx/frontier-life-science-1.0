@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "14-breast-her2-trastuzumab",
+  "trial_name": "14-breast-her2-trastuzumab__gnKVQ7x",
+  "task_checksum": "6986923f1fe33e9f746d12d4471e952a8a9c3bac93cf4e45cc3ef39e45eda57c",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T15:01:24.623953Z",
+  "finished_at": "2026-12-17T16:42:05.391560Z",
+  "duration_sec": 6040.77,
+  "agent_result": {
+    "n_input_tokens": 114128966,
+    "n_cache_tokens": 113763712,
+    "n_output_tokens": 177767
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

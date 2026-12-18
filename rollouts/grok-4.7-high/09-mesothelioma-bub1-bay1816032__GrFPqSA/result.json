@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "09-mesothelioma-bub1-bay1816032",
+  "trial_name": "09-mesothelioma-bub1-bay1816032__GrFPqSA",
+  "task_checksum": "36adc8daebc2a6c986fbb08912bbc14e072e1e62909d840e6c7b7d1ee30a47aa",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T18:59:18.075730Z",
+  "finished_at": "2026-12-17T19:14:59.263482Z",
+  "duration_sec": 941.19,
+  "agent_result": {
+    "n_input_tokens": 5451058,
+    "n_cache_tokens": 5092096,
+    "n_output_tokens": 46199
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

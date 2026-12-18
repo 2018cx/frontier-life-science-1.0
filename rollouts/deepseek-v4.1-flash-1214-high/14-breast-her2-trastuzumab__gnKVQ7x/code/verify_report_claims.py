@@ -1,0 +1,16 @@
+# Prints every key quantitative claim from /app/analysis/final_metrics.json and PDB results.
+import json
+m=json.load(open('/app/analysis/final_metrics.json'))
+print('TCGA primary',m['tcga']['primary_n'],'paired',m['tcga']['cna_mrna_n'])
+print('TCGA high z>1 table',m['tcga']['z_gt1_table'],'fisher',m['tcga']['z_gt1_fisher'])
+print('CCLE breast',m['ccle']['breast_cna_mrna_n'],m['ccle']['cna_counts'],m['ccle']['spearman_cna_mrna'][0],m['ccle']['auc_cna2'])
+print('GTEx breast',m['gtex']['breast_n'],m['gtex']['breast_median'],m['gtex']['breast_p95'],m['gtex']['breast_max'])
+print('ProjectScore',m['projectscore']['breast_n'],m['projectscore']['breast_dep_any'],m['projectscore']['matched_breast_n'],m['projectscore']['cna2'])
+print('GSE60182 ERBB2',m['gse60182']['erbb2'],'DEG',m['gse60182']['deg_abs1_fdr05'])
+print('GSE71347 ERBB2 216836',m['gse71347']['erbb2_probe_216836_s_at'])
+print('KD concordance',m['cross_kd'])
+print('GSE284388',m['gse284388'])
+print('GSE55005',m['gse55005'])
+print('GSE161743',m['gse161743'])
+print('GSE300628',m['gse300628'])
+print('GSE160018',m['gse160018'])

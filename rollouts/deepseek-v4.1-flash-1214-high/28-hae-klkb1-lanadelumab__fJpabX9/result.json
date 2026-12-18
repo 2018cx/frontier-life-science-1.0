@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "28-hae-klkb1-lanadelumab",
+  "trial_name": "28-hae-klkb1-lanadelumab__fJpabX9",
+  "task_checksum": "eff6095064dddb3ad8ce4002056a8983751c09ff6e57c6873513fad481c452db",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T17:17:44.507161Z",
+  "finished_at": "2026-12-17T18:10:19.597391Z",
+  "duration_sec": 3155.09,
+  "agent_result": {
+    "n_input_tokens": 48703434,
+    "n_cache_tokens": 48489344,
+    "n_output_tokens": 162937
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial_name": "19-allergic-rhinitis-hrh1-chlorp__CYsHSuX",
+  "task_checksum": "5268cfab2deba32d26c9d87d8554328066bc124096db8678c8776456e7edeb47",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T15:48:19.853209Z",
+  "finished_at": "2026-12-17T16:30:29.314245Z",
+  "duration_sec": 2529.46,
+  "agent_result": {
+    "n_input_tokens": 24423485,
+    "n_cache_tokens": 24285952,
+    "n_output_tokens": 79351
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

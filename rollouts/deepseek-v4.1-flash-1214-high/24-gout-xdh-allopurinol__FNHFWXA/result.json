@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "24-gout-xdh-allopurinol",
+  "trial_name": "24-gout-xdh-allopurinol__FNHFWXA",
+  "task_checksum": "b447cf8d749c1d5a0f668b7f709dd4582e05df952434b84f2f91ad70753c82e3",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T16:51:35.102770Z",
+  "finished_at": "2026-12-17T17:11:22.173971Z",
+  "duration_sec": 1187.07,
+  "agent_result": {
+    "n_input_tokens": 8577970,
+    "n_cache_tokens": 8483968,
+    "n_output_tokens": 57780
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

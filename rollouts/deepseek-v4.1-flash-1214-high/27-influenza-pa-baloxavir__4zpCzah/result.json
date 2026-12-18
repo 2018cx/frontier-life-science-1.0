@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "deepseek-v4.1-flash-1214-high",
+  "task_name": "27-influenza-pa-baloxavir",
+  "trial_name": "27-influenza-pa-baloxavir__4zpCzah",
+  "task_checksum": "99b5d6b8fc44f1cf3dcfbfea9a6712850f60c8e326c7c70da1bc988d98416ed5",
+  "agent": {
+    "name": "codex",
+    "model_name": "deepseek-v4.1-flash-1214",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T17:17:39.141711Z",
+  "finished_at": "2026-12-17T17:31:52.935273Z",
+  "duration_sec": 853.79,
+  "agent_result": {
+    "n_input_tokens": 4354772,
+    "n_cache_tokens": 4303872,
+    "n_output_tokens": 47843
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}

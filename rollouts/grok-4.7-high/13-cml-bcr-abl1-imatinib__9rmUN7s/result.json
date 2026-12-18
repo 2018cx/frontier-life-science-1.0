@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run": "grok-4.7-high",
+  "task_name": "13-cml-bcr-abl1-imatinib",
+  "trial_name": "13-cml-bcr-abl1-imatinib__9rmUN7s",
+  "task_checksum": "6c284d7a3be8d139c1dac79f4f86b7625ee8a54844de6c1f6e196b58660899c6",
+  "agent": {
+    "name": "codex",
+    "model_name": "grok-4.7",
+    "reasoning_effort": "high"
+  },
+  "started_at": "2026-12-17T19:14:59.335735Z",
+  "finished_at": "2026-12-17T19:34:12.373016Z",
+  "duration_sec": 1153.04,
+  "agent_result": {
+    "n_input_tokens": 5954207,
+    "n_cache_tokens": 5676800,
+    "n_output_tokens": 70211
+  },
+  "exception_info": null,
+  "verifier_disabled": true
+}
